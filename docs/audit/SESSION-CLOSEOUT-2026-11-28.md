@@ -22,3 +22,9 @@ Status key: Done (in the repo), Needs Steve (a decision or approval), Check (sta
 | Instagram content grid setup | Done | Merged in pull request 272. |
 | Instagram boosted ads | Needs Steve | Test results come from Admin filtered on utm_source=instagram; send them to a chat to record in docs/marketing. |
 | Eye Recommend separation | Done | docs/legal/eye-recommend-separation.md written from a full search of the files and Git history, with Steve's confirmations that the supplier document is public information and that he has actively avoided using anything from Eye Recommend. |
+| New session (photos and skills) | Done | Review saved to docs/plans/photos-and-skills.md. Steve: skills sharing is its own switch, candidate photos parked. |
+| Job Board integrations multi-post | Done | Strategy, partner tracker and light unsent outreach drafts saved under docs/marketing/. Steve: A now (save, no contact), B lightly (drafts only), may change next week. |
+| ECP Connect disclosure strategy | Deferred | Steve is deciding the approach. The one pager questions stay open. |
+| Kestrel AI discoverability strategy | Closed | Pull request 195 closed; its content was rescued by pull request 273. |
+| Optometry clinic recruitment strategy | Closed | The post is live; the 2025 comparison is not needed (percentages only). |
+| New chat handover | Closed | Out of date: the resume reader fixes and Slack milestones are built. |
