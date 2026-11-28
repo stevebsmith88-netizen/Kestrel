@@ -1265,7 +1265,7 @@ Keep the wording about the work and the skills, not the person. Words like "youn
 
 ## Ready to post?
 
-Kestrel's ad builder turns a few lines about the role into a draft. You edit every word, and a person reads every post before it goes live.
+Kestrel's ad builder turns a few lines about the role into a draft. You edit every word, and during launch a person reads every post before it goes live.
 
 [See how posting works](/clinics)`,
   },

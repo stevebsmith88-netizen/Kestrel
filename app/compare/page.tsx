@@ -180,7 +180,7 @@ export default async function Compare() {
             <h2 id="cmp-cta-h">Why Kestrel</h2>
             <p>
               A {POST_DAYS} day post works out to {perDay(lowest)} to {perDay(highest)} a day, and the Clinic pass brings it to {perPassPost(CLINIC_PASS)} a post. For that you get a board built only for eye care, the pay range and
-              both disclosure questions on every job, a person reading every post, and one place for your applicants, with no credit card needed while it is free. Clinics that take a pass during the launch keep that pass price for 12 months or until they cancel.
+              both disclosure questions on every job, and one place for your applicants, with no credit card needed while it is free. Clinics that take a pass during the launch keep that pass price for 12 months or until they cancel.
             </p>
             <p className="formbtns">
               <Link href="/#join" className="btn">Join the waitlist</Link>
