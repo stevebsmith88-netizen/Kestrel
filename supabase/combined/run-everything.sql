@@ -3537,6 +3537,88 @@ update public.employers e
  where e.id = s.employer_id and e.jobs_listed_count = 0 and e.last_job_listed_at is null;
 
 -- ======================================================================
+-- 0064_retention_job_ended_and_pay_history.sql
+-- ======================================================================
+-- 0064: retention builds, stage 2 (Steve, 20th and 28th November 2026, CLAUDE.md item 26). Safe to run twice.
+--
+-- 1. jobs.ended_at: the moment a job ended (expired or closed). The daily job deletes applications 2 years after it, and the job post 3 years
+--    after it. A job that goes live again (renewed or extended) has it cleared, so its 2 years start again from its next end.
+-- 2. pay_history: when a job that was published is deleted, its pay is kept for good, by year, with nothing that names a clinic, a job or a
+--    person. source_key is a one way fingerprint of the clinic with a private salt, used only to count how many different clinics a figure
+--    comes from (the 10 posts from 3 clinics rule), and cannot be turned back into a clinic by anyone without the salt.
+-- Payment and invoice records (job_payments, passes) are not touched: they are kept 6 years and never deleted with a job.
+
+alter table public.jobs add column if not exists ended_at timestamptz;
+
+create or replace function public.note_job_ended()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if new.status is distinct from old.status then
+    if new.status in ('expired', 'closed') then
+      -- An expiry counts from the day it was due, a close from today.
+      new.ended_at := case when new.status = 'expired' and old.expires_at is not null then least(old.expires_at, now()) else now() end;
+    else
+      new.ended_at := null;
+    end if;
+  end if;
+  return new;
+end;
+$$;
+revoke all on function public.note_job_ended() from public, anon, authenticated;
+
+drop trigger if exists jobs_note_ended on public.jobs;
+create trigger jobs_note_ended before update of status on public.jobs
+  for each row execute function public.note_job_ended();
+
+-- Jobs that have already ended. Only those still without a date are filled in.
+update public.jobs set ended_at = coalesce(expires_at, updated_at) where status in ('expired', 'closed') and ended_at is null;
+
+create index if not exists jobs_ended_at_idx on public.jobs (ended_at) where ended_at is not null;
+
+-- Anonymous pay, by year, kept for good. For the server only.
+create table if not exists public.pay_history (
+  id            uuid primary key default gen_random_uuid(),
+  year          int not null check (year between 2020 and 2200),
+  role_category text not null,
+  province      text not null,
+  pay_period    text not null,
+  pay_min       numeric(10, 2) not null,
+  pay_max       numeric(10, 2) not null,
+  source_key    text not null,
+  created_at    timestamptz not null default now()
+);
+create index if not exists pay_history_lookup_idx on public.pay_history (role_category, province, year);
+alter table public.pay_history enable row level security;
+revoke all on public.pay_history from anon, authenticated;
+
+create or replace function public.keep_pay_history()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if old.posted_at is not null and old.status in ('live', 'expired', 'closed') and coalesce(old.is_seeded, false) = false
+     and old.role_category is not null and old.province is not null and old.pay_period is not null
+     and old.pay_min is not null and old.pay_max is not null then
+    insert into public.pay_history (year, role_category, province, pay_period, pay_min, pay_max, source_key)
+    values (extract(year from old.posted_at)::int, old.role_category, old.province, old.pay_period, old.pay_min, old.pay_max,
+            md5('kestrel-pay-history-2026:' || old.employer_id::text));
+  end if;
+  return old;
+end;
+$$;
+revoke all on function public.keep_pay_history() from public, anon, authenticated;
+
+drop trigger if exists jobs_keep_pay_history on public.jobs;
+create trigger jobs_keep_pay_history before delete on public.jobs
+  for each row execute function public.keep_pay_history();
+
+-- ======================================================================
 select thing, case when present then 'OK' when thing = 'private resume storage' then 'NOT YET (normal: it is created when the first resume is uploaded)' else 'MISSING' end as status
 from (
   values
@@ -3655,6 +3737,8 @@ from (
     ('rule: no 2 clinics can share a page address (0062)', exists (select 1 from pg_indexes where schemaname = 'public' and indexname = 'employers_public_slug_key')),
     ('columns: a clinic keeps its own count of jobs listed and when it last listed one, worked out by the database, not writable by a clinic (0063)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'employers' and column_name = 'jobs_listed_count') and exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'employers' and column_name = 'last_job_listed_at') and exists (select 1 from pg_trigger where tgname = 'jobs_note_listed' and tgrelid = 'public.jobs'::regclass) and not has_column_privilege('anon', 'public.employers', 'jobs_listed_count', 'SELECT') and not has_column_privilege('authenticated', 'public.employers', 'jobs_listed_count', 'UPDATE') and not has_column_privilege('authenticated', 'public.employers', 'last_job_listed_at', 'UPDATE')),
     ('every clinic that has had a job go live has a listing record (should be 0 problems, 0063)', not exists (select 1 from public.employers e where coalesce((to_jsonb(e) ->> 'jobs_listed_count')::int, 0) = 0 and exists (select 1 from public.jobs j where j.employer_id = e.id and j.posted_at is not null))),
+    ('columns: a job''s ended date, for the server only, and the table of anonymous pay kept by year, for the server only (0064)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'jobs' and column_name = 'ended_at') and to_regclass('public.pay_history') is not null and not has_column_privilege('anon', 'public.jobs', 'ended_at', 'SELECT') and not has_column_privilege('authenticated', 'public.jobs', 'ended_at', 'UPDATE') and not has_table_privilege('anon', 'public.pay_history', 'SELECT') and not has_table_privilege('authenticated', 'public.pay_history', 'SELECT') and exists (select 1 from pg_trigger where tgname = 'jobs_note_ended' and tgrelid = 'public.jobs'::regclass) and exists (select 1 from pg_trigger where tgname = 'jobs_keep_pay_history' and tgrelid = 'public.jobs'::regclass)),
+    ('every ended job has an ended date (should be 0 problems, 0064)', not exists (select 1 from public.jobs j where j.status in ('expired','closed') and to_jsonb(j) ->> 'ended_at' is null)),
     ('people without a profile (should be 0 problems)', not exists (select 1 from auth.users u where not exists (select 1 from public.profiles p where p.id = u.id)))
 ) as checks(thing, present)
 order by 2, 1;

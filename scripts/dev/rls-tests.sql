@@ -541,3 +541,44 @@ select t.try('0063', 'a draft that has never been live does not count', 'server'
   select jobs_listed_count into after_n from public.employers where id = '{employer_c}';
   if after_n <> before_n then raise exception 'a draft changed the count (% to %)', before_n, after_n; end if;
 end $body$$do$, 'not refused');
+
+-- ---------------------------------------------------------------- 0064: when a job ended, and anonymous pay kept by year (the database alone writes them)
+select t.try('0064', 'a visitor cannot read when a job ended', 'visitor', 'count', 'select ended_at from public.jobs', 'refused');
+select t.try('0064', 'a clinic cannot set an ended date', 'clinic_c', 'write', $$update public.jobs set ended_at = now() where id = '{job_c_draft}'$$, 'refused');
+select t.try('0064', 'a visitor cannot read the pay history', 'visitor', 'count', 'select * from public.pay_history', 'refused');
+select t.try('0064', 'a clinic cannot read the pay history', 'clinic_c', 'count', 'select * from public.pay_history', 'refused');
+select t.try('0064', 'a candidate cannot read the pay history', 'ann', 'count', 'select * from public.pay_history', 'refused');
+select t.try('0064', 'a clinic cannot write the pay history', 'clinic_c', 'write', $$insert into public.pay_history (year, role_category, province, pay_period, pay_min, pay_max, source_key) values (2026, 'Optician', 'Ontario', 'year', 1, 2, 'x')$$, 'refused');
+select t.try('0064', 'a job that expires gets its due date as its ended date', 'server', 'write', $do$do $body$ declare e timestamptz; d timestamptz; begin
+  select expires_at into d from public.jobs where id = '{job_c_live}';
+  update public.jobs set status = 'expired' where id = '{job_c_live}';
+  select ended_at into e from public.jobs where id = '{job_c_live}';
+  if e is null or e > now() or abs(extract(epoch from (e - least(d, now())))) > 1 then raise exception 'wrong ended date (%)', e; end if;
+end $body$$do$, 'not refused');
+select t.try('0064', 'a job that goes live again loses its ended date, so the 2 years start again', 'server', 'write', $do$do $body$ declare e timestamptz; begin
+  update public.jobs set status = 'expired' where id = '{job_c_live}';
+  update public.jobs set status = 'live', expires_at = now() + interval '30 days' where id = '{job_c_live}';
+  select ended_at into e from public.jobs where id = '{job_c_live}';
+  if e is not null then raise exception 'ended date was not cleared (%)', e; end if;
+end $body$$do$, 'not refused');
+select t.try('0064', 'a job a clinic closes gets today as its ended date', 'server', 'write', $do$do $body$ declare e timestamptz; begin
+  update public.jobs set status = 'closed' where id = '{job_c_live}';
+  select ended_at into e from public.jobs where id = '{job_c_live}';
+  if e is null or abs(extract(epoch from (now() - e))) > 5 then raise exception 'wrong ended date (%)', e; end if;
+end $body$$do$, 'not refused');
+select t.try('0064', 'deleting a published job keeps its pay by year, with nothing that names the clinic or the job', 'server', 'write', $do$do $body$ declare n int; r record; begin
+  delete from public.jobs where id = '{job_c_live}';
+  select count(*) into n from public.pay_history where role_category = 'Optician' and province = 'Ontario' and pay_min = 50000 and pay_max = 60000;
+  if n <> 1 then raise exception 'pay was not kept (% rows)', n; end if;
+  if exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'pay_history' and column_name in ('job_id', 'employer_id', 'title', 'description', 'city')) then raise exception 'pay_history names a clinic, a job or a place'; end if;
+end $body$$do$, 'not refused');
+select t.try('0064', 'deleting a draft keeps no pay', 'server', 'write', $do$do $body$ declare before_n int; after_n int; begin
+  select count(*) into before_n from public.pay_history;
+  delete from public.jobs where id = '{job_c_draft}';
+  select count(*) into after_n from public.pay_history;
+  if after_n <> before_n then raise exception 'a draft left pay behind'; end if;
+end $body$$do$, 'not refused');
+select t.try('0064', 'payment records survive a job being deleted', 'server', 'write', $do$do $body$ begin
+  if to_regclass('public.job_payments') is null then raise exception 'job_payments missing'; end if;
+  if exists (select 1 from pg_constraint where conrelid = 'public.job_payments'::regclass and contype = 'f' and confrelid = 'public.jobs'::regclass and confdeltype = 'c') then raise exception 'payments are deleted with the job'; end if;
+end $body$$do$, 'not refused');
