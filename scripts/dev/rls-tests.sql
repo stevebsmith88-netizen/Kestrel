@@ -499,3 +499,15 @@ select t.try('0060', 'a clinic cannot create a second location outside Canada', 
 select t.try('0060', 'a clinic profile can still be in any of the 13 provinces and territories, Quebec included', 'clinic_c', 'write', $$update public.employers set province = 'Quebec' where id = '{employer_c}'$$, '1 rows');
 select t.try('0060', 'and back to Ontario', 'clinic_c', 'write', $$update public.employers set province = 'Ontario' where id = '{employer_c}'$$, '1 rows');
 select t.try('0060', 'the Quebec job rule still stands beside it', 'clinic_c', 'write', $$insert into public.jobs (employer_id, title, role_category, employment_type, province, city, pay_period, pay_min, pay_max, is_existing_vacancy, uses_ai_screening, description, status) values ('{employer_c}', 'Optician', 'Optician', 'Full time', 'Quebec', 'Gatineau', 'year', 50000, 60000, true, false, 'A made up job used only by the access tests in scripts/dev.', 'in_review')$$, 'refused');
+
+-- ---------------------------------------------------------------- 0062: a clinic's public page address (the server alone writes it)
+select t.try('0062', 'a visitor cannot read the saved page addresses', 'visitor', 'count', 'select public_slug from public.employers', 'refused');
+select t.try('0062', 'a clinic cannot choose its own page address', 'clinic_c', 'write', $$update public.employers set public_slug = 'my-own-address' where id = '{employer_c}'$$, 'refused');
+select t.try('0062', 'a clinic cannot create a second location with a page address already chosen', 'clinic_c', 'write', $$insert into public.employers (owner_id, clinic_name, practice_type, province, city, public_slug) values ('{clinic_c}', 'Second', 'independent', 'Ontario', 'Guelph', 'second-guelph')$$, 'refused');
+select t.try('0062', 'a candidate cannot set one either', 'ann', 'write', $$update public.employers set public_slug = 'nope'$$, 'refused');
+select t.try('0062', 'the website saves a clinic page address', 'server', 'write', $$update public.employers set public_slug = 'clinic-c-guelph' where id = '{employer_c}'$$, '1 rows');
+select t.try('0062', 'no 2 clinics can share a page address', 'server', 'write', $$update public.employers set public_slug = 'the-same-address' where id in ('{employer_c}', '{employer_d}')$$, 'refused');
+select t.try('0062', 'an address is lowercase letters and numbers joined by single hyphens', 'server', 'write', $$update public.employers set public_slug = 'Bad Address!' where id = '{employer_d}'$$, 'refused');
+select t.try('0062', 'no double hyphens or leading hyphens', 'server', 'write', $$update public.employers set public_slug = '-bad--address' where id = '{employer_d}'$$, 'refused');
+select t.try('0062', 'a clinic with no saved address yet is fine (before its page is published)', 'server', 'write', $$update public.employers set public_slug = null where id = '{employer_d}'$$, '1 rows');
+select t.try('0062', 'a clinic can still read its own row', 'clinic_c', 'count', $$select id from public.employers where id = '{employer_c}'$$, '1 rows');

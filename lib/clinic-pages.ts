@@ -1,8 +1,10 @@
 import { socialLinksFrom } from "./social-links.ts";
 
 // Public clinic pages (Steve, 14th November 2026): an address for each clinic, such as /clinics/northgate-eye-care-kelowna, with its open
-// jobs. No database change is needed: the address is worked out from the clinic's name and town, and when 2 clinics would share one, both
-// get a short piece of their id on the end. Plan: docs/plans/clinic-and-supplier-pages.md.
+// jobs. The address is worked out from the clinic's name and town, and when 2 clinics would share one, a short piece of the id goes on the
+// end. Since migration 0062 (28th November 2026) the address is SAVED the first time a clinic's page is published and never worked out again,
+// so a second clinic with the same name and town can never change the first one's address (planPublicSlugs below). Plan:
+// docs/plans/clinic-and-supplier-pages.md.
 
 export type PublicClinic = {
   id: string;
@@ -49,6 +51,32 @@ export function clinicSlugs(clinics: Pick<PublicClinic, "id" | "clinic_name" | "
     out.set(c.id, (byBase.get(base)?.length ?? 0) > 1 ? `${base}-${c.id.replace(/-/g, "").slice(0, 6)}` : base);
   }
   return out;
+}
+
+// The address a clinic's page is saved under (migration 0062). Pages already live when the SQL is first run keep exactly the address they have
+// today; after that, a clinic gets its plain name and town address unless one is already taken, and then the short piece of its id is added.
+// A saved address is never touched again, even if the clinic is renamed or moves, so links and Google's record of the page do not break.
+// `stored` is every address already saved, for any employer (live or not), so a taken address is never handed out twice.
+type Slugged = Pick<PublicClinic, "id" | "clinic_name" | "city">;
+const idCode = (id: string, length = 6) => id.replace(/-/g, "").slice(0, length);
+
+export function planPublicSlugs(published: Slugged[], allEmployers: Slugged[], stored: Map<string, string>): { slugs: Map<string, string>; toSave: Map<string, string> } {
+  const slugs = new Map<string, string>();
+  const toSave = new Map<string, string>();
+  const taken = new Set(stored.values());
+  const firstRun = stored.size === 0;
+  const today = firstRun ? clinicSlugs(allEmployers) : null;
+  for (const c of [...published].sort((a, b) => a.id.localeCompare(b.id))) {
+    const kept = stored.get(c.id);
+    if (kept) { slugs.set(c.id, kept); continue; }
+    let slug = (today ? today.get(c.id) : null) ?? baseSlug(c);
+    for (let length = 6; taken.has(slug) && length <= 32; length += 2) slug = `${baseSlug(c)}-${idCode(c.id, length)}`;
+    for (let n = 2; taken.has(slug); n++) slug = `${baseSlug(c)}-${idCode(c.id, 32)}-${n}`; // cannot loop for ever: each pass adds a new, longer address
+    taken.add(slug);
+    slugs.set(c.id, slug);
+    toSave.set(c.id, slug);
+  }
+  return { slugs, toSave };
 }
 
 export const clinicHref = (slug: string) => `/clinics/${slug}`;

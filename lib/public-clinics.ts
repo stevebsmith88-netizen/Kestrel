@@ -2,7 +2,10 @@ import "server-only";
 import { supabaseAdmin } from "@/lib/supabase-server";
 import { foundingNumber } from "@/lib/founding-flow";
 import { QUEBEC } from "@/lib/jobs";
-import { clinicSlugs, employerHref, type PublicClinic } from "@/lib/clinic-pages";
+import { clinicSlugs, employerHref, planPublicSlugs, type PublicClinic } from "@/lib/clinic-pages";
+import { readAllPages } from "@/lib/paged-read";
+import { publicSlugReady } from "@/lib/public-slug-column";
+import { savePublicSlugs } from "@/lib/public-slug-save";
 import { emailMatchesWebsite } from "@/lib/claims";
 import { withClinicSocial } from "@/lib/social-columns";
 
@@ -20,23 +23,34 @@ const APPROVED_STATUSES = ["live", "closed", "expired"];
 export type ClinicIndex = { clinics: PublicClinic[]; slugs: Map<string, string> };
 type Row = PublicClinic & { owner_id: string | null };
 
+// Every list here is read a page at a time with no fixed cap (lib/paged-read.ts), because Supabase stops a single request at its own Max rows
+// setting and a clinic that fell off the end of a capped list would silently lose its page (CLAUDE.md item 24).
 export async function listPublicClinics(): Promise<ClinicIndex> {
   const empty = { clinics: [], slugs: new Map<string, string>() };
   const db = supabaseAdmin();
   if (!db) return empty;
-  const [{ data: rows, error }, { data: approved, error: jobsError }] = await Promise.all([
-    db.from("employers").select(await withClinicSocial(COLUMNS)).eq("status", "active").eq("claimed", true).neq("province", QUEBEC).limit(5000),
-    db.from("jobs").select("employer_id").in("status", APPROVED_STATUSES).not("posted_at", "is", null).limit(20000),
+  const slugReady = await publicSlugReady();
+  const columns = `${await withClinicSocial(COLUMNS)}${slugReady ? ", public_slug" : ""}`;
+  const [employers, approved, saved] = await Promise.all([
+    readAllPages<Row & { public_slug?: string | null }>((from, to) =>
+      db.from("employers").select(columns).eq("status", "active").eq("claimed", true).neq("province", QUEBEC).order("id").range(from, to) as unknown as PromiseLike<{ data: (Row & { public_slug?: string | null })[] | null; error: { message: string } | null }>),
+    readAllPages<{ employer_id: string }>((from, to) => db.from("jobs").select("employer_id").in("status", APPROVED_STATUSES).not("posted_at", "is", null).order("id").range(from, to)),
+    // Every saved address for any employer, live or not, so one that is taken is never given out again.
+    slugReady ? readAllPages<{ id: string; public_slug: string }>((from, to) => db.from("employers").select("id, public_slug").not("public_slug", "is", null).order("id").range(from, to)) : Promise.resolve({ rows: [] as { id: string; public_slug: string }[], error: null, truncated: false }),
   ]);
-  if (error || jobsError) {
-    console.error("Listing clinic pages failed:", (error ?? jobsError)?.message);
+  const failure = employers.error ?? approved.error ?? saved.error;
+  if (failure || employers.truncated || approved.truncated || saved.truncated) {
+    console.error("Listing clinic pages failed:", failure ?? "a list was cut short");
     return empty;
   }
-  const withJobs = new Set((approved ?? []).map((j) => j.employer_id as string));
+  const withJobs = new Set(approved.rows.map((j) => j.employer_id));
   // The owner id is only used below to check a supplier's email domain, and is dropped before anything is returned.
-  const all = ((rows ?? []) as unknown as Row[]).map(({ owner_id: _owner, ...rest }) => rest as PublicClinic);
-  // Addresses are worked out across every employer, so 2 with the same name and town never swap pages when one gains its first job.
-  return { clinics: all.filter((c) => withJobs.has(c.id)), slugs: clinicSlugs(all) };
+  const all = employers.rows.map(({ owner_id: _owner, public_slug: _slug, ...rest }) => rest as PublicClinic);
+  const clinics = all.filter((c) => withJobs.has(c.id));
+  if (!slugReady) return { clinics, slugs: clinicSlugs(all) }; // before migration 0062: worked out from the name and town, as before
+  const { slugs, toSave } = planPublicSlugs(clinics, all, new Map(saved.rows.map((r) => [r.id, r.public_slug])));
+  await savePublicSlugs(db, toSave, slugs, all);
+  return { clinics, slugs };
 }
 
 // A supplier whose owner signed in with an address at the company's own website domain (lib/company-domain.ts).
