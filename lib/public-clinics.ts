@@ -4,6 +4,7 @@ import { foundingNumber } from "@/lib/founding-flow";
 import { QUEBEC } from "@/lib/jobs";
 import { clinicSlugs, employerHref, planPublicSlugs, type PublicClinic } from "@/lib/clinic-pages";
 import { readAllPages } from "@/lib/paged-read";
+import { listedColumnsReady } from "@/lib/listed-columns";
 import { publicSlugReady } from "@/lib/public-slug-column";
 import { savePublicSlugs } from "@/lib/public-slug-save";
 import { emailMatchesWebsite } from "@/lib/claims";
@@ -30,11 +31,13 @@ export async function listPublicClinics(): Promise<ClinicIndex> {
   const db = supabaseAdmin();
   if (!db) return empty;
   const slugReady = await publicSlugReady();
-  const columns = `${await withClinicSocial(COLUMNS)}${slugReady ? ", public_slug" : ""}`;
+  const listedReady = await listedColumnsReady();
+  const columns = `${await withClinicSocial(COLUMNS)}${slugReady ? ", public_slug" : ""}${listedReady ? ", jobs_listed_count, last_job_listed_at" : ""}`;
   const [employers, approved, saved] = await Promise.all([
     readAllPages<Row & { public_slug?: string | null }>((from, to) =>
       db.from("employers").select(columns).eq("status", "active").eq("claimed", true).neq("province", QUEBEC).order("id").range(from, to) as unknown as PromiseLike<{ data: (Row & { public_slug?: string | null })[] | null; error: { message: string } | null }>),
-    readAllPages<{ employer_id: string }>((from, to) => db.from("jobs").select("employer_id").in("status", APPROVED_STATUSES).not("posted_at", "is", null).order("id").range(from, to)),
+    // With the clinic's own record (migration 0063) there is no need to read any job at all. Before the SQL, the jobs are read as before.
+    listedReady ? Promise.resolve({ rows: [] as { employer_id: string }[], error: null, truncated: false }) : readAllPages<{ employer_id: string }>((from, to) => db.from("jobs").select("employer_id").in("status", APPROVED_STATUSES).not("posted_at", "is", null).order("id").range(from, to)),
     // Every saved address for any employer, live or not, so one that is taken is never given out again.
     slugReady ? readAllPages<{ id: string; public_slug: string }>((from, to) => db.from("employers").select("id, public_slug").not("public_slug", "is", null).order("id").range(from, to)) : Promise.resolve({ rows: [] as { id: string; public_slug: string }[], error: null, truncated: false }),
   ]);
@@ -44,9 +47,10 @@ export async function listPublicClinics(): Promise<ClinicIndex> {
     return empty;
   }
   const withJobs = new Set(approved.rows.map((j) => j.employer_id));
+  // A page exists once the clinic has ever had a job go live. The record only goes up, so deleting old job posts never removes a page.
   // The owner id is only used below to check a supplier's email domain, and is dropped before anything is returned.
   const all = employers.rows.map(({ owner_id: _owner, public_slug: _slug, ...rest }) => rest as PublicClinic);
-  const clinics = all.filter((c) => withJobs.has(c.id));
+  const clinics = all.filter((c) => (listedReady ? (c.jobs_listed_count ?? 0) > 0 : withJobs.has(c.id)));
   if (!slugReady) return { clinics, slugs: clinicSlugs(all) }; // before migration 0062: worked out from the name and town, as before
   const { slugs, toSave } = planPublicSlugs(clinics, all, new Map(saved.rows.map((r) => [r.id, r.public_slug])));
   await savePublicSlugs(db, toSave, slugs, all);

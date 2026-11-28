@@ -1,7 +1,7 @@
 // Run with: npm test
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { baseSlug, clinicIndexable, clinicJsonLd, clinicSlugs, openJobsText, planPublicSlugs, slugify } from "./clinic-pages.ts";
+import { baseSlug, clinicIndexable, clinicJsonLd, clinicSlugs, listedSummary, openJobsText, planPublicSlugs, slugify } from "./clinic-pages.ts";
 
 test("clinic names become plain web addresses", () => {
   assert.equal(slugify("Northgate Eye Care"), "northgate-eye-care");
@@ -108,3 +108,15 @@ test("even when every length of the id code is already taken, an address is stil
   assert.ok(slugs.get(c.id) && !new Set(taken.values()).has(slugs.get(c.id) as string));
 });
 
+
+test("listedSummary says nothing without a record", () => {
+  assert.deepEqual(listedSummary(null, null), { count: null, last: null });
+  assert.deepEqual(listedSummary(0, "2026-11-01T12:00:00Z"), { count: null, last: null });
+});
+test("listedSummary words the count and the month", () => {
+  assert.deepEqual(listedSummary(1, "2026-11-15T12:00:00Z"), { count: "1 job listed on Kestrel", last: "Last listed November 2026" });
+  assert.equal(listedSummary(12, "2026-03-02T12:00:00Z").count, "12 jobs listed on Kestrel");
+});
+test("listedSummary copes with a bad date", () => {
+  assert.equal(listedSummary(3, "nonsense").last, null);
+});

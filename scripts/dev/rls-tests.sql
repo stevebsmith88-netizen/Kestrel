@@ -511,3 +511,33 @@ select t.try('0062', 'an address is lowercase letters and numbers joined by sing
 select t.try('0062', 'no double hyphens or leading hyphens', 'server', 'write', $$update public.employers set public_slug = '-bad--address' where id = '{employer_d}'$$, 'refused');
 select t.try('0062', 'a clinic with no saved address yet is fine (before its page is published)', 'server', 'write', $$update public.employers set public_slug = null where id = '{employer_d}'$$, '1 rows');
 select t.try('0062', 'a clinic can still read its own row', 'clinic_c', 'count', $$select id from public.employers where id = '{employer_c}'$$, '1 rows');
+
+-- ---------------------------------------------------------------- 0063: a clinic's own record of jobs listed (the database alone writes it)
+select t.try('0063', 'a visitor cannot read the listing record', 'visitor', 'count', 'select jobs_listed_count from public.employers', 'refused');
+select t.try('0063', 'a clinic cannot change its own count', 'clinic_c', 'write', $$update public.employers set jobs_listed_count = 99 where id = '{employer_c}'$$, 'refused');
+select t.try('0063', 'a clinic cannot change its own last listed date', 'clinic_c', 'write', $$update public.employers set last_job_listed_at = now() where id = '{employer_c}'$$, 'refused');
+select t.try('0063', 'a clinic cannot create a clinic with a count already chosen', 'clinic_c', 'write', $$insert into public.employers (owner_id, clinic_name, practice_type, province, city, jobs_listed_count) values ('{clinic_c}', 'Second', 'independent', 'Ontario', 'Guelph', 50)$$, 'refused');
+select t.try('0063', 'the count can never be negative', 'server', 'write', $$update public.employers set jobs_listed_count = -1 where id = '{employer_c}'$$, 'refused');
+select t.try('0063', 'a clinic can still read its own row, count included', 'clinic_c', 'count', $$select jobs_listed_count from public.employers where id = '{employer_c}'$$, '1 rows');
+select t.try('0063', 'the fixture clinic with a live job already has a record', 'server', 'value', $$select (jobs_listed_count >= 1 and last_job_listed_at is not null)::text from public.employers where id = '{employer_c}'$$, 'true');
+select t.try('0063', 'a job going live adds 1 to its clinic''s count, and deleting it never takes it back', 'server', 'write', $do$do $body$ declare before_n int; mid_n int; after_n int; jid uuid; begin
+  select jobs_listed_count into before_n from public.employers where id = '{employer_c}';
+  insert into public.jobs (employer_id, title, role_category, employment_type, province, city, pay_period, pay_min, pay_max, is_existing_vacancy, uses_ai_screening, description, status, posted_at, expires_at) values ('{employer_c}', 'Optician', 'Optician', 'Full time', 'Ontario', 'Guelph', 'year', 50000, 60000, true, false, 'A made up job used only by the access tests in scripts/dev.', 'live', now(), now() + interval '30 days') returning id into jid;
+  select jobs_listed_count into mid_n from public.employers where id = '{employer_c}';
+  if mid_n <> before_n + 1 then raise exception 'count did not go up by 1 (% to %)', before_n, mid_n; end if;
+  delete from public.jobs where id = jid;
+  select jobs_listed_count into after_n from public.employers where id = '{employer_c}';
+  if after_n <> mid_n then raise exception 'deleting the job changed the count (% to %)', mid_n, after_n; end if;
+end $body$$do$, 'not refused');
+select t.try('0063', 'extending a job never counts it again', 'server', 'write', $do$do $body$ declare before_n int; after_n int; begin
+  select jobs_listed_count into before_n from public.employers where id = '{employer_c}';
+  update public.jobs set last_extended_at = now(), expires_at = now() + interval '60 days' where id = '{job_c_live}';
+  select jobs_listed_count into after_n from public.employers where id = '{employer_c}';
+  if after_n <> before_n then raise exception 'extending changed the count (% to %)', before_n, after_n; end if;
+end $body$$do$, 'not refused');
+select t.try('0063', 'a draft that has never been live does not count', 'server', 'write', $do$do $body$ declare before_n int; after_n int; begin
+  select jobs_listed_count into before_n from public.employers where id = '{employer_c}';
+  insert into public.jobs (employer_id, title, status) values ('{employer_c}', 'Optician', 'draft');
+  select jobs_listed_count into after_n from public.employers where id = '{employer_c}';
+  if after_n <> before_n then raise exception 'a draft changed the count (% to %)', before_n, after_n; end if;
+end $body$$do$, 'not refused');
