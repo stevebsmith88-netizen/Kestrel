@@ -296,6 +296,15 @@ export const HELP: HelpSection[] = [
         links: [{ label: "Find jobs", href: "/jobs" }, { label: "What you are looking for", href: "/candidate/profile#looking-for" }],
       },
       {
+        id: "moving-to-canada",
+        title: "I am planning to move to Canada. Can I use Kestrel?",
+        keywords: ["move to canada", "moving", "abroad", "overseas", "immigrate", "newcomer", "international", "relocate", "visa", "work permit"],
+        answer: [
+          "Yes. On your profile, tick **I am planning to move to Canada**, then choose the province or territory you plan to move to. You do not need a Canadian town. Kestrel then shows you jobs in that province, and you can apply like anyone else.",
+          "A clinic that receives your application sees a plain line: planning to move to Canada, with the province, and your **Available from** date if you gave one. Kestrel does not check work status, visas or registration, and cannot tell you whether you can work or be registered in Canada. For that, ask the regulator for your profession and the clinic. You can untick the box at any time.",
+        ],
+      },
+      {
         id: "registration-number",
         title: "Do I have to give my registration number?",
         keywords: ["licence", "license", "registration", "college", "number", "optician", "optometrist", "contact lens", "register", "student", "new graduate"],

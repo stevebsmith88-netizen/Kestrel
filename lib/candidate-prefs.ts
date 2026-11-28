@@ -9,6 +9,7 @@ import type { Prefs } from "./recommend.ts";
 
 export type PrefsAnswers = {
   homeCity?: string;
+  moving?: boolean; // planning to move to Canada (migration 0066): the province is enough, no town needed
   homeProvince?: string;
   radius?: string;
   extraProvinces?: string[];
@@ -43,7 +44,15 @@ export function cleanPrefs(raw: PrefsAnswers, profession: string): { row: PrefsR
   const province = (raw.homeProvince ?? "").trim();
   let homeCity: string | null = null;
   let homeProvince: string | null = null;
-  if (city) {
+  const extraProvinces = only(raw.extraProvinces, PROVINCES);
+  if (!city && raw.moving) {
+    // Someone planning to move gives the province they plan to move to. It is used like "also happy to work in", so jobs there are recommended.
+    if (!(PROVINCES as readonly string[]).includes(province)) errors.homeProvince = "Choose the province you plan to move to.";
+    else {
+      homeProvince = province;
+      if (!extraProvinces.includes(province)) extraProvinces.push(province);
+    }
+  } else if (city) {
     if (!(PROVINCES as readonly string[]).includes(province)) errors.homeProvince = "Choose the province for your town.";
     else {
       const place = findPlace(city, province);
@@ -79,7 +88,7 @@ export function cleanPrefs(raw: PrefsAnswers, profession: string): { row: PrefsR
       home_city: homeCity,
       home_province: homeProvince,
       pref_radius_km: radius,
-      pref_provinces: only(raw.extraProvinces, PROVINCES),
+      pref_provinces: extraProvinces,
       pref_employment_types: only(raw.employmentTypes, EMPLOYMENT_TYPES),
       pref_other_roles: otherRoles,
       pref_min_pay: errors.minPay || errors.payPeriod ? null : minPay,

@@ -7,12 +7,13 @@ export type ReadyFields = {
   cv_path?: string | null;
   home_city?: string | null;
   home_province?: string | null;
+  moving_to_canada?: boolean | null; // planning to move to Canada (migration 0066): a province is enough
 };
 
 export const APPLY_NEEDS = [
   { key: "role", label: "Your role", done: (p: ReadyFields | null) => Boolean(p?.profession) },
   { key: "resume", label: "Your resume", done: (p: ReadyFields | null) => Boolean(p?.cv_path) },
-  { key: "town", label: "Your town and province", done: (p: ReadyFields | null) => Boolean(p?.home_city && p?.home_province) },
+  { key: "town", label: "Your town and province", done: (p: ReadyFields | null) => Boolean(p?.home_province && (p?.home_city || p?.moving_to_canada)) },
 ] as const;
 
 export const missingToApply = (p: ReadyFields | null) => APPLY_NEEDS.filter((n) => !n.done(p)).map((n) => n.label);

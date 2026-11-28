@@ -37,3 +37,13 @@ test("every field that is sent is shown, and the real application is built from 
   assert.equal(sentDetails(applicantSnapshot(who, {}), null, date).length, sent.length + 1); // plus the resume file
   assert.match(readFileSync("lib/candidate-actions.ts", "utf8"), /applicant: applicantSnapshot\(/);
 });
+
+test("a candidate who ticked planning to move to Canada sends that line, with the province and the factual note, and nobody else does", () => {
+  const a = applicantSnapshot(who, { profession: "Optician", moving_to_canada: true, home_province: "Alberta", available_from: "2027-03-01" });
+  assert.equal(a.moving_to, "Alberta");
+  const row = sentDetails(a, null, date).find((r) => r.label === "Moving to Canada");
+  assert.equal(row?.value, "Planning to move to Canada, to Alberta. Kestrel does not check work status, visas or registration.");
+  const not = applicantSnapshot(who, { profession: "Optician", moving_to_canada: false, home_province: "Alberta" });
+  assert.equal(not.moving_to, undefined);
+  assert.equal(sentDetails(not, null, date).some((r) => r.label === "Moving to Canada"), false);
+});
