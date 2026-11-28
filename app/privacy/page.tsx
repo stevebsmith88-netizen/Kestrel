@@ -16,7 +16,7 @@ export const metadata: Metadata = shareMetadata({
   path: "/privacy",
 });
 
-const UPDATED = "15th November 2026";
+const UPDATED = "28th November 2026";
 const EMAIL = "privacy@eyecarejobs.ca";
 
 export default function Privacy() {
@@ -207,9 +207,10 @@ export default function Privacy() {
             <li><strong>Waitlist sign ups never confirmed:</strong> deleted after 30 days. A confirmed sign up is kept while you are on the list.</li>
             <li><strong>Your account, profile and resume:</strong> kept while your account is open. You can replace or delete your resume in your profile at any time.</li>
             <li><strong>Messages in your Kestrel inbox:</strong> deleted after 12 months.</li>
-            <li><strong>Applications, and the copy of your resume sent with each:</strong> kept for 2 years after the job closes, then deleted.</li>
+            <li><strong>Applications, and the copy of your resume sent with each:</strong> kept for 2 years after the job ends (it closes, expires or is filled), then deleted. A job that is renewed and goes live again starts that 2 years again from when it next ends.</li>
             <li><strong>&quot;Keep my details for future roles&quot;:</strong> if you tick this when you apply, the clinic may keep your application to consider you for later roles for 12 months. You can ask the clinic, or us, to remove it at any time.</li>
-            <li><strong>Job posts as published:</strong> kept for 3 years after they close.</li>
+            <li><strong>Job posts as published:</strong> kept for 3 years after the job ends, then deleted. Before a post is deleted we save its pay range, role, province and year on their own, with nothing that names the clinic, the job or anyone who applied, so we can show how pay moves from year to year. That record is kept.</li>
+            <li><strong>Payment and invoice records, once we take payments:</strong> kept for 6 years, because Canadian tax rules ask for it. They are not deleted when a job or an application is.</li>
             <li><strong>Reports about a job, and claims of a listing:</strong> deleted after 2 years.</li>
             <li><strong>Jobs you saved:</strong> kept while your account is open, and deleted with it. A saved job also goes when the clinic deletes the job.</li>
             <li><strong>Clinics and companies you follow:</strong> kept while your account is open, and deleted with it.</li>

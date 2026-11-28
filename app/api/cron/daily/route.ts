@@ -11,6 +11,7 @@ import { employerHref } from "@/lib/clinic-pages";
 import { listPublicClinics } from "@/lib/public-clinics";
 import { withExpected } from "@/lib/expected-columns";
 import { retentionCutoffs } from "@/lib/retention";
+import { deleteEndedJobData, type RetentionDb } from "@/lib/retention-jobs";
 import type { PayFields } from "@/lib/job-pay";
 import { notifyAdmin } from "@/lib/notify-admin";
 import { sendDailyDigest, sendWaitingReminder } from "@/lib/slack-digest";
@@ -566,6 +567,17 @@ async function runDaily(request: Request) {
     if (files.length) await admin.storage.from("cvs").remove(files);
     const { error } = await admin.from("applications").delete().in("id", oldKept.map((a) => a.id));
     if (error) console.error("Retention clean up (applications):", error.code, error.message);
+  }
+
+  // Applications 2 years after their job ended, and the job post 3 years after (migration 0064, lib/retention-jobs.ts). Before 0064 the ended
+  // date is missing and this is only logged. Nothing can fall due before about November 2028.
+  try {
+    const ended = await deleteEndedJobData(admin as unknown as RetentionDb, cut);
+    for (const message of ended.errors) console.error("Retention clean up (ended jobs):", message);
+    if (ended.jobs) await refreshJobPages();
+    if (ended.applications || ended.jobs) console.log(`Retention clean up (ended jobs): ${ended.applications} applications and ${ended.jobs} job posts deleted.`);
+  } catch (e) {
+    console.error("Retention clean up (ended jobs) failed:", e instanceof Error ? e.message : e);
   }
 
   // Record the run, so a missed or failing day shows up in the health check.
