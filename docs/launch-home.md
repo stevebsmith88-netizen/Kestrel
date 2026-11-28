@@ -7,7 +7,7 @@ Built 7th November 2026 (marketing audit and Steve's request). Before launch the
 | Look | When | What it is |
 | --- | --- | --- |
 | Coming soon | Only if asked for (`PRELAUNCH_HOME=no`) | The original page: large wordmark, tagline, skyline, waitlist form |
-| Pre launch | Live from 8th November 2026, until sign up opens | The new look with the waitlist still the call to action: tagline under the wordmark, headline "Eye care jobs across Canada, opening soon", skyline, the two cards, the numbers box and the same waitlist form |
+| Pre launch | Live from 8th November 2026, until sign up opens | The new look with the waitlist still the call to action: tagline under the wordmark, headline "The eye care job board for Canada" (with the Waitlist now open tag above it; page title "Eye Care Job Board Canada", changed 28th November 2026), skyline, the two cards, the numbers box and the same waitlist form |
 | Launch | When sign up opens | Job search first, as described below |
 
 The pre launch look is the default (Steve, 8th November 2026), so nothing needs setting in Vercel. To put the original coming soon page back, set `PRELAUNCH_HOME` to `no` and redeploy. It only applies while sign up is closed, so it can never get in the way of launch: when you open sign up, the launch layout takes over whatever it says. Preview the pre launch look at `/launch-preview?mode=prelaunch`.
@@ -18,7 +18,7 @@ The pre launch look is the default (Steve, 8th November 2026), so nothing needs 
 | --- | --- | --- |
 | Home page | Coming soon: large wordmark, tagline, skyline, waitlist form | Job search first: headline, search box, skyline, latest jobs, browse by province and role, the clinic offer, typical pay, the numbers box, the blog strip (if on), and a candidate account call to action |
 | Header | Wordmark, menu, "Join the waitlist" | Wordmark with "Canada-wide eye care job board" under it, menu, "Create account" |
-| Page title | "Kestrel Eye Care Jobs | Coming soon" | "Eye care jobs across Canada" with its own description |
+| Page title | "Kestrel Eye Care Jobs | Coming soon" | "Eye Care Job Board Canada" (share title "The eye care job board for Canada") with its own description |
 
 The wordmark is the existing file, unchanged. The tagline is text in Poppins, as the brand guide sets it. The skyline artwork is used as it is.
 
