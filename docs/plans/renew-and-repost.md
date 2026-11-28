@@ -14,3 +14,12 @@ Steve's decisions, 20th November 2026. **Built the same day (migration 0061, run
 ## 2. A free repost, once, as a second chance
 
 Steve said yes to the idea. Draft rules to confirm: only after the job has been live for 3 months in total, the same role at the same clinic, once per job, free of charge and not counted against a pass, and goes through review as normal. Put it in the posting policy and terms as a promise, not a standing right, and check it with the paralegal along with the other drafts.
+
+## Status (28th November 2026): brought up to date onto main, in review
+
+The code from 20th November was rebuilt on current main as migration 0061 (0060 is now the Canada only places rule). What it does: `sort_at` and `free_repost_of` on jobs, the Newest list ordered by `sort_at`, "Renewed" and "First posted" on the card and job page, the free repost button ("Post again, free") and its server side checks, the help centre wording, and 8 new access tests. Until Steve runs 0061 on a database, that database keeps sorting on `posted_at` and offers no free repost.
+
+**Held for the paralegal, not changed:** the posting policy page and the terms. The old commit added "If a post ran for 3 months and no hire was marked through Kestrel, you can post it again once, free, for the same role" to the posting policy. This plan says it must read as a promise, not a standing right, so that sentence waits for the paralegal.
+
+**Not done yet:** the /compare wording and the clinic pass wording (this plan's first section asks for both).
+
