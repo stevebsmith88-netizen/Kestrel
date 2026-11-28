@@ -76,13 +76,23 @@ function files(dir: string): string[] {
 }
 
 test("every change to a job or a clinic clears the saved job pages", () => {
-  const writers = [...files("lib"), ...files("app")].filter((f) => /from\("(jobs|employers)"\)\s*\.(update|insert|delete|upsert)\(|auth\.admin\.deleteUser\(/.test(read(f)));
+  // The one exemption: saving a clinic page's address (migration 0062) changes nothing a page shows and happens while a page is drawn. It may write
+  // public_slug and nothing else (checked in the next test).
+  const writers = [...files("lib"), ...files("app")].filter((f) => f !== "lib/public-slug-save.ts" && /from\("(jobs|employers)"\)\s*\.(update|insert|delete|upsert)\(|auth\.admin\.deleteUser\(/.test(read(f)));
   assert.ok(writers.length >= 7, `expected to find the job writers, found ${writers.length}`);
   for (const f of writers) assert.match(read(f), /refreshJobPages\(\)/, `${f} changes jobs or clinics but never calls refreshJobPages()`);
   const helper = read("lib/job-cache.ts");
   assert.match(helper, /revalidatePath\("\/jobs\/\[id\]", "page"\)/);
   assert.match(helper, /revalidatePath\("\/"\)/, "the home page shows the latest jobs, so a job change clears it too");
   assert.match(helper, /revalidatePath\("\/eye-care-jobs", "layout"\)/);
+});
+
+test("the one file exempt from clearing the saved job pages writes the clinic page address and nothing else", () => {
+  const code = read("lib/public-slug-save.ts");
+  const writes = [...code.matchAll(/\.(update|insert|delete|upsert)\(([^)]*)\)/g)];
+  assert.ok(writes.length >= 1);
+  for (const w of writes) assert.match(`${w[1]}(${w[2]}`, /^update\(\{ public_slug: [a-z]+ \}$/, `lib/public-slug-save.ts may only update public_slug, found ${w[0]}`);
+  assert.doesNotMatch(code, /from\("jobs"\)/);
 });
 
 test("the View applicants button asks in the browser and the route returns counts only, never a name", async () => {

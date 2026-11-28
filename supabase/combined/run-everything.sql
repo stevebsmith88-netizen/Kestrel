@@ -3468,6 +3468,29 @@ create unique index if not exists jobs_one_free_repost on public.jobs (free_repo
 revoke select (free_repost_of) on public.jobs from anon;
 
 -- ======================================================================
+-- 0062_public_page_addresses.sql
+-- ======================================================================
+-- 0062: a clinic's public page address is saved, not worked out each time (Steve, 20th November 2026, built 28th November 2026). Safe to run twice.
+--
+-- Until now the address of a clinic's page (/clinics/name-town) was worked out from the name and town of every clinic, so when a second clinic
+-- with the same name and town signed up, the first clinic's address gained a code on the end and its links and Google's record of the page broke.
+-- `public_slug` holds the address, saved the first time the page is published and never changed again by the website.
+--
+-- Only the website's server can WRITE it: it is not granted to a clinic's own sign in, so a clinic cannot pick its address. Visitors cannot read
+-- it either (the address is public on the page itself, but the column is not offered to the visitor key). A clinic can read its own row.
+-- The first time the website runs after this SQL, it saves the address every live page has TODAY, so no existing address changes.
+-- Two clinics can never hold the same address (the unique index), and an address is lowercase letters and numbers joined by single hyphens.
+
+alter table public.employers add column if not exists public_slug text;
+
+alter table public.employers drop constraint if exists employers_public_slug_format;
+alter table public.employers add constraint employers_public_slug_format check (
+  public_slug is null or (public_slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$' and char_length(public_slug) <= 200)
+);
+
+create unique index if not exists employers_public_slug_key on public.employers (public_slug) where public_slug is not null;
+
+-- ======================================================================
 select thing, case when present then 'OK' when thing = 'private resume storage' then 'NOT YET (normal: it is created when the first resume is uploaded)' else 'MISSING' end as status
 from (
   values
@@ -3582,6 +3605,8 @@ from (
     ('rule: a job or clinic province must be 1 of Canada''s 13 provinces and territories (0060)', exists (select 1 from pg_constraint where conname = 'jobs_province_canada' and conrelid = 'public.jobs'::regclass) and exists (select 1 from pg_constraint where conname = 'employers_province_canada' and conrelid = 'public.employers'::regclass)),
     ('no existing job or clinic sits outside Canada''s provinces (should be 0 problems, 0060)', not exists (select 1 from public.jobs where province is not null and province not in ('Alberta','British Columbia','Manitoba','New Brunswick','Newfoundland and Labrador','Northwest Territories','Nova Scotia','Nunavut','Ontario','Prince Edward Island','Quebec','Saskatchewan','Yukon')) and not exists (select 1 from public.employers where province not in ('Alberta','British Columbia','Manitoba','New Brunswick','Newfoundland and Labrador','Northwest Territories','Nova Scotia','Nunavut','Ontario','Prince Edward Island','Quebec','Saskatchewan','Yukon'))),
     ('columns: a job''s sort date (the later of live and last extended) readable by visitors, and the free second chance marker for the server only (0061)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'jobs' and column_name = 'sort_at') and has_column_privilege('anon', 'public.jobs', 'sort_at', 'SELECT') and exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'jobs' and column_name = 'free_repost_of') and not has_column_privilege('anon', 'public.jobs', 'free_repost_of', 'SELECT') and not has_column_privilege('authenticated', 'public.jobs', 'free_repost_of', 'INSERT') and not has_column_privilege('authenticated', 'public.jobs', 'free_repost_of', 'UPDATE')),
+    ('column: a clinic page address saved once and never worked out again, the server alone can write it (0062)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'employers' and column_name = 'public_slug') and not has_column_privilege('anon', 'public.employers', 'public_slug', 'SELECT') and not has_column_privilege('authenticated', 'public.employers', 'public_slug', 'UPDATE') and not has_column_privilege('authenticated', 'public.employers', 'public_slug', 'INSERT')),
+    ('rule: no 2 clinics can share a page address (0062)', exists (select 1 from pg_indexes where schemaname = 'public' and indexname = 'employers_public_slug_key')),
     ('people without a profile (should be 0 problems)', not exists (select 1 from auth.users u where not exists (select 1 from public.profiles p where p.id = u.id)))
 ) as checks(thing, present)
 order by 2, 1;

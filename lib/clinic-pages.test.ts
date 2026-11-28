@@ -1,7 +1,7 @@
 // Run with: npm test
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { baseSlug, clinicIndexable, clinicJsonLd, clinicSlugs, openJobsText, slugify } from "./clinic-pages.ts";
+import { baseSlug, clinicIndexable, clinicJsonLd, clinicSlugs, openJobsText, planPublicSlugs, slugify } from "./clinic-pages.ts";
 
 test("clinic names become plain web addresses", () => {
   assert.equal(slugify("Northgate Eye Care"), "northgate-eye-care");
@@ -48,3 +48,63 @@ test("search engine data matches the page and never holds private details", () =
   assert.deepEqual(data.address, { "@type": "PostalAddress", addressLocality: "Kelowna", addressRegion: "British Columbia", addressCountry: "CA" });
   assert.deepEqual(Object.keys(data).sort(), ["@context", "@type", "address", "description", "name", "sameAs", "url"]);
 });
+
+// ---- The saved address (migration 0062): an address is saved when a page is first published and never worked out again.
+const A = { id: "aaaaaa11-0000-0000-0000-000000000001", clinic_name: "Northgate Eye Care", city: "Kelowna" };
+const B = { id: "bbbbbb22-0000-0000-0000-000000000002", clinic_name: "Northgate Eye Care", city: "Kelowna" };
+
+test("the first time the SQL is run, pages already live keep exactly the address they have today", () => {
+  const today = clinicSlugs([A, B]); // both are published and share a name and town, so both carry a code today
+  const { slugs, toSave } = planPublicSlugs([A, B], [A, B], new Map());
+  assert.equal(slugs.get(A.id), today.get(A.id));
+  assert.equal(slugs.get(B.id), today.get(B.id));
+  assert.equal(toSave.size, 2);
+});
+
+test("a second clinic with the same name and town can never change the first one's address", () => {
+  const first = planPublicSlugs([A], [A], new Map());
+  assert.equal(first.slugs.get(A.id), "northgate-eye-care-kelowna");
+  const saved = new Map([[A.id, "northgate-eye-care-kelowna"]]);
+  const later = planPublicSlugs([A, B], [A, B], saved);
+  assert.equal(later.slugs.get(A.id), "northgate-eye-care-kelowna"); // unchanged, although B now shares its name and town
+  assert.equal(later.slugs.get(B.id), "northgate-eye-care-kelowna-bbbbbb"); // the newcomer takes the code
+  assert.deepEqual([...later.toSave.keys()], [B.id]); // only the newcomer is saved
+});
+
+test("a saved address survives a rename or a move", () => {
+  const saved = new Map([[A.id, "northgate-eye-care-kelowna"]]);
+  const renamed = { ...A, clinic_name: "Lakeside Vision", city: "Penticton" };
+  const { slugs, toSave } = planPublicSlugs([renamed], [renamed], saved);
+  assert.equal(slugs.get(A.id), "northgate-eye-care-kelowna");
+  assert.equal(toSave.size, 0);
+});
+
+test("an address held by an employer that is not live (or not even listed) is never handed out again", () => {
+  const saved = new Map([["cccccc33-0000-0000-0000-000000000003", "northgate-eye-care-kelowna"]]); // someone else, not live
+  const { slugs } = planPublicSlugs([A], [A], saved);
+  assert.equal(slugs.get(A.id), "northgate-eye-care-kelowna-aaaaaa");
+});
+
+test("an unpublished employer with the same name does not change a published clinic's address", () => {
+  const saved = new Map([["cccccc33-0000-0000-0000-000000000003", "some-other-clinic"]]);
+  const { slugs } = planPublicSlugs([A], [A, B], saved); // B exists but has no page yet
+  assert.equal(slugs.get(A.id), "northgate-eye-care-kelowna");
+});
+
+test("no two clinics ever get the same address, and the answer is the same every time", () => {
+  const many = Array.from({ length: 30 }, (_, i) => ({ id: `${String(i).padStart(2, "0")}${"f".repeat(30)}`, clinic_name: "Same Name", city: "Same Town" }));
+  const one = planPublicSlugs(many, many, new Map([["zzz", "same-name-same-town"]]));
+  const two = planPublicSlugs([...many].reverse(), many, new Map([["zzz", "same-name-same-town"]]));
+  assert.equal(new Set(one.slugs.values()).size, 30);
+  assert.deepEqual([...one.slugs.entries()].sort(), [...two.slugs.entries()].sort());
+});
+
+test("even when every length of the id code is already taken, an address is still found", () => {
+  const taken = new Map<string, string>();
+  const c = { id: "abcdef12-3456-7890-abcd-ef1234567890", clinic_name: "Busy Clinic", city: "Ottawa" };
+  taken.set("1", "busy-clinic-ottawa");
+  for (let length = 6; length <= 32; length += 2) taken.set(String(length), `busy-clinic-ottawa-${c.id.replace(/-/g, "").slice(0, length)}`);
+  const { slugs } = planPublicSlugs([c], [c], taken);
+  assert.ok(slugs.get(c.id) && !new Set(taken.values()).has(slugs.get(c.id) as string));
+});
+
