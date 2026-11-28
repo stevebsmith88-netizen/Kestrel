@@ -3,7 +3,7 @@ import AppFooter from "@/components/AppFooter";
 import JobCard from "@/components/JobCard";
 import Icon from "@/components/Icon";
 import SiteHeader from "@/components/SiteHeader";
-import { clinicJsonLd, openJobsText, type PublicClinic } from "@/lib/clinic-pages";
+import { clinicJsonLd, listedSummary, openJobsText, type PublicClinic } from "@/lib/clinic-pages";
 import { practiceLabel } from "@/lib/jobs";
 import type { JobSummary } from "@/lib/public-jobs";
 import { socialLinksFrom } from "@/lib/social-links";
@@ -17,6 +17,7 @@ export default function EmployerPage({ clinic, slug, jobs, confirmed = false, fo
   const supplier = clinic.practice_type === "supplier";
   const jsonLd = clinicJsonLd(clinic, slug, SITE);
   const socials = socialLinksFrom(clinic);
+  const listed = listedSummary(clinic.jobs_listed_count, clinic.last_job_listed_at);
   return (
     <>
       <SiteHeader />
@@ -31,6 +32,8 @@ export default function EmployerPage({ clinic, slug, jobs, confirmed = false, fo
               <p className="chips">
                 <span className="chip">{practiceLabel(clinic.practice_type)}</span>
                 <span className="chip">{openJobsText(jobs.length)}</span>
+                {listed.count && <span className="chip">{listed.count}</span>}
+                {listed.last && <span className="chip">{listed.last}</span>}
                 {confirmed && <span className="chip">Company email confirmed</span>}
                 {founding && <span className="chip">Founding clinic</span>}
               </p>

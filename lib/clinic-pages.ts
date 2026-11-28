@@ -18,6 +18,9 @@ export type PublicClinic = {
   social_instagram?: string | null;
   social_facebook?: string | null;
   social_linkedin?: string | null;
+  // The clinic's own record of jobs listed (migration 0063): only ever goes up, so deleting old job posts never makes a page disappear.
+  jobs_listed_count?: number | null;
+  last_job_listed_at?: string | null;
 };
 
 // Lowercase letters and numbers joined by single hyphens, with accents taken off ("Clinique Lévis" to "clinique-levis").
@@ -88,6 +91,16 @@ export const employerHref = (slug: string, practiceType: string) => (practiceTyp
 // has the link, but asks not to be indexed, so thin pages never reach search results.
 export const MIN_ABOUT_FOR_INDEX = 80;
 export const clinicIndexable = (about: string | null, liveJobs: number) => liveJobs > 0 || (about ?? "").trim().length >= MIN_ABOUT_FOR_INDEX;
+
+// What the page says about the clinic's history on Kestrel: "Last listed November 2026" and "12 jobs listed on Kestrel". Nothing when the clinic has
+// no record yet (a database without migration 0063, or a clinic that has never listed).
+export function listedSummary(count: number | null | undefined, lastListedAt: string | null | undefined): { count: string | null; last: string | null } {
+  const n = typeof count === "number" && count > 0 ? Math.floor(count) : 0;
+  if (!n) return { count: null, last: null };
+  const when = lastListedAt ? new Date(lastListedAt) : null;
+  const last = when && !Number.isNaN(when.getTime()) ? `Last listed ${when.toLocaleDateString("en-CA", { month: "long", year: "numeric", timeZone: "America/Toronto" })}` : null;
+  return { count: n === 1 ? "1 job listed on Kestrel" : `${n} jobs listed on Kestrel`, last };
+}
 
 export const openJobsText = (n: number) => (n === 0 ? "No open jobs right now" : n === 1 ? "1 open job" : `${n} open jobs`);
 
