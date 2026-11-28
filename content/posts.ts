@@ -1496,7 +1496,7 @@ Ontario now bans asking for Canadian experience in job postings, and it was neve
 
 ## 6. Keep the wording fair
 
-Words like "young", "energetic" or "digital native" can point to age. Wording about accent, family plans or religion can break human rights rules, even when it was meant kindly. Describe the work and the skills, not the person. Our review team reads every post on Kestrel for this, and the ad builder is told to avoid it.
+Words like "young", "energetic" or "digital native" can point to age. Wording about accent, family plans or religion can break human rights rules, even when it was meant kindly. Describe the work and the skills, not the person. During launch, our review team reads every post on Kestrel for this, and the ad builder is told to avoid it.
 
 ## 7. Say what happens next
 
@@ -1504,7 +1504,7 @@ People want to know when they will hear back. A line such as "We reply to everyo
 
 ## Ready to post?
 
-Post your job on Kestrel and our ad builder will help you turn a few lines into a clear draft. You stay in control of every word, and every post is read by a person before it goes live.
+Post your job on Kestrel and our ad builder will help you turn a few lines into a clear draft. You stay in control of every word, and during launch every post is read by a person before it goes live.
 
 [See how posting works](/clinics)`,
   },

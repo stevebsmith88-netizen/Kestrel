@@ -14,6 +14,7 @@ test("the written policy exists and keeps the promises Steve agreed", () => {
   assert.match(page, /within 2 business days/);
   assert.match(page, /3 years after it is replaced/);
   assert.match(read("docs/legal/fake-jobs-policy-versions.md"), /13th November 2026/);
+  assert.match(read("docs/legal/fake-jobs-policy-versions.md"), /\| 2 \| 28th November 2026 \| \(current\)/);
 });
 
 test("the report link and the policy are shown where users will see them", () => {

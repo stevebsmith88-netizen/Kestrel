@@ -32,7 +32,7 @@ export const HELP: HelpSection[] = [
         keywords: ["about", "overview", "who are you", "job board", "optometry", "opticians"],
         answer: [
           "Kestrel is a job board for eye care across Canada. Optometrists, opticians, optometric assistants and technicians, practice managers and patient care teams look for work here, and independent and corporate practices post side by side. Suppliers and manufacturers that hire directly can post field based roles too, such as sales, training and service.",
-          "Every job shows its pay, and a person on our team reads every post before it goes live. Candidates can apply through Kestrel with a saved resume, or on the clinic's own website when the clinic prefers that.",
+          "Every job shows its pay, and during launch a person on our team reads every post before it goes live. Candidates can apply through Kestrel with a saved resume, or on the clinic's own website when the clinic prefers that.",
         ],
         links: [{ label: "Find jobs", href: "/jobs" }],
       },
@@ -587,7 +587,7 @@ export const HELP: HelpSection[] = [
         title: "What happens after I submit a job?",
         keywords: ["review", "approval", "approved", "rejected", "sent back", "in review", "how long", "moderation", "publish"],
         answer: [
-          "A person on our team reads every post before it goes live, usually within 1 business day. Your dashboard shows the job as **In review**, with the line \"With our team\".",
+          "During launch, a person on our team reads every post before it goes live, usually within 1 business day. Your dashboard shows the job as **In review**, with the line \"With our team\".",
           "If it is approved, it goes live and we email you. A job that goes live during the free launch runs for 60 days, and after the free launch a job runs for 30 days. Your dashboard also shows a message about it for 7 days, with a **See your job** button and a **Dismiss** button. If 3 or more jobs are approved at about the same time, they share 1 message with a **Dismiss all** button. Nothing can be published without that check, and you cannot publish a job yourself.",
           "If we send it back, your dashboard shows a note headed **What to change**. Change what the note asks for and send it again. While a job is in review you can press **Take back to edit** to change it yourself first.",
         ],
