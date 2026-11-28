@@ -93,3 +93,13 @@ Saving a cover letter draft, a cover letter and a job template used an "upsert",
 ## Job views and apply clicks (migration 0030, 6th November 2026)
 
 Each job page counts 1 view per browser tab (a small script, no cookie), and the Apply button counts a click. The numbers are kept per job per day in `job_daily_stats` and shown on the clinic dashboard (each job, and the last 30 days across all jobs). Rules: only live jobs count; search engines, link previews, the clinic that owns the job and our admins are left out; nothing about the visitor is stored. Counts are guidance, not exact: someone who uses several tabs or devices is counted more than once, and a person who scripts the counting endpoint could add to a count. An apply click is not an application, so the applicant counts stay the figure to trust. The privacy policy mentions the counts. Code: `lib/job-stats.ts` (rules and tests), `lib/job-stats-data.ts`, `app/api/job-event/route.ts`, `components/JobViewBeacon.tsx`, `components/ApplyLink.tsx`. The demo seed adds sample numbers for the demo clinic's 2 live jobs.
+
+## Canada only places: what is checked where (migration 0060, 28th November 2026)
+
+Kestrel is Canada only for now. A job's province and a clinic's province must be 1 of the 13 provinces and territories, checked in 3 places:
+
+1. **The website form** (`lib/jobs.ts`, `PROVINCES` in `lib/waitlist.ts`) refuses anything else with a friendly message.
+2. **The database** (migration 0060: `jobs_province_canada` and `employers_province_canada`) refuses it even if a job or clinic is sent straight to the database API, for drafts and live jobs alike. A job's province may be empty (an early draft); a clinic's may not. The rules are "not valid", so rows already in the tables are left alone and only new and changed rows are checked. Quebec stays a valid province for a clinic profile, and the Quebec job rule (0040) is separate.
+3. **The review queue** (`lib/place-flag.ts`, shown by `queueFlagList`) adds a soft flag when the town is not found in the place list for its province. It never blocks a post, the place list is GeoNames data and misses some small towns, and the wording says so. The flag also appears on the Slack alert and, like every flag, takes away the Approve button on Slack for that job.
+
+Left alone on purpose: candidates and visitors outside Canada are not blocked (the blog has a moving to Canada guide, and they can only apply to Canadian jobs under the apply rule). No country or IP blocking.

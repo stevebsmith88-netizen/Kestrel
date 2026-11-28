@@ -5,6 +5,7 @@
 import { bandMismatchFlag } from "./checkout-mode.ts";
 import type { PayFields } from "./job-pay.ts";
 import { employerFlags, longDate, reviewFlags } from "./jobs.ts";
+import { placeFlag } from "./place-flag.ts";
 
 export const REVIEW_COLUMNS =
   "id, title, role_category, employment_type, province, city, pay_period, pay_min, pay_max, pay_is_minimum, pay_days_per_week, pay_percent_min, pay_percent_max, pay_percent_of, tags_software, tags_equipment, tags_specialties, is_existing_vacancy, uses_ai_screening, description, apply_method, apply_url, work_arrangement, territory, pay_extras, created_at, employer_id, posted_at, expires_at, employers(clinic_name, practice_type, website, city, province, direct_hire_confirmed_at)";
@@ -50,6 +51,7 @@ export function queueFlagList(j: QueueJob, notifyEmail: string | null | undefine
   return [
     ...(j.posted_at ? [`Changes to a job that was already live since ${longDate(j.posted_at)}.${keptWording ? " What changed is listed below." : " No copy of the earlier wording was kept for this one."}`] : []),
     ...reviewFlags(j),
+    ...(placeFlag(j) ? [placeFlag(j) as string] : []),
     ...(mismatch ? [mismatch] : []),
     ...employerFlags({ website: j.employers?.website, notifyEmail, directHireConfirmedAt: j.employers?.direct_hire_confirmed_at }),
   ];
