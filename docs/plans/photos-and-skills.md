@@ -5,7 +5,7 @@ From the "New session" chat of 27th November 2026. That chat read the code, migr
 ## Steve's decisions (28th November 2026)
 
 - **Sharing is split into separate switches.** Sharing skills is its own switch. A candidate photo, if it is ever built, is a second switch of its own, off by default, shown to a clinic only at the Interview stage.
-- **Candidate photos are parked.** Steve's view: not a necessity, and it adds complication. Recommendation: do not build candidate photos for launch. If that is confirmed, only the skills switch is built. Revisit after launch.
+- **Candidate photos are parked (confirmed by Steve, 28th November 2026).** His view: not a necessity, and it adds complication. Not built for launch, so only the skills switch is built. Revisit after launch.
 - Clinic logos, clinic team photos and candidate skills stay in scope.
 
 ## Where things stand (checked against main, 28th November 2026)
