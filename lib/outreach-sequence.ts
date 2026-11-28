@@ -61,7 +61,7 @@ function content(step: number, clinicName: string): Content {
           `Posting is free while we launch, and we'd like ${clinicName} to be one of the first clinics on it. Clinics on the waitlist are the first invited to post.`,
         ],
         prices: true,
-        closing: "One price covers all 30 days. No charge by the click. A person reads every post.",
+        closing: "One price covers all 30 days. No charge by the click.",
       };
     case 2:
       return {

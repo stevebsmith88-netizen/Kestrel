@@ -67,7 +67,7 @@ export default async function Compare() {
             <p>Kestrel is built for eye care in Canada and nothing else, so the roles, the filters and the questions all fit the way clinics hire.</p>
             <ul>
               <li>Every post shows a pay range and answers 2 questions: is it an existing vacancy, and do you use AI to screen candidates. It is built around Ontario&apos;s rules from 1st January 2026 and British Columbia&apos;s pay range rule.</li>
-              <li>A person reads every post before it goes live, and agencies cannot post, so candidates see jobs from the clinics themselves.</li>
+              <li>Agencies cannot post, so candidates see jobs from the clinics themselves.</li>
               <li>A pay guide shows how your range compares with what is typical for the role and province, and an ad builder drafts the listing for you.</li>
               <li>No credit card is needed to post during the free launch.</li>
               <li>Applications arrive on one board, with the resume and cover letter, and you update each candidate&apos;s status as you go.</li>

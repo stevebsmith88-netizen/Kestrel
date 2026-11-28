@@ -48,7 +48,7 @@ export default async function Clinics() {
             Outside recruiters, staffing agencies and job brokers cannot post on Kestrel or contact candidates through it. A corporate group&apos;s own recruiting team can post for the group&apos;s own locations, so every ad you stand next to comes from the employer that is hiring.
           </p>
           <p>
-            You do not need a polished ad to start. Write a few lines about the role and the ad builder gives you a draft to edit. A person reads each post before it goes live, and once it does you follow every applicant in one place.
+            You do not need a polished ad to start. Write a few lines about the role and the ad builder gives you a draft to edit. During launch, a person reads each post before it goes live, and once it does you follow every applicant in one place.
           </p>
           <section className="pricing" aria-labelledby="pricing-h">
             <h2 id="pricing-h">One price. 30 days.</h2>

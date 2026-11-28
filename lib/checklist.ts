@@ -8,7 +8,7 @@ export function clinicSteps(f: { hasProfile: boolean; submitted: number; live: n
   return [
     { label: "Set up your clinic profile", detail: "Your clinic's name, where it is and where to send applicant alerts. About 2 minutes.", href: "/clinic/profile", cta: "Create my profile", done: f.hasProfile },
     { label: "Post your first job", detail: "Write a few lines and the ad builder drafts the rest. Include the pay range.", href: "/clinic/jobs/new", cta: "Post a job", done: f.submitted > 0 },
-    { label: "Get it live", detail: "A person reads each post, usually within 1 business day, and then it goes live.", href: "/clinic", cta: "See my jobs", done: f.live > 0 },
+    { label: "Get it live", detail: "During launch, a person reads each post, usually within 1 business day, and then it goes live.", href: "/clinic", cta: "See my jobs", done: f.live > 0 },
     { label: "Receive your first application", detail: "Share the job link on your clinic's own pages to help it along.", href: "/resources#pay", cta: "Check typical pay", done: f.applications > 0 },
   ];
 }
