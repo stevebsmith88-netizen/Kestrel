@@ -39,7 +39,7 @@ export default async function ComboPage({ params }: { params: Params }) {
   return (
     <LandingView
       heading={comboTitle(role, province)}
-      lede={`Live ${role.name.toLowerCase()} jobs in ${province}, from independent and corporate practices. Every job shows its pay, and a person reads every post before it goes live.`}
+      lede={`Live ${role.name.toLowerCase()} jobs in ${province}, from independent and corporate practices. Every job shows its pay.`}
       crumbs={[{ name: "Eye care jobs", href: "/eye-care-jobs" }, { name: province, href: provinceHref(province) }, { name: role.name, href: comboHref(province, role) }]}
       jobs={jobs}
       total={total}

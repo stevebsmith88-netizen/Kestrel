@@ -61,7 +61,7 @@ export default async function NewJob({ searchParams }: { searchParams: Promise<{
           <p className="lede2">About 5 minutes. You can save a draft and come back to it from your dashboard.</p>
           {usage && <p className="notice" role="status">Your {usage.planName}: {usage.used} of {usage.limit} live posts in use. A post your pass covers uses 1 of them.{usage.used >= usage.limit ? " They are all in use, so you will be asked what you want to do before this job is sent." : ""}</p>}
           {notice === "template-deleted" && <p className="notice" role="status">Template deleted.</p>}
-          {notice === "profile-created" && <p className="notice" role="status">Your clinic profile is saved. Now your first job: a person reads it before it goes live, usually within 1 business day.</p>}
+          {notice === "profile-created" && <p className="notice" role="status">Your clinic profile is saved. Now your first job. During launch, a person reads every job before it goes live, usually within 1 business day.</p>}
 
           {start ? (
             <p className="note">
