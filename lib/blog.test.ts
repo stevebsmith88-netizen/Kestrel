@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { existsSync } from "node:fs";
 import { BLOG_IMAGES } from "./blog-images.ts";
-import { BLOG_TOPICS, excerpt, firstImage, hoursRange, isPublished, parseBlocks, parseInline, readingMinutes, safeHref, todayInToronto, visiblePosts } from "./blog.ts";
+import { BLOG_TOPICS, blogLinkIsLive, excerpt, firstImage, hoursRange, isPublished, parseBlocks, parseInline, readingMinutes, safeHref, todayInToronto, visiblePosts } from "./blog.ts";
 import { POSTS } from "../content/posts.ts";
 
 test("text becomes headings, lists and paragraphs", () => {
@@ -71,7 +71,7 @@ test("the posts are spaced at least 3 days apart after the first 3, and none lin
     for (const match of post.body.matchAll(/\]\(\/blog\/([a-z0-9-]+)\)/g)) {
       const target = POSTS.find((p) => p.slug === match[1]);
       assert.ok(target, `${post.slug} links to a post that does not exist: ${match[1]}`);
-      assert.ok(target.date <= post.date, `${post.slug} (${post.date}) links to ${target.slug}, which is not out until ${target.date}`);
+      // A link to a later post is allowed: it shows as plain words until that post is out (blogLinkIsLive), then turns into a link by itself.
     }
   }
 });
@@ -148,3 +148,23 @@ test("a table marked [squares] becomes a squares chart, and its hours are read a
   assert.deepEqual(hoursRange(b.rows[1][2]), { lo: 24, hi: 30 });
   assert.equal(hoursRange("Not published"), null);
 });
+
+test("a link to a post that is not out yet shows as plain words until its date, then switches on by itself", () => {
+  const posts = [{ slug: "out-now", date: "2026-11-24" }, { slug: "coming-soon", date: "2026-12-01" }];
+  const before = new Date("2026-12-01T04:59:00Z"); // 11:59pm on 30th November in Toronto
+  const after = new Date("2026-12-01T05:00:00Z"); // midnight on 1st December in Toronto
+  assert.equal(blogLinkIsLive("/blog/out-now", posts, before, false), true);
+  assert.equal(blogLinkIsLive("/blog/coming-soon", posts, before, false), false);
+  assert.equal(blogLinkIsLive("/blog/coming-soon", posts, after, false), true);
+});
+
+test("previews show scheduled posts, so their links work there too; other links are never held back", () => {
+  const posts = [{ slug: "coming-soon", date: "2099-01-01" }];
+  assert.equal(blogLinkIsLive("/blog/coming-soon", posts, new Date(), true), true);
+  for (const href of ["/jobs", "/resources#pay", "https://opto.ca/x"]) assert.equal(blogLinkIsLive(href, posts, new Date(), false), true);
+});
+
+test("a link to a post that does not exist is never live", () => {
+  assert.equal(blogLinkIsLive("/blog/no-such-post", [{ slug: "a", date: "2026-01-01" }], new Date(), true), false);
+});
+

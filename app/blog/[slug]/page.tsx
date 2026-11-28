@@ -58,7 +58,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
           {!isPublished(post) && <p className="notice" role="note">Scheduled for {longDate(post.date)}. Only previews can see this page until then.</p>}
           <h1>{post.title}</h1>
           <p className="updated">By The Kestrel team · {longDate(post.date)} · {readingMinutes(post.body)} min read</p>
-          <BlogBody body={post.body} />
+          <BlogBody body={post.body} links={POSTS.map((p) => ({ slug: p.slug, date: p.date }))} />
           <section className="card blogcta" aria-labelledby="blogcta-h">
             <h2 id="blogcta-h">Looking for work, or hiring?</h2>
             <p>Kestrel is a Canada-wide eye care job board for clinics and professionals. See typical pay by province and the hiring rules on our <Link href="/resources">Resources page</Link>.</p>
