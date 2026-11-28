@@ -561,6 +561,7 @@ export const HELP: HelpSection[] = [
         ],
         steps: [
           "Choose **Post a job** in the bar at the top of the page.",
+          "Hiring more than 1 person for the same role, pay and place? Choose the number (up to 5) under **How many people are you hiring for this role?** and post once. It counts as 1 post, and candidates see **Hiring 3**. When 1 is filled, open the job's applicants page and press **Mark 1 filled**. When the last one is filled, use **The role is filled** and the job closes.",
           "Under **The role**, choose a role and an employment type, and add a level such as Lead or Senior if you like. The job title is set for you from those choices and any specialty you tick, so every post reads the same way and candidates and Google find it. Add a headline if you like, one line of up to 70 characters in your own words that shows under the title. Then say whether the person works on site or in the field, a city and a province or territory. Choose **Fixed term** for a job with an end date, such as maternity cover. A field based job also asks for the area covered.",
           "Under **Pay**, fill in the pay range. The next topic explains the options.",
           "Under **Tools and specialties**, tick anything that applies. It is optional, and candidates can search by it.",

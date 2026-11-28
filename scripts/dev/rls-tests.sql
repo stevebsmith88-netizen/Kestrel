@@ -582,3 +582,13 @@ select t.try('0064', 'payment records survive a job being deleted', 'server', 'w
   if to_regclass('public.job_payments') is null then raise exception 'job_payments missing'; end if;
   if exists (select 1 from pg_constraint where conrelid = 'public.job_payments'::regclass and contype = 'f' and confrelid = 'public.jobs'::regclass and confdeltype = 'c') then raise exception 'payments are deleted with the job'; end if;
 end $body$$do$, 'not refused');
+
+-- ---------------------------------------------------------------- 0065: how many people a job is hiring for (public, like the title)
+select t.try('0065', 'a visitor reads the openings column on a live job', 'visitor', 'count', 'select openings from public.jobs', 'not refused');
+select t.try('0065', 'a clinic can set the openings on its own draft job', 'clinic_c', 'write', $$update public.jobs set openings = 3 where id = '{job_c_draft}'$$, '1 rows');
+select t.try('0065', 'a clinic cannot set the openings on another clinic''s job', 'clinic_d', 'write', $$update public.jobs set openings = 3 where id = '{job_c_draft}'$$, 'blocked');
+select t.try('0065', 'a candidate cannot set the openings', 'ann', 'write', $$update public.jobs set openings = 3 where id = '{job_c_draft}'$$, 'blocked');
+select t.try('0065', 'openings cannot be 0', 'server', 'write', $$update public.jobs set openings = 0 where id = '{job_c_draft}'$$, 'refused');
+select t.try('0065', 'openings cannot be more than 5', 'server', 'write', $$update public.jobs set openings = 6 where id = '{job_c_draft}'$$, 'refused');
+select t.try('0065', 'a job with no number said starts at 1', 'server', 'value', $$select openings::text from public.jobs where id = '{job_c_live}'$$, '1');
+select t.try('0065', 'a clinic cannot change the openings of a live job (only the website can, when 1 is filled)', 'clinic_c', 'write', $$update public.jobs set openings = 4 where id = '{job_c_live}'$$, 'refused');
