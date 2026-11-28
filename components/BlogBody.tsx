@@ -1,14 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import { hoursRange, parseBlocks, parseInline, type Block } from "@/lib/blog";
+import { blogLinkIsLive, hoursRange, parseBlocks, parseInline, type Block } from "@/lib/blog";
 import { BLOG_IMAGES } from "@/lib/blog-images";
 
 // `sameDocument` turns a link such as /help#post-a-job into a plain #post-a-job link, so a click on a page that is already open fires the browser's own hashchange.
-export function Inline({ text, sameDocument = false }: { text: string; sameDocument?: boolean }) {
+// `isLive` (blog posts only) turns a link to a post that is not out yet into plain words (lib/blog.ts, blogLinkIsLive).
+export function Inline({ text, sameDocument = false, isLive }: { text: string; sameDocument?: boolean; isLive?: (href: string) => boolean }) {
   return (
     <>
       {parseInline(text).map((part, i) =>
         part.type === "bold" ? <strong key={i}>{part.text}</strong>
+        : part.type === "link" && isLive && !isLive(part.href) ? <span key={i}>{part.text}</span>
         : part.type === "link" ? (sameDocument && part.href.startsWith("/help#") ? <a key={i} href={part.href.slice(5)}>{part.text}</a> : part.href.startsWith("/") ? <Link key={i} href={part.href}>{part.text}</Link> : <a key={i} href={part.href} rel="noopener noreferrer">{part.text}</a>)
         : <span key={i}>{part.text}</span>,
       )}
@@ -18,12 +20,13 @@ export function Inline({ text, sameDocument = false }: { text: string; sameDocum
 
 // Shows a blog post's text. Everything is rendered as ordinary page text, never as raw HTML.
 // A pull quote with no source repeats a line from the post, so screen readers skip it. An image not listed in lib/blog-images.ts is left out.
-export default function BlogBody({ body }: { body: string }) {
-  return <Blocks blocks={parseBlocks(body)} />;
+export default function BlogBody({ body, links }: { body: string; links?: { slug: string; date: string }[] }) {
+  const isLive = links ? (href: string) => blogLinkIsLive(href, links) : undefined;
+  return <Blocks blocks={parseBlocks(body)} isLive={isLive} />;
 }
 
 // A folded section (such as the sources at the bottom of a long post) is a plain details element, so it works without JavaScript.
-function Blocks({ blocks }: { blocks: Block[] }) {
+function Blocks({ blocks, isLive }: { blocks: Block[]; isLive?: (href: string) => boolean }) {
   return (
     <>
       {blocks.map((b, i) =>
@@ -31,12 +34,12 @@ function Blocks({ blocks }: { blocks: Block[] }) {
         : b.type === "details" ? (
           <details key={i} className="numdetails blogsources">
             <summary><span className="plus" aria-hidden="true">+</span>{b.summary}</summary>
-            <Blocks blocks={b.blocks} />
+            <Blocks blocks={b.blocks} isLive={isLive} />
           </details>
         )
         : b.type === "quote" ? (
           <figure key={i} className={b.source ? "pullquote cited" : "pullquote"} aria-hidden={b.source ? undefined : true}>
-            <blockquote><p><Inline text={b.text} /></p></blockquote>
+            <blockquote><p><Inline text={b.text} isLive={isLive} /></p></blockquote>
             {b.source && <figcaption>{b.source}</figcaption>}
           </figure>
         )
@@ -44,7 +47,7 @@ function Blocks({ blocks }: { blocks: Block[] }) {
           <div key={i} className="tablewrap blogtable">
             <table className="table">
               <thead><tr>{b.head.map((h, j) => <th key={j} scope="col">{h}</th>)}</tr></thead>
-              <tbody>{b.rows.map((row, r) => <tr key={r}>{row.map((c, j) => (j === 0 ? <th key={j} scope="row"><Inline text={c} /></th> : <td key={j}><Inline text={c} /></td>))}</tr>)}</tbody>
+              <tbody>{b.rows.map((row, r) => <tr key={r}>{row.map((c, j) => (j === 0 ? <th key={j} scope="row"><Inline text={c} isLive={isLive} /></th> : <td key={j}><Inline text={c} isLive={isLive} /></td>))}</tr>)}</tbody>
             </table>
           </div>
         )
@@ -55,8 +58,8 @@ function Blocks({ blocks }: { blocks: Block[] }) {
             {b.caption && <figcaption>{b.caption}</figcaption>}
           </figure>
         ) : null)
-        : b.type === "ul" ? <ul key={i}>{b.items.map((item, j) => <li key={j}><Inline text={item} /></li>)}</ul>
-        : <p key={i}><Inline text={b.text} /></p>,
+        : b.type === "ul" ? <ul key={i}>{b.items.map((item, j) => <li key={j}><Inline text={item} isLive={isLive} /></li>)}</ul>
+        : <p key={i}><Inline text={b.text} isLive={isLive} /></p>,
       )}
     </>
   );
