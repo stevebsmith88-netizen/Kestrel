@@ -240,6 +240,27 @@ export async function fillRole(form: FormData) {
   redirect(`/clinic/jobs/${jobId}/applicants?sent=${done}&filled=1`);
 }
 
+// A job that is hiring for more than 1 person (migration 0065): one of them is filled, so 1 comes off the number. Nobody is told and nothing
+// closes. The job closes through "the role is filled" when the last opening goes. Done with the server key, since a live job cannot be edited by
+// the clinic.
+export async function fillOneOpening(form: FormData) {
+  const session = await requireRole("clinic");
+  const jobId = String(form.get("jobId") ?? "");
+  if (!UUID.test(jobId)) redirect("/clinic");
+  if (!(await mayMoveOnJob(session.userId, jobId))) redirect("/clinic");
+  const admin = supabaseAdmin();
+  if (!admin) redirect("/clinic");
+  const { data: job } = await admin.from("jobs").select("openings, status").eq("id", jobId).maybeSingle();
+  const left = Number((job as { openings?: number } | null)?.openings ?? 1);
+  if (!job || job.status !== "live" || left < 2) redirect(`/clinic/jobs/${jobId}/applicants`);
+  const { error } = await admin.from("jobs").update({ openings: left - 1 }).eq("id", jobId).eq("openings", left).eq("status", "live");
+  if (error) await reportWriteFailures(`marking 1 opening filled on job ${jobId}`, [error.message]);
+  revalidatePath("/clinic");
+  refreshJobPages();
+  revalidatePath(`/clinic/jobs/${jobId}/applicants`);
+  redirect(`/clinic/jobs/${jobId}/applicants?opening=1`);
+}
+
 // A clinic moves an application along. The clinic's right to see this application is
 // checked by the database itself (row level security); the change is then made on the server.
 export async function setApplicationStatus(_prev: JobFormState, form: FormData): Promise<JobFormState> {

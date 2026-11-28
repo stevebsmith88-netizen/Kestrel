@@ -67,6 +67,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
             <p className="meta">{clinicPage ? <Link href={clinicPage}>{clinic?.clinic_name}</Link> : clinic?.clinic_name} · {job.city}, {job.province}</p>
             <p className="chips">
               <span className="chip">{employmentLabel(job.employment_type)}</span>
+              {(job.openings ?? 1) > 1 && <span className="chip">Hiring {job.openings}</span>}
               {payChips(job).map((c) => <span className="chip paychip" key={c}>{c}</span>)}
               <span className="chip">{practiceLabel(clinic?.practice_type)}</span>
               {job.work_arrangement === "field" && <span className="chip">Field based</span>}

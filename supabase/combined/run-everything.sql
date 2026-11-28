@@ -3619,6 +3619,52 @@ create trigger jobs_keep_pay_history before delete on public.jobs
   for each row execute function public.keep_pay_history();
 
 -- ======================================================================
+-- 0065_job_openings.sql
+-- ======================================================================
+-- 0065: how many people a job is hiring for (Steve, 20th November 2026, CLAUDE.md item 27, built 28th November 2026). Safe to run twice.
+--
+-- A clinic hiring 3 associates or 2 assistants posts 1 job and says so, instead of posting the same job again. The number is 1 to 5 and counts as
+-- 1 live post. "Mark 1 filled" (done by the website with the server key, since a live job cannot be edited by the clinic) takes 1 off, and the
+-- job closes when the last opening is filled. Pricing for extra openings is not decided yet, so nothing here charges for them.
+
+alter table public.jobs add column if not exists openings int not null default 1;
+
+alter table public.jobs drop constraint if exists jobs_openings_range;
+alter table public.jobs add constraint jobs_openings_range check (openings between 1 and 5);
+
+grant select (openings) on public.jobs to anon;
+grant insert (openings) on public.jobs to authenticated;
+grant update (openings) on public.jobs to authenticated;
+
+-- The copy kept when a live job is edited includes it, so the review queue can show what changed.
+create or replace function public.keep_live_version()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if old.status = 'live' and new.status = 'in_review' then
+    insert into public.job_versions (job_id, snapshot)
+    values (old.id, jsonb_build_object(
+      'title', old.title, 'headline', old.headline, 'openings', old.openings, 'role_category', old.role_category, 'employment_type', old.employment_type,
+      'province', old.province, 'city', old.city, 'pay_period', old.pay_period, 'pay_min', old.pay_min, 'pay_max', old.pay_max,
+      'pay_is_minimum', old.pay_is_minimum, 'pay_days_per_week', old.pay_days_per_week,
+      'pay_percent_min', old.pay_percent_min, 'pay_percent_max', old.pay_percent_max,
+      'pay_percent_of', old.pay_percent_of,
+      'pay_expected_min', old.pay_expected_min, 'pay_expected_max', old.pay_expected_max, 'pay_expected_period', old.pay_expected_period,
+      'tags_software', old.tags_software, 'tags_equipment', old.tags_equipment,
+      'tags_specialties', old.tags_specialties,
+      'is_existing_vacancy', old.is_existing_vacancy, 'uses_ai_screening', old.uses_ai_screening, 'description', old.description,
+      'apply_method', old.apply_method, 'apply_url', old.apply_url, 'work_arrangement', old.work_arrangement,
+      'territory', old.territory, 'pay_extras', old.pay_extras, 'posted_at', old.posted_at, 'expires_at', old.expires_at));
+  end if;
+  return null;
+end;
+$$;
+revoke execute on function public.keep_live_version() from public, anon, authenticated;
+
+-- ======================================================================
 select thing, case when present then 'OK' when thing = 'private resume storage' then 'NOT YET (normal: it is created when the first resume is uploaded)' else 'MISSING' end as status
 from (
   values
@@ -3739,6 +3785,7 @@ from (
     ('every clinic that has had a job go live has a listing record (should be 0 problems, 0063)', not exists (select 1 from public.employers e where coalesce((to_jsonb(e) ->> 'jobs_listed_count')::int, 0) = 0 and exists (select 1 from public.jobs j where j.employer_id = e.id and j.posted_at is not null))),
     ('columns: a job''s ended date, for the server only, and the table of anonymous pay kept by year, for the server only (0064)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'jobs' and column_name = 'ended_at') and to_regclass('public.pay_history') is not null and not has_column_privilege('anon', 'public.jobs', 'ended_at', 'SELECT') and not has_column_privilege('authenticated', 'public.jobs', 'ended_at', 'UPDATE') and not has_table_privilege('anon', 'public.pay_history', 'SELECT') and not has_table_privilege('authenticated', 'public.pay_history', 'SELECT') and exists (select 1 from pg_trigger where tgname = 'jobs_note_ended' and tgrelid = 'public.jobs'::regclass) and exists (select 1 from pg_trigger where tgname = 'jobs_keep_pay_history' and tgrelid = 'public.jobs'::regclass)),
     ('every ended job has an ended date (should be 0 problems, 0064)', not exists (select 1 from public.jobs j where j.status in ('expired','closed') and to_jsonb(j) ->> 'ended_at' is null)),
+    ('column: how many people a job is hiring for, 1 to 5, readable by visitors (0065)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'jobs' and column_name = 'openings') and exists (select 1 from pg_constraint where conname = 'jobs_openings_range' and conrelid = 'public.jobs'::regclass) and has_column_privilege('anon', 'public.jobs', 'openings', 'SELECT')),
     ('people without a profile (should be 0 problems)', not exists (select 1 from auth.users u where not exists (select 1 from public.profiles p where p.id = u.id)))
 ) as checks(thing, present)
 order by 2, 1;

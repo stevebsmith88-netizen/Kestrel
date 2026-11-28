@@ -12,7 +12,7 @@ import { levelForJob } from "@/lib/clinic";
 import { canEdit, VIEW_ONLY_TEXT } from "@/lib/team";
 import { GROUP_LABELS } from "@/lib/applications";
 import { FILTERS, WAITING, loadApplicants } from "@/lib/applicant-list";
-import { declineSelected, declineSelectedQuiet, fillRole, shortlistSelectedQuiet } from "@/lib/applicant-actions";
+import { declineSelected, declineSelectedQuiet, fillOneOpening, fillRole, shortlistSelectedQuiet } from "@/lib/applicant-actions";
 import { BULK_PROBLEMS, declinedText } from "@/lib/bulk-notices";
 import { RESPONSE_NOTE } from "@/lib/clinic-emails";
 import { getMyJob } from "@/lib/clinic";
@@ -94,6 +94,14 @@ export default async function Applicants({ params, searchParams }: { params: Pro
           )}
 
           {!editor && <p className="help">{VIEW_ONLY_TEXT}</p>}
+          {editor && job.status === "live" && (job.openings ?? 1) > 1 && (
+            <form action={fillOneOpening} className="card bulkfill">
+              <input type="hidden" name="jobId" value={id} />
+              <h2>Hiring {job.openings} people</h2>
+              <p className="help">When 1 of them is filled, press the button and the job shows 1 fewer. Nobody is told and the job stays open. When the last one is filled, use The role is filled below.</p>
+              <div><button type="submit" className="btn sm ghost">Mark 1 filled</button></div>
+            </form>
+          )}
           {editor && (waiting.length > 0 || talking.length > 0) && job.status === "live" && (
             <form action={fillRole} className="card bulkfill">
               <input type="hidden" name="jobId" value={id} />

@@ -32,6 +32,20 @@ export async function headlineColumnReady(): Promise<boolean> {
   return headlineIsReady;
 }
 
+// How many people a job is hiring for (migration 0065), held back the same way.
+let openingsIsReady = false;
+let openingsCheckedAt = 0;
+
+export async function openingsColumnReady(): Promise<boolean> {
+  if (openingsIsReady || Date.now() - openingsCheckedAt < 5 * 60 * 1000) return openingsIsReady;
+  openingsCheckedAt = Date.now();
+  const admin = supabaseAdmin();
+  if (!admin) return false;
+  const { error } = await admin.from("jobs").select("openings").limit(1);
+  openingsIsReady = !error;
+  return openingsIsReady;
+}
+
 // The sort date (migration 0061) is held back the same way. Until the SQL is run, Newest keeps sorting on posted_at.
 let sortIsReady = false;
 let sortCheckedAt = 0;
@@ -59,11 +73,12 @@ export async function withPublic(columns: string): Promise<string> {
   return (await sortColumnReady()) ? `${base}, sort_at` : base;
 }
 
-// ", pay_expected_min, pay_expected_max, pay_expected_period" and ", headline" once the database has them, otherwise nothing.
+// ", pay_expected_min, pay_expected_max, pay_expected_period" ", headline" and ", openings" once the database has them, otherwise nothing.
 export async function withExpected(columns: string): Promise<string> {
   let out = columns;
   if (await expectedColumnsReady()) out = `${out}, ${EXPECTED_COLUMNS.join(", ")}`;
   if (await headlineColumnReady()) out = `${out}, headline`;
+  if (await openingsColumnReady()) out = `${out}, openings`;
   return out;
 }
 
@@ -72,5 +87,6 @@ export async function fitExpected<T extends Record<string, unknown>>(row: T): Pr
   const copy: Record<string, unknown> = { ...row };
   if (!(await expectedColumnsReady())) for (const c of EXPECTED_COLUMNS) delete copy[c];
   if (!(await headlineColumnReady())) delete copy.headline;
+  if (!(await openingsColumnReady())) delete copy.openings;
   return copy as T;
 }

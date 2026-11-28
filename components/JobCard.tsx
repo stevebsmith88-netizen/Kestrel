@@ -20,6 +20,7 @@ export default function JobCard({ job: j, applied = false, saved }: { job: JobSu
         </p>
         <p className="chips">
           <span className="chip">{employmentLabel(j.employment_type)}</span>
+          {(j.openings ?? 1) > 1 && <span className="chip">Hiring {j.openings}</span>}
           {payChips(j).map((c) => <span className="chip paychip" key={c}>{c}</span>)}
           <span className="chip">{practiceLabel(j.employers?.practice_type)}</span>
           {j.work_arrangement === "field" && <span className="chip">Field based</span>}

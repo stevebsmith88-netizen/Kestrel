@@ -12,6 +12,7 @@ export const REVIEW_COLUMNS =
 
 export type QueueJob = PayFields & {
   headline?: string | null;
+  openings?: number | null;
   tags_software: string[] | null; tags_equipment: string[] | null; tags_specialties: string[] | null;
   id: string; title: string; role_category: string; employment_type: string; province: string; city: string;
   is_existing_vacancy: boolean | null; uses_ai_screening: boolean | null;

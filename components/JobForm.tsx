@@ -43,6 +43,7 @@ export type JobFormValues = {
   tags_equipment: string[];
   tags_specialties: string[];
   headline?: string;
+  openings?: string;
 };
 
 // What the dollar boxes show as examples for each unit.
@@ -144,6 +145,11 @@ export default function JobForm({ initial, adBuilder = false, live = false, empl
           <input ref={titleRef} id="jf-title" name="title" type="text" readOnly defaultValue={initial.title} placeholder="Choose a role" />
         </Field>
       </div>
+      <Field id="jf-openings" label="How many people are you hiring for this role?" required error={e.openings} hint="The same role, pay and place. It counts as 1 post. If the pay or the place is different, post it separately.">
+        <select id="jf-openings" name="openings" defaultValue={initial.openings ?? "1"}>
+          {[1, 2, 3, 4, 5].map((n) => <option key={n} value={String(n)}>{n}</option>)}
+        </select>
+      </Field>
       <Field id="jf-headline" label="Headline (optional)" error={e.headline} hint="One line in your own words, shown under the title. Up to 70 characters, for example: Join a 4 doctor family practice with a new dispensary.">
         <input id="jf-headline" name="headline" type="text" maxLength={70} defaultValue={initial.headline ?? ""} />
       </Field>

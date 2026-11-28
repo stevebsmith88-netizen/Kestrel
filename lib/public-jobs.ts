@@ -17,6 +17,7 @@ const RADIUS_SEARCH_LIMIT = 1000;
 
 export type JobSummary = PayFields & {
   headline?: string | null;
+  openings?: number | null;
   tags_software?: string[] | null;
   tags_equipment?: string[] | null;
   tags_specialties?: string[] | null;
