@@ -104,6 +104,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
                     const names = tagsFromRow(job)[g.key];
                     return names.length > 0 ? <div key={g.key}><dt>{g.label}</dt><dd>{names.join(", ")}</dd></div> : null;
                   })}
+                  {(job.must_haves ?? []).length > 0 && <div className="wide"><dt>Must have</dt><dd>{(job.must_haves ?? []).join(", ")}</dd></div>}
                   {job.pay_extras && <div><dt>Also part of the pay</dt><dd>{job.pay_extras}</dd></div>}
                   <div><dt>{job.work_arrangement === "field" ? "Based in" : "Location"}</dt><dd>{job.city}, {job.province}</dd></div>
                   {job.work_arrangement === "field" && job.territory && <div><dt>Area covered</dt><dd>{job.territory}</dd></div>}

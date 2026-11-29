@@ -47,6 +47,20 @@ export async function openingsColumnReady(): Promise<boolean> {
   return openingsIsReady;
 }
 
+// Must-haves (migration 0069), held back the same way.
+let mustIsReady = false;
+let mustCheckedAt = 0;
+
+export async function mustHavesColumnReady(): Promise<boolean> {
+  if (mustIsReady || Date.now() - mustCheckedAt < 5 * 60 * 1000) return mustIsReady;
+  mustCheckedAt = Date.now();
+  const admin = supabaseAdmin();
+  if (!admin) return false;
+  const { error } = await admin.from("jobs").select("must_haves").limit(1);
+  mustIsReady = !error;
+  return mustIsReady;
+}
+
 // The sort date (migration 0061) is held back the same way. Until the SQL is run, Newest keeps sorting on posted_at.
 let sortIsReady = false;
 let sortCheckedAt = 0;
@@ -82,6 +96,7 @@ export async function withExpected(columns: string): Promise<string> {
   if (await expectedColumnsReady()) out = `${out}, ${EXPECTED_COLUMNS.join(", ")}`;
   if (await headlineColumnReady()) out = `${out}, headline`;
   if (await openingsColumnReady()) out = `${out}, openings`;
+  if (await mustHavesColumnReady()) out = `${out}, must_haves`;
   return out;
 }
 
@@ -91,5 +106,6 @@ export async function fitExpected<T extends Record<string, unknown>>(row: T): Pr
   if (!(await expectedColumnsReady())) for (const c of EXPECTED_COLUMNS) delete copy[c];
   if (!(await headlineColumnReady())) delete copy.headline;
   if (!(await openingsColumnReady())) delete copy.openings;
+  if (!(await mustHavesColumnReady())) delete copy.must_haves;
   return copy as T;
 }

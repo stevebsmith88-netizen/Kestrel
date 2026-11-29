@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { matchMustHaves, matchText } from "@/lib/must-haves";
 import { loadSharedSkills } from "@/lib/applicant-skills";
 import { SKILLS_NOT_VERIFIED } from "@/lib/skills";
 import Link from "next/link";
@@ -11,7 +12,7 @@ import RegisterCheck from "@/components/RegisterCheck";
 import { DOES, type Does } from "@/lib/licence";
 import StatusForm from "@/components/StatusForm";
 import { requireRole } from "@/lib/auth";
-import { levelForJob } from "@/lib/clinic";
+import { getMyJob, levelForJob } from "@/lib/clinic";
 import { canEdit, VIEW_ONLY_TEXT } from "@/lib/team";
 import { APP_LABELS, type AppStatus } from "@/lib/applications";
 import { getApplicationForClinic } from "@/lib/candidate";
@@ -53,6 +54,8 @@ export default async function ClinicApplication({ params }: { params: Promise<{ 
   const who = a.applicant;
   // Skills the candidate chose to share, read now from their profile (migration 0068). Nothing when sharing is off.
   const skills = await loadSharedSkills(id);
+  const jobForMatch = a.job_id ? await getMyJob(a.job_id) : null;
+  const match = matchMustHaves(jobForMatch?.must_haves, skills);
   // Re-checked on the way out, so only a real LinkedIn profile address can ever become a link a clinic clicks.
   const linkedinUrl = cleanSocialUrl("linkedin", who.linkedin_url, "candidate").url || null;
 
@@ -91,10 +94,12 @@ export default async function ClinicApplication({ params }: { params: Promise<{ 
                   <div><dt>Applied</dt><dd>{longDate(a.created_at)}</dd></div>
                   <div><dt>May keep details for future roles</dt><dd>{a.keep_details ? "Yes" : "No"}</dd></div>
                 </dl>
+                {!skills && match && <p className="help">Skills not shared by the candidate. This job lists {match.total} must-have{match.total === 1 ? "" : "s"}, so ask about them if they matter.</p>}
                 {skills && (
                   <div className="skillsbox">
                     <h3>Skills</h3>
                     <p className="help">{SKILLS_NOT_VERIFIED}.</p>
+                    {match && <p><strong>{matchText(match)}</strong>{match.names.length > 0 ? `: ${match.names.join(", ")}` : ""}</p>}
                     <dl className="facts">
                       {skills.software.length > 0 && <div><dt>Practice software</dt><dd>{skills.software.join(", ")}</dd></div>}
                       {skills.groups.map((g) => <div key={g.label}><dt>{g.label}</dt><dd>{g.names.join(", ")}</dd></div>)}
