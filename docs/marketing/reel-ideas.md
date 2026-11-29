@@ -52,8 +52,10 @@ The files live in `design/social-and-merch/instagram-guides/` (each Reel has a `
 | Last Christmas (for candidates) | Last Christmas | Candidates | 19th December |
 | All I want for Christmas is a job in eye care | All I Want for Christmas Is You | Everyone | 23rd December |
 | New year, new job in eye care | Auld Lang Syne (Whistle Snap) | Everyone | 31st December |
-| Complicated (job hunting untangled) | Complicated, Avril Lavigne | Candidates | Ready, not yet in the calendar |
-| Started from the bottom (career ladder) | Started From the Bottom (Edited Version), Drake | Candidates | Ready, not yet in the calendar |
+| Complicated (job hunting untangled) | Complicated, Avril Lavigne | Candidates | 15th December |
+| Started from the bottom (career ladder) | Started From the Bottom (Edited Version), Drake | Candidates | 21st December |
+| Ironic (hiring ironies) | Ironic, Alanis Morissette | Clinics | 2nd December |
+| It's beginning to look a lot like launch | It's Beginning to Look a Lot Like Christmas, Michael Bublé | Everyone | 8th December |
 | That don't impress me much | Shania Twain | Candidates | Parked (see below) |
 | Countdown Stories (7 days, 3 days, tomorrow), Takes flight | | Everyone | Held until the launch date is confirmed |
 
@@ -63,8 +65,7 @@ Stories built: 6 Story polls, Small Business Saturday (3), Maple Monday (2).
 
 **Canadian classics series** (Steve, 29th November 2026): Canadian artists, instantly recognisable, a reason for people to come back.
 
-- **It's Beginning to Look a Lot Like Christmas** (Michael Bublé), for everyone: the kestrel's tree gets decorated piece by piece, with launch lines landing on the beat. Waiting for Steve's recording of the first verse.
-- **Ironic** (Alanis Morissette), for clinics and their teams: eye care ironies in our own words, one per beat of the chorus, ending on "every job on Kestrel shows its pay". Waiting for Steve's recording of the chorus.
+Bublé and Ironic are built (29th November 2026). Steve (29th November 2026): build heavy before launch, "strike with what we're building right now", and move posts that work any time of year to make room. Open slots: 24th December, 1st January and 8th January, plus any December static post Steve agrees to swap for a Reel.
 
 ## Parked, and why
 
