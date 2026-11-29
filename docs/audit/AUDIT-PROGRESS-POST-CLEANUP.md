@@ -15,3 +15,7 @@ Started: 29th November 2026. Reach: cloud session only, no demo logins given yet
 | G. Works before the SQL (stopped at 0059) | partly done (static review only) | Could not run the site against a scratch database: only a fake REST server exists, no PostgREST or sign in. Instead grepped every read and write of each new column and checked it sits behind a ready check. |
 | H. Things left over | not started | |
 | Report written | not started | |
+
+## Notes
+- 29th Nov: Steve allowed fake logins on the demo only. Created demo-audit-candidate@example.com and demo-audit-clinic@example.com on demo.eyecarejobs.ca (sign up needed no email confirmation). Never touched the live site beyond public page reads.
+- Timing (from this container, first byte, demo): home 0.25s, Find jobs 0.36s, Find jobs filtered 0.42s, blog 0.32s, help 0.16s, a job page 0.18s, clinic page cached 0.2s but first load after a rebuild 0.85 to 1.5s.
