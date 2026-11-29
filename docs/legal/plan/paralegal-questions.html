@@ -1,0 +1,60 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><title>Questions for the paralegal</title><link rel="stylesheet" href="style.css"><style>body{font-size:10pt} blockquote{margin:4pt 0 8pt;padding:6pt 10pt;background:var(--cream);border-radius:6px} code{font-size:9pt}</style></head><body>
+<p class="kicker">For the paralegal</p>
+<h1>Questions for the paralegal, 29th November 2026</h1>
+<p>Kestrel Eye Care Jobs has no lawyer yet. This is one list of everything built or drafted that needs a legal read, so it can be sent in one go. Each item says where it appears, what it says today, and the question. Nothing marked "not live" is on the website. Steve decides what goes live after the answers.</p>
+<p>Kestrel is a Canadian job board for eye care. Candidates are optometrists, opticians, assistants and technicians. Employers are independent and corporate clinics and suppliers. Pay is always shown.</p>
+<h2>1. Skills a candidate lists, and must-haves on a job (live on the site, off until the SQL is run)</h2>
+<p><strong>What it is.</strong> A candidate can tick tests and equipment, dispensing and contact lens skills, languages and practice software from a fixed list, and switch on sharing (off by default). A clinic can tick up to 5 must-haves on a job (software, tests, dispensing and contact lens skills; no languages). A clinic then sees "4 of 5 must-haves listed, listed by the candidate, not verified by Kestrel" on an application, only for candidates who shared. If a candidate did not share, it says "Skills not shared", never "0 of 5". The list of applicants stays newest first and is never sorted, ranked or hidden by the match. Kestrel does not use AI to rank applicants.</p>
+<p><strong>Questions.</strong></p>
+<ol>
+<li>Do Ontario's job posting and screening disclosure rules, or human rights law, treat a rule based count like this as a screening tool that a clinic must disclose?</li>
+<li>Is the wording "Listed by the candidate, not verified by Kestrel" enough?</li>
+<li>Is it right to leave languages off the must-have list, and say a needed language in the ad instead?</li>
+</ol>
+<h2>2. The free repost sentence (not live)</h2>
+<p><strong>What it is.</strong> A clinic whose job ran 3 months with no hire marked through Kestrel can post the same role again once, free. The feature is built. The sentence for the posting policy and terms is held until you read it. Steve wants it worded as a promise Kestrel may change, not a standing right:</p>
+<blockquote>"If a post has run for 3 months and no hire was marked through Kestrel, we may let you post the same role at the same clinic again once, free of charge. This is a goodwill offer, it is not counted against a pass, and the post is reviewed like any other. We may change or end the offer at any time."</blockquote>
+<p><strong>Question.</strong> Does this read as a promise we can change, and is anything missing?</p>
+<h2>3. "We read every post before it goes live" (live now on the posting policy)</h2>
+<p><strong>What it says.</strong> The posting policy page says "We read every post before it goes live." Today a person at Kestrel does read every post, but that depends on volume.</p>
+<p><strong>Question.</strong> Should it say "during launch" or "currently", so it is not a standing promise as Kestrel grows? Steve's house rule is to avoid promising human review without that qualifier.</p>
+<h2>4. Payments wording in the privacy policy and terms (not live, needed before real payments)</h2>
+<p>Draft: <code>docs/legal/payments-privacy-draft.md</code>, with <code>docs/legal/terms-passes-draft.md</code> and <code>docs/legal/refund-policy-draft.md</code>. Open points from those drafts:</p>
+<ol>
+<li>Add Stripe to the list of service providers in the privacy policy and to the retention table.</li>
+<li>Confirm 6 years for payment and invoice records, and that they are kept even when a clinic deletes its account or a job.</li>
+<li>The wording for agreeing to charge a saved card later (a card is saved when a job is sent for review and charged only when approved), and whether Stripe's own page needs to show it.</li>
+<li>Refund on a yearly pass.</li>
+<li>Is 30 days notice of a price change enough, and how should "one group" be defined for a pass used by a corporate group?</li>
+<li>Does a "Sponsored" post label need specific wording?</li>
+<li>The recruiter wording in the posting policy: "Outside recruiters, staffing agencies and job brokers may not post. A corporate group's own recruiting or HR team may post for the group's own locations." Is it clear and enforceable?</li>
+</ol>
+<h2>5. Retention and the pay history (privacy policy updated 28th November 2026, SQL not yet run)</h2>
+<p><strong>What it says today</strong> ("How long we keep it"):</p>
+<ul>
+<li>Applications and the resume copy sent with each: deleted 2 years after the job ends. A renewed job starts the 2 years again from its next end.</li>
+<li>Job posts: deleted 3 years after the job ends.</li>
+<li>Before a published post is deleted, its role, province, year and pay range are saved on their own and kept, with nothing that names the clinic, the job or an applicant.</li>
+<li>Payment and invoice records: kept 6 years.</li>
+</ul>
+<p><strong>Detail you should know.</strong> To count how many different clinics a pay figure comes from, each saved pay row carries a one way fingerprint of the clinic. Nobody without Kestrel's private salt can turn it back into a clinic, but it is pseudonymous, not fully anonymous. The policy wording says "nothing that names the clinic".</p>
+<p><strong>Questions.</strong></p>
+<ol>
+<li>Are these periods reasonable for job applications and resumes?</li>
+<li>Is it fair to call the pay history anonymous, or should it say "does not name the clinic"?</li>
+<li>Should the fingerprint be mentioned?</li>
+</ol>
+<h2>6. Small additions to the privacy policy (partly live, partly not live)</h2>
+<p>Live since 28th November 2026, for a read:</p>
+<ul>
+<li><strong>Planning to move to Canada.</strong> A candidate can tick it and give the province. A clinic sees "Planning to move to Canada, to [province]. Kestrel does not check work status, visas or registration." with their Available from date. No country is collected.</li>
+<li><strong>Clinic logo.</strong> An owner uploads a logo, which is public. We resize it and remove location data, and delete it with the account. Clinics are told to upload their own logo only, with no photos of patients. Should the clinic also confirm it has the right to use the logo?</li>
+<li><strong>Skills.</strong> See item 1.</li>
+</ul>
+<p>Not live (<code>docs/legal/privacy-policy-ideas-from-competitors.md</code>): age (Kestrel is for people at least 16, the age is your call), what happens to information if the business is sold, links to clinics' own websites, and Do Not Track.</p>
+<h2>7. How many people a job is hiring for (live, off until the SQL is run)</h2>
+<p>A clinic can say it is hiring 2 to 5 people for the same role, pay and place in 1 post, shown as "Hiring 3". The existing vacancy answer and the "uses AI to screen candidates" answer apply to every opening. A different pay or place needs its own post. Pricing for extra openings is not set.</p>
+<p><strong>Question.</strong> Does anything in the fake jobs policy (<code>/fake-jobs</code>) need to change for multi opening posts?</p>
+<h2>Sending this</h2>
+<p>Short version for the covering email: "Seven items, in order of how soon they matter. Items 1 to 3 are live or about to be. Item 4 is needed before we take real payments. Which would you like first?"</p>
+</body></html>
