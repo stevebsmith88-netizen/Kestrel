@@ -74,6 +74,11 @@ export function jobTakenDown(args: { jobTitle: string }): NotifyMessage {
   return { kind: "job", title: cut(`${args.jobTitle} was taken down`, 150), body: "Our team took this job down. Check your email for the reason.", href: "/clinic" };
 }
 
+// Kestrel corrected the role on a job that was waiting for review, at the same price or a lower one, and the job went on to be approved.
+export function roleChanged(args: { jobTitle: string; note: string }): NotifyMessage {
+  return { kind: "job", title: cut(`${args.jobTitle}: we changed the role`, 150), body: cut(args.note, 400), href: "/clinic" };
+}
+
 // The card saved for a job was refused when Kestrel approved it, so the job waits for a new card. The link opens Stripe's card page.
 export function cardRefused(args: { jobTitle: string; jobId: string }): NotifyMessage {
   return {

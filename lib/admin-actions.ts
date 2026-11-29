@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { requireRole } from "@/lib/auth";
 import { SITE_URL, emailLayout, sendEmail } from "@/lib/email";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { approveJobNow, rejectJobNow } from "@/lib/job-approval";
+import { approveJobNow, changeRoleNow, rejectJobNow } from "@/lib/job-approval";
 import { longDate } from "@/lib/jobs";
 import { suppress } from "@/lib/suppression";
 import { normaliseAddress } from "@/lib/unsubscribe-token";
@@ -41,6 +41,12 @@ export async function rejectJob(form: FormData) {
 export async function approveJobQuiet(_prev: JobFormState, form: FormData): Promise<JobFormState> {
   await requireRole("admin");
   return toState(await approveJobNow(String(form.get("id") ?? ""), "admin"));
+}
+
+// The reviewer corrects the role on a job waiting for review (build list C5). See lib/role-change.ts for when it goes back to the clinic.
+export async function changeJobRoleQuiet(_prev: JobFormState, form: FormData): Promise<JobFormState> {
+  await requireRole("admin");
+  return toState(await changeRoleNow(String(form.get("id") ?? ""), String(form.get("role") ?? "")));
 }
 
 export async function rejectJobQuiet(_prev: JobFormState, form: FormData): Promise<JobFormState> {

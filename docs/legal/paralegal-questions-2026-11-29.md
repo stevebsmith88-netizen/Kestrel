@@ -68,6 +68,14 @@ A clinic can say it is hiring 2 to 5 people for the same role, pay and place in 
 
 **Question.** Does anything in the fake jobs policy (`/fake-jobs`) need to change for multi opening posts?
 
+## 8. The role must match the person hired, and Kestrel may correct a role (not live)
+
+Posts are priced by role band, and the card is charged only when Kestrel approves. A reviewer can now correct a role that does not match the job described (for example an optometrist job posted as an assistant job). If the corrected role costs more, the post goes back to the clinic and nothing is charged until the clinic agrees. Proposed wording for the posting policy and terms:
+
+> "The role you choose must match the job you are hiring for and the person you hire. We may correct the role on a post before it goes live. If the corrected role has a higher price, we will tell you and you will not be charged until you agree. We may remove a post whose role does not match the job."
+
+**Question.** Is this clear and enforceable, and is "may remove a post" proportionate?
+
 ## Sending this
 
-Short version for the covering email: "Seven items, in order of how soon they matter. Items 1 to 3 are live or about to be. Item 4 is needed before we take real payments. Which would you like first?"
+Short version for the covering email: "Eight items, in order of how soon they matter. Items 1 to 3 are live or about to be. Items 4 and 8 are needed before we take real payments. Which would you like first?"

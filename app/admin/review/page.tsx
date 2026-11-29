@@ -108,7 +108,7 @@ export default async function ReviewQueue({ searchParams }: { searchParams: Prom
                       <div><dt>Payment</dt><dd>{paymentLine(payments.get(j.id), j.role_category)}</dd></div>
                       <div><dt>Applications</dt><dd>{j.apply_method === "external" ? `On their own page: ${j.apply_url}` : "Through Kestrel"}</dd></div>
                     </dl>
-                    <ReviewButtons id={j.id} />
+                    <ReviewButtons id={j.id} role={j.role_category} />
                     <details className="adfold">
                       <summary>Read the ad</summary>
                       <pre className="adtext">{j.description}</pre>
