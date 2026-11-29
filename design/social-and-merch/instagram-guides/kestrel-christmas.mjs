@@ -17,9 +17,14 @@ const T = { tier: "#7F93AE", shade: "#6B7F9B", cream: "#F7F1E6", buff: "#D8B48A"
 const tier = (y0, y1, w) => `<path d="M0 ${y0} L${w / 2} ${y1} Q0 ${y1 + 26} ${-w / 2} ${y1} Z" fill="${T.tier}"/>
   <path d="M${w / 2} ${y1} Q0 ${y1 + 26} ${-w / 2} ${y1} Q${-w / 4} ${y1 - 14} 0 ${y1 - 4} Q${w / 4} ${y1 - 14} ${w / 2} ${y1} Z" fill="${T.cream}"/>`;
 const bauble = (x, y, c) => `<circle cx="${x}" cy="${y}" r="14" fill="${c}"/><circle cx="${x - 4}" cy="${y - 4}" r="4" fill="${T.cream}" opacity=".7"/>`;
+// The tree in parts, so a Reel can decorate it piece by piece: TREE_BARE (trunk and tiers), TREE_GARLAND (the dotted garland) and
+// TREE_BAUBLES (each bauble on its own). TREE is all 3 together.
+export const TREE_BARE = `<rect x="-34" y="610" width="68" height="90" rx="8" fill="${T.deep}"/>
+  ${tier(0, 230, 240)}${tier(130, 420, 380)}${tier(300, 620, 520)}`;
+export const TREE_GARLAND = `<path d="M-70 120 Q0 150 80 110 M-130 300 Q0 345 140 290 M-190 480 Q0 535 200 470" fill="none" stroke="${T.buff}" stroke-width="5" stroke-dasharray="2 18" stroke-linecap="round"/>`;
+export const TREE_BAUBLES = [[-40, 180, T.chestnut], [50, 150, T.cream], [-110, 360, T.cream], [20, 330, T.chestnut], [120, 370, T.buff],
+  [-170, 560, T.chestnut], [-50, 520, T.buff], [80, 560, T.cream], [190, 540, T.chestnut]].map(([x, y, c]) => ({ x, y, svg: bauble(x, y, c) }));
 export const TREE = `<g>
-  <rect x="-34" y="610" width="68" height="90" rx="8" fill="${T.deep}"/>
-  ${tier(0, 230, 240)}${tier(130, 420, 380)}${tier(300, 620, 520)}
-  <path d="M-70 120 Q0 150 80 110 M-130 300 Q0 345 140 290 M-190 480 Q0 535 200 470" fill="none" stroke="${T.buff}" stroke-width="5" stroke-dasharray="2 18" stroke-linecap="round"/>
-  ${bauble(-40, 180, T.chestnut)}${bauble(50, 150, T.cream)}${bauble(-110, 360, T.cream)}${bauble(20, 330, T.chestnut)}${bauble(120, 370, T.buff)}
-  ${bauble(-170, 560, T.chestnut)}${bauble(-50, 520, T.buff)}${bauble(80, 560, T.cream)}${bauble(190, 540, T.chestnut)}</g>`;
+  ${TREE_BARE}
+  ${TREE_GARLAND}
+  ${TREE_BAUBLES.map((b) => b.svg).join("")}</g>`;

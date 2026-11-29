@@ -10,7 +10,7 @@ import { renameSync } from "node:fs";
 // Only Reels built from 29th November 2026 onward: Steve added the call by
 // hand to every Reel made before then, so those files stay silent here.
 export const LOGO = {
-  "ironic-reel": 29.26,
+  "ironic-reel": 29.26, "buble-reel": 26.84,
 };
 
 const DIR = "instagram-guides";
