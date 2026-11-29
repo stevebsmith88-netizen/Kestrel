@@ -1,5 +1,6 @@
 // The rules for clinics and jobs, in one place: what a clinic can enter, what makes a
 // post valid, and how a job is shown. Kept free of imports from the app so the rules
+import { jobPath } from "./job-url.ts";
 import { cleanMustHaves, MAX_MUST_HAVES } from "./must-haves.ts";
 // can be tested on their own (see lib/jobs.test.ts).
 
@@ -430,7 +431,7 @@ export function jobPostingJsonLd(job: PublicJob, clinic: PublicClinic, siteUrl: 
       ? { baseSalary: { "@type": "MonetaryAmount", currency: "CAD", value: { "@type": "QuantitativeValue", minValue: salary.min, maxValue: salary.max, unitText: salary.unitText } } }
       : {}),
     directApply: job.apply_method === "kestrel",
-    url: `${siteUrl}/jobs/${job.id}`,
+    url: `${siteUrl}${jobPath({ ...(job as { id: string; title: string; city?: string; province?: string }), employers: { clinic_name: clinic.clinic_name } })}`,
     identifier: { "@type": "PropertyValue", name: "Kestrel Eye Care Jobs", value: job.id },
   };
 }

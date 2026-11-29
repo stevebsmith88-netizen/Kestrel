@@ -76,3 +76,9 @@ Source: the independent site review PDF (25 pages, 21 screenshots), run on 28th 
 - OV-03 (roles a year estimate): kept as Kestrel estimate, the Sources drop down now says it will be replaced by our own rolling 12 week count of new eye care jobs once the jobs are live.
 - SC-04: `/.well-known/security.txt` added, pointing at privacy@eyecarejobs.ca and the security page. (There was no vulnerability contact before, only the security page and the breach promise.)
 - UX-02 (guest apply): no. UX-04 (role lock): keep, revisit with real data. Supply first: wait for the disclosure conversation.
+
+## Brought forward before the freeze (Steve, 29th November 2026)
+
+- **Word based job addresses (SE-03), built, no SQL:** `/jobs/optician-victoria-bc-harbourside-optical-<id>`. The id stays at the end, so a job is found by it. The old address (id alone) and any address with out of date words redirect permanently to the right one, the job cards, sitemap, canonical address and Google data use it, and the apply, report and claim pages accept either form (`lib/job-url.ts`). Emails and dashboards still link with the id alone, which redirects.
+- **Forms and accessibility polish, built, no SQL:** AC-01 (sign up lists every problem at once, each beside its own box, with the first one focused, fields marked invalid), AC-02 (filter boxes keep a visible label), AC-04 (tracker words no longer split mid word, and the steps wrap onto 2 rows on a phone). AC-03 (save confirmation near the button): the profile form already shows the confirmation beside its Save button, so no change was made; send a screenshot if it still looks wrong on a phone.
+- **Skyline (VD-03, PF-04):** the repository file is already 2000 by 462 pixels, the same artwork Steve sent, so no larger file is needed. The pages now ask for it no wider than 2000 pixels.

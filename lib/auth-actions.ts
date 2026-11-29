@@ -9,7 +9,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { TURNSTILE_MESSAGE, passesTurnstile } from "@/lib/turnstile";
 import { checkRequired, clearFailures, recordFailure, signInKeys } from "@/lib/sign-in-guard";
 import { RATE_LIMITED_MESSAGE, TOO_MANY_MESSAGE } from "@/lib/sign-in-limits";
-import { ACCOUNT_TYPES, MARKETING_CONSENT_TEXT, MIN_PASSWORD, NOT_CONNECTED, TERMS_VERSION, isEmail, safeNext, type FormState } from "@/lib/auth-copy";
+import { ACCOUNT_TYPES, MARKETING_CONSENT_TEXT, MIN_PASSWORD, NOT_CONNECTED, TERMS_VERSION, isEmail, safeNext, signUpProblems, type FormState } from "@/lib/auth-copy";
 import { INVITE_MESSAGE, SIGNUP_CLOSED_MESSAGE, clinicInviteOk, inviteMatches } from "@/lib/invite";
 import { issueSignupTicket, signupsOpen } from "@/lib/signup-gate";
 import { cleanInviteCode, inviteProblem } from "@/lib/team";
@@ -56,12 +56,9 @@ export async function signUp(_prev: FormState, form: FormData): Promise<FormStat
   // Where to go after the email is confirmed, for example back to the job someone was applying to.
   const after = safeNext(String(form.get("next") ?? ""), "");
 
-  if (!ACCOUNT_TYPES.some((a) => a.value === accountType)) return { error: "Choose whether you are looking for a job or hiring." };
-  if (!firstName) return { error: "Enter your first name." };
-  if (!lastName) return { error: "Enter your last name." };
-  if (!isEmail(email)) return { error: "Enter an email address like example@mysite.com." };
-  if (password.length < MIN_PASSWORD) return { error: `Your password needs at least ${MIN_PASSWORD} characters.` };
-  if (!agree) return { error: "Please agree to the terms of use and the privacy policy to continue." };
+  // Every problem at once, each for its own box (outside review finding AC-01).
+  const problems = signUpProblems({ accountType, firstName, lastName, email, password, agree });
+  if (Object.keys(problems).length) return { errors: problems, error: "Please check the highlighted answers." };
   const invite = text(form, "invite", 60);
   if (text(form, "team", 30) && !teamCode) return { error: "That invite code is not right. Check it against the email from your clinic." };
   const teamAdmin = teamCode ? supabaseAdmin() : null;

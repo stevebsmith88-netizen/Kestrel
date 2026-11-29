@@ -61,7 +61,7 @@ function ComingSoon() {
             <a className="btn" href="#join">Join the waitlist</a>
           </div>
           <div className="skyline" aria-hidden="true">
-            <Image src="/skyline.png" alt="Illustration of Canadian mountains, forest and a city skyline" width={2000} height={462} priority sizes="100vw" />
+            <Image src="/skyline.png" alt="Illustration of Canadian mountains, forest and a city skyline" width={2000} height={462} priority sizes="(min-width: 2000px) 2000px, 100vw" />
           </div>
         </section>
 

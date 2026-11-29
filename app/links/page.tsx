@@ -74,7 +74,7 @@ export default async function Links() {
           </p>
         </div>
         <div className="lp-skyline" aria-hidden="true">
-          <Image src="/skyline.png" alt="" width={2000} height={462} sizes="100vw" />
+          <Image src="/skyline.png" alt="" width={2000} height={462} sizes="(min-width: 2000px) 2000px, 100vw" />
         </div>
       </main>
       <AppFooter />

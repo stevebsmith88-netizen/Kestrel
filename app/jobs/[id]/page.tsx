@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { licenceRequiredFor } from "@/lib/licence";
 import ClinicLogo from "@/components/ClinicLogo";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { jobPath, jobSlug } from "@/lib/job-url";
 import AppFooter from "@/components/AppFooter";
 import Icon from "@/components/Icon";
 import InfoTip from "@/components/InfoTip";
@@ -39,7 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     title: `${job.title} at ${clinic}, ${where}`,
     shareTitle: `${job.title} at ${clinic}`,
     description: `${job.title} in ${where}. ${payText(job)}.`,
-    path: `/jobs/${job.id}`,
+    path: jobPath(job),
   });
 }
 
@@ -47,6 +48,8 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
   const { id } = await params;
   const job = await getLiveJob(id);
   if (!job) notFound();
+  // The old address (the id alone) and any address with out of date words go to the one right address, permanently, so search engines keep 1 page.
+  if (id !== jobSlug(job)) permanentRedirect(jobPath(job));
   const clinic = job.employers;
   const clinicPage = await clinicHrefFor(job.employer_id);
   // Structured data is only added while the job is live, and it matches what is on the page. A found listing that the clinic
