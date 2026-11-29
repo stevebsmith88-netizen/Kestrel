@@ -6,15 +6,15 @@ Started: 29th November 2026. Reach: cloud session only, no demo logins given yet
 | Area | Status | Notes |
 | --- | --- | --- |
 | 0. Baseline (install, test, build, audit, test:db, SQL twice) | done | npm test 948/948 pass. Build clean, exit 0. npm audit 0 vulnerabilities. test:db: 380/380 access tests, 83/83 walk through checks (supabase style db); plain db 380/380. Combined SQL run twice on fresh scratch db: 122 OK + 1 NOT YET (resume store, normal), schema dump after run 2 identical to run 1 (only random dump tokens differ). |
-| A. Regressions (core journeys) | not started | |
+| A. Regressions (core journeys) | done | Walked on demo with fake accounts, see report section 3. Reviewer, applicants, mark filled not verified (no admin login). |
 | B. Each new feature, and trying to break it | done (code and tests only) | All 10 features read in code, with their tests and database triggers. Could not click through screens (no signed in access). Findings noted: pay_history md5 salt is public in repo; clinic data export omits openings, must_haves and headline; pre-SQL guards look consistent. |
 | C. Permissions and personal data, new tables and columns | done (database tests and code) | 380 access tests pass and cover every new column. candidate_profiles has only an own-row policy so a clinic cannot read it directly. Skills reach a clinic only through server code that checks share_skills. Table of who can read/write goes in the report. |
-| D. Look and feel, screenshots | in progress | Screenshots taken and overflow check done; still reviewing images by eye. |
-| E. Wording and rules | not started | |
-| F. Page cache and speed | in progress | Cache tests pass. Timings recorded. Still to write findings. |
-| G. Works before the SQL (stopped at 0059) | partly done (static review only) | Could not run the site against a scratch database: only a fake REST server exists, no PostgREST or sign in. Instead grepped every read and write of each new column and checked it sits behind a ready check. |
-| H. Things left over | not started | |
-| Report written | not started | |
+| D. Look and feel, screenshots | done | 76 images in screens-post-cleanup/. Plans page scrolls sideways on phone (PC-03). Team page fine. |
+| E. Wording and rules | done | PC-01 standing promise in 3 places, PC-05 repeated sentence. |
+| F. Page cache and speed | done | Cache tests pass. Slowest is clinic page rebuild 0.85 to 1.5s (PC-12). |
+| G. Works before the SQL (stopped at 0059) | done (static review only) | Could not run the site against a 0059 database. Every new column read and write checked for a guard. |
+| H. Things left over | done | Report section 12. |
+| Report written | done | docs/audit/AUDIT-POST-CLEANUP-2026-11.md, findings PC-01 to PC-14. |
 
 ## Notes
 - 29th Nov: Steve allowed fake logins on the demo only. Created demo-audit-candidate@example.com and demo-audit-clinic@example.com on demo.eyecarejobs.ca (sign up needed no email confirmation). Never touched the live site beyond public page reads.
