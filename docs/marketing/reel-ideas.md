@@ -1,0 +1,94 @@
+# Reel ideas bank
+
+Started 29th November 2026 (Steve: "this whole thing will go on the repo for reel ideas, let's create something that we can reference back to, as I'll likely have other ideas that just need to be spit balled at some point").
+
+One place for every Instagram Reel and Story idea: what is built, what is parked and why, and how we build them. Add new ideas to **Spitballing** at the bottom, in a line or two. When one is built, move it up to **Built**. Anyone (Steve, a future chat, a virtual assistant) should be able to pick an idea from here and know what to do.
+
+The files live in `design/social-and-merch/instagram-guides/` (each Reel has a `build-<name>.mjs` script, the `.mp4` and a `-cover.jpg`). The posting calendar is `docs/marketing/kestrel-social-calendar.ics`, built by `design/social-and-merch/social-calendar/build-ics.mjs`.
+
+## How we build a Reel
+
+1. **Steve spitballs the idea.** Claude gives a short rundown and suggestions before building anything.
+2. **Music, if it is song led.** Steve picks the track in Instagram's own music picker (so it is licensed for Instagram), screen records the section he wants, and sends the recording with a rough list of when each line starts. Claude measures the beat from the recording and times every change to it. The song is added by Steve in Instagram when posting; it is never put into the video file.
+3. **Words on screen are Kestrel's own**, timed to the music. We do not rewrite song lyrics onto the screen.
+4. **Claude renders stills first**, checks them, then renders the Reel, a designed cover, and a private preview with the recorded sound for Steve to check (the preview is never posted or committed).
+5. **Steve checks it on his phone**, asks for changes, and posts. The caption, alt text and music note go in the calendar event.
+
+## Rules for every Reel
+
+- **Instagram safe area** (Steve, 29th November 2026): nothing that matters in the top 250 pixels, the bottom 440 (caption and buttons) or the right 180 (like, comment, share). A branch or a shape can come in from an edge, but anything people need to see stays inside. Claude checks stills against this outline.
+- **Covers are designed**, not a frame from the video, and kept simple (Steve: busy covers do not work). Keep them inside the 4:5 grid crop.
+- **Every claim must be true of Kestrel today** (check `CLAUDE.md`). Example job cards are marked "Example". No real clinic or person is named without a written yes.
+- **The logo is never redrawn.** The kestrel illustration (`kestrel-bird-side.mjs`) and its Christmas pieces (`kestrel-christmas.mjs`: hat, visible beak, tree, branch) are our own drawings and can be dressed up.
+- **On navy backgrounds use the visible beak** (`BEAK` in `kestrel-christmas.mjs`), because the original navy beak disappears.
+- **Captions** use the full name Kestrel Eye Care Jobs at least once, and follow `docs/marketing/brand-voice.md`.
+- **Pay wording** is "typical" or "median", never "average". Check figures against the current Job Bank data before using them.
+- **Wording that could sting a partner** (an association, a regulator, clinics) stays factual, never a complaint (for example the licence fee cover, 27th November 2026).
+- **1 Reel or feed post a day** at 7 pm; Stories can share a day at 12 pm. A trend or a milestone can be the exception.
+
+## Built
+
+| Reel | Song or sound | For | Status |
+| --- | --- | --- | --- |
+| Hover eye (pinned) | | Everyone | Posted, pinned |
+| Cut the noise (candidates, clinics) | | Both | Posted |
+| Auto apply | | Clinics | In the calendar |
+| Find the right fit (trial lens) | | Candidates | In the calendar |
+| Find us | | Everyone | In the calendar |
+| 3 questions to ask in an optician interview | | Candidates | In the calendar |
+| Guess the pay (4 episodes) | | Candidates | In the calendar |
+| Job ad makeover, phrases translated, hiring rewritten, the law | | Clinics | In the calendar |
+| Myth or fact, 4 ways into eye care, pre testing explained, new ODs, follow the feather | | Candidates | In the calendar |
+| Quest (GTA 6 weekend) | | Candidates | Posted |
+| Which comes first? (twin kestrels) | | Both | In the calendar |
+| Nearly 100 followers, 100 followers thank you | | Everyone | Thank you Reel waits for 100 |
+| Licence fees, hours of work by province | Cornfield Chase | Opticians | 28th December |
+| I'm not crying (Things heard, winter edition) | Sad violin or winter strings | Everyone | Posted 28th November |
+| Your job / Our job | Warm piano | Everyone | 22nd December |
+| pov: personal number template | The template's own | Clinics | Posted 28th November |
+| The 12 days of Christmas (10 reasons) | The Twelve Days of Christmas | Everyone | 11th December |
+| It's the most wonderful time (sign up) | It's the Most Wonderful Time of the Year | Both | 16th December |
+| Last Christmas (for candidates) | Last Christmas | Candidates | 19th December |
+| All I want for Christmas is a job in eye care | All I Want for Christmas Is You | Everyone | 23rd December |
+| New year, new job in eye care | Auld Lang Syne (Whistle Snap) | Everyone | 31st December |
+| Complicated (job hunting untangled) | Complicated, Avril Lavigne | Candidates | Ready, not yet in the calendar |
+| Started from the bottom (career ladder) | Started From the Bottom (Edited Version), Drake | Candidates | Ready, not yet in the calendar |
+| That don't impress me much | Shania Twain | Candidates | Parked (see below) |
+| Countdown Stories (7 days, 3 days, tomorrow), Takes flight | | Everyone | Held until the launch date is confirmed |
+
+Stories built: 6 Story polls, Small Business Saturday (3), Maple Monday (2).
+
+## Next up
+
+**Canadian classics series** (Steve, 29th November 2026): Canadian artists, instantly recognisable, a reason for people to come back.
+
+- **It's Beginning to Look a Lot Like Christmas** (Michael Bublé), for everyone: the kestrel's tree gets decorated piece by piece, with launch lines landing on the beat. Waiting for Steve's recording of the first verse.
+- **Ironic** (Alanis Morissette), for clinics and their teams: eye care ironies in our own words, one per beat of the chorus, ending on "every job on Kestrel shows its pay". Waiting for Steve's recording of the chorus.
+
+## Parked, and why
+
+- **Summer of '69** (Bryan Adams), for candidates: first jobs in eye care, the first patient checked in, the first pre test, the first glasses fitted. **Wait for summer** (Steve: it's winter right now). Good for June, around graduations.
+- **That don't impress me much** (Shania Twain): built (`build-impress-reel.mjs`), but the song only sings its title line twice in the section, so stamping 4 ads did not match what people hear. A version matched line by line was proposed. **Parked** by Steve on 29th November 2026.
+- **Founder Reel**: script in `docs/marketing/founder-reel-script.md`. Waits until after Steve's disclosure conversation.
+- **Launch posts**: Takes flight and the countdown Stories wait for a confirmed launch date.
+
+## Spitballing
+
+Ideas not yet chosen. Add yours here: a line on the idea, who it is for, and any song.
+
+**Canadian artists**
+- Call Me Maybe (Carly Rae Jepsen): the "number" becomes the pay up front; a sign up hook.
+- If I Had $1,000,000 (Barenaked Ladies): a playful pay message.
+- Blinding Lights (The Weeknd): the eye care pun, night driving glare, see your optometrist.
+- My Heart Will Go On (Celine Dion): jobs coast to coast, wonderfully over the top.
+- Treat You Better (Shawn Mendes): for clinics, keeping good people (pay shown, training, a path up).
+- Sorry (Justin Bieber): for clinics, a gentle nudge about candidates who never heard back.
+- Photograph (Nickelback): the "look at this job ad" meme; funny, but only for people who know it.
+
+**Other**
+- The empty optician chair: what it costs a clinic (from the blog post, `empty-optician-chair-cost`), maybe with the squares chart style.
+- More kestrel facts (the bird behind the name).
+- A Reddit answer Reel: a real question from r/EyeCareJobsCanada, answered in 15 seconds (needs a real question).
+- "We did it" Story when the account passes 100 followers.
+- Blog posts as short Reels: optometrist pay, becoming an optometrist, who works in eye care (each after its blog post is out).
+- Jingle Bell Rock: the bird bopping as job cards drop on the beat (a spare for December).
