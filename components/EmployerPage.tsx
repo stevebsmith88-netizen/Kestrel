@@ -1,6 +1,7 @@
 import Link from "next/link";
 import AppFooter from "@/components/AppFooter";
 import JobCard from "@/components/JobCard";
+import ClinicLogo from "@/components/ClinicLogo";
 import Icon from "@/components/Icon";
 import SiteHeader from "@/components/SiteHeader";
 import { clinicJsonLd, listedSummary, openJobsText, type PublicClinic } from "@/lib/clinic-pages";
@@ -27,6 +28,7 @@ export default function EmployerPage({ clinic, slug, jobs, confirmed = false, fo
           <p className="back"><Link href={supplier ? "/jobs?arrangement=field" : "/jobs"}>Back to all jobs</Link></p>
           <header className="jobhead clinichead">
             <div className="clinicid">
+              <ClinicLogo clinic={clinic} size={72} />
               <h1>{clinic.clinic_name}</h1>
               <p className="meta">{supplier ? `Canadian office: ${clinic.city}, ${clinic.province}` : `${clinic.city}, ${clinic.province}`}</p>
               <p className="chips">

@@ -601,3 +601,11 @@ select t.try('0066', 'Bo cannot change Ann''s tick', 'bo', 'write', $$update pub
 select t.try('0066', 'a clinic cannot read the tick with its own sign in', 'clinic_c', 'count', 'select moving_to_canada from public.candidate_profiles', 'blocked');
 select t.try('0066', 'a visitor cannot read the tick', 'visitor', 'count', 'select moving_to_canada from public.candidate_profiles', 'blocked');
 select t.try('0066', 'a visitor cannot write the tick', 'visitor', 'write', $$update public.candidate_profiles set moving_to_canada = true where user_id = '{ann}'$$, 'refused');
+
+-- ---------------------------------------------------------------- 0067: clinic logo path (public to read, written only by the website)
+select t.try('0067', 'a visitor reads the logo path', 'visitor', 'count', 'select logo_path from public.employers', 'not refused');
+select t.try('0067', 'a clinic cannot set its own logo path', 'clinic_c', 'write', $$update public.employers set logo_path = 'x/y.webp' where id = '{employer_c}'$$, 'refused');
+select t.try('0067', 'a clinic cannot point at another clinic''s logo', 'clinic_d', 'write', $$update public.employers set logo_path = 'c/y.webp' where id = '{employer_d}'$$, 'refused');
+select t.try('0067', 'a candidate cannot set a logo path', 'ann', 'write', $$update public.employers set logo_path = 'x/y.webp' where id = '{employer_c}'$$, 'blocked');
+select t.try('0067', 'the website can save a logo path', 'server', 'write', $$update public.employers set logo_path = 'c/y.webp' where id = '{employer_c}'$$, '1 rows');
+select t.try('0067', 'a logo path cannot be absurdly long', 'server', 'write', $$update public.employers set logo_path = repeat('a', 300) where id = '{employer_c}'$$, 'refused');

@@ -4,6 +4,7 @@ import { foundingNumber } from "@/lib/founding-flow";
 import { QUEBEC } from "@/lib/jobs";
 import { clinicSlugs, employerHref, planPublicSlugs, type PublicClinic } from "@/lib/clinic-pages";
 import { readAllPages } from "@/lib/paged-read";
+import { withLogo } from "@/lib/logo-columns";
 import { listedColumnsReady } from "@/lib/listed-columns";
 import { publicSlugReady } from "@/lib/public-slug-column";
 import { savePublicSlugs } from "@/lib/public-slug-save";
@@ -18,7 +19,7 @@ import { withClinicSocial } from "@/lib/social-columns";
 // approved at least 1 of its jobs. That last rule means every page belongs to an employer a person at Kestrel has already checked, so an
 // account cannot publish a page of text without a review. Clinics live at /clinics/<name-town>, suppliers at /companies/<name-town>
 // (Steve, 14th November 2026).
-const COLUMNS = "id, clinic_name, practice_type, website, province, city, about, owner_id";
+const COLUMNS = "id, clinic_name, practice_type, website, province, city, about, owner_id, claimed";
 const APPROVED_STATUSES = ["live", "closed", "expired"];
 
 export type ClinicIndex = { clinics: PublicClinic[]; slugs: Map<string, string> };
@@ -32,7 +33,7 @@ export async function listPublicClinics(): Promise<ClinicIndex> {
   if (!db) return empty;
   const slugReady = await publicSlugReady();
   const listedReady = await listedColumnsReady();
-  const columns = `${await withClinicSocial(COLUMNS)}${slugReady ? ", public_slug" : ""}${listedReady ? ", jobs_listed_count, last_job_listed_at" : ""}`;
+  const columns = `${await withLogo(await withClinicSocial(COLUMNS))}${slugReady ? ", public_slug" : ""}${listedReady ? ", jobs_listed_count, last_job_listed_at" : ""}`;
   const [employers, approved, saved] = await Promise.all([
     readAllPages<Row & { public_slug?: string | null }>((from, to) =>
       db.from("employers").select(columns).eq("status", "active").eq("claimed", true).neq("province", QUEBEC).order("id").range(from, to) as unknown as PromiseLike<{ data: (Row & { public_slug?: string | null })[] | null; error: { message: string } | null }>),

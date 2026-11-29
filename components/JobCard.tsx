@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ClinicLogo from "@/components/ClinicLogo";
 import { employmentLabel, longDate, practiceLabel } from "@/lib/jobs";
 import { payChips } from "@/lib/job-pay";
 import { postedLines } from "@/lib/renewed";
@@ -16,7 +17,7 @@ export default function JobCard({ job: j, applied = false, saved }: { job: JobSu
         <h2><Link href={`/jobs/${j.id}`}>{j.title}</Link></h2>
         {j.headline && <p className="headline">{j.headline}</p>}
         <p className="meta">
-          {j.employers?.clinic_name} · {j.city}, {j.province}
+          <ClinicLogo clinic={j.employers} size={28} />{j.employers?.clinic_name} · {j.city}, {j.province}
         </p>
         <p className="chips">
           <span className="chip">{employmentLabel(j.employment_type)}</span>
