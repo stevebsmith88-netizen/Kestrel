@@ -1,3 +1,4 @@
+import { cache } from "react";
 import "server-only";
 import { supabaseAdmin } from "@/lib/supabase-server";
 import { foundingNumber } from "@/lib/founding-flow";
@@ -27,7 +28,7 @@ type Row = PublicClinic & { owner_id: string | null };
 
 // Every list here is read a page at a time with no fixed cap (lib/paged-read.ts), because Supabase stops a single request at its own Max rows
 // setting and a clinic that fell off the end of a capped list would silently lose its page (CLAUDE.md item 24).
-export async function listPublicClinics(): Promise<ClinicIndex> {
+async function readPublicClinics(): Promise<ClinicIndex> {
   const empty = { clinics: [], slugs: new Map<string, string>() };
   const db = supabaseAdmin();
   if (!db) return empty;
@@ -67,6 +68,9 @@ async function companyEmailConfirmed(id: string, website: string | null) {
   const { data: owner } = await db.auth.admin.getUserById(data.owner_id as string);
   return emailMatchesWebsite(owner.user?.email ?? "", website);
 }
+
+// A clinic page asks for this list twice in 1 visit (its title, then the page itself). React's cache makes that 1 read (post clean up audit PC-12).
+export const listPublicClinics = cache(readPublicClinics);
 
 export async function getPublicClinic(slug: string, kind: "clinic" | "supplier" = "clinic"): Promise<{ clinic: PublicClinic; slug: string; confirmed: boolean; founding: boolean } | null> {
   if (!/^[a-z0-9-]{1,100}$/.test(slug)) return null;

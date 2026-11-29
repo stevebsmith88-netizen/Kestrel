@@ -76,6 +76,10 @@ Posts are priced by role band, and the card is charged only when Kestrel approve
 
 **Question.** Is this clear and enforceable, and is "may remove a post" proportionate?
 
+## 9. A clinic can read an applicant's internal id (for information, not live wording)
+
+A clinic's own sign in can read the random internal id of a candidate for applications to its own jobs. It opens nothing: a candidate's profile can be read only by that candidate, and skills and the moving to Canada tick reach a clinic only through the application, and only while the candidate shares them. **Question.** Is this worth a line in the lawyer pack or privacy policy, or is it too technical to mention?
+
 ## Sending this
 
-Short version for the covering email: "Eight items, in order of how soon they matter. Items 1 to 3 are live or about to be. Items 4 and 8 are needed before we take real payments. Which would you like first?"
+Short version for the covering email: "Nine items, in order of how soon they matter. Items 1 to 3 are live or about to be. Items 4 and 8 are needed before we take real payments. Item 9 is for information. Which would you like first?"

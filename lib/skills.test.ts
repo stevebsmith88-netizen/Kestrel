@@ -28,15 +28,17 @@ test("a clinic sees nothing unless the candidate switched sharing on", () => {
   assert.deepEqual(shared?.software, ["Wink"]);
   assert.deepEqual(shared?.groups.map((g) => g.names), [["OCT"], ["French"]]);
   assert.equal(skillsCount(shared), 3);
-  assert.equal(sharedSkillsFrom({ share_skills: true, skills: [], software_skills: [] }), null, "sharing nothing shows nothing");
+  assert.deepEqual(sharedSkillsFrom({ share_skills: true, skills: [], software_skills: [] }), { software: [], groups: [] }, "sharing on with nothing ticked is told apart from not sharing");
+  assert.equal(skillsCount(sharedSkillsFrom({ share_skills: true, skills: [], software_skills: [] })), 0);
 });
 
 test("an unknown name saved in the database is never shown", () => {
-  assert.deepEqual(sharedSkillsFrom({ share_skills: true, skills: ["Made up"], software_skills: ["Nope"] }), null);
+  assert.equal(skillsCount(sharedSkillsFrom({ share_skills: true, skills: ["Made up"], software_skills: ["Nope"] })), 0);
 });
 
 test("the apply page says what the clinic will see of the skills", () => {
-  assert.match(skillsSentValue(0, true), /Not shared/);
+  assert.match(skillsSentValue(0, true), /Sharing is on, but you have not listed any/);
+  assert.match(skillsSentValue(0, false), /Not shared/);
   assert.match(skillsSentValue(4, false), /Not shared/);
   assert.match(skillsSentValue(4, true), /4 listed.*not verified/);
 });

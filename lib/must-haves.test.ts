@@ -35,6 +35,8 @@ test("counts what a candidate listed, and says plainly when skills are not share
   assert.equal(none?.shared, false);
   assert.equal(matchText(none), "Skills not shared");
   assert.equal(matchText(matchMustHaves(["Wink"], sharedSkillsFrom({ share_skills: false, skills: ["OCT"], software_skills: ["Wink"] }))), "Skills not shared");
+  // Sharing is on but nothing is listed: said as that, not as "0 of 1" and not as "not shared" (audit PC-08).
+  assert.equal(matchText(matchMustHaves(["Wink"], sharedSkillsFrom({ share_skills: true, skills: [], software_skills: [] }))), "No skills listed");
 });
 
 test("the applicant list is never sorted or filtered by the match", () => {

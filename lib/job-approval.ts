@@ -12,7 +12,7 @@ import { postDaysFor } from "@/lib/stripe-catalog";
 import { notify } from "@/lib/notifications";
 import { roleChanged } from "@/lib/notify-text";
 import { planRoleChange } from "@/lib/role-change";
-import { suggestTitle } from "@/lib/job-title";
+import { levelsForRole, suggestTitle } from "@/lib/job-title";
 import { cardRefused, jobApproved, jobNeedsChange } from "@/lib/notify-text";
 import { supabaseAdmin } from "@/lib/supabase-server";
 
@@ -126,7 +126,9 @@ export async function changeRoleNow(id: string, toRole: string): Promise<Approva
   const { data: payment } = await db.from("job_payments").select("status").eq("job_id", id).order("created_at", { ascending: false }).limit(1).maybeSingle();
   const plan = planRoleChange({ from: job.role_category, to: toRole, paymentStatus: (payment as { status?: string } | null)?.status ?? null, payPeriod: job.pay_period, payPercentMin: job.pay_percent_min });
   if (!plan.ok) return { key: "error", why: plan.message };
-  const title = suggestTitle({ role: toRole, employmentType: job.employment_type ?? "", specialties: (job.tags_specialties as string[] | null) ?? [] });
+  // The clinic's own level word (Lead, Senior, Associate) is kept when the new role has it (audit PC-10).
+  const keepLevel = (levelsForRole(toRole) as readonly string[]).find((l) => new RegExp(`^${l}\\b`, "i").test(String(job.title ?? ""))) ?? "";
+  const title = suggestTitle({ role: toRole, employmentType: job.employment_type ?? "", specialties: (job.tags_specialties as string[] | null) ?? [], level: keepLevel });
   const { data: changed, error } = await db.from("jobs").update({ role_category: toRole, title }).eq("id", id).eq("status", "in_review").select("id");
   if (error || !changed?.length) {
     console.error("Role change failed:", error?.code, error?.message);
