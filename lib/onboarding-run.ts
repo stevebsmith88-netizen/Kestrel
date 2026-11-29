@@ -46,6 +46,8 @@ export async function runOnboarding(admin: SupabaseClient, ctx: { now: Date; bud
   const sentBy = new Map<string, Set<string>>();
   sentRows.forEach((r) => sentBy.set(r.user_id, (sentBy.get(r.user_id) ?? new Set()).add(r.step)));
 
+  // Candidates planning to move to Canada only need a province to be ready (migration 0066). Read apart, so nothing breaks before the SQL is run.
+  const movers = new Set((await readIn<{ user_id: string; moving_to_canada: boolean | null }>(admin, "candidate_profiles", "user_id, moving_to_canada", "user_id", candidateIds)).filter((m) => m.moving_to_canada).map((m) => m.user_id));
   const [cvProfiles, alerts, candApps, employers] = await Promise.all([
     readIn<{ user_id: string; cv_path: string | null; profession: string | null; home_city: string | null; home_province: string | null }>(admin, "candidate_profiles", "user_id, cv_path, profession, home_city, home_province", "user_id", candidateIds),
     readIn<{ user_id: string }>(admin, "job_alerts", "user_id", "user_id", candidateIds),
@@ -70,7 +72,7 @@ export async function runOnboarding(admin: SupabaseClient, ctx: { now: Date; bud
       return { role: "clinic", hasProfile: Boolean(emp), hasSubmitted: mine.some((j) => j.status !== "draft"), hasLive: mine.some((j) => j.posted_at), applications: emp ? appsFor.get(emp) ?? 0 : 0 };
     }
     const cv = cvProfiles.find((c) => c.user_id === p.id);
-    return { role: "candidate", profileReady: readyToApply(cv ?? null), hasAlert: alerts.some((a) => a.user_id === p.id), applications: candApps.filter((a) => a.candidate_id === p.id).length };
+    return { role: "candidate", profileReady: readyToApply(cv ? { ...cv, moving_to_canada: movers.has(p.id) } : null), hasAlert: alerts.some((a) => a.user_id === p.id), applications: candApps.filter((a) => a.candidate_id === p.id).length };
   };
 
   for (const p of profiles) {
