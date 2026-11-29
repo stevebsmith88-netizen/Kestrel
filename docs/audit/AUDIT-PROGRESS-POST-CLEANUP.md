@@ -9,9 +9,9 @@ Started: 29th November 2026. Reach: cloud session only, no demo logins given yet
 | A. Regressions (core journeys) | not started | |
 | B. Each new feature, and trying to break it | done (code and tests only) | All 10 features read in code, with their tests and database triggers. Could not click through screens (no signed in access). Findings noted: pay_history md5 salt is public in repo; clinic data export omits openings, must_haves and headline; pre-SQL guards look consistent. |
 | C. Permissions and personal data, new tables and columns | done (database tests and code) | 380 access tests pass and cover every new column. candidate_profiles has only an own-row policy so a clinic cannot read it directly. Skills reach a clinic only through server code that checks share_skills. Table of who can read/write goes in the report. |
-| D. Look and feel, screenshots | not started | |
+| D. Look and feel, screenshots | in progress | Screenshots taken and overflow check done; still reviewing images by eye. |
 | E. Wording and rules | not started | |
-| F. Page cache and speed | not started | |
+| F. Page cache and speed | in progress | Cache tests pass. Timings recorded. Still to write findings. |
 | G. Works before the SQL (stopped at 0059) | partly done (static review only) | Could not run the site against a scratch database: only a fake REST server exists, no PostgREST or sign in. Instead grepped every read and write of each new column and checked it sits behind a ready check. |
 | H. Things left over | not started | |
 | Report written | not started | |
@@ -19,3 +19,5 @@ Started: 29th November 2026. Reach: cloud session only, no demo logins given yet
 ## Notes
 - 29th Nov: Steve allowed fake logins on the demo only. Created demo-audit-candidate@example.com and demo-audit-clinic@example.com on demo.eyecarejobs.ca (sign up needed no email confirmation). Never touched the live site beyond public page reads.
 - Timing (from this container, first byte, demo): home 0.25s, Find jobs 0.36s, Find jobs filtered 0.42s, blog 0.32s, help 0.16s, a job page 0.18s, clinic page cached 0.2s but first load after a rebuild 0.85 to 1.5s.
+- Walked on demo with fake accounts: candidate profile + skills + sharing + resume upload + apply (works); clinic profile + post a job (3 openings, must-haves; 6 must-haves refused, forced 6 openings refused, valid draft saved and reloads with values); logo upload (fake image and SVG refused, wide PNG saved; 5 MB file gets generic message). NOT done: submit for review (demo asks for Stripe card), admin approval, applicants arriving, mark 1 filled, role change (no admin login).
+- Sweep: 33 pages x phone/desktop screenshots in docs/audit/screens-post-cleanup/. Only horizontal scroll: /clinic/plans and /clinic/billing at 390px (table.locationsum 443px).
