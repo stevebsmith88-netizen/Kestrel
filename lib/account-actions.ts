@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { LOGO_BUCKET } from "@/lib/clinic-logo";
 import { requireRole } from "@/lib/auth";
 import { NOT_CONNECTED } from "@/lib/auth-copy";
 import type { JobFormState } from "@/lib/jobs";
@@ -57,6 +58,12 @@ export async function deleteAccount(_prev: JobFormState, form: FormData): Promis
     // Every location this account owns (migration 0047).
     const { data: ownedLocations } = await admin.from("employers").select("id").eq("owner_id", session.userId);
     const locationIds = (ownedLocations ?? []).map((e) => e.id as string);
+    // Each location's logo file goes with the account (migration 0067). Without the column this reads nothing and is skipped.
+    if (locationIds.length) {
+      const { data: logos } = await admin.from("employers").select("logo_path").in("id", locationIds);
+      const logoPaths = (logos ?? []).map((l) => (l as { logo_path?: string | null }).logo_path).filter((p): p is string => Boolean(p));
+      if (logoPaths.length) await admin.storage.from(LOGO_BUCKET).remove(logoPaths);
+    }
     if (locationIds.length) {
       const { data: jobs } = await admin.from("jobs").select("id").in("employer_id", locationIds);
       const jobIds = (jobs ?? []).map((j) => j.id);

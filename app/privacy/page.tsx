@@ -83,6 +83,11 @@ export default function Privacy() {
               sees only with an application the candidate sends to it, as it was the day they applied.
             </li>
             <li>
+              <strong>A clinic or company logo:</strong> an optional picture the owner uploads. It is public, shown on the clinic&apos;s page, job
+              pages and job cards once a job has been approved. We resize it and remove any hidden details such as location, and delete it when the
+              owner removes it or deletes the account. Clinics should upload their own logo only, with no photos of patients.
+            </li>
+            <li>
               <strong>If you tick that you are planning to move to Canada:</strong> that you are planning to move, and the province or territory
               you plan to move to. A clinic sees it only with an application you send to it, as it was the day you applied, together with
               your Available from date if you gave one. Kestrel does not check work status, visas or registration, and does not ask which

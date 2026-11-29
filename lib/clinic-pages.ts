@@ -21,6 +21,9 @@ export type PublicClinic = {
   // The clinic's own record of jobs listed (migration 0063): only ever goes up, so deleting old job posts never makes a page disappear.
   jobs_listed_count?: number | null;
   last_job_listed_at?: string | null;
+  // The logo (migration 0067) and whether the clinic is claimed, so a found listing never shows one.
+  logo_path?: string | null;
+  claimed?: boolean | null;
 };
 
 // Lowercase letters and numbers joined by single hyphens, with accents taken off ("Clinique Lévis" to "clinique-levis").

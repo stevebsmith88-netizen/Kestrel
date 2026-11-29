@@ -1,5 +1,6 @@
 import "server-only";
 import { supabaseAdmin } from "@/lib/supabase-server";
+import { withLogoEmbed } from "@/lib/logo-columns";
 
 // Expected earnings (migration 0043) live in 3 new job columns. Until Steve has run the SQL on a database, asking for them would break
 // every page that reads jobs, so they are added to a read only once the database has them, and left out of a write until then.
@@ -70,7 +71,9 @@ export async function newestColumn(): Promise<"sort_at" | "posted_at"> {
 // worked out by the database and cannot be saved.
 export async function withPublic(columns: string): Promise<string> {
   const base = await withExpected(columns);
-  return (await sortColumnReady()) ? `${base}, sort_at` : base;
+  const withSort = (await sortColumnReady()) ? `${base}, sort_at` : base;
+  // A clinic's logo (migration 0067) rides along in the embedded clinic once the database has it.
+  return withLogoEmbed(withSort);
 }
 
 // ", pay_expected_min, pay_expected_max, pay_expected_period" ", headline" and ", openings" once the database has them, otherwise nothing.

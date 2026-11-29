@@ -1153,3 +1153,7 @@ input[readonly]{background:var(--paper);color:var(--navy-2)}
 .clinicbtns{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:16px 0 0}
 .applybox p.savewrap{margin:16px 0 0}
 .tilebtns{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:16px 0 0}
+
+/* A clinic or company logo (migration 0067): fits inside a square without stretching, on white so a transparent picture still reads. */
+.cliniclogo{object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;vertical-align:middle;margin-right:8px}
+.clinichead .cliniclogo{display:block;margin:0 0 12px;margin-right:0}

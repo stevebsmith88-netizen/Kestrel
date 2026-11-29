@@ -10,6 +10,9 @@ import { clinicHrefFor } from "@/lib/public-clinics";
 import { practiceLabel } from "@/lib/jobs";
 import { OWNER_ONLY_TEXT } from "@/lib/team";
 import { socialLinksFrom } from "@/lib/social-links";
+import ClinicLogoCard from "@/components/ClinicLogoCard";
+import { logoReady } from "@/lib/logo-columns";
+import { supabaseAdmin } from "@/lib/supabase-server";
 
 export const metadata: Metadata = { title: "Clinic profile | Kestrel Eye Care Jobs", robots: { index: false } };
 
@@ -21,6 +24,10 @@ export default async function ClinicProfile({ searchParams }: { searchParams: Pr
   const employer = await getMyEmployer(session.userId);
   const clinics = employer ? await getMyClinics(session.userId) : [];
   const publicHref = employer ? await clinicHrefFor(employer.id) : null;
+  // The logo (migration 0067): shown to the owner only, and only once the database has the column.
+  const showLogo = Boolean(employer && employer.level === "owner" && (await logoReady()));
+  const logoRow = showLogo && employer ? await supabaseAdmin()?.from("employers").select("logo_path").eq("id", employer.id).maybeSingle() : null;
+  const logoPath = (logoRow?.data as { logo_path?: string | null } | null)?.logo_path ?? null;
   return (
     <>
       <AppBar session={session} current="/clinic/profile" />
@@ -51,6 +58,7 @@ export default async function ClinicProfile({ searchParams }: { searchParams: Pr
             <>
               <p className="lede2">This is what candidates see on your job posts, apart from your alert email, which stays private.</p>
               <ClinicProfileForm initial={employer} signUpEmail={session.email} />
+              {showLogo && employer && <ClinicLogoCard path={logoPath} name={employer.clinic_name} supabaseUrl={process.env.NEXT_PUBLIC_SUPABASE_URL ?? ""} />}
             </>
           )}
         </div>

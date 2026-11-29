@@ -32,7 +32,7 @@ export type JobSummary = PayFields & {
   sort_at?: string | null;
   is_seeded: boolean;
   work_arrangement: string;
-  employers: { clinic_name: string; practice_type: string; claimed: boolean } | null;
+  employers: { clinic_name: string; practice_type: string; claimed: boolean; logo_path?: string | null } | null;
 };
 
 // Only these filter values are ever used, so nothing odd reaches the database query.
@@ -181,7 +181,7 @@ export type LiveJob = JobSummary & {
   apply_method: string;
   apply_url: string | null;
   expires_at: string;
-  employers: { clinic_name: string; practice_type: string; claimed: boolean; website: string | null; city: string; province: string; about: string | null } | null;
+  employers: { clinic_name: string; practice_type: string; claimed: boolean; website: string | null; city: string; province: string; about: string | null; logo_path?: string | null } | null;
 };
 
 export async function getLiveJob(id: string): Promise<LiveJob | null> {

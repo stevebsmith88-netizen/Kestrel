@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ClinicLogo from "@/components/ClinicLogo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AppFooter from "@/components/AppFooter";
@@ -64,7 +65,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
           <header className="jobhead">
             <h1>{job.title}</h1>
             {job.headline && <p className="headline">{job.headline}</p>}
-            <p className="meta">{clinicPage ? <Link href={clinicPage}>{clinic?.clinic_name}</Link> : clinic?.clinic_name} · {job.city}, {job.province}</p>
+            <p className="meta"><ClinicLogo clinic={clinic} size={36} />{clinicPage ? <Link href={clinicPage}>{clinic?.clinic_name}</Link> : clinic?.clinic_name} · {job.city}, {job.province}</p>
             <p className="chips">
               <span className="chip">{employmentLabel(job.employment_type)}</span>
               {(job.openings ?? 1) > 1 && <span className="chip">Hiring {job.openings}</span>}
