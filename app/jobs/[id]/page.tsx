@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { licenceRequiredFor } from "@/lib/licence";
 import ClinicLogo from "@/components/ClinicLogo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -130,6 +131,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
                   <>
                     <p>Use your saved resume and, if you like, a short cover note. It takes about a minute, and you can follow your application as the employer reviews it.</p>
                     <p className="help">Your profile stays private. The clinic sees only what you send with this application.</p>
+                    {licenceRequiredFor(job.role_category, job) && <p className="help">This job asks for your College registration number when you apply, or you can say you are not registered yet.</p>}
                     <ApplyLink jobId={job.id} href={`/jobs/${job.id}/apply`}>Quick Apply</ApplyLink>
                   </>
                 )}

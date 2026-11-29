@@ -42,7 +42,7 @@ export const HELP: HelpSection[] = [
         keywords: ["cost", "price", "pricing", "fee", "fees", "charge", "credit card", "subscription", "free trial"],
         answer: [
           "Creating an account is free, and so is searching and applying. Candidates never pay to use Kestrel. The costs are all on the clinic side.",
-          "Posting a job is free during the free launch, which runs for the opening 30 to 60 days, and you do not need a credit card to post. When fees begin, we will say so on the site first. The For clinics page always shows the current plans.",
+          "Posting a job is free during the free launch, the first 30 to 60 days, and you do not need a credit card to post. Jobs that go live then stay up for 60 days. When fees begin, we will say so on the site first. The For clinics page always shows the current plans.",
         ],
         links: [{ label: "For clinics", href: "/clinics" }],
       },
