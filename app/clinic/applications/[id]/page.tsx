@@ -83,6 +83,7 @@ export default async function ClinicApplication({ params }: { params: Promise<{ 
                   <div><dt>Licensed in</dt><dd>{who.licensed_provinces?.length ? who.licensed_provinces.join(", ") : "Not given"}</dd></div>
                   <div><dt>Experience</dt><dd>{who.years_experience ?? "Not given"}</dd></div>
                   <div><dt>Available from</dt><dd>{who.available_from ? longDate(who.available_from) : "Not given"}</dd></div>
+                  {who.moving_to && <div><dt>Moving to Canada</dt><dd>Planning to move to Canada, to {who.moving_to}. Kestrel does not check work status, visas or registration.</dd></div>}
                   <div><dt>Applied</dt><dd>{longDate(a.created_at)}</dd></div>
                   <div><dt>May keep details for future roles</dt><dd>{a.keep_details ? "Yes" : "No"}</dd></div>
                 </dl>

@@ -3665,6 +3665,21 @@ $$;
 revoke execute on function public.keep_live_version() from public, anon, authenticated;
 
 -- ======================================================================
+-- 0066_moving_to_canada.sql
+-- ======================================================================
+-- 0066: "I am planning to move to Canada" on a candidate profile (Steve, 28th November 2026, build list B6). Safe to run twice.
+--
+-- A tick on the candidate's own profile. When it is on, the candidate gives the province they plan to move to instead of a town, and a clinic sees
+-- a plain line inside an application (never anywhere else). Kestrel does not check work status, visas or registration and says so. The planned
+-- province is kept in the existing home_province column, and the move date is the existing "Available from" date.
+
+alter table public.candidate_profiles add column if not exists moving_to_canada boolean not null default false;
+
+-- Private to the candidate, like the rest of their profile: only they can write it, and a clinic sees it only inside an application.
+grant insert (moving_to_canada) on public.candidate_profiles to authenticated;
+grant update (moving_to_canada) on public.candidate_profiles to authenticated;
+
+-- ======================================================================
 select thing, case when present then 'OK' when thing = 'private resume storage' then 'NOT YET (normal: it is created when the first resume is uploaded)' else 'MISSING' end as status
 from (
   values
@@ -3786,6 +3801,7 @@ from (
     ('columns: a job''s ended date, for the server only, and the table of anonymous pay kept by year, for the server only (0064)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'jobs' and column_name = 'ended_at') and to_regclass('public.pay_history') is not null and not has_column_privilege('anon', 'public.jobs', 'ended_at', 'SELECT') and not has_column_privilege('authenticated', 'public.jobs', 'ended_at', 'UPDATE') and not has_table_privilege('anon', 'public.pay_history', 'SELECT') and not has_table_privilege('authenticated', 'public.pay_history', 'SELECT') and exists (select 1 from pg_trigger where tgname = 'jobs_note_ended' and tgrelid = 'public.jobs'::regclass) and exists (select 1 from pg_trigger where tgname = 'jobs_keep_pay_history' and tgrelid = 'public.jobs'::regclass)),
     ('every ended job has an ended date (should be 0 problems, 0064)', not exists (select 1 from public.jobs j where j.status in ('expired','closed') and to_jsonb(j) ->> 'ended_at' is null)),
     ('column: how many people a job is hiring for, 1 to 5, readable by visitors (0065)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'jobs' and column_name = 'openings') and exists (select 1 from pg_constraint where conname = 'jobs_openings_range' and conrelid = 'public.jobs'::regclass) and has_column_privilege('anon', 'public.jobs', 'openings', 'SELECT')),
+    ('column: a candidate says they are planning to move to Canada, private to them (0066)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'candidate_profiles' and column_name = 'moving_to_canada') and not has_column_privilege('anon', 'public.candidate_profiles', 'moving_to_canada', 'SELECT')),
     ('people without a profile (should be 0 problems)', not exists (select 1 from auth.users u where not exists (select 1 from public.profiles p where p.id = u.id)))
 ) as checks(thing, present)
 order by 2, 1;

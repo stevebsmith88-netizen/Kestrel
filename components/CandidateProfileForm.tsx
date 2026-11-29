@@ -20,6 +20,7 @@ type Initial = {
   licence_number?: string | null;
   licence_does?: string[] | null;
   licence_not_yet?: boolean | null;
+  moving_to_canada?: boolean | null;
   home_city: string | null;
   home_province: string | null;
   pref_radius_km: number;
@@ -46,6 +47,7 @@ export default function CandidateProfileForm({ initial }: { initial: Initial | n
   // The other roles offered depend on the role chosen above, so keep it in step as it changes.
   const [profession, setProfession] = useState(initial?.profession ?? "");
   const [licProvince, setLicProvince] = useState(initial?.licence_province ?? "");
+  const [moving, setMoving] = useState(Boolean(initial?.moving_to_canada));
   const [licNotYet, setLicNotYet] = useState(Boolean(initial?.licence_not_yet));
   const licRole = licenceRole(profession);
   const licRegister = registerFor(licRole, licProvince);
@@ -72,10 +74,10 @@ export default function CandidateProfileForm({ initial }: { initial: Initial | n
       </Field>
 
       <div className="pair">
-        <Field id="cpf-city" label="Your town or city" required error={e.homeCity} hint="Used to show jobs near you. Clinics never see it.">
+        <Field id="cpf-city" label={moving ? "Your town or city in Canada (optional)" : "Your town or city"} required={!moving} error={e.homeCity} hint={moving ? "Leave it blank if you do not know yet." : "Used to show jobs near you. Clinics never see it."}>
           <input id="cpf-city" name="homeCity" type="text" autoComplete="address-level2" defaultValue={initial?.home_city ?? ""} />
         </Field>
-        <Field id="cpf-home-province" label="Its province or territory" required error={e.homeProvince}>
+        <Field id="cpf-home-province" label={moving ? "The province or territory you plan to move to" : "Its province or territory"} required error={e.homeProvince}>
           <select id="cpf-home-province" name="homeProvince" defaultValue={initial?.home_province ?? ""}>
             <option value="">Choose one</option>
             {PROVINCES.map((p) => (
@@ -84,6 +86,11 @@ export default function CandidateProfileForm({ initial }: { initial: Initial | n
           </select>
         </Field>
       </div>
+
+      <label className="consent">
+        <input type="checkbox" name="movingToCanada" checked={moving} onChange={(ev) => setMoving(ev.target.checked)} />
+        <span>I am planning to move to Canada. Clinics see this line with an application: planning to move to Canada, with the province and your Available from date if you give one. Kestrel does not check work status, visas or registration.</span>
+      </label>
 
       {profession && (
         <fieldset className="row provinces otherroles" id="other-roles">

@@ -592,3 +592,12 @@ select t.try('0065', 'openings cannot be 0', 'server', 'write', $$update public.
 select t.try('0065', 'openings cannot be more than 5', 'server', 'write', $$update public.jobs set openings = 6 where id = '{job_c_draft}'$$, 'refused');
 select t.try('0065', 'a job with no number said starts at 1', 'server', 'value', $$select openings::text from public.jobs where id = '{job_c_live}'$$, '1');
 select t.try('0065', 'a clinic cannot change the openings of a live job (only the website can, when 1 is filled)', 'clinic_c', 'write', $$update public.jobs set openings = 4 where id = '{job_c_live}'$$, 'refused');
+
+-- ---------------------------------------------------------------- 0066: planning to move to Canada (private to the candidate)
+select t.try('0066', 'Ann can set her own move to Canada tick', 'ann', 'write', $$update public.candidate_profiles set moving_to_canada = true where user_id = '{ann}'$$, '1 rows');
+select t.try('0066', 'Ann reads her own tick', 'ann', 'count', 'select moving_to_canada from public.candidate_profiles', '1 rows');
+select t.try('0066', 'Bo cannot read Ann''s tick', 'bo', 'count', $$select moving_to_canada from public.candidate_profiles where user_id = '{ann}'$$, 'blocked');
+select t.try('0066', 'Bo cannot change Ann''s tick', 'bo', 'write', $$update public.candidate_profiles set moving_to_canada = true where user_id = '{ann}'$$, 'blocked');
+select t.try('0066', 'a clinic cannot read the tick with its own sign in', 'clinic_c', 'count', 'select moving_to_canada from public.candidate_profiles', 'blocked');
+select t.try('0066', 'a visitor cannot read the tick', 'visitor', 'count', 'select moving_to_canada from public.candidate_profiles', 'blocked');
+select t.try('0066', 'a visitor cannot write the tick', 'visitor', 'write', $$update public.candidate_profiles set moving_to_canada = true where user_id = '{ann}'$$, 'refused');

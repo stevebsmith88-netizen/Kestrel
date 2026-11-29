@@ -83,6 +83,12 @@ export default function Privacy() {
               sees only with an application the candidate sends to it, as it was the day they applied.
             </li>
             <li>
+              <strong>If you tick that you are planning to move to Canada:</strong> that you are planning to move, and the province or territory
+              you plan to move to. A clinic sees it only with an application you send to it, as it was the day you applied, together with
+              your Available from date if you gave one. Kestrel does not check work status, visas or registration, and does not ask which
+              country you live in now. You can untick it at any time.
+            </li>
+            <li>
               <strong>If you are an optometrist or optician and give your registration number:</strong> the number your College issued you,
               the province or territory, and for opticians what you are registered to do (eyeglasses, contact lenses or both). You enter it
               and Kestrel does not check it, and does not look it up in any College register. A clinic sees it only with an application you

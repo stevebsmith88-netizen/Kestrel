@@ -15,6 +15,8 @@ export type ProfileForApplication = {
   licence_number?: string | null;
   licence_does?: string[] | null;
   licence_not_yet?: boolean | null;
+  moving_to_canada?: boolean | null; // optional (migration 0066)
+  home_province?: string | null; // the province they plan to move to, when moving_to_canada is on
 };
 
 export type Applicant = {
@@ -26,6 +28,7 @@ export type Applicant = {
   years_experience: string | null;
   available_from: string | null;
   linkedin_url: string | null;
+  moving_to?: string | null; // the province a candidate says they plan to move to Canada for, only when they ticked it (migration 0066)
   licence?: Licence | null; // an optometrist or optician's registration number as the candidate entered it, never checked by Kestrel
 };
 
@@ -49,8 +52,11 @@ export function applicantSnapshot(who: { name: string; email: string }, p: Profi
     available_from: p.available_from ?? null,
     linkedin_url: p.linkedin_url ?? null,
     ...(licence ? { licence } : {}),
+    ...(p.moving_to_canada && p.home_province ? { moving_to: p.home_province } : {}),
   };
 }
+
+export const MOVING_NOTE = "Kestrel does not check work status, visas or registration.";
 
 export const NOT_GIVEN = "Not given";
 
@@ -67,6 +73,7 @@ export function sentDetails(a: Applicant, resumeFilename: string | null | undefi
     ...(asked === "Optician" && a.licence?.does.length ? [{ label: "Registered for", value: doesSummary(a.licence) }] : []),
     { label: "Years of experience", value: a.years_experience || NOT_GIVEN },
     { label: "Available from", value: a.available_from ? formatDate(a.available_from) : NOT_GIVEN },
+    ...(a.moving_to ? [{ label: "Moving to Canada", value: `Planning to move to Canada, to ${a.moving_to}. ${MOVING_NOTE}` }] : []),
     { label: "LinkedIn", value: a.linkedin_url?.trim() || NOT_GIVEN },
     { label: "Resume", value: resumeFilename || NOT_GIVEN },
   ];
