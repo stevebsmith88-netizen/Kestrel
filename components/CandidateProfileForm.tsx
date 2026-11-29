@@ -5,6 +5,7 @@ import { Field, RequiredNote } from "@/components/Field";
 import { useServerForm } from "@/components/useServerForm";
 import { saveCandidateProfile } from "@/lib/candidate-actions";
 import { SOFTWARE_TAGS } from "@/lib/job-tags";
+import { QUEBEC_PROFILE_NOTE } from "@/lib/waitlist";
 import { EMPLOYMENT_TYPES, PAY_PERIODS, PROVINCES, ROLE_CATEGORIES, employmentLabel } from "@/lib/jobs";
 import { SKILL_GROUPS, SKILLS_NOT_VERIFIED } from "@/lib/skills";
 import { canHaveFieldRoles, openToField, otherRolesOffered } from "@/lib/role-fit";
@@ -51,6 +52,7 @@ export default function CandidateProfileForm({ initial }: { initial: Initial | n
   const [profession, setProfession] = useState(initial?.profession ?? "");
   const [licProvince, setLicProvince] = useState(initial?.licence_province ?? "");
   const [moving, setMoving] = useState(Boolean(initial?.moving_to_canada));
+  const [homeProv, setHomeProv] = useState(initial?.home_province ?? "");
   const [licNotYet, setLicNotYet] = useState(Boolean(initial?.licence_not_yet));
   const licRole = licenceRole(profession);
   const licRegister = registerFor(licRole, licProvince);
@@ -81,7 +83,7 @@ export default function CandidateProfileForm({ initial }: { initial: Initial | n
           <input id="cpf-city" name="homeCity" type="text" autoComplete="address-level2" defaultValue={initial?.home_city ?? ""} />
         </Field>
         <Field id="cpf-home-province" label={moving ? "The province or territory you plan to move to" : "Its province or territory"} required error={e.homeProvince}>
-          <select id="cpf-home-province" name="homeProvince" defaultValue={initial?.home_province ?? ""}>
+          <select id="cpf-home-province" name="homeProvince" value={homeProv} onChange={(ev) => setHomeProv(ev.target.value)}>
             <option value="">Choose one</option>
             {PROVINCES.map((p) => (
               <option key={p} value={p}>{p}</option>
@@ -89,6 +91,8 @@ export default function CandidateProfileForm({ initial }: { initial: Initial | n
           </select>
         </Field>
       </div>
+
+      {homeProv === "Quebec" && <p className="help" role="status">{QUEBEC_PROFILE_NOTE}</p>}
 
       <label className="consent">
         <input type="checkbox" name="movingToCanada" checked={moving} onChange={(ev) => setMoving(ev.target.checked)} />

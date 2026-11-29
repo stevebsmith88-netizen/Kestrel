@@ -35,6 +35,7 @@ export const PROVINCES = [
 // sign up and profile forms so people who want to move to another province are welcome, and Quebec is planned for a later date.
 export const QUEBEC = "Quebec";
 export const QUEBEC_JOB_MESSAGE = "Kestrel is in English for now, so we can't post jobs in Quebec yet. Quebec is planned for a later date.";
+export const QUEBEC_PROFILE_NOTE = "Kestrel is in English for now and does not list Quebec jobs yet. You can still look at jobs in other provinces, and Quebec is planned for a later date.";
 export const QUEBEC_JOIN_NOTE = "Kestrel is in English for now and can't post jobs in Quebec yet. You can still join the waitlist and look at jobs in other provinces. Quebec is planned for a later date.";
 
 // Keep this wording identical to what people see. It is saved with every

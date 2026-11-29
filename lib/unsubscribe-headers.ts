@@ -22,7 +22,8 @@ export function oneClickUrl(pageUrl: string, site: string): string | null {
   }
   const match = url.pathname.match(/^\/unsubscribe\/([0-9a-f-]{36})$/i);
   if (!match) return null;
-  out.search = `id=${match[1]}&s=${encodeURIComponent(s)}`;
+  const w = url.searchParams.get("w");
+  out.search = `id=${match[1]}&s=${encodeURIComponent(s)}${w === "alerts" || w === "news" ? `&w=${w}` : ""}`;
   return out.toString();
 }
 

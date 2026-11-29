@@ -51,7 +51,7 @@ export function EmailForm({ current, hasPassword = true }: { current: string; ha
   );
 }
 
-export type Prefs = { news: boolean; applicationUpdates: boolean; applicantEmails: Frequency; reminders: boolean };
+export type Prefs = { news: boolean; alerts: boolean; applicationUpdates: boolean; applicantEmails: Frequency; reminders: boolean };
 
 export function PreferencesForm({ role, prefs, hasClinic }: { role: "candidate" | "clinic"; prefs: Prefs; hasClinic: boolean }) {
   const { state, pending, submit } = useServerForm(savePreferences);
@@ -59,8 +59,14 @@ export function PreferencesForm({ role, prefs, hasClinic }: { role: "candidate" 
     <form onSubmit={submit} className="stackform">
       <label className="consent">
         <input type="checkbox" name="news" value="yes" defaultChecked={prefs.news} />
-        <span>{MARKETING_CONSENT_TEXT}{role === "candidate" && " Turning this off also stops your job alert emails, but keeps your alerts so you can turn them back on."}</span>
+        <span>{MARKETING_CONSENT_TEXT}</span>
       </label>
+      {role === "candidate" && (
+        <label className="consent">
+          <input type="checkbox" name="alerts" value="yes" defaultChecked={prefs.alerts} />
+          <span>Email me the job alerts I have set up, new jobs from clinics and companies I follow, and reminders about jobs I saved. This is its own choice, apart from news. Every alert email has its own unsubscribe link.</span>
+        </label>
+      )}
       {role === "candidate" ? (
         <label className="consent">
           <input type="checkbox" name="applicationUpdates" value="yes" defaultChecked={prefs.applicationUpdates} />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { QUEBEC_PROFILE_NOTE } from "@/lib/waitlist";
 import { useRouter } from "next/navigation";
 import { Field } from "@/components/Field";
 import { useServerForm } from "@/components/useServerForm";
@@ -41,6 +42,9 @@ export default function ApplySetup({ needsResume, needsRole, needsTown, current 
   const role = found.profession ?? current.profession ?? "";
   const city = found.city ?? current.city ?? "";
   const province = found.province ?? current.province ?? "";
+  // The province the person has picked, so a note can show for Quebec. It follows the resume reader when that finds one.
+  const [prov, setProv] = useState(province);
+  useEffect(() => setProv(province), [province]);
 
   return (
     <section className="card setup" aria-labelledby="as-h">
@@ -75,11 +79,12 @@ export default function ApplySetup({ needsResume, needsRole, needsTown, current 
                 <input id="as-city" name="homeCity" type="text" autoComplete="address-level2" defaultValue={city} maxLength={80} />
               </Field>
               <Field id="as-prov" label="Its province or territory" required error={basics.state.errors?.homeProvince}>
-                <select id="as-prov" name="homeProvince" defaultValue={province}>
+                <select id="as-prov" name="homeProvince" value={prov} onChange={(ev) => setProv(ev.target.value)}>
                   <option value="">Choose one</option>
                   {PROVINCES.map((p) => <option key={p} value={p}>{p}</option>)}
                 </select>
               </Field>
+              {prov === "Quebec" && <p className="help" role="status">{QUEBEC_PROFILE_NOTE}</p>}
             </>
           )}
           {basics.state.error && <p className="err form-err" role="alert">{basics.state.error}</p>}

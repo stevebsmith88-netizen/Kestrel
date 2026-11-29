@@ -16,7 +16,7 @@ export const metadata: Metadata = shareMetadata({
   path: "/privacy",
 });
 
-const UPDATED = "28th November 2026";
+const UPDATED = "29th November 2026";
 const EMAIL = "privacy@eyecarejobs.ca";
 
 export default function Privacy() {
@@ -167,7 +167,7 @@ export default function Privacy() {
           </p>
           <p>
             <strong>Emails about your account or an application.</strong> These are sent whether or not you ticked the consent box, because you need them to use Kestrel.
-            They include the link to confirm your email address, a password reset, an update on an application you sent, and a new applicant for a clinic. The job alerts you set up yourself keep coming until you delete the alert or unsubscribe.
+            They include the link to confirm your email address, a password reset, an update on an application you sent, and a new applicant for a clinic. The job alerts you set up yourself keep coming until you delete the alert or turn off job alert emails. Job alert emails and news, tips and offers are separate choices. Each kind of email has its own unsubscribe link, which stops that kind only, and the unsubscribe page also offers to stop everything.
             Kestrel also has a short series of tips for getting started, for new accounts. They go only to people who ticked the consent box, and they are switched off today, so nobody is sent them.
           </p>
           <p>

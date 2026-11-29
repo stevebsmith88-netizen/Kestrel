@@ -1,4 +1,4 @@
--- KESTREL: everything the database needs, in order (migrations 0001 to 0070), plus a check at the end.
+-- KESTREL: everything the database needs, in order (migrations 0001 to 0071), plus a check at the end.
 -- Safe to run more than once. Paste ALL of it into the Supabase SQL editor and press Run.
 
 -- ======================================================================
@@ -3811,6 +3811,20 @@ revoke all on function public.keep_pay_history() from public, anon, authenticate
 update public.pay_history set source_key = 'legacy' where source_key not like 'k:%' and source_key <> 'legacy';
 
 -- ======================================================================
+-- 0071_alert_email_choice.sql
+-- ======================================================================
+-- 0071: job alert emails get their own switch, apart from news (Steve, 29th November 2026, outside review finding TR-03). Safe to run twice.
+--
+-- Until now one Unsubscribe stopped everything, alerts included, so turning off the news box also stopped the alerts a person had set up. Now
+-- profiles.unsubscribed_at means "no news, tips or offers" and profiles.alerts_unsubscribed_at means "no job alert emails" (the alerts a
+-- person sets up, the clinics they follow and the saved job reminders). Each kind of email carries its own unsubscribe link, and a third
+-- link stops everything. Only the website's server writes it. A person who had already unsubscribed keeps their alerts off.
+
+alter table public.profiles add column if not exists alerts_unsubscribed_at timestamptz;
+
+update public.profiles set alerts_unsubscribed_at = unsubscribed_at where unsubscribed_at is not null and alerts_unsubscribed_at is null;
+
+-- ======================================================================
 select thing, case when present then 'OK' when thing = 'private resume storage' then 'NOT YET (normal: it is created when the first resume is uploaded)' else 'MISSING' end as status
 from (
   values
@@ -3937,6 +3951,8 @@ from (
     ('columns: a candidate''s skills and the switch to share them, private to them and off by default (0068)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'candidate_profiles' and column_name = 'skills') and exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'candidate_profiles' and column_name = 'share_skills' and column_default = 'false') and not has_column_privilege('anon', 'public.candidate_profiles', 'skills', 'SELECT') and not has_column_privilege('anon', 'public.candidate_profiles', 'share_skills', 'SELECT')),
     ('column: up to 5 must-haves on a job, readable by visitors (0069)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'jobs' and column_name = 'must_haves') and exists (select 1 from pg_constraint where conname = 'jobs_must_haves_count' and conrelid = 'public.jobs'::regclass) and has_column_privilege('anon', 'public.jobs', 'must_haves', 'SELECT')),
     ('table: app_secrets holds the pay history salt, for the database functions only, and pay history no longer uses the old guessable fingerprint (0070)', to_regclass('public.app_secrets') is not null and not has_table_privilege('anon', 'public.app_secrets', 'SELECT') and not has_table_privilege('authenticated', 'public.app_secrets', 'SELECT') and exists (select 1 from public.app_secrets where name = 'pay_history_salt' and char_length(value) >= 32) and not exists (select 1 from public.pay_history where source_key not like 'k:%' and source_key <> 'legacy')),
+    ('column: job alert emails have their own switch, apart from news, written only by the website (0071)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'profiles' and column_name = 'alerts_unsubscribed_at') and not has_column_privilege('anon', 'public.profiles', 'alerts_unsubscribed_at', 'SELECT') and not has_column_privilege('authenticated', 'public.profiles', 'alerts_unsubscribed_at', 'UPDATE')),
+    ('everyone who unsubscribed before keeps their job alerts off (should be 0 problems, 0071)', not exists (select 1 from public.profiles p where p.unsubscribed_at is not null and p.alerts_unsubscribed_at is null)),
     ('people without a profile (should be 0 problems)', not exists (select 1 from auth.users u where not exists (select 1 from public.profiles p where p.id = u.id)))
 ) as checks(thing, present)
 order by 2, 1;

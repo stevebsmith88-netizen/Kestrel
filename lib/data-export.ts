@@ -71,6 +71,8 @@ type Row = Record<string, unknown>;
 // A clinic's download covers its own profile and jobs, never other people's applications (audit P1-19, tested in lib/data-export.test.ts).
 export async function buildDataExport(db: ExportDb, who: { userId: string; email: string; role: string }) {
   const { userId: id, email } = who;
+  // The job alert email switch (migration 0071) is read apart, so the download still works before that SQL is run.
+  const alertSwitch = await db.from("profiles").select("alerts_unsubscribed_at").eq("id", id).maybeSingle();
   const [profile, alerts] = await Promise.all([
     db.from("profiles").select("role, first_name, last_name, full_name, marketing_consent, marketing_consent_text, marketing_consent_at, unsubscribed_at, created_at").eq("id", id).maybeSingle(),
     db.from("job_alerts").select("role_category, province, practice_type, frequency, created_at").eq("user_id", id),
@@ -79,7 +81,7 @@ export async function buildDataExport(db: ExportDb, who: { userId: string; email
   const data: Record<string, unknown> = {
     exportedAt: new Date().toISOString(),
     note: "This is the personal information Kestrel Eye Care Jobs holds about your account. Your resume file can be downloaded from your profile page.",
-    account: { email: email, ...(profile.data ?? {}) },
+    account: { email: email, ...(profile.data ?? {}), ...(alertSwitch.error ? {} : (alertSwitch.data ?? {})) },
     jobAlerts: alerts.data ?? [],
     inbox: (await db.from("notifications").select("kind, title, body, href, read_at, created_at").eq("user_id", id).order("created_at", { ascending: false })).data ?? [],
   };
