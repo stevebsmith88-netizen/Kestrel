@@ -5,7 +5,7 @@ Started: 29th November 2026. Reach: cloud session only, no demo logins given yet
 
 | Area | Status | Notes |
 | --- | --- | --- |
-| 0. Baseline (install, test, build, audit, test:db, SQL twice) | not started | |
+| 0. Baseline (install, test, build, audit, test:db, SQL twice) | done | npm test 948/948 pass. Build clean, exit 0. npm audit 0 vulnerabilities. test:db: 380/380 access tests, 83/83 walk through checks (supabase style db); plain db 380/380. Combined SQL run twice on fresh scratch db: 122 OK + 1 NOT YET (resume store, normal), schema dump after run 2 identical to run 1 (only random dump tokens differ). |
 | A. Regressions (core journeys) | not started | |
 | B. Each new feature, and trying to break it | not started | |
 | C. Permissions and personal data, new tables and columns | not started | |
