@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { loadMustHaveMatches } from "@/lib/applicant-skills";
+import { matchText } from "@/lib/must-haves";
+import { SKILLS_NOT_VERIFIED } from "@/lib/skills";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AppBar from "@/components/AppBar";
@@ -35,6 +38,7 @@ export default async function Applicants({ params, searchParams }: { params: Pro
   const job = await getMyJob(id);
   if (!job) notFound();
   const { rows, active, shown, count, waiting, hireCandidates, talking, clinicName, anyTick } = await loadApplicants(await supabaseServer(), id, filter);
+  const matches = await loadMustHaveMatches(job.must_haves, shown.map((r) => r.id)); // only when the job lists must-haves, and never used to sort
   const sentCount = Number.parseInt(sent ?? "", 10);
   const editor = canEdit(await levelForJob(session.userId, id)); // the level at this job's own clinic (audit P2-01)
 
@@ -79,6 +83,7 @@ export default async function Applicants({ params, searchParams }: { params: Pro
                     <h2><Link href={`/clinic/applications/${r.id}`}>{r.applicant.name ?? "Applicant"}</Link></h2>
                     <p className="meta">{[r.applicant.profession, r.applicant.years_experience, r.applicant.licensed_provinces?.length ? `Licensed in ${r.applicant.licensed_provinces.join(", ")}` : null].filter(Boolean).join(" · ")}</p>
                     <p className="meta">Applied {longDate(r.created_at)} · {r.cover_letter ? "Includes a cover letter" : "No cover letter"}</p>
+                    {matches[r.id] && <p className="meta" title={SKILLS_NOT_VERIFIED}>{matchText(matches[r.id])}. {SKILLS_NOT_VERIFIED}.</p>}
                   </div>
                   <div className="jobside">
                     <AppStatusBadge status={r.status} />

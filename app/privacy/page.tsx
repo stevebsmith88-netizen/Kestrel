@@ -92,7 +92,7 @@ export default function Privacy() {
               software you know, all chosen from a list. They are private to you, and we use the software only to put matching jobs higher in your
               list. If you switch on sharing, a clinic sees them only inside an application you have sent it, marked as listed by you and not
               verified by Kestrel. They are read from your profile at the moment the clinic looks, not copied, so switching sharing off or
-              deleting your account takes them away at once.
+              deleting your account takes them away at once. If a job lists must-haves, the clinic also sees how many of them you have listed, for example 4 of 5, never used to rank or hide anyone.
             </li>
             <li>
               <strong>If you tick that you are planning to move to Canada:</strong> that you are planning to move, and the province or territory

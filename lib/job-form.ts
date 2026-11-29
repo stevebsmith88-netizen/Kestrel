@@ -35,6 +35,7 @@ export function jobFromForm(form: FormData, submit: boolean) {
     payExpectedPeriod: field(form, "payExpectedPeriod"),
     payIsMinimum: field(form, "payIsMinimum"),
     payDays: field(form, "payDays"),
+    mustHaves: form.getAll("mustHaves"),
     tagsSoftware: form.getAll("tagsSoftware"),
     tagsEquipment: form.getAll("tagsEquipment"),
     tagsSpecialties: form.getAll("tagsSpecialties"),
@@ -57,6 +58,7 @@ export function jobFromForm(form: FormData, submit: boolean) {
     work_arrangement: job.workArrangement,
     territory: job.workArrangement === "field" ? job.territory || null : null,
     pay_extras: job.payExtras || null,
+    must_haves: job.mustHaves,
     tags_software: job.tagsSoftware,
     tags_equipment: job.tagsEquipment,
     tags_specialties: job.tagsSpecialties,
@@ -65,7 +67,7 @@ export function jobFromForm(form: FormData, submit: boolean) {
   return { job, row, errors };
 }
 
-type PayAndTagsRow = PayFields & { headline?: string | null; openings?: number | null; tags_software?: string[] | null; tags_equipment?: string[] | null; tags_specialties?: string[] | null };
+type PayAndTagsRow = PayFields & { headline?: string | null; openings?: number | null; must_haves?: string[] | null; tags_software?: string[] | null; tags_equipment?: string[] | null; tags_specialties?: string[] | null };
 
 // The pay and tag boxes of the job form, filled in from a saved job or template (for editing, reposting or starting from a template).
 export function payAndTagValues(row: PayAndTagsRow | null | undefined) {
@@ -86,6 +88,7 @@ export function payAndTagValues(row: PayAndTagsRow | null | undefined) {
     pay_expected_period: r.pay_expected_period ?? "day",
     pay_is_minimum: r.pay_is_minimum === true ? "yes" : "",
     pay_days: text(r.pay_days_per_week),
+    must_haves: r.must_haves ?? [],
     tags_software: tags.software,
     tags_equipment: tags.equipment,
     tags_specialties: tags.specialties,

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { MAX_MUST_HAVES, MUST_HAVE_GROUPS, MUST_HAVES_NOTE } from "@/lib/must-haves";
 import { Choices, Field, RequiredNote } from "@/components/Field";
 import { useServerForm } from "@/components/useServerForm";
 import { buildAd } from "@/lib/ad-builder";
@@ -39,6 +40,7 @@ export type JobFormValues = {
   pay_expected_period?: string;
   pay_is_minimum: string; // "yes" when the dollar amounts are a guaranteed minimum
   pay_days: string; // days a week, for a daily rate
+  must_haves?: string[];
   tags_software: string[];
   tags_equipment: string[];
   tags_specialties: string[];
@@ -262,6 +264,23 @@ export default function JobForm({ initial, adBuilder = false, live = false, empl
             {g.list.map((name) => (
               <label className="choice" key={name}>
                 <input type="checkbox" name={g.field} value={name} defaultChecked={initial[`tags_${g.key}` as "tags_software" | "tags_equipment" | "tags_specialties"].includes(name)} />
+                <span>{name}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ))}
+
+      <h2 className="formh">Must-haves</h2>
+      <p className="help formnote">Optional. Tick up to {MAX_MUST_HAVES} things the person really needs. They show on the job post. {MUST_HAVES_NOTE}</p>
+      {e.mustHaves && <p className="err" role="alert">{e.mustHaves}</p>}
+      {MUST_HAVE_GROUPS.map((g) => (
+        <fieldset className="row tagrow" key={g.label}>
+          <legend className="lab">{g.label}</legend>
+          <div className="choices">
+            {g.list.map((name) => (
+              <label className="choice" key={name}>
+                <input type="checkbox" name="mustHaves" value={name} defaultChecked={(initial.must_haves ?? []).includes(name)} />
                 <span>{name}</span>
               </label>
             ))}

@@ -96,6 +96,7 @@ export default async function ReviewQueue({ searchParams }: { searchParams: Prom
                     <dl className="facts">
                       <div><dt>Role</dt><dd>{j.role_category}</dd></div>
                       {j.headline && <div><dt>Headline</dt><dd>{j.headline}</dd></div>}
+                      {(j.must_haves ?? []).length > 0 && <div><dt>Must have</dt><dd>{(j.must_haves ?? []).join(", ")}</dd></div>}
                       {(j.openings ?? 1) > 1 && <div><dt>Hiring</dt><dd>{j.openings} people</dd></div>}
                       <div><dt>Type</dt><dd>{employmentLabel(j.employment_type)}</dd></div>
                       <div><dt>Pay</dt><dd>{payText(j)}</dd></div>

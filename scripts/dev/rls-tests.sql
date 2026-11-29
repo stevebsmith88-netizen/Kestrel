@@ -620,3 +620,11 @@ select t.try('0068', 'a clinic cannot read skills with its own sign in', 'clinic
 select t.try('0068', 'a visitor cannot read skills', 'visitor', 'count', 'select skills from public.candidate_profiles', 'blocked');
 select t.try('0068', 'a visitor cannot write skills', 'visitor', 'write', $$update public.candidate_profiles set skills = array['OCT'] where user_id = '{ann}'$$, 'refused');
 select t.try('0068', 'no more than 30 skills', 'server', 'write', $$update public.candidate_profiles set skills = (select array_agg(g::text) from generate_series(1, 31) g) where user_id = '{ann}'$$, 'refused');
+
+-- ---------------------------------------------------------------- 0069: must-haves on a job (public, like the tags)
+select t.try('0069', 'a visitor reads the must-haves on a live job', 'visitor', 'count', 'select must_haves from public.jobs', 'not refused');
+select t.try('0069', 'a clinic can set must-haves on its own draft job', 'clinic_c', 'write', $$update public.jobs set must_haves = array['OCT','Wink'] where id = '{job_c_draft}'$$, '1 rows');
+select t.try('0069', 'a clinic cannot set must-haves on another clinic''s job', 'clinic_d', 'write', $$update public.jobs set must_haves = array['OCT'] where id = '{job_c_draft}'$$, 'blocked');
+select t.try('0069', 'a candidate cannot set must-haves', 'ann', 'write', $$update public.jobs set must_haves = array['OCT'] where id = '{job_c_draft}'$$, 'blocked');
+select t.try('0069', 'no more than 5 must-haves', 'server', 'write', $$update public.jobs set must_haves = array['a','b','c','d','e','f'] where id = '{job_c_draft}'$$, 'refused');
+select t.try('0069', 'a clinic cannot change the must-haves of a live job', 'clinic_c', 'write', $$update public.jobs set must_haves = array['OCT'] where id = '{job_c_live}'$$, 'refused');

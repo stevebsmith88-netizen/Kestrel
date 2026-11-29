@@ -1,5 +1,6 @@
 // The rules for clinics and jobs, in one place: what a clinic can enter, what makes a
 // post valid, and how a job is shown. Kept free of imports from the app so the rules
+import { cleanMustHaves, MAX_MUST_HAVES } from "./must-haves.ts";
 // can be tested on their own (see lib/jobs.test.ts).
 
 import { PROVINCES, QUEBEC, QUEBEC_JOB_MESSAGE, ROLES } from "./waitlist.ts";
@@ -105,6 +106,7 @@ export type JobInput = {
   tagsSoftware: string[];
   tagsEquipment: string[];
   tagsSpecialties: string[];
+  mustHaves: string[]; // up to 5 skills, tests or software the person really needs (migration 0069)
 };
 
 export type JobFormState = { error?: string; message?: string; errors?: Record<string, string>; ad?: string };
@@ -223,6 +225,7 @@ export function cleanJob(raw: Partial<Record<keyof JobInput, unknown>>): JobInpu
     payIsMinimum: clean(raw.payIsMinimum, 3) === "yes" ? "yes" : "",
     payDays: clean(raw.payDays, 2),
     tagsSoftware: cleanTags(raw.tagsSoftware, SOFTWARE_TAGS),
+    mustHaves: cleanMustHaves(raw.mustHaves),
     tagsEquipment: cleanTags(raw.tagsEquipment, EQUIPMENT_TAGS),
     tagsSpecialties,
   };
@@ -235,6 +238,7 @@ export function validateJob(job: JobInput, submit: boolean) {
   if (job.description && mentionsCanadianExperience(`${job.title} ${job.description}`)) {
     errors.description = "Please take out any mention of Canadian experience, even to say you do not ask for it. We do not allow the phrase in job posts.";
   }
+  if (job.mustHaves.length > MAX_MUST_HAVES) errors.mustHaves = `Choose up to ${MAX_MUST_HAVES} must-haves. You chose ${job.mustHaves.length}.`;
   if (!/^[1-9]$/.test(job.openings) || Number(job.openings) > MAX_OPENINGS) errors.openings = `Choose a number from 1 to ${MAX_OPENINGS}. For more than ${MAX_OPENINGS} people, post the job again.`;
   if (job.headline && mentionsCanadianExperience(job.headline)) errors.headline = "Please take out any mention of Canadian experience, even to say you do not ask for it. We do not allow the phrase in job posts.";
   else if (job.headline && HEADLINE_NOT_ALLOWED.test(job.headline)) errors.headline = "Keep the headline to words about the job and the clinic. Pay, web addresses and email addresses go in their own boxes.";

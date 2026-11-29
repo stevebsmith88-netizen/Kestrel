@@ -3,6 +3,7 @@ const FIELDS: [string, string][] = [
   ["title", "Title"],
   ["headline", "Headline"],
   ["openings", "People being hired"],
+  ["must_haves", "Must-haves"],
   ["role_category", "Role"],
   ["employment_type", "Type"],
   ["province", "Province"],
