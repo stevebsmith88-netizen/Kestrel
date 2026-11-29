@@ -96,7 +96,9 @@ export async function buildDataExport(db: ExportDb, who: { userId: string; email
     const lic = await db.from("candidate_profiles").select("licence_province, licence_number, licence_does, licence_not_yet").eq("user_id", id).maybeSingle();
     // The planning to move to Canada tick (migration 0066) too.
     const mv = await db.from("candidate_profiles").select("moving_to_canada").eq("user_id", id).maybeSingle();
-    data.candidateProfile = cp.data ? { ...cp.data, ...(li.error ? {} : { linkedin_url: (li.data as { linkedin_url?: string | null } | null)?.linkedin_url ?? null }), ...(lic.error ? {} : (lic.data ?? {})), ...(mv.error ? {} : (mv.data ?? {})) } : null;
+    // The skills list and sharing switch (migration 0068).
+    const sk = await db.from("candidate_profiles").select("skills, share_skills").eq("user_id", id).maybeSingle();
+    data.candidateProfile = cp.data ? { ...cp.data, ...(li.error ? {} : { linkedin_url: (li.data as { linkedin_url?: string | null } | null)?.linkedin_url ?? null }), ...(lic.error ? {} : (lic.data ?? {})), ...(mv.error ? {} : (mv.data ?? {})), ...(sk.error ? {} : (sk.data ?? {})) } : null;
     // What the candidate chose for "Recommended for you", the career stage answer, hidden jobs and the name change date. All private to them.
     const extras = await candidateExtras(db, id);
     data.preferences = extras.preferences;

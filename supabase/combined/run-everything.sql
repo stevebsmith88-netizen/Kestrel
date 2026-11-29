@@ -3697,6 +3697,25 @@ alter table public.employers add constraint employers_logo_path_length check (lo
 grant select (logo_path) on public.employers to anon, authenticated;
 
 -- ======================================================================
+-- 0068_candidate_skills.sql
+-- ======================================================================
+-- 0068: skills a candidate can list, and a switch to share them (Steve, 28th November 2026, build list B2). Safe to run twice.
+--
+-- `skills` holds the tests and equipment, dispensing and contact lens skills and languages a candidate ticked from the list kept in the website's
+-- code (lib/skills.ts). Practice software stays in the existing software_skills column. Both are private to the candidate unless share_skills is
+-- on, which is off by default. When it is on, a clinic sees them only inside an application it has received, read from the profile at that moment,
+-- so switching it off, editing the list or deleting the account takes them away at once. Never sent to anyone else.
+
+alter table public.candidate_profiles add column if not exists skills text[] not null default '{}';
+alter table public.candidate_profiles add column if not exists share_skills boolean not null default false;
+
+alter table public.candidate_profiles drop constraint if exists candidate_profiles_skills_count;
+alter table public.candidate_profiles add constraint candidate_profiles_skills_count check (cardinality(skills) <= 30);
+
+grant insert (skills, share_skills) on public.candidate_profiles to authenticated;
+grant update (skills, share_skills) on public.candidate_profiles to authenticated;
+
+-- ======================================================================
 select thing, case when present then 'OK' when thing = 'private resume storage' then 'NOT YET (normal: it is created when the first resume is uploaded)' else 'MISSING' end as status
 from (
   values
@@ -3820,6 +3839,7 @@ from (
     ('column: how many people a job is hiring for, 1 to 5, readable by visitors (0065)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'jobs' and column_name = 'openings') and exists (select 1 from pg_constraint where conname = 'jobs_openings_range' and conrelid = 'public.jobs'::regclass) and has_column_privilege('anon', 'public.jobs', 'openings', 'SELECT')),
     ('column: a candidate says they are planning to move to Canada, private to them (0066)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'candidate_profiles' and column_name = 'moving_to_canada') and not has_column_privilege('anon', 'public.candidate_profiles', 'moving_to_canada', 'SELECT')),
     ('column: a clinic logo path, readable by visitors, written only by the website (0067)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'employers' and column_name = 'logo_path') and has_column_privilege('anon', 'public.employers', 'logo_path', 'SELECT') and not has_column_privilege('authenticated', 'public.employers', 'logo_path', 'UPDATE') and not has_column_privilege('authenticated', 'public.employers', 'logo_path', 'INSERT')),
+    ('columns: a candidate''s skills and the switch to share them, private to them and off by default (0068)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'candidate_profiles' and column_name = 'skills') and exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'candidate_profiles' and column_name = 'share_skills' and column_default = 'false') and not has_column_privilege('anon', 'public.candidate_profiles', 'skills', 'SELECT') and not has_column_privilege('anon', 'public.candidate_profiles', 'share_skills', 'SELECT')),
     ('people without a profile (should be 0 problems)', not exists (select 1 from auth.users u where not exists (select 1 from public.profiles p where p.id = u.id)))
 ) as checks(thing, present)
 order by 2, 1;

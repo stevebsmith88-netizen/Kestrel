@@ -296,6 +296,21 @@ export const HELP: HelpSection[] = [
         links: [{ label: "Find jobs", href: "/jobs" }, { label: "What you are looking for", href: "/candidate/profile#looking-for" }],
       },
       {
+        id: "share-skills",
+        title: "Can clinics see my skills?",
+        keywords: ["skills", "software", "languages", "equipment", "tests", "dispensing", "contact lens", "share", "visible", "private"],
+        answer: [
+          "Only if you switch it on. Under **Your skills** on your profile, tick the tests and equipment you can use, your dispensing and contact lens skills, and the languages you can help patients in. The practice software you tick is included. All of it is private until you tick **Share my skills and practice software with a clinic when I apply to it**.",
+          "With sharing on, a clinic sees your skills only inside an application you have sent it, marked **Listed by the candidate, not verified by Kestrel**. They are read from your profile at that moment, so if you switch sharing off or change the list, every clinic stops seeing them. Skills are not sent with applications made on a clinic's own website.",
+        ],
+        steps: [
+          "Open **Profile and resume**, then **More about you**.",
+          "Find **Your skills**, tick what applies, and choose whether to share them.",
+          "Press **Save my details**.",
+        ],
+        links: [{ label: "Profile and resume", href: "/candidate/profile" }],
+      },
+      {
         id: "moving-to-canada",
         title: "I am planning to move to Canada. Can I use Kestrel?",
         keywords: ["move to canada", "moving", "abroad", "overseas", "immigrate", "newcomer", "international", "relocate", "visa", "work permit"],
