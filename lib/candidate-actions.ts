@@ -4,6 +4,8 @@ import { applicantSnapshot } from "./application-details.ts";
 import { candidateLinkedinReady, withCandidateLinkedin } from "@/lib/social-columns";
 import { licenceReady, withLicence } from "@/lib/licence-columns";
 import { movingReady, withMoving } from "@/lib/moving-columns";
+import { skillsReady } from "@/lib/skills-columns";
+import { cleanSkills } from "@/lib/skills";
 import { LICENCE_MISSING_TEXT, cleanLicence, licenceComplete, licenceRequiredFor, licenceRole } from "@/lib/licence";
 import { cleanSocialUrl } from "@/lib/social-links";
 import { APPLY_LIMIT_TEXT, MAX_APPLICATIONS_PER_DAY, applyWindowStart, overApplyLimit } from "@/lib/apply-limit";
@@ -96,7 +98,7 @@ export async function saveCandidateProfile(_prev: JobFormState, form: FormData):
   const db = await supabaseServer();
   if (!db) return { error: NOT_CONNECTED };
   // Left out until the database has the column (migration 0054), so saving a profile never fails because of it.
-  const row = { profession, licensed_provinces: provinces, years_experience: years || null, available_from: available || null, phone: phone || null, ...((await candidateLinkedinReady()) ? { linkedin_url: linkedin.url || null } : {}), ...((await licenceReady()) && licence.licence ? { licence_province: licence.licence.province, licence_number: licence.licence.number, licence_does: licence.licence.does, licence_not_yet: licence.licence.notYet } : {}), ...((await movingReady()) ? { moving_to_canada: form.get("movingToCanada") === "on" } : {}), ...prefs.row };
+  const row = { profession, licensed_provinces: provinces, years_experience: years || null, available_from: available || null, phone: phone || null, ...((await candidateLinkedinReady()) ? { linkedin_url: linkedin.url || null } : {}), ...((await licenceReady()) && licence.licence ? { licence_province: licence.licence.province, licence_number: licence.licence.number, licence_does: licence.licence.does, licence_not_yet: licence.licence.notYet } : {}), ...((await skillsReady()) ? { skills: cleanSkills(form.getAll("skills")), share_skills: form.get("shareSkills") === "on" } : {}), ...((await movingReady()) ? { moving_to_canada: form.get("movingToCanada") === "on" } : {}), ...prefs.row };
 
   const { data: existing } = await db.from("candidate_profiles").select("user_id").eq("user_id", session.userId).maybeSingle();
   const { error } = existing

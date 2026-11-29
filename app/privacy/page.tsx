@@ -88,6 +88,13 @@ export default function Privacy() {
               owner removes it or deletes the account. Clinics should upload their own logo only, with no photos of patients.
             </li>
             <li>
+              <strong>Skills you list:</strong> tests and equipment you can use, dispensing and contact lens skills, languages, and the practice
+              software you know, all chosen from a list. They are private to you, and we use the software only to put matching jobs higher in your
+              list. If you switch on sharing, a clinic sees them only inside an application you have sent it, marked as listed by you and not
+              verified by Kestrel. They are read from your profile at the moment the clinic looks, not copied, so switching sharing off or
+              deleting your account takes them away at once.
+            </li>
+            <li>
               <strong>If you tick that you are planning to move to Canada:</strong> that you are planning to move, and the province or territory
               you plan to move to. A clinic sees it only with an application you send to it, as it was the day you applied, together with
               your Available from date if you gave one. Kestrel does not check work status, visas or registration, and does not ask which

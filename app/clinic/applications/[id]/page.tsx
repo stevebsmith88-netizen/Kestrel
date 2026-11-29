@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { loadSharedSkills } from "@/lib/applicant-skills";
+import { SKILLS_NOT_VERIFIED } from "@/lib/skills";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AppBar from "@/components/AppBar";
@@ -49,6 +51,8 @@ export default async function ClinicApplication({ params }: { params: Promise<{ 
   const db = await supabaseServer();
   const { data: noteRow } = db ? await db.from("application_notes").select("note").eq("application_id", id).maybeSingle() : { data: null };
   const who = a.applicant;
+  // Skills the candidate chose to share, read now from their profile (migration 0068). Nothing when sharing is off.
+  const skills = await loadSharedSkills(id);
   // Re-checked on the way out, so only a real LinkedIn profile address can ever become a link a clinic clicks.
   const linkedinUrl = cleanSocialUrl("linkedin", who.linkedin_url, "candidate").url || null;
 
@@ -87,6 +91,16 @@ export default async function ClinicApplication({ params }: { params: Promise<{ 
                   <div><dt>Applied</dt><dd>{longDate(a.created_at)}</dd></div>
                   <div><dt>May keep details for future roles</dt><dd>{a.keep_details ? "Yes" : "No"}</dd></div>
                 </dl>
+                {skills && (
+                  <div className="skillsbox">
+                    <h3>Skills</h3>
+                    <p className="help">{SKILLS_NOT_VERIFIED}.</p>
+                    <dl className="facts">
+                      {skills.software.length > 0 && <div><dt>Practice software</dt><dd>{skills.software.join(", ")}</dd></div>}
+                      {skills.groups.map((g) => <div key={g.label}><dt>{g.label}</dt><dd>{g.names.join(", ")}</dd></div>)}
+                    </dl>
+                  </div>
+                )}
                 {a.cv_filename && (
                   <>
                     <p><a className="btn sm" href={`/clinic/applications/${a.id}/cv`}>Download their resume ({a.cv_filename})</a></p>

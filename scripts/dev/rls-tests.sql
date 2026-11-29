@@ -609,3 +609,14 @@ select t.try('0067', 'a clinic cannot point at another clinic''s logo', 'clinic_
 select t.try('0067', 'a candidate cannot set a logo path', 'ann', 'write', $$update public.employers set logo_path = 'x/y.webp' where id = '{employer_c}'$$, 'blocked');
 select t.try('0067', 'the website can save a logo path', 'server', 'write', $$update public.employers set logo_path = 'c/y.webp' where id = '{employer_c}'$$, '1 rows');
 select t.try('0067', 'a logo path cannot be absurdly long', 'server', 'write', $$update public.employers set logo_path = repeat('a', 300) where id = '{employer_c}'$$, 'refused');
+
+-- ---------------------------------------------------------------- 0068: a candidate's skills and sharing switch (private to them)
+select t.try('0068', 'Ann can list her own skills and switch sharing on', 'ann', 'write', $$update public.candidate_profiles set skills = array['OCT','French'], share_skills = true where user_id = '{ann}'$$, '1 rows');
+select t.try('0068', 'Ann reads her own skills', 'ann', 'count', 'select skills, share_skills from public.candidate_profiles', '1 rows');
+select t.try('0068', 'sharing is off unless she switches it on', 'server', 'value', $$select share_skills::text from public.candidate_profiles where user_id = '{bo}'$$, 'false');
+select t.try('0068', 'Bo cannot read Ann''s skills', 'bo', 'count', $$select skills from public.candidate_profiles where user_id = '{ann}'$$, 'blocked');
+select t.try('0068', 'Bo cannot change Ann''s sharing switch', 'bo', 'write', $$update public.candidate_profiles set share_skills = true where user_id = '{ann}'$$, 'blocked');
+select t.try('0068', 'a clinic cannot read skills with its own sign in', 'clinic_c', 'count', 'select skills from public.candidate_profiles', 'blocked');
+select t.try('0068', 'a visitor cannot read skills', 'visitor', 'count', 'select skills from public.candidate_profiles', 'blocked');
+select t.try('0068', 'a visitor cannot write skills', 'visitor', 'write', $$update public.candidate_profiles set skills = array['OCT'] where user_id = '{ann}'$$, 'refused');
+select t.try('0068', 'no more than 30 skills', 'server', 'write', $$update public.candidate_profiles set skills = (select array_agg(g::text) from generate_series(1, 31) g) where user_id = '{ann}'$$, 'refused');

@@ -6,7 +6,8 @@ import AppFooter from "@/components/AppFooter";
 import ApplyForm from "@/components/ApplyForm";
 import ApplySetup from "@/components/ApplySetup";
 import SiteHeader from "@/components/SiteHeader";
-import { applicantSnapshot, sentDetails } from "@/lib/application-details";
+import { applicantSnapshot, sentDetails, skillsSentValue } from "@/lib/application-details";
+import { sharedSkillsFrom, skillsCount } from "@/lib/skills";
 import { getSession } from "@/lib/auth";
 import { getMyCandidateProfile, profileReady } from "@/lib/candidate";
 import { longDate } from "@/lib/jobs";
@@ -93,7 +94,7 @@ export default async function Apply({ params }: { params: Promise<{ id: string }
         </section>
       );
     } else {
-      const details = sentDetails(applicantSnapshot({ name: session.fullName || session.email, email: session.email }, profile ?? {}), profile?.cv_filename, longDate);
+      const details = sentDetails(applicantSnapshot({ name: session.fullName || session.email, email: session.email }, profile ?? {}), profile?.cv_filename, longDate, profile && profile.skills !== undefined ? skillsSentValue(skillsCount(sharedSkillsFrom({ ...profile, software_skills: profile.software_skills })), Boolean(profile.share_skills)) : undefined);
       body = (
         <>
           <section className="card">

@@ -6,6 +6,7 @@ import { useServerForm } from "@/components/useServerForm";
 import { saveCandidateProfile } from "@/lib/candidate-actions";
 import { SOFTWARE_TAGS } from "@/lib/job-tags";
 import { EMPLOYMENT_TYPES, PAY_PERIODS, PROVINCES, ROLE_CATEGORIES, employmentLabel } from "@/lib/jobs";
+import { SKILL_GROUPS, SKILLS_NOT_VERIFIED } from "@/lib/skills";
 import { canHaveFieldRoles, openToField, otherRolesOffered } from "@/lib/role-fit";
 import { BC_NOTE, DOES, DOES_LABELS, licenceProvinces, licenceRole, registerFor } from "@/lib/licence";
 
@@ -21,6 +22,8 @@ type Initial = {
   licence_does?: string[] | null;
   licence_not_yet?: boolean | null;
   moving_to_canada?: boolean | null;
+  skills?: string[] | null;
+  share_skills?: boolean | null;
   home_city: string | null;
   home_province: string | null;
   pref_radius_km: number;
@@ -248,7 +251,7 @@ export default function CandidateProfileForm({ initial }: { initial: Initial | n
 
         <fieldset className="row provinces">
           <legend className="lab">Practice software you have used</legend>
-          <p className="help">Private to you: clinics do not see it, and it is not sent with an application. We use it only to put jobs that use your software higher in your list.</p>
+          <p className="help">Private to you unless you switch on sharing in the next section. We use it to put jobs that use your software higher in your list.</p>
           <div className="checkgrid">
             {SOFTWARE_TAGS.map((name) => (
               <label className="consent" key={name}>
@@ -258,6 +261,26 @@ export default function CandidateProfileForm({ initial }: { initial: Initial | n
             ))}
           </div>
         </fieldset>
+
+        <h3 className="formh" id="skills">Your skills</h3>
+        <p className="help">Tick what you can do. Skills are private until you switch on sharing below.</p>
+        {SKILL_GROUPS.map((g) => (
+          <fieldset className="row provinces" key={g.key}>
+            <legend className="lab">{g.label}</legend>
+            <div className="checkgrid">
+              {g.list.map((name) => (
+                <label className="consent" key={name}>
+                  <input type="checkbox" name="skills" value={name} defaultChecked={(initial?.skills ?? []).includes(name)} />
+                  <span>{name}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+        <label className="consent">
+          <input type="checkbox" name="shareSkills" defaultChecked={Boolean(initial?.share_skills)} />
+          <span>Share my skills and practice software with a clinic when I apply to it. {SKILLS_NOT_VERIFIED}. You can switch this off at any time and they disappear from every application you have sent.</span>
+        </label>
       </details>
 
       {state.error && <p className="err form-err" role="alert">{state.error}</p>}
