@@ -272,7 +272,7 @@ export default function JobForm({ initial, adBuilder = false, live = false, empl
       ))}
 
       <h2 className="formh">Must-haves</h2>
-      <p className="help formnote">Optional. Tick up to {MAX_MUST_HAVES} things the person really needs. They show on the job post. {MUST_HAVES_NOTE}</p>
+      <p className="help formnote">Optional. Tick up to {MAX_MUST_HAVES} things the person really needs. {MUST_HAVES_NOTE}</p>
       {e.mustHaves && <p className="err" role="alert">{e.mustHaves}</p>}
       {MUST_HAVE_GROUPS.map((g) => (
         <fieldset className="row tagrow" key={g.label}>
@@ -345,7 +345,7 @@ export default function JobForm({ initial, adBuilder = false, live = false, empl
         <button type="submit" name="intent" value="submit" className="btn" disabled={pending}>{pending ? "Saving" : live ? "Send my changes for review" : "Submit for review"}</button>
         {!live && <button type="submit" name="intent" value="draft" className="btn ghost" disabled={pending}>Save draft</button>}
       </div>
-      <p className="help">{employerId ? "This goes to the review queue, where you approve it. A draft stays with the clinic to finish." : "Our team checks every post, usually within 1 business day, before it goes live."}</p>
+      <p className="help">{employerId ? "This goes to the review queue, where you approve it. A draft stays with the clinic to finish." : "During launch, our team checks every post, usually within 1 business day, before it goes live."}</p>
     </form>
   );
 }
