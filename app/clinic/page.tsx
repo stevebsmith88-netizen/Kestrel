@@ -144,6 +144,7 @@ export default async function ClinicHome({ searchParams }: { searchParams: Promi
               {others.length > 1 && (
                 <details className="card allloc">
                   <summary>All locations ({others.length})</summary>
+                  <div className="tablescroll">
                   <table className="locationsum">
                     <thead><tr><th scope="col">Location</th><th scope="col">Live jobs</th><th scope="col">New applicants</th><th scope="col"><span className="sr">Open</span></th></tr></thead>
                     <tbody>
@@ -157,6 +158,7 @@ export default async function ClinicHome({ searchParams }: { searchParams: Promi
                       ))}
                     </tbody>
                   </table>
+                  </div>
                 </details>
               )}
               <div className="listhead" id="your-jobs">

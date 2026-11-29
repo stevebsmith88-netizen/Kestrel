@@ -1157,3 +1157,10 @@ input[readonly]{background:var(--paper);color:var(--navy-2)}
 /* A clinic or company logo (migration 0067): fits inside a square without stretching, on white so a transparent picture still reads. */
 .cliniclogo{object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;vertical-align:middle;margin-right:8px}
 .clinichead .cliniclogo{display:block;margin:0 0 12px;margin-right:0}
+
+/* Wide tables scroll inside their own box on a phone instead of pushing the whole page sideways (post clean up audit PC-03). */
+.tablescroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* The skills box a clinic sees on an application (PC-07) and a little room round the long tick sentences on the candidate profile (PC-06). */
+.skillsbox{margin:0 0 16px;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+.skillsbox h3{margin:0 0 4px;font:600 1rem/1.3 var(--f-body,inherit)}
+.formpanel > label.consent,.formpanel details > label.consent{margin:14px 0 20px}

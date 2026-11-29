@@ -10,6 +10,7 @@ export default function PaymentHistory({ payments }: { payments: PaymentHistoryR
   }
   return (
     <section className="card">
+      <div className="tablescroll">
       <table className="locationsum">
         <thead>
           <tr><th scope="col">Date</th><th scope="col">Job</th><th scope="col">Amount</th><th scope="col">Status</th><th scope="col">Invoice and receipt</th></tr>
@@ -31,6 +32,7 @@ export default function PaymentHistory({ payments }: { payments: PaymentHistoryR
           ))}
         </tbody>
       </table>
+      </div>
       <p className="meta">Total paid so far: {dollars(totalPaidCents(payments))} before HST.</p>
     </section>
   );
