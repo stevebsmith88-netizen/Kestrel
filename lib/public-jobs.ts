@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { clampPage, pageOrLast } from "./paging.ts";
+import { jobIdFromParam } from "./job-url.ts";
 import "server-only";
 import { supabasePublic } from "@/lib/supabase/public";
 import { newestColumn, withPublic } from "@/lib/expected-columns";
@@ -186,8 +187,10 @@ export type LiveJob = JobSummary & {
   employers: { clinic_name: string; practice_type: string; claimed: boolean; website: string | null; city: string; province: string; about: string | null; logo_path?: string | null } | null;
 };
 
-async function readLiveJob(id: string): Promise<LiveJob | null> {
-  if (!UUID.test(id)) return null;
+async function readLiveJob(param: string): Promise<LiveJob | null> {
+  // The address is the id alone, or words then the id (lib/job-url.ts).
+  const id = jobIdFromParam(param);
+  if (!id || !UUID.test(id)) return null;
   const db = supabasePublic();
   if (!db) return null;
   const { data, error } = await db
@@ -208,10 +211,10 @@ async function readLiveJob(id: string): Promise<LiveJob | null> {
 // Read once per visit even when a page asks twice (its title, then the page itself).
 export const getLiveJob = cache(readLiveJob);
 
-export async function listLiveJobIds(): Promise<{ id: string; posted_at: string; employer_id: string }[]> {
+export async function listLiveJobIds(): Promise<{ id: string; posted_at: string; employer_id: string; title: string; city: string; province: string; employers: { clinic_name: string } | null }[]> {
   const db = supabasePublic();
   if (!db) return [];
-  const { data, error } = await db.from("jobs").select("id, posted_at, employer_id").eq("status", "live").gt("expires_at", new Date().toISOString()).order("posted_at", { ascending: false }).limit(1000);
+  const { data, error } = await db.from("jobs").select("id, posted_at, employer_id, title, city, province, employers(clinic_name)").eq("status", "live").gt("expires_at", new Date().toISOString()).order("posted_at", { ascending: false }).limit(1000);
   if (error) {
     // While the site is being built, a failed read must not stop the deployment. After that, throwing keeps the last good copy.
     if (process.env.NEXT_PHASE === "phase-production-build") {
@@ -220,7 +223,7 @@ export async function listLiveJobIds(): Promise<{ id: string; posted_at: string;
     }
     throw new Error(`Sitemap could not read the jobs: ${error.message}`);
   }
-  return data ?? [];
+  return (data ?? []) as unknown as Awaited<ReturnType<typeof listLiveJobIds>>;
 }
 
 // Live jobs for each province and role together, for the landing pages and the sitemap. Keys are "Province|Role".

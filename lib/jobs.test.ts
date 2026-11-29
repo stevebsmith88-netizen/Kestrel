@@ -183,7 +183,7 @@ test("structured data matches the page", () => {
   assert.equal(data.baseSalary?.value.minValue, 62000);
   assert.equal(data.baseSalary?.value.unitText, "YEAR");
   assert.equal(data.datePosted, "2026-11-01");
-  assert.equal(data.url, "https://eyecarejobs.ca/jobs/abc");
+  assert.equal(data.url, "https://eyecarejobs.ca/jobs/optician-victoria-bc-harbourside-optical-abc");
   assert.deepEqual(data.hiringOrganization, { "@type": "Organization", name: "Harbourside Optical" });
 });
 

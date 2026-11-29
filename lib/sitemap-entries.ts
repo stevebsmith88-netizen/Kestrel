@@ -8,6 +8,7 @@ import { findYourFitOn } from "@/lib/features";
 import { LANDING_PROVINCES, LANDING_ROLES, comboHref, landingIndexable, provinceHref } from "@/lib/landing";
 import { PAGE_DATES } from "@/lib/page-dates";
 import { getComboCounts, listLiveJobIds } from "@/lib/public-jobs";
+import { jobPath } from "@/lib/job-url";
 import { listPublicClinics } from "@/lib/public-clinics";
 import { clinicIndexable, employerHref } from "@/lib/clinic-pages";
 
@@ -51,6 +52,6 @@ export async function sitemapEntries(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/fake-jobs`, lastModified: PAGE_DATES.fakeJobs, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE}/contact`, changeFrequency: "yearly", priority: 0.3 },
     ...clinicPages,
-    ...jobs.map((j) => ({ url: `${SITE}/jobs/${j.id}`, lastModified: j.posted_at, changeFrequency: "weekly" as const, priority: 0.8 })),
+    ...jobs.map((j) => ({ url: `${SITE}${jobPath(j)}`, lastModified: j.posted_at, changeFrequency: "weekly" as const, priority: 0.8 })),
   ];
 }

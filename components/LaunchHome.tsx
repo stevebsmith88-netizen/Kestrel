@@ -42,7 +42,7 @@ export default async function LaunchHome() {
             <p className="lh-sub">Hiring for your clinic? {postingOn() ? <Link href="/clinics" className="btn sm ghost">Post a job</Link> : <><span>Posting opens at launch, early 2027.</span> <Link href="/sign-up?type=clinic" className="btn sm ghost">Create a clinic account</Link></>}</p>
           </div>
           <div className="lh-skyline" aria-hidden="true">
-            <Image src="/skyline.png" alt="Illustration of Canadian mountains, forest and a city skyline" width={2000} height={462} priority sizes="100vw" />
+            <Image src="/skyline.png" alt="Illustration of Canadian mountains, forest and a city skyline" width={2000} height={462} priority sizes="(min-width: 2000px) 2000px, 100vw" />
           </div>
         </section>
 

@@ -19,7 +19,7 @@ export const MIN_PASSWORD = 10;
 export const NOT_CONNECTED = "Sign in isn't connected yet. Please try again shortly.";
 
 // "check" asks the form to show the bot check (used by sign in after too many failed attempts).
-export type FormState = { error?: string; message?: string; email?: string; check?: boolean };
+export type FormState = { error?: string; errors?: Record<string, string>; message?: string; email?: string; check?: boolean };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export const isEmail = (value: string) => EMAIL.test(value);
@@ -44,4 +44,17 @@ export function safeNext(value: string | null, fallback = "/dashboard") {
 export function withNext(path: string, next: string | null | undefined) {
   const safe = safeNext(next ?? null, "");
   return safe ? `${path}?next=${encodeURIComponent(safe)}` : path;
+}
+
+// Everything wrong with a sign up form at once, each message for its own box (outside review finding AC-01), so nobody fixes one problem only to
+// meet the next. The keys are the names of the boxes. Checked again on the server, which is the one that counts.
+export function signUpProblems(v: { accountType: string; firstName: string; lastName: string; email: string; password: string; agree: boolean }): Record<string, string> {
+  const errors: Record<string, string> = {};
+  if (!ACCOUNT_TYPES.some((a) => a.value === v.accountType)) errors.accountType = "Choose whether you are looking for a job or hiring.";
+  if (!v.firstName) errors.firstName = "Enter your first name.";
+  if (!v.lastName) errors.lastName = "Enter your last name.";
+  if (!isEmail(v.email)) errors.email = "Enter an email address like example@mysite.com.";
+  if (v.password.length < MIN_PASSWORD) errors.password = `Your password needs at least ${MIN_PASSWORD} characters.`;
+  if (!v.agree) errors.agree = "Please agree to the terms of use and the privacy policy to continue.";
+  return errors;
 }
