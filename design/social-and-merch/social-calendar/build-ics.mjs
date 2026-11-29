@@ -12,7 +12,7 @@ import { FOCUS } from "./batch-2026-11-22-focus.mjs";
 import { otherChannels, CHECKS } from "./other-channels.mjs";
 import { DRY, MOVES } from "./batch-2026-11-28.mjs";
 import { HOLIDAYS, HOLIDAY_MOVES } from "./batch-2026-11-28-holidays.mjs";
-import { CLASSICS, CLASSIC_MOVES } from "./batch-2026-11-29-classics.mjs";
+import { CLASSICS, CLASSIC_MOVES, GRID } from "./batch-2026-11-29-classics.mjs";
 
 const ROOT = resolve(".");
 const OUT = join(ROOT, "docs/marketing/kestrel-social-calendar.ics");
@@ -222,10 +222,12 @@ for (const st of ig.filter((e) => isStory(e) && !e.fixed)) {
 }
 // Moves Steve asked for after the spacing (28th November 2026), then a check that no day has 2 Reels or posts.
 for (const e of ig) for (const [t, d] of Object.entries({ ...MOVES, ...HOLIDAY_MOVES, ...CLASSIC_MOVES })) if (e.title.startsWith(t)) { if (HOLIDAY_MOVES[t]) e.batch = "holidays"; if (CLASSIC_MOVES[t]) e.batch = "classics"; e.date = d; }
+// Grid posts in the morning (GRID), so a day can carry 1 grid post and 1 Reel.
+for (const e of ig) { const g = GRID[(e.title.match(/^Post \d+/) || [])[0]]; if (g) { e.date = g[0]; e.time = g[1]; e.batch = "classics"; if (g[2]) e.notes = ["Already scheduled in Meta Business Suite: nothing to do unless it needs changing.", ...(e.notes ?? [])]; } }
 // Launch day has the Takes flight Reel; the launch photo (post 25) moves to the next day so there is 1 post a day.
 for (const e of events) if (/^Post 25/.test(e.title)) { e.date = addDays(e.date, 1); e.notes = (e.notes ?? []).map((n) => n.replace(/^Launch day\./, "The day after launch.")); }
 const perDay = {};
-for (const e of ig.filter((x) => !isStory(x))) { if (perDay[e.date]) throw new Error(`2 Instagram posts on ${e.date}: ${perDay[e.date]} and ${e.title}`); perDay[e.date] = e.title; }
+for (const e of ig.filter((x) => !isStory(x) && !GRID[(x.title.match(/^Post \d+/) || [])[0]])) { if (perDay[e.date]) throw new Error(`2 Instagram posts on ${e.date}: ${perDay[e.date]} and ${e.title}`); perDay[e.date] = e.title; }
 // Notes and captions that named a time or day that no longer fits.
 for (const e of ig) {
   e.notes = (e.notes ?? []).filter((n) => !/^1 pm|Sunday evening|same evening as the Better/.test(n))

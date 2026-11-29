@@ -52,7 +52,7 @@ The files live in `design/social-and-merch/instagram-guides/` (each Reel has a `
 | Last Christmas (for candidates) | Last Christmas | Candidates | 19th December |
 | All I want for Christmas is a job in eye care | All I Want for Christmas Is You | Everyone | 23rd December |
 | New year, new job in eye care | Auld Lang Syne (Whistle Snap) | Everyone | 31st December |
-| Complicated (job hunting untangled) | Complicated, Avril Lavigne | Candidates | 15th December |
+| Complicated (job hunting untangled) | Complicated, Avril Lavigne | Candidates | Posted 29th November |
 | Started from the bottom (career ladder) | Started From the Bottom (Edited Version), Drake | Candidates | 21st December |
 | Ironic (hiring ironies) | Ironic, Alanis Morissette | Clinics | 2nd December |
 | It's beginning to look a lot like launch | It's Beginning to Look a Lot Like Christmas, Michael Bublé | Everyone | 8th December |

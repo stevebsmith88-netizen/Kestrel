@@ -23,9 +23,38 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
+UID:kestrel-social-20261130-post-14-ai-chatbots-v2@eyecarejobs.ca
+DTSTAMP:20261129T235332Z
+DTSTART;TZID=America/Toronto:20261130T103000
+DTEND;TZID=America/Toronto:20261130T106000
+SUMMARY:Instagram + Facebook: Post 14: AI chatbots
+LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
+ da
+DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
+  tag: Canada\nType: Feed post (single image)\nFile: 14 2026-11-30 AI chat
+ bots.png (folder Kestrel-Instagram-1-to-40)\n- Already scheduled in Meta 
+ Business Suite: nothing to do unless it needs changing.\n- Facebook: befo
+ re sharing\, turn on Share to Facebook so it also goes to the kestreleye2
+ 6 Page. Nothing else to post there.\n\nCAPTION (copy and paste):\nWe aske
+ d ChatGPT\, Gemini and Copilot where to find eye care jobs in Canada.\n\n
+ Kestrel was named in 0 of 21 answers. In fairness\, we had not opened yet
+ . One chatbot even used our own web address as its example of something t
+ hat does not exist.\n\nWhat they got right\, what they got wrong\, and ho
+ w to use AI well in your own job search: link in bio.\n\nHave you asked a
+  chatbot for job advice? Tell us how it went.\n\n#EyeCareJobs #JobSearch 
+ #AI #Optometry #Opticians\n\nALT TEXT (Advanced settings\, Accessibility)
+ :\nKestrel blog: We asked the AI chatbots about eye care jobs. We were na
+ med in 0 of 21 answers. What they got right\, and what they got wrong.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: Instagram + Facebook\, Post 14: AI chatbots
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:kestrel-social-20261202-reel-ironic-hiring-ironies-for-clinics-v2@eyec
  arejobs.ca
-DTSTAMP:20261129T234846Z
+DTSTAMP:20261129T235332Z
 DTSTART;TZID=America/Toronto:20261202T190000
 DTEND;TZID=America/Toronto:20261202T193000
 SUMMARY:Instagram + Facebook: Reel: Ironic (hiring ironies\, for clinics)
@@ -67,9 +96,67 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:kestrel-social-20261203-post-15-optometrist-pay-v2@eyecarejobs.ca
+DTSTAMP:20261129T235332Z
+DTSTART;TZID=America/Toronto:20261203T093000
+DTEND;TZID=America/Toronto:20261203T096000
+SUMMARY:Instagram + Facebook: Post 15: Optometrist pay
+LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
+ da
+DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
+  tag: Canada\nType: Feed post (single image)\nFile: 15 2026-12-03 Optomet
+ rist pay.png (folder Kestrel-Instagram-1-to-40)\n- Already scheduled in M
+ eta Business Suite: nothing to do unless it needs changing.\n- Facebook: 
+ before sharing\, turn on Share to Facebook so it also goes to the kestrel
+ eye26 Page. Nothing else to post there.\n\nCAPTION (copy and paste):\nSal
+ ary\, day rate or a percentage of what you bill? Optometrist offers in Ca
+ nada come in different shapes\, which makes them hard to compare.\n\nOur 
+ new guide explains each one\, turns a percentage into dollars\, and lists
+  the questions to ask before you sign.\n\nFull guide: link in bio.\n\n#Op
+ tometrist #Optometry #OptometryStudent #EyeCareJobs #CanadaJobs\n\nALT TE
+ XT (Advanced settings\, Accessibility):\nKestrel guide: Salary\, day rate
+  or a percentage? How optometrist pay is built\, and how to compare offer
+ s that are built differently.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: Instagram + Facebook\, Post 15: Optometrist pay
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kestrel-social-20261207-post-16-pay-summary-v2@eyecarejobs.ca
+DTSTAMP:20261129T235332Z
+DTSTART;TZID=America/Toronto:20261207T092200
+DTEND;TZID=America/Toronto:20261207T095200
+SUMMARY:Instagram + Facebook: Post 16: Pay summary
+LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
+ da
+DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
+  tag: Canada\nType: Feed post (single image)\nFile: 16 2026-12-07 Pay sum
+ mary.png (folder Kestrel-Instagram-1-to-40)\n- Already scheduled in Meta 
+ Business Suite: nothing to do unless it needs changing.\n- Facebook: befo
+ re sharing\, turn on Share to Facebook so it also goes to the kestreleye2
+ 6 Page. Nothing else to post there.\n\nCAPTION (copy and paste):\nWhere i
+ s eye care paid most in Canada?\n\nIn Job Bank's latest figures\, British
+  Columbia has the highest typical pay for optometric assistants and patie
+ nt care teams. For opticians and for practice and clinic managers it is N
+ ewfoundland and Labrador. The gap between the top and bottom province is 
+ 9% to 33%\, depending on the role.\n\nOur 2026 eye care pay summary has e
+ very role: link in bio.\n\n#EyeCareJobs #PayTransparency #Opticians #Opto
+ metricAssistant #CanadaJobs\n\nALT TEXT (Advanced settings\, Accessibilit
+ y):\nKestrel pay summary: 2 of 4 eye care roles pay most in British Colum
+ bia. Assistants and patient care teams. Our 2026 pay summary\, from Job B
+ ank figures.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: Instagram + Facebook\, Post 16: Pay summary
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:kestrel-social-20261208-reel-it-s-beginning-to-look-a-lot-like-launch-
  v2@eyecarejobs.ca
-DTSTAMP:20261129T234846Z
+DTSTAMP:20261129T235332Z
 DTSTART;TZID=America/Toronto:20261208T190000
 DTEND;TZID=America/Toronto:20261208T193000
 SUMMARY:Instagram + Facebook: Reel: It's beginning to look a lot like laun
@@ -112,54 +199,129 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:kestrel-social-20261215-reel-complicated-job-hunting-uncomplicated-v2@
- eyecarejobs.ca
-DTSTAMP:20261129T234846Z
-DTSTART;TZID=America/Toronto:20261215T190000
-DTEND;TZID=America/Toronto:20261215T193000
-SUMMARY:Instagram + Facebook: Reel: Complicated (job hunting\, uncomplicat
- ed)
+UID:kestrel-social-20261210-post-17-becoming-an-optician-v2@eyecarejobs.ca
+DTSTAMP:20261129T235332Z
+DTSTART;TZID=America/Toronto:20261210T103000
+DTEND;TZID=America/Toronto:20261210T106000
+SUMMARY:Instagram + Facebook: Post 17: Becoming an optician
 LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
  da
 DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
-  tag: Canada\nType: Reel. Show in profile grid: OFF\nFile: design/social-
- and-merch/instagram-guides/complicated-reel.mp4 · cover design/social-an
- d-merch/instagram-guides/complicated-reel-cover.jpg (Edit cover\, Add fro
- m camera roll)\n- Music: Complicated (Avril Lavigne)\, with the same star
- t point as your screen recording.\n- Keep the Reel's original audio on: t
- he kestrel call plays as the logo comes in. Balance it against the song i
- n Instagram's audio settings if needed.\n- Facebook: before sharing\, tur
- n on Share to Facebook so it also goes to the kestreleye26 Page. Nothing 
- else to post there.\n\nCAPTION (copy and paste):\nWhy does job hunting ha
- ve to be so complicated? 🎵\n\nVague pay\, endless portals\, "confident
- ial" clinics\, and nobody gets back to you. On Kestrel Eye Care Jobs\, yo
- u pick your role and province\, get alerts for jobs that fit\, and see th
- e pay on every job. Every post says if it's an existing vacancy\, too.\n\
- nJob hunting\, uncomplicated. Pre launch is open: link in bio.\n\n#Compli
- cated #AvrilLavigne #CanadianClassics #EyeCareJobs #Optometry #Opticians 
- #CanadaJobs\n\nALT TEXT (Advanced settings\, Accessibility):\nA short ani
- mation on cream. Text reads: Job hunting in eye care. Snippets of job ads
-  pile up\, tangled together by messy lines: Salary: competitive\, Apply o
- n our portal\, Create another account\, Upload your resume (again)\, Pay:
-  DOE\, We'll be in touch. A large card reads: Confidential clinic\, somew
- here in Ontario. A stylized kestrel on a branch droops in frustration\, t
- hen swoops through and clears the tangle. Text reads: On Kestrel: Pick yo
- ur role and province. Alerts for jobs that fit. The pay on every job. App
- ly for the roles that fit you. Track every application in 1 place. Then: 
- Promise me it's a real job? Every job on Kestrel says if it's an existing
-  vacancy. Ends with the Kestrel Eye Care Jobs logo\, Job hunting\, uncomp
- licated\, and Pre launch is open: link in bio.
+  tag: Canada\nType: Feed post (single image)\nFile: 17 2026-12-10 Becomin
+ g an optician.png (folder Kestrel-Instagram-1-to-40)\n- Already scheduled
+  in Meta Business Suite: nothing to do unless it needs changing.\n- Faceb
+ ook: before sharing\, turn on Share to Facebook so it also goes to the ke
+ streleye26 Page. Nothing else to post there.\n\nCAPTION (copy and paste):
+ \nBecoming an optician in Canada? The national exams are shared across th
+ e provinces. The licence is not.\n\nOur guide sets out the 2 routes in\, 
+ the national exams\, and what each province adds\, from Ontario's intern 
+ class to Alberta's provisional permit.\n\nFull guide: link in bio.\n\n#Op
+ ticians #Optician #OpticianStudent #EyeCareCareers #CanadaJobs\n\nALT TEX
+ T (Advanced settings\, Accessibility):\nKestrel guide: The exam is nation
+ al. The licence is provincial. How to become an optician in Canada\, prov
+ ince by province.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Post now: Instagram + Facebook\, Reel: Complicated (job huntin
- g\, uncomplicated)
+DESCRIPTION:Post now: Instagram + Facebook\, Post 17: Becoming an optician
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kestrel-social-20261214-post-18-who-does-what-v2@eyecarejobs.ca
+DTSTAMP:20261129T235332Z
+DTSTART;TZID=America/Toronto:20261214T090500
+DTEND;TZID=America/Toronto:20261214T093500
+SUMMARY:Instagram + Facebook: Post 18: Who does what
+LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
+ da
+DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
+  tag: Canada\nType: Feed post (single image)\nFile: 18 2026-12-14 Who doe
+ s what.png (folder Kestrel-Instagram-1-to-40)\n- Already scheduled in Met
+ a Business Suite: nothing to do unless it needs changing.\n- Facebook: be
+ fore sharing\, turn on Share to Facebook so it also goes to the kestreley
+ e26 Page. Nothing else to post there.\n\nCAPTION (copy and paste):\nIf yo
+ u have only ever been on the patient side of an eye exam\, a clinic can l
+ ook like a handful of jobs. There are more than most people expect.\n\nOp
+ tometrists examine eyes and prescribe. Opticians fit and adjust glasses a
+ nd\, depending on the province\, contact lenses. Optometric assistants an
+ d technicians run the first tests and keep the day moving. Reception and 
+ patient care teams book\, greet and handle insurance. Practice managers l
+ ook after the team and the numbers. Behind them are labs\, frame companie
+ s and suppliers.\n\nMany of these roles need no university degree. Full g
+ uide: link in bio.\n\n#EyeCareCareers #Optometry #Opticians #OptometricAs
+ sistant #EyeCareJobs\n\nALT TEXT (Advanced settings\, Accessibility):\nKe
+ strel guide: Who does what in an eye care clinic? More roles than most pe
+ ople expect\, and many need no university degree.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: Instagram + Facebook\, Post 18: Who does what
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kestrel-social-20261217-post-19-assistant-certification-v2@eyecarejobs
+ .ca
+DTSTAMP:20261129T235332Z
+DTSTART;TZID=America/Toronto:20261217T093000
+DTEND;TZID=America/Toronto:20261217T096000
+SUMMARY:Instagram + Facebook: Post 19: Assistant certification
+LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
+ da
+DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
+  tag: Canada\nType: Feed post (single image)\nFile: 19 2026-12-17 Assista
+ nt certification.png (folder Kestrel-Instagram-1-to-40)\n- Facebook: befo
+ re sharing\, turn on Share to Facebook so it also goes to the kestreleye2
+ 6 Page. Nothing else to post there.\n\nCAPTION (copy and paste):\nOptomet
+ ric assistants do not need a licence in any province. So what helps you g
+ et hired\, and grow once you are in?\n\nTraining on the job\, the CCOA pr
+ ogram from the Canadian Association of Optometrists\, or a college certif
+ icate: our guide compares the 3.\n\nFull guide: link in bio.\n\n#Optometr
+ icAssistant #EyeCareJobs #Optometry #CareerChange #CanadaJobs\n\nALT TEXT
+  (Advanced settings\, Accessibility):\nKestrel guide: Optometric assistan
+ ts: no licence\, 3 ways in. Training on the job. The CCOA program. A coll
+ ege certificate.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: Instagram + Facebook\, Post 19: Assistant certificat
+ ion
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kestrel-social-20261220-post-20-photo-opening-soon-pre-launch-is-open-
+ v2@eyecarejobs.ca
+DTSTAMP:20261129T235332Z
+DTSTART;TZID=America/Toronto:20261220T100000
+DTEND;TZID=America/Toronto:20261220T103000
+SUMMARY:Instagram + Facebook: Post 20: Photo: Opening soon\, pre launch is
+  open
+LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
+ da
+DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
+  tag: Canada\nType: Feed post (single image)\nFile: Canva photo post: swa
+ p in the new panel design/social-and-merch/instagram-guides/p03-opening-s
+ oon.png over the same photo\n- The old version of this image said Join th
+ e waitlist. Use the new panel.\n- Facebook: before sharing\, turn on Shar
+ e to Facebook so it also goes to the kestreleye26 Page. Nothing else to p
+ ost there.\n\nCAPTION (copy and paste):\nKestrel Eye Care Jobs opens in e
+ arly 2027\, and pre launch is open now. Create your account\, set up your
+  profile and job alerts\, and be first to see eye care jobs across Canada
+ \, every one with its pay.\n\nLink in bio.\n\n#EyeCareJobs #Optometry #Op
+ ticians #CanadaJobs #EyeCare\n\nALT TEXT (Advanced settings\, Accessibili
+ ty):\nText reads: Opening soon. Pre launch is open. Create your account: 
+ link in bio. Eye care jobs across Canada\, every one with its pay. eyecar
+ ejobs.ca. Photo of an optometrist fitting a trial frame on a patient.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: Instagram + Facebook\, Post 20: Photo: Opening soon\
+ , pre launch is open
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261221-reel-started-from-the-bottom-career-ladder-v2@
  eyecarejobs.ca
-DTSTAMP:20261129T234846Z
+DTSTAMP:20261129T235332Z
 DTSTART;TZID=America/Toronto:20261221T190000
 DTEND;TZID=America/Toronto:20261221T193000
 SUMMARY:Instagram + Facebook: Reel: Started from the bottom (career ladder
@@ -197,8 +359,35 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:kestrel-social-20261229-post-21-questions-to-ask-v2@eyecarejobs.ca
+DTSTAMP:20261129T235332Z
+DTSTART;TZID=America/Toronto:20261229T093000
+DTEND;TZID=America/Toronto:20261229T096000
+SUMMARY:Instagram + Facebook: Post 21: Questions to ask
+LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
+ da
+DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
+  tag: Canada\nType: Feed post (single image)\nFile: 21 2026-12-28 Questio
+ ns to ask.png (folder Kestrel-Instagram-1-to-40)\n- Facebook: before shar
+ ing\, turn on Share to Facebook so it also goes to the kestreleye26 Page.
+  Nothing else to post there.\n\nCAPTION (copy and paste):\nAn interview r
+ uns both ways.\n\nBefore you accept an optician job\, ask about the patie
+ nts you will see\, the lab (in house or sent out)\, the hours and weekend
+ s\, how pay is set\, the training\, and who you will work beside every da
+ y.\n\nThe answers tell you more about a clinic than the job title does.\n
+ \nOur full list of questions: link in bio.\n\n#Opticians #Optician #JobIn
+ terview #EyeCareJobs #Optics\n\nALT TEXT (Advanced settings\, Accessibili
+ ty):\nKestrel guide: Questions to ask before you say yes. The patients\, 
+ the lab\, the hours\, the pay\, the training and the team.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: Instagram + Facebook\, Post 21: Questions to ask
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:kestrel-social-20270102-reel-4-ways-into-eye-care-v2@eyecarejobs.ca
-DTSTAMP:20261129T234846Z
+DTSTAMP:20261129T235332Z
 DTSTART;TZID=America/Toronto:20270102T190000
 DTEND;TZID=America/Toronto:20270102T193000
 SUMMARY:Instagram + Facebook: Reel: 4 ways into eye care
@@ -236,92 +425,6 @@ DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Post now: Instagram + Facebook\, Reel: 4 ways into eye care
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:kestrel-social-20270103-post-14-ai-chatbots-v2@eyecarejobs.ca
-DTSTAMP:20261129T234846Z
-DTSTART;TZID=America/Toronto:20270103T190000
-DTEND;TZID=America/Toronto:20270103T193000
-SUMMARY:Instagram + Facebook: Post 14: AI chatbots
-LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
- da
-DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
-  tag: Canada\nType: Feed post (single image)\nFile: 14 2026-11-30 AI chat
- bots.png (folder Kestrel-Instagram-1-to-40)\n- Facebook: before sharing\,
-  turn on Share to Facebook so it also goes to the kestreleye26 Page. Noth
- ing else to post there.\n\nCAPTION (copy and paste):\nWe asked ChatGPT\, 
- Gemini and Copilot where to find eye care jobs in Canada.\n\nKestrel was 
- named in 0 of 21 answers. In fairness\, we had not opened yet. One chatbo
- t even used our own web address as its example of something that does not
-  exist.\n\nWhat they got right\, what they got wrong\, and how to use AI 
- well in your own job search: link in bio.\n\nHave you asked a chatbot for
-  job advice? Tell us how it went.\n\n#EyeCareJobs #JobSearch #AI #Optomet
- ry #Opticians\n\nALT TEXT (Advanced settings\, Accessibility):\nKestrel b
- log: We asked the AI chatbots about eye care jobs. We were named in 0 of 
- 21 answers. What they got right\, and what they got wrong.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Post now: Instagram + Facebook\, Post 14: AI chatbots
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:kestrel-social-20270105-post-18-who-does-what-v2@eyecarejobs.ca
-DTSTAMP:20261129T234846Z
-DTSTART;TZID=America/Toronto:20270105T190000
-DTEND;TZID=America/Toronto:20270105T193000
-SUMMARY:Instagram + Facebook: Post 18: Who does what
-LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
- da
-DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
-  tag: Canada\nType: Feed post (single image)\nFile: 18 2026-12-14 Who doe
- s what.png (folder Kestrel-Instagram-1-to-40)\n- Facebook: before sharing
- \, turn on Share to Facebook so it also goes to the kestreleye26 Page. No
- thing else to post there.\n\nCAPTION (copy and paste):\nIf you have only 
- ever been on the patient side of an eye exam\, a clinic can look like a h
- andful of jobs. There are more than most people expect.\n\nOptometrists e
- xamine eyes and prescribe. Opticians fit and adjust glasses and\, dependi
- ng on the province\, contact lenses. Optometric assistants and technician
- s run the first tests and keep the day moving. Reception and patient care
-  teams book\, greet and handle insurance. Practice managers look after th
- e team and the numbers. Behind them are labs\, frame companies and suppli
- ers.\n\nMany of these roles need no university degree. Full guide: link i
- n bio.\n\n#EyeCareCareers #Optometry #Opticians #OptometricAssistant #Eye
- CareJobs\n\nALT TEXT (Advanced settings\, Accessibility):\nKestrel guide:
-  Who does what in an eye care clinic? More roles than most people expect\
- , and many need no university degree.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Post now: Instagram + Facebook\, Post 18: Who does what
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:kestrel-social-20270106-post-21-questions-to-ask-v2@eyecarejobs.ca
-DTSTAMP:20261129T234846Z
-DTSTART;TZID=America/Toronto:20270106T190000
-DTEND;TZID=America/Toronto:20270106T193000
-SUMMARY:Instagram + Facebook: Post 21: Questions to ask
-LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
- da
-DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
-  tag: Canada\nType: Feed post (single image)\nFile: 21 2026-12-28 Questio
- ns to ask.png (folder Kestrel-Instagram-1-to-40)\n- Facebook: before shar
- ing\, turn on Share to Facebook so it also goes to the kestreleye26 Page.
-  Nothing else to post there.\n\nCAPTION (copy and paste):\nAn interview r
- uns both ways.\n\nBefore you accept an optician job\, ask about the patie
- nts you will see\, the lab (in house or sent out)\, the hours and weekend
- s\, how pay is set\, the training\, and who you will work beside every da
- y.\n\nThe answers tell you more about a clinic than the job title does.\n
- \nOur full list of questions: link in bio.\n\n#Opticians #Optician #JobIn
- terview #EyeCareJobs #Optics\n\nALT TEXT (Advanced settings\, Accessibili
- ty):\nKestrel guide: Questions to ask before you say yes. The patients\, 
- the lab\, the hours\, the pay\, the training and the team.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Post now: Instagram + Facebook\, Post 21: Questions to ask
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
