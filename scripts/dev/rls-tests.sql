@@ -628,3 +628,24 @@ select t.try('0069', 'a clinic cannot set must-haves on another clinic''s job', 
 select t.try('0069', 'a candidate cannot set must-haves', 'ann', 'write', $$update public.jobs set must_haves = array['OCT'] where id = '{job_c_draft}'$$, 'blocked');
 select t.try('0069', 'no more than 5 must-haves', 'server', 'write', $$update public.jobs set must_haves = array['a','b','c','d','e','f'] where id = '{job_c_draft}'$$, 'refused');
 select t.try('0069', 'a clinic cannot change the must-haves of a live job', 'clinic_c', 'write', $$update public.jobs set must_haves = array['OCT'] where id = '{job_c_live}'$$, 'refused');
+
+-- ---------------------------------------------------------------- 0070: the pay history salt is a real secret
+select t.try('0070', 'a visitor cannot read the secrets table', 'visitor', 'count', 'select * from public.app_secrets', 'refused');
+select t.try('0070', 'a candidate cannot read the secrets table', 'ann', 'count', 'select * from public.app_secrets', 'refused');
+select t.try('0070', 'a clinic cannot read the secrets table', 'clinic_c', 'count', 'select * from public.app_secrets', 'refused');
+select t.try('0070', 'a clinic cannot write the secrets table', 'clinic_c', 'write', $$update public.app_secrets set value = 'x'$$, 'refused');
+select t.try('0070', 'the salt exists and is long', 'server', 'value', $$select (char_length(value) >= 32)::text from public.app_secrets where name = 'pay_history_salt'$$, 'true');
+select t.try('0070', 'the fingerprint is not the old guessable one, is stable for 1 clinic and differs between clinics', 'server', 'write', $do$do $body$ declare a1 text; a2 text; b1 text; old_guess text; begin
+  delete from public.pay_history;
+  insert into public.jobs (employer_id, title, role_category, employment_type, province, city, pay_period, pay_min, pay_max, is_existing_vacancy, uses_ai_screening, description, status, posted_at, expires_at) values ('{employer_c}', 'Optician', 'Optician', 'Full time', 'Ontario', 'Guelph', 'year', 50000, 60000, true, false, 'A made up description that is long enough to pass the checks.', 'live', now(), now() + interval '30 days');
+  insert into public.jobs (employer_id, title, role_category, employment_type, province, city, pay_period, pay_min, pay_max, is_existing_vacancy, uses_ai_screening, description, status, posted_at, expires_at) values ('{employer_c}', 'Optician', 'Optician', 'Full time', 'Ontario', 'Guelph', 'year', 51000, 61000, true, false, 'A made up description that is long enough to pass the checks.', 'live', now(), now() + interval '30 days');
+  insert into public.jobs (employer_id, title, role_category, employment_type, province, city, pay_period, pay_min, pay_max, is_existing_vacancy, uses_ai_screening, description, status, posted_at, expires_at) values ('{employer_d}', 'Optician', 'Optician', 'Full time', 'Ontario', 'Guelph', 'year', 52000, 62000, true, false, 'A made up description that is long enough to pass the checks.', 'live', now(), now() + interval '30 days');
+  delete from public.jobs where employer_id in ('{employer_c}', '{employer_d}') and pay_min in (50000, 51000, 52000);
+  select source_key into a1 from public.pay_history where pay_min = 50000;
+  select source_key into a2 from public.pay_history where pay_min = 51000;
+  select source_key into b1 from public.pay_history where pay_min = 52000;
+  old_guess := md5('kestrel-pay-history-2026:' || '{employer_c}');
+  if a1 is null or a1 <> a2 then raise exception 'same clinic gave different fingerprints (% and %)', a1, a2; end if;
+  if a1 = b1 then raise exception 'two clinics share a fingerprint'; end if;
+  if a1 = old_guess or a1 not like 'k:%' then raise exception 'still using the old fingerprint'; end if;
+end $body$$do$, 'not refused');

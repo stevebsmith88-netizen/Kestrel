@@ -85,3 +85,8 @@ These exist on branches that are kept. Each is out of date against `main`, so it
 3. **A2, the home page title and headline: still open.** Steve asked whether it was already done. Partly: see the A2 row. He sees the wording before it goes in. It also needs a decision on sweeping "a person reads every post" from all 9 files.
 4. **Freeze date: Friday 18th December 2026, confirmed by Steve on 28th November 2026.** Reasoning: the 4 approved items plus the Canada-only rule, the page address lock and the retention builds are roughly 10 to 14 working days of building, with a demo preview and Steve's check for each, and the 8th and 15th December licensing guides go out on their dates meanwhile. Audit part 2 then starts about 4th January 2027, about 2 weeks before a launch in the second half of January. Steve moves it if his gate tasks (disclosure, lawyer, company, Supabase Pro, Resend, Vercel Pro) run later.
 5. **Applicant order: newest first.**
+
+
+## Post clean up audit follow up (29th November 2026)
+
+Report: `docs/audit/AUDIT-POST-CLEANUP-2026-11.md` on branch `audit/2026-11-post-cleanup`. PC-01 (form line), PC-03 to PC-07 fixed in pull request 296. **PC-02 fixed in migration 0070** (a real secret salt in `app_secrets`; run the combined SQL on both databases). Left: PC-08 to PC-14 (minor wording, the reviewer role change keeping the Level prefix, clinic page read speed at volume, a logo over 4.4 MB gets a generic message). The terms and posting policy review promise ("During launch") waits for the paralegal.

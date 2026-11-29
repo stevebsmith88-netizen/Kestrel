@@ -1,4 +1,4 @@
--- KESTREL: everything the database needs, in order (migrations 0001 to 0069), plus a check at the end.
+-- KESTREL: everything the database needs, in order (migrations 0001 to 0070), plus a check at the end.
 -- Safe to run more than once. Paste ALL of it into the Supabase SQL editor and press Run.
 
 -- ======================================================================
@@ -3762,6 +3762,55 @@ $$;
 revoke execute on function public.keep_live_version() from public, anon, authenticated;
 
 -- ======================================================================
+-- 0070_pay_history_secret_salt.sql
+-- ======================================================================
+-- 0070: a real secret salt for the pay history fingerprint (post clean up audit PC-02, Steve, 29th November 2026). Safe to run twice.
+--
+-- Migration 0064 made each saved pay row carry a one way fingerprint of the clinic, used only to count how many different clinics a figure comes
+-- from. Its "private salt" was a fixed phrase written in that file, so anyone with the repository could recompute a clinic's fingerprint. The salt
+-- now lives in a table only the database's own functions can read (never written in the repository), is made once, and is never shown or changed.
+-- Rows saved before this migration have no way to be re-keyed (the clinic is not kept), so they are all given the same label, "legacy", which
+-- counts as 1 clinic. That can only make the "10 posts from 3 clinics" rule stricter, never looser.
+
+create table if not exists public.app_secrets (
+  name       text primary key,
+  value      text not null,
+  created_at timestamptz not null default now()
+);
+alter table public.app_secrets enable row level security;
+revoke all on public.app_secrets from anon, authenticated;
+
+-- Made once. Running this again keeps the first value.
+insert into public.app_secrets (name, value)
+values ('pay_history_salt', encode(sha256(convert_to(gen_random_uuid()::text || gen_random_uuid()::text || clock_timestamp()::text, 'utf8')), 'hex'))
+on conflict (name) do nothing;
+
+create or replace function public.keep_pay_history()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  salt text;
+begin
+  if old.posted_at is not null and old.status in ('live', 'expired', 'closed') and coalesce(old.is_seeded, false) = false
+     and old.role_category is not null and old.province is not null and old.pay_period is not null
+     and old.pay_min is not null and old.pay_max is not null then
+    select value into salt from public.app_secrets where name = 'pay_history_salt';
+    insert into public.pay_history (year, role_category, province, pay_period, pay_min, pay_max, source_key)
+    values (extract(year from old.posted_at)::int, old.role_category, old.province, old.pay_period, old.pay_min, old.pay_max,
+            'k:' || encode(sha256(convert_to(coalesce(salt, 'unset') || ':' || old.employer_id::text, 'utf8')), 'hex'));
+  end if;
+  return old;
+end;
+$$;
+revoke all on function public.keep_pay_history() from public, anon, authenticated;
+
+-- Rows from before this migration used the old, guessable fingerprint. They share 1 label.
+update public.pay_history set source_key = 'legacy' where source_key not like 'k:%' and source_key <> 'legacy';
+
+-- ======================================================================
 select thing, case when present then 'OK' when thing = 'private resume storage' then 'NOT YET (normal: it is created when the first resume is uploaded)' else 'MISSING' end as status
 from (
   values
@@ -3887,6 +3936,7 @@ from (
     ('column: a clinic logo path, readable by visitors, written only by the website (0067)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'employers' and column_name = 'logo_path') and has_column_privilege('anon', 'public.employers', 'logo_path', 'SELECT') and not has_column_privilege('authenticated', 'public.employers', 'logo_path', 'UPDATE') and not has_column_privilege('authenticated', 'public.employers', 'logo_path', 'INSERT')),
     ('columns: a candidate''s skills and the switch to share them, private to them and off by default (0068)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'candidate_profiles' and column_name = 'skills') and exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'candidate_profiles' and column_name = 'share_skills' and column_default = 'false') and not has_column_privilege('anon', 'public.candidate_profiles', 'skills', 'SELECT') and not has_column_privilege('anon', 'public.candidate_profiles', 'share_skills', 'SELECT')),
     ('column: up to 5 must-haves on a job, readable by visitors (0069)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'jobs' and column_name = 'must_haves') and exists (select 1 from pg_constraint where conname = 'jobs_must_haves_count' and conrelid = 'public.jobs'::regclass) and has_column_privilege('anon', 'public.jobs', 'must_haves', 'SELECT')),
+    ('table: app_secrets holds the pay history salt, for the database functions only, and pay history no longer uses the old guessable fingerprint (0070)', to_regclass('public.app_secrets') is not null and not has_table_privilege('anon', 'public.app_secrets', 'SELECT') and not has_table_privilege('authenticated', 'public.app_secrets', 'SELECT') and exists (select 1 from public.app_secrets where name = 'pay_history_salt' and char_length(value) >= 32) and not exists (select 1 from public.pay_history where source_key not like 'k:%' and source_key <> 'legacy')),
     ('people without a profile (should be 0 problems)', not exists (select 1 from auth.users u where not exists (select 1 from public.profiles p where p.id = u.id)))
 ) as checks(thing, present)
 order by 2, 1;
