@@ -60,7 +60,8 @@ export const MOVING_NOTE = "Kestrel does not check work status, visas or registr
 
 // What the apply page says about skills. They are never copied into the application: the clinic sees them from the profile only while sharing is on.
 export function skillsSentValue(count: number, sharing: boolean): string {
-  if (!sharing || count === 0) return "Not shared. You can switch sharing on in your profile";
+  if (!sharing) return "Not shared. You can switch sharing on in your profile";
+  if (count === 0) return "Sharing is on, but you have not listed any skills yet";
   return `${count} listed, shared with the clinic while sharing is on. Listed by you, not verified by Kestrel`;
 }
 

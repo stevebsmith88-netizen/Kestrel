@@ -23,7 +23,7 @@ export function cleanMustHaves(value: unknown): string[] {
 
 export const MUST_HAVES_NOTE = `Shown on the job post. On an application, a clinic sees how many a candidate has listed. ${SKILLS_NOT_VERIFIED}. It never sorts or ranks applicants.`;
 
-export type MustHaveMatch = { total: number; listed: number; names: string[]; shared: boolean };
+export type MustHaveMatch = { total: number; listed: number; names: string[]; shared: boolean; empty?: boolean };
 
 // How many of a job's must-haves a candidate has listed. `shared` is null when the candidate has not shared their skills, which is said plainly
 // and is never counted as "0 listed".
@@ -33,10 +33,11 @@ export function matchMustHaves(mustHaves: string[] | null | undefined, shared: S
   if (!shared) return { total: wanted.length, listed: 0, names: [], shared: false };
   const have = new Set([...shared.software, ...shared.groups.flatMap((g) => g.names)]);
   const names = wanted.filter((n) => have.has(n));
-  return { total: wanted.length, listed: names.length, names, shared: true };
+  return { total: wanted.length, listed: names.length, names, shared: true, empty: have.size === 0 };
 }
 
 export function matchText(m: MustHaveMatch | null): string {
   if (!m) return "";
-  return m.shared ? `${m.listed} of ${m.total} must-haves listed` : "Skills not shared";
+  if (!m.shared) return "Skills not shared";
+  return m.empty ? "No skills listed" : `${m.listed} of ${m.total} must-haves listed`;
 }

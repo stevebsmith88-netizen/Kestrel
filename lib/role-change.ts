@@ -4,7 +4,7 @@
 // so it agrees to the new price before any money moves. If it costs the same or less, or nothing is due, the role is changed in place.
 // Pure, so it can be tested (lib/role-change.test.ts).
 import { bandForRole, dollars, jobPriceCents } from "./checkout-mode.ts";
-import { ROLE_CATEGORIES } from "./jobs.ts";
+import { FIELD_ROLES, ROLE_CATEGORIES } from "./jobs.ts";
 
 export type RoleChangeInput = {
   from: string | null;
@@ -28,6 +28,12 @@ export function planRoleChange(i: RoleChangeInput): RoleChangePlan {
   // Percentage pay and a daily rate are for optometrist jobs only (lib/job-pay.ts), so a job using them cannot simply become another role.
   if (i.from === "Optometrist" && i.to !== "Optometrist" && (i.payPeriod === "day" || (i.payPercentMin !== null && i.payPercentMin !== ""))) {
     return { ok: false, message: "This job uses pay that only optometrist jobs may use (a percentage or a daily rate). Send it back and ask the clinic to check the role and the pay." };
+  }
+  // A field or supplier job (sales, training, field service, account management) has a territory and its own kind of ad, so it cannot simply
+  // become a clinic role, or the other way round (audit PC-10).
+  const isField = (role: string | null) => (FIELD_ROLES as readonly string[]).includes(role ?? "");
+  if (isField(i.from) !== isField(i.to)) {
+    return { ok: false, message: "This changes between a clinic role and a field or supplier role, which have different ads and areas. Send it back and ask the clinic to check the role." };
   }
   const oldCents = jobPriceCents(i.from);
   const newCents = jobPriceCents(i.to);

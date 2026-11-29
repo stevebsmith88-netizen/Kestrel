@@ -45,3 +45,14 @@ test("only an admin can change a role, and it uses the same path that checks the
   const approval = readFileSync("lib/job-approval.ts", "utf8");
   assert.match(approval.slice(approval.indexOf("export async function changeRoleNow")), /eq\("status", "in_review"\)/);
 });
+
+test("a change between a clinic role and a field or supplier role is refused, field to field is allowed (audit PC-10)", () => {
+  assert.equal(planRoleChange({ ...base, from: "Optician", to: "Sales or territory representative" }).ok, false);
+  assert.equal(planRoleChange({ ...base, from: "Trainer or clinical educator", to: "Optician" }).ok, false);
+  assert.equal(planRoleChange({ ...base, from: "Trainer or clinical educator", to: "Sales or territory representative", paymentStatus: "free_launch" }).ok, true);
+});
+
+test("the reviewer's role change keeps the clinic's level word in the title", () => {
+  const approval = readFileSync("lib/job-approval.ts", "utf8");
+  assert.match(approval.slice(approval.indexOf("export async function changeRoleNow")), /level: keepLevel/);
+});

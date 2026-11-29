@@ -38,7 +38,7 @@ export function sharedSkillsFrom(p: { share_skills?: boolean | null; skills?: st
   const mine = cleanSkills(p.skills ?? []);
   const software = SOFTWARE_TAGS.filter((n) => (p.software_skills ?? []).includes(n));
   const groups = SKILL_GROUPS.map((g) => ({ label: g.label, names: g.list.filter((n) => mine.includes(n)) })).filter((g) => g.names.length);
-  if (!software.length && !groups.length) return null;
+  // Sharing is on, so this is not null even when nothing is ticked: "shared, but empty" is told apart from "not shared" (audit PC-08).
   return { software, groups };
 }
 

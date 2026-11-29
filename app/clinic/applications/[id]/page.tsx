@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { matchMustHaves, matchText } from "@/lib/must-haves";
 import { loadSharedSkills } from "@/lib/applicant-skills";
-import { SKILLS_NOT_VERIFIED } from "@/lib/skills";
+import { SKILLS_NOT_VERIFIED, skillsCount } from "@/lib/skills";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AppBar from "@/components/AppBar";
@@ -95,7 +95,7 @@ export default async function ClinicApplication({ params }: { params: Promise<{ 
                   <div><dt>May keep details for future roles</dt><dd>{a.keep_details ? "Yes" : "No"}</dd></div>
                 </dl>
                 {!skills && match && <p className="help">Skills not shared by the candidate. This job lists {match.total} must-have{match.total === 1 ? "" : "s"}, so ask about them if they matter.</p>}
-                {skills && (
+                {skills && skillsCount(skills) > 0 && (
                   <div className="skillsbox">
                     <h3>Skills</h3>
                     <p className="help">{SKILLS_NOT_VERIFIED}.</p>
