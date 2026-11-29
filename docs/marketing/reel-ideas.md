@@ -12,7 +12,8 @@ The files live in `design/social-and-merch/instagram-guides/` (each Reel has a `
 2. **Music, if it is song led.** Steve picks the track in Instagram's own music picker (so it is licensed for Instagram), screen records the section he wants, and sends the recording with a rough list of when each line starts. Claude measures the beat from the recording and times every change to it. The song is added by Steve in Instagram when posting; it is never put into the video file.
 3. **Words on screen are Kestrel's own**, timed to the music. We do not rewrite song lyrics onto the screen.
 4. **Claude renders stills first**, checks them, then renders the Reel, a designed cover, and a private preview with the recorded sound for Steve to check (the preview is never posted or committed).
-5. **Steve checks it on his phone**, asks for changes, and posts. The caption, alt text and music note go in the calendar event.
+5. **The kestrel call goes in at the logo.** After rendering, run `node audio/add-kestrel-call.mjs <name>` from `design/social-and-merch` (add the Reel and its logo time to the table in that script first). The call is the Reel's own sound, credited in `design/social-and-merch/audio/CREDITS.md`.
+6. **Steve checks it on his phone**, asks for changes, and posts. The caption, alt text and music note go in the calendar event.
 
 ## Rules for every Reel
 
