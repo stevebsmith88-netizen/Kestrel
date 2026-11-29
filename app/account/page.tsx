@@ -1,4 +1,5 @@
 import { hasApplicationInPlay } from "@/lib/live-applications";
+import { alertEmailsAreOff } from "@/lib/alerts-switch";
 import type { Metadata } from "next";
 import { cleanFrequency } from "@/lib/clinic-emails";
 import AppBar from "@/components/AppBar";
@@ -36,6 +37,8 @@ export default async function Account({ searchParams }: { searchParams: Promise<
   const lockedUntil = !heldError && held?.name_changed_at ? nameLockedUntil(held.name_changed_at) : null;
   // A candidate with an application still in play cannot change their name (lib/live-applications.ts).
   const nameInPlay = session.role === "candidate" && !lockedUntil ? await hasApplicationInPlay(admin as unknown as Parameters<typeof hasApplicationInPlay>[0], session.userId) : false;
+  // Job alert emails have their own switch (migration 0071).
+  const alertsState = admin && session.role === "candidate" ? await alertEmailsAreOff(admin, session.userId) : "on";
   const first = profile?.first_name || session.firstName;
   const last = profile?.last_name ?? "";
   return (
@@ -56,6 +59,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
           downloadProblem={isExportProblem(download) ? download : undefined}
           prefs={{
             news: Boolean(profile?.marketing_consent) && !profile?.unsubscribed_at,
+            alerts: alertsState !== "off",
             applicationUpdates: profile?.notify_application_updates !== false,
             applicantEmails: cleanFrequency(contact?.notify_new_applications === false ? "off" : contact?.notify_frequency),
             reminders: contact?.notify_reminders !== false,

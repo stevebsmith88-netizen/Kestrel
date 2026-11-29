@@ -155,7 +155,7 @@ export const HELP: HelpSection[] = [
         keywords: ["unsubscribe", "notifications", "newsletter", "stop emails", "mute", "marketing", "consent"],
         answer: [
           "You can choose what we email you about. We always email you about your security, such as a password reset, and about your account, such as a job we have had to take down. Every news or job alert email also has an unsubscribe link.",
-          "Candidates can choose news and job alert emails, and whether to be emailed when a clinic updates an application. Clinics can choose how often to be emailed about new applicants, and whether to be reminded when an application has waited 2 weeks without being opened.",
+          "Candidates can choose news emails and job alert emails separately, and whether to be emailed when a clinic updates an application. Clinics can choose how often to be emailed about new applicants, and whether to be reminded when an application has waited 2 weeks without being opened.",
         ],
         steps: [
           "Open the menu under your initials at the top of the page and press the **gear** beside your name. On a phone, open **Menu** and choose **Account settings**.",
@@ -433,8 +433,8 @@ export const HELP: HelpSection[] = [
         title: "How do I set up job alerts?",
         keywords: ["alert", "notifications", "email me", "subscribe", "new jobs", "daily", "weekly", "monthly"],
         answer: [
-          "A job alert emails you when a new job is posted that matches what you choose. You can have up to 5 alerts. You get one email with everything new, never one email per job, and every email has an unsubscribe link. Unsubscribing stops your job alert emails as well as news, but keeps your alerts, and the Job alerts page tells you so. To get them again, tick the news and job alerts box under **Email choices** on your account page.",
-          "Alerts match on role, province or territory and type of employer. They do not use distance. If you turn off news and job alert emails under Account settings, your alerts are kept but no emails are sent until you turn them back on.",
+          "A job alert emails you when a new job is posted that matches what you choose. You can have up to 5 alerts. You get one email with everything new, never one email per job, and every email has its own unsubscribe link. Job alert emails are their own choice, apart from news, tips and offers. Turning one off does not turn off the other. The unsubscribe link in an alert email stops alerts only, and the page also offers to stop everything. Your alerts are kept, and to get the emails again, tick **Email me the job alerts I have set up** under **Email choices** on your account page.",
+          "Alerts match on role, province or territory and type of employer. They do not use distance. If you turn off job alert emails under Account settings, your alerts are kept but no emails are sent until you turn them back on.",
         ],
         steps: [
           "Choose **Job alerts** in the bar at the top of the page. On a phone, open **Menu** first.",

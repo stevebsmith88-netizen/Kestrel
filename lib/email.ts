@@ -20,10 +20,10 @@ export async function sendEmail(message: EmailMessage) {
   return (await deliverEmail(message)) === "sent";
 }
 
-type EmailMessage = { to: string; subject: string; html: string; text: string; unsubscribeUrl?: string; replyTo?: string; attachments?: { filename: string; content: string; contentType: string }[] };
+type EmailMessage = { to: string; subject: string; html: string; text: string; unsubscribeUrl?: string; kind?: "alerts"; replyTo?: string; attachments?: { filename: string; content: string; contentType: string }[] };
 
 // The same, but says whether the email was sent, deliberately skipped (do not email list, no key) or failed.
-export async function deliverEmail({ to, subject, html, text, unsubscribeUrl, replyTo, attachments }: EmailMessage): Promise<SendResult> {
+export async function deliverEmail({ to, subject, html, text, unsubscribeUrl, kind, replyTo, attachments }: EmailMessage): Promise<SendResult> {
   // The demo site never sends email to anyone, whatever keys are set.
   if (demoMode()) {
     console.log("Email skipped, this is the demo site:", subject);
@@ -32,7 +32,7 @@ export async function deliverEmail({ to, subject, html, text, unsubscribeUrl, re
   // The do not email list is checked for every email (P1-23). An address that bounced or complained is never emailed.
   // Anything with an unsubscribe link is a marketing message, and is never sent to any address on the list.
   // Password and sign in emails do not come through here: Supabase sends those itself.
-  if (emailGate(await suppressionReasons(to), { marketing: Boolean(unsubscribeUrl) }) === "skip") {
+  if (emailGate(await suppressionReasons(to), { marketing: Boolean(unsubscribeUrl), ignore: kind === "alerts" ? ["unsubscribed"] : [] }) === "skip") {
     console.log("Email skipped, address is on the do not email list:", subject);
     return "skipped";
   }

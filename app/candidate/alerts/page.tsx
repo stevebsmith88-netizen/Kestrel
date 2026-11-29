@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { alertEmailsAreOff } from "@/lib/alerts-switch";
 import AppBar from "@/components/AppBar";
 import AppFooter from "@/components/AppFooter";
 import AlertForm from "@/components/AlertForm";
@@ -6,7 +7,7 @@ import { requireRole } from "@/lib/auth";
 import { practiceLabel } from "@/lib/jobs";
 import { deleteAlert } from "@/lib/alert-actions";
 import { supabaseServer } from "@/lib/supabase/server";
-import { ALERTS_PAUSED_NOTE, alertsPaused } from "@/lib/alerts-paused";
+import { ALERTS_PAUSED_NOTE } from "@/lib/alerts-paused";
 import Link from "next/link";
 import { listFollows } from "@/lib/follow-server";
 import { unfollow } from "@/lib/follow-actions";
@@ -26,9 +27,8 @@ export default async function Alerts() {
   const db = await supabaseServer();
   const { data } = db ? await db.from("job_alerts").select("id, role_category, province, practice_type, frequency").order("created_at", { ascending: true }) : { data: null };
   const alerts = (data ?? []) as Alert[];
-  // Read on its own, so the page still works if it fails. Unsubscribing also stops alert emails (P1-51).
-  const { data: profile } = db ? await db.from("profiles").select("unsubscribed_at").eq("id", session.userId).maybeSingle() : { data: null };
-  const paused = alertsPaused(profile);
+  // Read on its own, so the page still works if it fails. Job alert emails have their own switch (migration 0071).
+  const paused = db ? (await alertEmailsAreOff(db as unknown as Parameters<typeof alertEmailsAreOff>[0], session.userId)) === "off" : false;
   const follows = await listFollows(session.userId);
   return (
     <>

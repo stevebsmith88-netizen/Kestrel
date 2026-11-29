@@ -649,3 +649,11 @@ select t.try('0070', 'the fingerprint is not the old guessable one, is stable fo
   if a1 = b1 then raise exception 'two clinics share a fingerprint'; end if;
   if a1 = old_guess or a1 not like 'k:%' then raise exception 'still using the old fingerprint'; end if;
 end $body$$do$, 'not refused');
+
+-- ---------------------------------------------------------------- 0071: job alert emails have their own switch (written only by the website)
+select t.try('0071', 'a visitor cannot read the job alerts switch', 'visitor', 'count', 'select alerts_unsubscribed_at from public.profiles', 'refused');
+select t.try('0071', 'Ann can read her own job alerts switch', 'ann', 'count', 'select alerts_unsubscribed_at from public.profiles', '1 rows');
+select t.try('0071', 'Ann cannot switch her own alerts off or on directly (only the website does)', 'ann', 'write', $$update public.profiles set alerts_unsubscribed_at = now() where id = '{ann}'$$, 'refused');
+select t.try('0071', 'Bo cannot change Ann''s switch', 'bo', 'write', $$update public.profiles set alerts_unsubscribed_at = now() where id = '{ann}'$$, 'refused');
+select t.try('0071', 'the website can set and clear it', 'server', 'write', $$update public.profiles set alerts_unsubscribed_at = now() where id = '{ann}'$$, '1 rows');
+select t.try('0071', 'alerts are on unless someone turned them off', 'server', 'value', $$select (alerts_unsubscribed_at is null)::text from public.profiles where id = '{bo}'$$, 'true');

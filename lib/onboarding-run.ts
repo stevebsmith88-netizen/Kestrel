@@ -98,7 +98,7 @@ export async function runOnboarding(admin: SupabaseClient, ctx: { now: Date; bud
       if (!/duplicate|23505/.test(claimError.message + (claimError.code ?? ""))) result.problems.push(`Recording a first week email (has migration 0033 been run?): ${claimError.message}`);
       continue;
     }
-    const unsubscribeUrl = unsubscribeIdUrl(p.id);
+    const unsubscribeUrl = unsubscribeIdUrl(p.id, "news");
     const mail = onboardingEmail({ step, firstName: p.first_name ?? "", facts, unsubscribeUrl });
     const sent = await deliverEmail({ to: email, unsubscribeUrl, ...mail });
     if (ctx.note(sent)) result.sent += 1;

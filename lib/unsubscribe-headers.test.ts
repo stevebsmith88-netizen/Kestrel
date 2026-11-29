@@ -35,3 +35,10 @@ test("deliverEmail uses these headers, and the route takes a POST", () => {
   assert.match(source, /export async function POST\(/);
   assert.match(source, /export async function GET\(/);
 });
+
+test("the scope of a link (alerts or news) travels to the one click address, and a made up scope does not", () => {
+  const id = "0b0c3c1e-1111-4222-8333-444455556666";
+  assert.equal(oneClickUrl(`${SITE}/unsubscribe/${id}?s=abc123&w=alerts`, SITE), `${SITE}/api/unsubscribe?id=${id}&s=abc123&w=alerts`);
+  assert.equal(oneClickUrl(`${SITE}/unsubscribe/${id}?s=abc123&w=news`, SITE), `${SITE}/api/unsubscribe?id=${id}&s=abc123&w=news`);
+  assert.equal(oneClickUrl(`${SITE}/unsubscribe/${id}?s=abc123&w=everything`, SITE), `${SITE}/api/unsubscribe?id=${id}&s=abc123`);
+});

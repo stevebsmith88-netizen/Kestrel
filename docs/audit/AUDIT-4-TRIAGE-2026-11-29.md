@@ -67,3 +67,12 @@ Source: the independent site review PDF (25 pages, 21 screenshots), run on 28th 
 | Real screen reader, tablet | 30 minutes with VoiceOver on an iPhone, one pass on an iPad. |
 | Expired job behaviour | One sample job past its date. |
 | Signed in cookie flags, rate limits, password reset | Browser developer tools on live. |
+
+
+## Steve's answers (29th November 2026) and what was done
+
+- TR-03 (alerts apart from news): **yes, two switches and two links.** Built (migration 0071, `profiles.alerts_unsubscribed_at`): the account page has a separate Job alerts switch; an alert email's unsubscribe link stops alerts only, a news email's stops news only, and the unsubscribe page offers to stop everything. The news unsubscribe no longer puts alert emails on the do not email list (the gate ignores the `unsubscribed` reason for alert emails only). Old links in emails already sent keep stopping everything. Works before the SQL (falls back to the old all in one stop). Privacy policy (29th November 2026) and Help updated.
+- TR-05 (Quebec note): built, on the candidate profile and the apply page setup.
+- OV-03 (roles a year estimate): kept as Kestrel estimate, the Sources drop down now says it will be replaced by our own rolling 12 week count of new eye care jobs once the jobs are live.
+- SC-04: `/.well-known/security.txt` added, pointing at privacy@eyecarejobs.ca and the security page. (There was no vulnerability contact before, only the security page and the breach promise.)
+- UX-02 (guest apply): no. UX-04 (role lock): keep, revisit with real data. Supply first: wait for the disclosure conversation.
