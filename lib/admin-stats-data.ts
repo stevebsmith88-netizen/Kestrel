@@ -64,7 +64,9 @@ export async function loadStats(period: Period) {
   const contacts = allContacts.filter((c) => !demoEmployers.has(c.employer_id));
   const liveJobIds = new Set(jobs.map((j) => j.id));
   const applications = allApplications.filter((a) => !demo.has(a.candidate_id) && liveJobIds.has(a.job_id));
-  const candidateProfiles = allCandidateProfiles.filter((c) => !demo.has(c.user_id));
+  // Candidates planning to move to Canada only need a province to be ready (migration 0066). Read apart, so nothing breaks before the SQL is run.
+  const movers = new Set((await fetchAll<{ user_id: string; moving_to_canada: boolean | null }>(db, "candidate_profiles", "user_id, moving_to_canada")).filter((m) => m.moving_to_canada).map((m) => m.user_id));
+  const candidateProfiles = allCandidateProfiles.filter((c) => !demo.has(c.user_id)).map((c) => ({ ...c, moving_to_canada: movers.has(c.user_id) }));
   const candidates = profiles.filter((p) => p.role === "candidate");
   const clinicAccounts = profiles.filter((p) => p.role === "clinic");
   const live = jobs.filter((j) => j.status === "live");

@@ -55,8 +55,8 @@ These exist on branches that are kept. Each is out of date against `main`, so it
 | # | Item | Size | Notes |
 | --- | --- | --- | --- |
 | D1 | Restore the blog links held back until the posts are out | S | **Built 28th November 2026 (in review).** All 9 held back links are back in the published post "Working in eye care in 2026" (7 sentences), and they switch on by themselves: a link to a post that is not out yet shows as plain words until that post's date in Toronto, then becomes a link within 5 minutes of the page refreshing (`blogLinkIsLive` in `lib/blog.ts`). The dates: optometrist pay 1st December 2026, independent or corporate 22nd December, who works in eye care 12th January 2027, how to become an optometrist 19th January, empty chair 26th January, is optometry a good career 12th February, attracting candidates 9th March, how to ask for a raise 20th April, why people leave 18th May. Previews show every link. The old rule in `lib/blog.test.ts` that a post may not link to a later post is replaced by: a link must point to a post that exists. Nothing to remember. |
-| D2 | Check the 3 tests that fail only in the cloud sandbox (resume text, Stripe form, Turnstile) | S | They fail the same way on `main`, and GitHub's own test run passes. Probably missing environment settings here. Confirm and note it. |
-| D3 | Fold the final ranked list into CLAUDE.md "Next tasks" and update the orientation prompt if the order changes | S | One tidy pass, after Steve chooses. |
+| D2 | Check the 3 tests that fail only in the cloud sandbox (resume text, Stripe form, Turnstile) | S | They fail the same way on `main`, and GitHub's own test run passes. **Done 29th November 2026:** the cause was that dependencies were not installed in the cloud session. After `npm install` all tests pass (942) and `npm run build` passes. |
+| D3 | Fold the final ranked list into CLAUDE.md "Next tasks" and update the orientation prompt if the order changes | S | **Done 29th November 2026:** a status block at the top of Next tasks and a Current state entry in CLAUDE.md. The orientation prompt order did not change. |
 
 ## E. Steve's own tasks (not builds)
 
