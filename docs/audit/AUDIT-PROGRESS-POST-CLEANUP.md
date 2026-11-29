@@ -1,0 +1,17 @@
+# Post clean up audit, progress
+
+Branch: audit/2026-11-post-cleanup. Read only audit. Resume from the first area not done.
+Started: 29th November 2026. Reach: cloud session only, no demo logins given yet, no live or demo site access verified.
+
+| Area | Status | Notes |
+| --- | --- | --- |
+| 0. Baseline (install, test, build, audit, test:db, SQL twice) | not started | |
+| A. Regressions (core journeys) | not started | |
+| B. Each new feature, and trying to break it | not started | |
+| C. Permissions and personal data, new tables and columns | not started | |
+| D. Look and feel, screenshots | not started | |
+| E. Wording and rules | not started | |
+| F. Page cache and speed | not started | |
+| G. Works before the SQL (stopped at 0059) | not started | |
+| H. Things left over | not started | |
+| Report written | not started | |
