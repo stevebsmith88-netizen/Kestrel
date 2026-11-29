@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { clampPage, pageOrLast } from "./paging.ts";
 import "server-only";
 import { supabasePublic } from "@/lib/supabase/public";
@@ -185,7 +186,7 @@ export type LiveJob = JobSummary & {
   employers: { clinic_name: string; practice_type: string; claimed: boolean; website: string | null; city: string; province: string; about: string | null; logo_path?: string | null } | null;
 };
 
-export async function getLiveJob(id: string): Promise<LiveJob | null> {
+async function readLiveJob(id: string): Promise<LiveJob | null> {
   if (!UUID.test(id)) return null;
   const db = supabasePublic();
   if (!db) return null;
@@ -204,6 +205,9 @@ export async function getLiveJob(id: string): Promise<LiveJob | null> {
 // publishing one with no jobs in it. With no database set up at all (a local build) it is an empty list.
 // The public (anonymous) database role can read only certain columns of jobs (migrations 0005 and 0013), and updated_at is not one of them,
 // so the sitemap dates a job by when it went live. lib/public-columns.test.ts checks every public read against those grants.
+// Read once per visit even when a page asks twice (its title, then the page itself).
+export const getLiveJob = cache(readLiveJob);
+
 export async function listLiveJobIds(): Promise<{ id: string; posted_at: string; employer_id: string }[]> {
   const db = supabasePublic();
   if (!db) return [];

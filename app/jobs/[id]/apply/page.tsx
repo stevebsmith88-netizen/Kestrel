@@ -19,7 +19,12 @@ import { LICENCE_MISSING_TEXT, licenceComplete, licenceRequiredFor } from "@/lib
 import { getLiveJob } from "@/lib/public-jobs";
 import { supabaseServer } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Apply | Kestrel Eye Care Jobs", robots: { index: false } };
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params;
+  const job = await getLiveJob(id);
+  const title = job ? `Apply to ${job.title}${job.employers?.clinic_name ? ` at ${job.employers.clinic_name}` : ""} | Kestrel Eye Care Jobs` : "Apply | Kestrel Eye Care Jobs";
+  return { title, robots: { index: false } };
+}
 
 export const dynamic = "force-dynamic";
 

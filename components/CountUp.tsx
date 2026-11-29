@@ -8,7 +8,7 @@ export default function CountUp({ to, suffix = "" }: { to: number; suffix?: stri
   return (
     <span>
       {formatCount(to)}
-      {suffix}
+      {suffix === "+" ? <span aria-hidden="true">+</span> : suffix}
       {suffix === "+" ? <span className="sr"> or more</span> : null}
     </span>
   );

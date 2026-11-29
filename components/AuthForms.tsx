@@ -147,7 +147,11 @@ export function SignUpForm({ defaultType = "candidate", google = false, inviteOn
       <p className="auth-intro">
         Free to join. {postingSoon ? "We are in our pre launch phase, so create an account to look around and tell us what you think. Clinics can set up a profile now, and posting opens at our launch in early 2027." : "Candidates can save a resume and follow their applications, and clinics can post jobs."} Tick the second box below if you would also like launch news and tips for getting started.
       </p>
-      <p className="help">Looking for a job? Your profile and resume stay private until you apply. A clinic sees only what you send with an application.</p>
+      {defaultType === "clinic" ? (
+        <p className="help">Hiring? Choose I&apos;m hiring below. You set up your clinic profile next, and your alert email stays private.</p>
+      ) : (
+        <p className="help">Looking for a job? Your profile and resume stay private until you apply. A clinic sees only what you send with an application.</p>
+      )}
       </>
       )}
       {google && !team && <GoogleButton next={`/welcome?type=${defaultType}${next ? `&next=${encodeURIComponent(next)}` : ""}`} note="Next, you will choose whether you are looking for a job or hiring." />}
