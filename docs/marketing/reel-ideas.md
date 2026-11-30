@@ -27,7 +27,10 @@ The files live in `design/social-and-merch/instagram-guides/` (each Reel has a `
 - **5 hashtags at most** per post (Instagram's limit), and every one about eye care, optical or Canada (Steve, 30th November 2026): no song, artist or general job tags. The calendar builder swaps any stray tag for an eye care one (`TAG_SWAP` in `build-ics.mjs`).
 - **Pay wording** is "typical" or "median", never "average". Check figures against the current Job Bank data before using them.
 - **Wording that could sting a partner** (an association, a regulator, clinics) stays factual, never a complaint (for example the licence fee cover, 27th November 2026).
-- **1 Reel or feed post a day** at 7 pm; Stories can share a day at 12 pm. A trend or a milestone can be the exception.
+- **When to post** (Steve, 30th November 2026): weekday Reels at 8 pm Toronto (5 pm in BC), weekend Reels at 12 pm, a province's own Reel at 7 pm in that province, holidays in the late morning. Still image grid posts go in the morning (9:30 am), Stories at 12 pm. 1 Reel a day.
+- **The grid**: the strongest Reels are shown on the profile grid too (their covers are made for it), so the grid is not only still posts.
+- **No Reels on LinkedIn or Reddit** (Steve, 30th November 2026): those channels point people to the blog posts.
+- **Launch** is between 18th January and 2nd February 2027 (Steve, 30th November 2026): never say "this month" before the date is fixed.
 
 ## Built
 
@@ -82,8 +85,8 @@ Launch is mid to late January 2027. Each Reel goes into the calendar only once i
 | 18th December | My Heart Will Go On (Celine Dion), built 30th November; the kestrel spreads its wings at the bow of a ship | The key change chorus | Eye care jobs coast to coast, wonderfully over the top | Everyone |
 | 24th December | Snowman (Sia), built 30th November | "I want you to know…" | Snowed under with resumes; the kestrel becomes a snowman and shakes it off; a holiday thank you, however you celebrate (Steve chose an inclusive song over Mistletoe and Snowbird) | Everyone |
 | 1st January | I'm Like a Bird (Nelly Furtado), built 30th November; dawn over the skyline, the kestrel hovers then lands on the CN Tower | The chorus | The kestrel brand Reel for the new year | Everyone |
-| 3rd January | The Hockey Song (Stompin' Tom Connors) | "Oh, the good old hockey game" | World Juniors weekend; the best team in eye care | Everyone |
-| 5th January | Call Me Maybe (Carly Rae Jepsen) | "Hey, I just met you…" | "Here's my number": the pay, up front | Candidates |
+| 5th January, a couple of hours before the World Juniors final (check the time) | The Hockey Song (Stompin' Tom Connors) | "Oh, the good old hockey game" | World Juniors weekend; the best team in eye care | Everyone |
+| 3rd January | Call Me Maybe (Carly Rae Jepsen) | "Hey, I just met you…" | "Here's my number": the pay, up front | Candidates |
 | 6th January | Life Is a Highway (Tom Cochrane) | The chorus | Supplier and rep roles, beside the LinkedIn post on them | Candidates |
 | 8th January | If I Had $1,000,000 (Barenaked Ladies) | The first chorus | Pay, playfully, ahead of launch | Everyone |
 | Mid January | Summer of '69 (Bryan Adams) | "Those were the best days of my life" | Your first job in eye care, as launch nears | Candidates |

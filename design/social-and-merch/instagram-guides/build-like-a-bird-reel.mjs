@@ -2,8 +2,8 @@
 // January over Steve's skyline artwork (public/skyline.png, used as is); the kestrel flies coast to coast, hovers (as real kestrels do)
 // while 3 features land, then drops onto the CN Tower. Timed to I'm Like a Bird (Nelly Furtado), Steve's recording and breakdown: music
 // from about 1 s, "I'll only fly away" about 3 s, "I don't know where my soul is" 5 s, "where my home is" 8 s, "And baby, all I need"
-// 11.6 s to 13.9 s. Words on screen are Kestrel's own. Launch is mid to late January 2027, so "Opening this month" is true on 1st
-// January (put the date in once it is confirmed). Steve adds the song in Instagram. The kestrel call is added at the logo by
+// 11.6 s to 13.9 s. Words on screen are Kestrel's own. Launch is between 18th January and 2nd February 2027 (Steve, 30th November
+// 2026), so the end says "Opening in the next few weeks" (put the date in once it is confirmed). Steve adds the song in Instagram. The kestrel call is added at the logo by
 // ../audio/add-kestrel-call.mjs. The bird is the illustration, not the logo.
 // Run from the repo root: node design/social-and-merch/instagram-guides/build-like-a-bird-reel.mjs
 // 1080 x 1920, 30 frames a second, 16.5 seconds. Needs ffmpeg. The cover is its own simple design.
@@ -53,7 +53,7 @@ body{margin:0}p{margin:0}
 <svg class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920"><g id="bird">${FLY}${BEAK(96, -14)}</g></svg>
 <div id="end">
 <img src="${brand("kestrel-lockup-full.svg")}" alt="" style="width:820px;display:block">
-<p id="e1" style="font-family:'DM Serif Display';font-size:62px;color:${C.navy};margin-top:80px">Opening this month.</p>
+<p id="e1" style="font-family:'DM Serif Display';font-size:62px;color:${C.navy};margin-top:80px">Opening in the next few weeks.</p>
 <p id="e2" style="font-family:Poppins;font-weight:600;font-size:40px;line-height:1.45;color:${C.chestnut};margin-top:40px">Pre launch is open: link in bio</p>
 </div>
 <div id="cov">

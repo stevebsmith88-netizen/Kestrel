@@ -12,7 +12,7 @@ import { FOCUS } from "./batch-2026-11-22-focus.mjs";
 import { otherChannels, CHECKS } from "./other-channels.mjs";
 import { DRY, MOVES } from "./batch-2026-11-28.mjs";
 import { HOLIDAYS, HOLIDAY_MOVES } from "./batch-2026-11-28-holidays.mjs";
-import { CLASSICS, CLASSIC_MOVES, GRID, POSTED } from "./batch-2026-11-29-classics.mjs";
+import { CLASSICS, CLASSIC_MOVES, GRID, POSTED, REEL_TIMES, ON_GRID } from "./batch-2026-11-29-classics.mjs";
 
 const ROOT = resolve(".");
 const OUT = join(ROOT, "docs/marketing/kestrel-social-calendar.ics");
@@ -224,8 +224,20 @@ for (const st of ig.filter((e) => isStory(e) && !e.fixed)) {
 for (const e of ig) for (const [t, d] of Object.entries({ ...MOVES, ...HOLIDAY_MOVES, ...CLASSIC_MOVES })) if (e.title.startsWith(t)) { if (HOLIDAY_MOVES[t]) e.batch = "holidays"; if (CLASSIC_MOVES[t]) e.batch = "classics"; e.date = d; }
 // Already posted (POSTED): taken out after the spacing, so nothing else shifts.
 for (const list of [events, ig]) for (let i = list.length - 1; i >= 0; i--) if (POSTED.some((t) => list[i].title.startsWith(t))) list.splice(i, 1);
+// No Reels on LinkedIn or Reddit (Steve, 30th November 2026): those channels point to the blog posts, so share notes come out.
+for (const e of ig) e.notes = (e.notes ?? []).filter((n) => !/^Share (to|on) LinkedIn/.test(n));
 // Grid posts in the morning (GRID), so a day can carry 1 grid post and 1 Reel.
 for (const e of ig) { const g = GRID[(e.title.match(/^Post \d+/) || [])[0]]; if (g) { e.date = g[0]; e.time = g[1]; e.batch = "classics"; if (g[2]) e.notes = ["Already scheduled in Meta Business Suite: nothing to do unless it needs changing.", ...(e.notes ?? [])]; } }
+// Reel times and grid (Steve, 30th November 2026): weekday Reels at 8 pm Toronto, weekend Reels at 12 pm, named ones at their own time;
+// the grid posts not yet scheduled in Meta go at 9:30 am; the chosen Reels are shown on the profile grid as well.
+for (const e of ig) {
+  if (/^Reel/.test(e.title)) {
+    const day = new Date(e.date + "T12:00:00Z").getUTCDay(), named = Object.entries(REEL_TIMES).find(([k]) => e.title.startsWith(k));
+    e.time = named ? named[1] : day === 0 || day === 6 ? "1200" : "2000";
+    if (ON_GRID.some((k) => e.title.startsWith(k))) { e.type = "Reel. Show in profile grid: ON (the cover is made for the grid)"; e.batch = "classics"; }
+    e.batch = e.batch ?? "classics";
+  } else if (!isStory(e) && !(GRID[(e.title.match(/^Post \d+/) || [])[0]] || [])[2] && (e.time ?? "1900") === "1900") e.time = "0930";
+}
 // Launch day has the Takes flight Reel; the launch photo (post 25) moves to the next day so there is 1 post a day.
 for (const e of events) if (/^Post 25/.test(e.title)) { e.date = addDays(e.date, 1); e.notes = (e.notes ?? []).map((n) => n.replace(/^Launch day\./, "The day after launch.")); }
 const perDay = {};

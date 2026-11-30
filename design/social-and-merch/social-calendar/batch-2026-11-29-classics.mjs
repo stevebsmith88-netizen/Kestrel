@@ -18,7 +18,7 @@ Kestrel Eye Care Jobs is the Canada-wide eye care job board, opening early 2027.
 
 #OptometryJobs #EyeCareJobs #OptometryPractice #EyeCareCanada #Opticians`,
     "An animated Kestrel Eye Care Jobs Reel. A kestrel sits on a branch while cards list 5 hiring ironies, each stamped \"Ironic.\": a job ad that isn't clear, 5 years' experience for an entry level role, the best candidate finding the job by accident, 200 resumes to find 1 local person, and leaving the pay off the ad. It ends on \"Every job on Kestrel shows its pay.\" and the Kestrel logo.",
-    ["Music: Ironic (Alanis Morissette). Drag the start to \"a little too ironic\", about 6 seconds before the chorus kicks in.", CALL, "For clinics: also share it on LinkedIn."]),
+    ["Music: Ironic (Alanis Morissette). Drag the start to \"a little too ironic\", about 6 seconds before the chorus kicks in.", CALL]),
   reel("2026-12-09", "Look at this job ad (Photograph)", "photograph-reel", `Look at this job ad. Every time we read one, we have questions. 📸
 
 "Competitive salary." So what does it pay?
@@ -104,7 +104,7 @@ Pre launch is open: link in bio.
 
 #OptometryPractice #EyeCareJobs #EyeCareCanada #Opticians #Optometry`,
     "A short animation on cream. Text reads: Your clinic team. 4 tiles show an optometrist, an optician, an assistant and the front desk. The optician tile glows, then a note lands on it: Two weeks' notice. Text reads: Your best optician just gave notice. The tile slides away, leaving an empty chair. Text reads: Need to fill the chair? A big yellow taxi pulls in with a stylized kestrel at the wheel in a driver's cap, and a new optician tile hops out into the empty spot. Text reads: Kestrel Eye Care Jobs: built only for eye care. Candidates apply for the roles that fit them. Ends with the Kestrel Eye Care Jobs logo, The right people, right to your door, Free to post during the launch, and Pre launch is open: link in bio.",
-    ["Music: Big Yellow Taxi (Joni Mitchell, the original), starting where your screen recording starts (\"Don't it always seem to go\" comes in after about a second).", CALL, "For clinics: also share it on LinkedIn."]),
+    ["Music: Big Yellow Taxi (Joni Mitchell, the original), starting where your screen recording starts (\"Don't it always seem to go\" comes in after about a second).", CALL]),
   reel("2026-12-18", "My heart will go on (near or far)", "heart-go-on-reel", `Your next role in eye care, near or far. 🚢
 
 Down the street, across the province, or coast to coast: set a job alert for your role and province on Kestrel Eye Care Jobs, and we'll find you wherever you are. Every job shows its pay.
@@ -118,7 +118,7 @@ Pre launch is open: link in bio.
     ["Music: My Heart Will Go On (Celine Dion), starting where your screen recording starts (\"You're here, there's nothing I fear\", the key change chorus).", CALL]),
   reel("2027-01-01", "New year, spread your wings (I'm like a bird)", "like-a-bird-reel", `Happy new year from the Kestrel team. 🌅
 
-Not sure where you'll land in 2027? Kestrel Eye Care Jobs, the Canada-wide job board for eye care, opens this month:
+Not sure where you'll land in 2027? Kestrel Eye Care Jobs, the Canada-wide job board for eye care, opens in the next few weeks:
 
 • Job alerts for your role and province
 • Clinic pages to look around
@@ -128,8 +128,8 @@ Not sure where you'll land in 2027? Kestrel Eye Care Jobs, the Canada-wide job b
 New year. Spread your wings. Pre launch is open: link in bio.
 
 #EyeCareJobs #EyeCareCanada #CanadaJobs #Optometry #Opticians`,
-    "A short animation at dawn over a soft skyline of mountains, forest, a lake and the Toronto skyline. Text reads: Happy new year from the Kestrel team. 2027. A stylized kestrel takes off from the mountains and flies across the sky. Text reads: Not sure where you'll land this year? The kestrel hovers as 3 lines appear: Job alerts for your role and province. Clinic pages to look around. Follow the clinics you'd love to work for. The kestrel lands on top of the CN Tower. Text reads: Every job shows its pay. Ends with the Kestrel Eye Care Jobs logo, Opening this month, and Pre launch is open: link in bio.",
-    ["Music: I'm Like a Bird (Nelly Furtado), starting where your screen recording starts (the music comes in after about a second).", CALL, "If the launch date is confirmed by then, change \"opens this month\" in the caption to the date (the Reel says Opening this month)."]),
+    "A short animation at dawn over a soft skyline of mountains, forest, a lake and the Toronto skyline. Text reads: Happy new year from the Kestrel team. 2027. A stylized kestrel takes off from the mountains and flies across the sky. Text reads: Not sure where you'll land this year? The kestrel hovers as 3 lines appear: Job alerts for your role and province. Clinic pages to look around. Follow the clinics you'd love to work for. The kestrel lands on top of the CN Tower. Text reads: Every job shows its pay. Ends with the Kestrel Eye Care Jobs logo, Opening in the next few weeks, and Pre launch is open: link in bio.",
+    ["Music: I'm Like a Bird (Nelly Furtado), starting where your screen recording starts (the music comes in after about a second).", CALL, "If the launch date is confirmed by then, put the date in the caption (the Reel says Opening in the next few weeks)."]),
   reel("2026-12-21", "Started from the bottom (career ladder)", "bottom-reel", `Started at the front desk? Plenty of eye care careers do.
 
 Front desk, optometric assistant, optician, practice manager: people climb this ladder every day. On Kestrel Eye Care Jobs, set alerts for the role you want next, and see the pay on every job.
@@ -143,7 +143,14 @@ Pre launch is open: link in bio.
 // Complicated went out on 29th November 2026 (Steve posted it early), so it is not in the calendar.
 // Steve, 30th November 2026: Complicated and the dry eye Reel both ran on the 29th, and Find us is already posted, so they come out.
 // Ironic is still in Steve's drafts (his screenshot of Reels drafts, 30th November), so it stays on 2nd December.
-export const CLASSIC_MOVES = { "Reel: 4 ways into eye care": "2027-01-02" };
+// Steve, 30th November 2026 (calendar review): too many job ad Reels in early December, so 2 move to mid January, when clinics plan
+// the year's hiring, and 4 ways into eye care comes back to 6th December.
+export const CLASSIC_MOVES = { "Reel: 4 ways into eye care": "2026-12-06", "Reel: Job ad phrases, translated": "2027-01-12", "Reel: Your job ad and the law": "2027-01-13" };
+// Posting times (Steve, 30th November 2026): weekday Reels 8 pm Toronto (5 pm in BC), weekend Reels 12 pm, and these by name.
+export const REEL_TIMES = { "Reel: Guess the pay, front desk, British Columbia": "2200", "Reel: Guess the pay, optician, Nova Scotia": "1800",
+  "Reel: Snowed under?": "1100", "Reel: New year, spread your wings": "1100", "Reel: New year, new job in eye care": "1400" };
+// Reels shown on the profile grid as well (their covers fit the grid), so the grid is not only still posts.
+export const ON_GRID = ["Reel: Heart of gold", "Reel: It's beginning to look a lot like launch", "Reel: Working man", "Reel: Big yellow taxi", "Reel: Snowed under?", "Reel: New year, spread your wings"];
 export const POSTED = ["Reel: Find us", "Reel: I'm not crying"];
 // Grid posts (Steve, 29th November 2026, screenshots of Meta Business Suite): the still image posts go on the grid in the morning, and
 // the Reels (grid off) stay at 7 pm, so the grid keeps moving and a day can have 1 of each. The first 5 are already scheduled in Meta
