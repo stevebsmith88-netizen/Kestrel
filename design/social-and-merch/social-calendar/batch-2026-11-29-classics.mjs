@@ -47,9 +47,10 @@ Pre launch is open: link in bio.
     ["Music: Started From the Bottom (Edited Version), Drake. Keep the start where Instagram puts it.", CALL]),
 ];
 // Complicated went out on 29th November 2026 (Steve posted it early), so it is not in the calendar.
-// Steve, 30th November 2026: Complicated and the dry eye Reel both ran on the 29th, and Find us is already posted, so they come out.
+// Steve, 30th November 2026: Complicated and the dry eye Reel both ran on the 29th, Ironic went out on the morning of the 30th, and
+// Find us is already posted, so they come out.
 export const CLASSIC_MOVES = { "Reel: 4 ways into eye care": "2027-01-02" };
-export const POSTED = ["Reel: Find us", "Reel: I'm not crying"];
+export const POSTED = ["Reel: Find us", "Reel: I'm not crying", "Reel: Ironic"];
 // Grid posts (Steve, 29th November 2026, screenshots of Meta Business Suite): the still image posts go on the grid in the morning, and
 // the Reels (grid off) stay at 7 pm, so the grid keeps moving and a day can have 1 of each. The first 5 are already scheduled in Meta
 // Business Suite at these times; the rest are Claude's suggestion, in the same pattern.

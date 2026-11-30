@@ -54,7 +54,7 @@ The files live in `design/social-and-merch/instagram-guides/` (each Reel has a `
 | New year, new job in eye care | Auld Lang Syne (Whistle Snap) | Everyone | 31st December |
 | Complicated (job hunting untangled) | Complicated, Avril Lavigne | Candidates | Posted 29th November |
 | Started from the bottom (career ladder) | Started From the Bottom (Edited Version), Drake | Candidates | 21st December |
-| Ironic (hiring ironies) | Ironic, Alanis Morissette | Clinics | 2nd December |
+| Ironic (hiring ironies) | Ironic, Alanis Morissette | Clinics | Posted 30th November |
 | It's beginning to look a lot like launch | It's Beginning to Look a Lot Like Christmas, Michael Bublé | Everyone | 8th December |
 | That don't impress me much | Shania Twain | Candidates | Parked (see below) |
 | Countdown Stories (7 days, 3 days, tomorrow), Takes flight | | Everyone | Held until the launch date is confirmed |
