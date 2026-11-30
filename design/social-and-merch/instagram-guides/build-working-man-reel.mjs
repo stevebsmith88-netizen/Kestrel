@@ -45,7 +45,7 @@ body{margin:0}p{margin:0}
 #f{width:1080px;height:1920px;position:relative;overflow:hidden;background:${C.cream}}
 .abs{position:absolute}
 .head{left:80px;right:180px;top:290px;font-family:'DM Serif Display';font-size:84px;line-height:1.05;color:${C.navy};opacity:0}
-.card{position:absolute;padding:18px 26px;background:${C.paper};border:3px solid ${C.line};border-radius:12px;box-shadow:0 12px 24px rgba(27,43,75,.12);font-family:Poppins;font-weight:600;font-size:36px;color:${C.navy};white-space:nowrap;opacity:0}
+.card{position:absolute;z-index:2;padding:18px 26px;background:${C.paper};border:3px solid ${C.line};border-radius:12px;box-shadow:0 12px 24px rgba(27,43,75,.12);font-family:Poppins;font-weight:600;font-size:36px;color:${C.navy};white-space:nowrap;opacity:0}
 .chip{display:inline-block;margin:0 16px 18px 0;padding:16px 30px;border-radius:999px;background:${C.paper};border:3px solid ${C.chestnut};font-family:Poppins;font-weight:600;font-size:40px;color:${C.chestnut};opacity:0}
 #end{position:absolute;inset:0;background:${C.cream};opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 80px}
 #cov{position:absolute;inset:0;background:${C.cream};display:none}
