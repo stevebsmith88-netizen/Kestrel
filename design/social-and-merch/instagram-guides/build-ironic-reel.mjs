@@ -44,7 +44,7 @@ body{margin:0}p{margin:0}
 .num{font-family:Poppins;font-weight:600;font-size:34px;letter-spacing:.12em;color:${C.chestnut}}
 .txt{font-family:'DM Serif Display';font-size:70px;line-height:1.12;color:${C.navy};margin-top:24px}
 .stamp{position:absolute;right:30px;bottom:-44px;padding:10px 34px;border:7px solid ${C.chestnut};border-radius:14px;font-family:'DM Serif Display';font-size:84px;color:${C.chestnut};background:rgba(247,241,230,.92);opacity:0}
-#end{position:absolute;inset:0;background:${C.cream};opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 180px 0 80px}
+#end{position:absolute;inset:0;background:${C.cream};opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 80px}
 #cov{position:absolute;inset:0;background:${C.cream};display:none}
 </style></head><body><div id="f">
 <p class="abs head" id="h1" style="top:520px;font-size:110px;color:${C.navy}">Hiring in eye care.</p>

@@ -19,6 +19,21 @@ Kestrel Eye Care Jobs is the Canada-wide eye care job board, opening early 2027.
 #EyeCareJobs #Optometry #Optician #OptometricAssistant #EyeCareCanada #HiringInEyeCare #OptometryCanada #PayTransparency`,
     "An animated Kestrel Eye Care Jobs Reel. A kestrel sits on a branch while cards list 5 hiring ironies, each stamped \"Ironic.\": a job ad that isn't clear, 5 years' experience for an entry level role, the best candidate finding the job by accident, 200 resumes to find 1 local person, and leaving the pay off the ad. It ends on \"Every job on Kestrel shows its pay.\" and the Kestrel logo.",
     ["Music: Ironic (Alanis Morissette). Drag the start to \"a little too ironic\", about 6 seconds before the chorus kicks in.", CALL, "For clinics: also share it on LinkedIn."]),
+  reel("2026-12-09", "Look at this job ad (Photograph)", "photograph-reel", `Look at this job ad. Every time we read one, we have questions. 📸
+
+"Competitive salary." So what does it pay?
+"Fast paced environment." Translation: short staffed.
+"5+ years required" for an entry level role?
+
+Now look at this one. Every job on Kestrel Eye Care Jobs shows its pay, says whether it's an existing vacancy, and says whether AI is used to screen candidates.
+
+Job ads worth a second look. Pre launch is open: link in bio.
+
+What's the most confusing line you've seen in a job ad? Tell us below 👇
+
+#Photograph #Nickelback #CanadianClassics #EyeCareJobs #OptometricAssistant #Optometry #PayTransparency`,
+    "A short animation on cream. Text reads: Look at this job ad. An example ad for an optometric assistant is taped up like an old photo: Fast paced environment, Competitive salary, 5+ years required, Entry level position, Send your resume. Lines are circled one by one while sticky notes appear beside a stylized kestrel: So what does it pay? Translation: short staffed. 5 years, for entry level? Text reads: Now look at this one. A second example ad for an optometric assistant, full time, shows $20 to $24 an hour, Existing vacancy: Yes, and Uses AI to screen candidates: No. Text reads: Every job on Kestrel shows its pay. Ends with the Kestrel Eye Care Jobs logo, Job ads worth a second look, and Pre launch is open: link in bio.",
+    ["Music: Photograph (Nickelback), starting where your screen recording starts.", CALL]),
   reel("2026-12-08", "It's beginning to look a lot like launch", "buble-reel", `It's beginning to look a lot like launch 🎄
 
 While the tree goes up, we're putting the finishing touches on Kestrel Eye Care Jobs, the Canada-wide eye care job board opening early 2027.
@@ -47,10 +62,10 @@ Pre launch is open: link in bio.
     ["Music: Started From the Bottom (Edited Version), Drake. Keep the start where Instagram puts it.", CALL]),
 ];
 // Complicated went out on 29th November 2026 (Steve posted it early), so it is not in the calendar.
-// Steve, 30th November 2026: Complicated and the dry eye Reel both ran on the 29th, Ironic went out on the morning of the 30th, and
-// Find us is already posted, so they come out.
+// Steve, 30th November 2026: Complicated and the dry eye Reel both ran on the 29th, and Find us is already posted, so they come out.
+// Ironic is still in Steve's drafts (his screenshot of Reels drafts, 30th November), so it stays on 2nd December.
 export const CLASSIC_MOVES = { "Reel: 4 ways into eye care": "2027-01-02" };
-export const POSTED = ["Reel: Find us", "Reel: I'm not crying", "Reel: Ironic"];
+export const POSTED = ["Reel: Find us", "Reel: I'm not crying"];
 // Grid posts (Steve, 29th November 2026, screenshots of Meta Business Suite): the still image posts go on the grid in the morning, and
 // the Reels (grid off) stay at 7 pm, so the grid keeps moving and a day can have 1 of each. The first 5 are already scheduled in Meta
 // Business Suite at these times; the rest are Claude's suggestion, in the same pattern.

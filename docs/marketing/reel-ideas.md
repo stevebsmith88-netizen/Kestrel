@@ -54,7 +54,7 @@ The files live in `design/social-and-merch/instagram-guides/` (each Reel has a `
 | New year, new job in eye care | Auld Lang Syne (Whistle Snap) | Everyone | 31st December |
 | Complicated (job hunting untangled) | Complicated, Avril Lavigne | Candidates | Posted 29th November |
 | Started from the bottom (career ladder) | Started From the Bottom (Edited Version), Drake | Candidates | 21st December |
-| Ironic (hiring ironies) | Ironic, Alanis Morissette | Clinics | Posted 30th November |
+| Ironic (hiring ironies) | Ironic, Alanis Morissette | Clinics | 2nd December |
 | It's beginning to look a lot like launch | It's Beginning to Look a Lot Like Christmas, Michael Bublé | Everyone | 8th December |
 | That don't impress me much | Shania Twain | Candidates | Parked (see below) |
 | Countdown Stories (7 days, 3 days, tomorrow), Takes flight | | Everyone | Held until the launch date is confirmed |
@@ -73,11 +73,11 @@ Launch is mid to late January 2027. Each Reel goes into the calendar only once i
 
 | Night | Song | Record | Our angle | For |
 | --- | --- | --- | --- | --- |
-| 2nd December | Photograph (Nickelback) | "Look at this photograph…" | "Look at this job ad": the ads we have all seen, then a Kestrel ad with the pay | Both |
 | 5th December | Heart of Gold (Neil Young) | "I want to live, I want to give…" to "heart of gold" | Searching for a clinic (or a team member) with a heart of gold | Both |
-| 9th December | Working Man (Rush) | "I get up at 7, yeah, and I go to work at 9" | Know the hours and the pay before you apply | Candidates |
-| 12th December | Big Yellow Taxi (Joni Mitchell) | "Don't it always seem to go…" | You don't know what you've got till they've gone: keeping good staff | Clinics |
-| 15th December | My Heart Will Go On (Celine Dion) | The key change chorus | Eye care jobs coast to coast, wonderfully over the top | Everyone |
+| 9th December | Photograph (Nickelback), built 30th November | "Look at this photograph…" | "Look at this job ad": the ads we have all seen, then a Kestrel ad with the pay | Both |
+| 12th December | Working Man (Rush) | "I get up at 7, yeah, and I go to work at 9" | Know the hours and the pay before you apply | Candidates |
+| 15th December | Big Yellow Taxi (Joni Mitchell) | "Don't it always seem to go…" | You don't know what you've got till they've gone: keeping good staff | Clinics |
+| 18th December | My Heart Will Go On (Celine Dion) | The key change chorus | Eye care jobs coast to coast, wonderfully over the top | Everyone |
 | 24th December | Mistletoe (Justin Bieber) | The chorus | Kestrel's Christmas Eve card | Everyone |
 | 1st January | I'm Like a Bird (Nelly Furtado) | The chorus | The kestrel brand Reel for the new year | Everyone |
 | 3rd January | The Hockey Song (Stompin' Tom Connors) | "Oh, the good old hockey game" | World Juniors weekend; the best team in eye care | Everyone |
@@ -86,7 +86,7 @@ Launch is mid to late January 2027. Each Reel goes into the calendar only once i
 | 8th January | If I Had $1,000,000 (Barenaked Ladies) | The first chorus | Pay, playfully, ahead of launch | Everyone |
 | Mid January | Summer of '69 (Bryan Adams) | "Those were the best days of my life" | Your first job in eye care, as launch nears | Candidates |
 
-18th December is left open as a spare. Heart of Gold is Neil Young (Canadian), not Neil Diamond.
+2nd December is Ironic (still in Steve's drafts). Example job cards mix the roles across Reels (Steve, 30th November 2026), never always optician. End screens are centred on the page. Heart of Gold is Neil Young (Canadian), not Neil Diamond.
 
 ## Parked, and why
 

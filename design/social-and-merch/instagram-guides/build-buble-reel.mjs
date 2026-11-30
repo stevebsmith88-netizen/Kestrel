@@ -44,7 +44,7 @@ body{margin:0}p{margin:0}
 .big{font-family:'DM Serif Display';font-size:84px;line-height:1.05}
 .it{display:flex;align-items:center;gap:20px;margin-top:22px;font-family:'DM Serif Display';font-size:58px;line-height:1.1;color:${C.cream};opacity:0}
 .dot{flex:none;width:34px;height:34px;border-radius:50%}
-#end{position:absolute;inset:0;background:${C.cream};opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 180px 0 80px}
+#end{position:absolute;inset:0;background:${C.cream};opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 80px}
 #cov{position:absolute;inset:0;background:${C.navy};display:none}
 </style></head><body><div id="f">
 <svg class="abs" style="left:0;top:0" width="1080" height="1920">${SNOW.map((s, i) => `<circle id="sn${i}" r="${s.r}" fill="${C.cream}" opacity=".5"/>`).join("")}</svg>
