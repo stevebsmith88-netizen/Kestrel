@@ -1000,7 +1000,7 @@ Ask what a good first 3 months would look like, who you would learn from and wha
 
 ## The small things
 
-Arrive 10 minutes early, dress as you would for work in a clinical setting, bring a copy of your resume, and switch your phone off. Afterwards, send a short thank you the same day. Clinics remember the person who followed up well.
+Arrive 10 minutes early, dress as you would for work in a clinical setting, bring a copy of your resume, and switch your phone off. Afterwards, send a short thank you the same day. Clinics remember the person who followed up well. If the interview came from an application, our guide to a [cover letter for an optical job](/blog/cover-letter-optical-job) shows how to start that conversation well.
 
 [Browse eye care jobs across Canada](/jobs)`,
   },
@@ -1550,9 +1550,33 @@ End with something simple, such as "I would be glad to come in for a chat." Then
 | What you would bring | 2 or 3 short examples |
 | When you could start | 1 sentence, with the days you can work |
 
+## Examples to adapt
+
+These are made up, so change the details to your own. Each is under 120 words, which is about what a busy manager will read.
+
+**An optician with 4 years of experience**
+
+> Dear Maria, I have followed Harbourside Optical for a while because you fit contact lenses and frames in the same visit, and that is how I like to work. For the last 4 years I have been a licensed optician in a busy practice, mostly fitting progressives. I enjoy the first-time wearer who is worried about adapting, and I keep a checklist I go through with them at pickup. I am registered with the College of Opticians of Ontario, speak English and Punjabi with patients, and could start on 1st February, Tuesday to Saturday. I would be glad to come in for a chat. Priya Sandhu
+
+**An optometric assistant new to eye care**
+
+> Dear Dr. Chen, I am applying for the assistant role because I want a job where I can help people and learn a skill. For 3 years I worked at a pharmacy counter, where I learned to stay calm with people who are worried and to keep a line moving. I am keen to learn pre-testing and would welcome training. I can work weekdays and every second Saturday, and could start with 2 weeks' notice. Thank you for reading this. Daniel Okafor
+
+**A practice manager moving from retail**
+
+> Dear Samira, your posting mentions that the schedule is the hardest part of the job, and that is the part I enjoy. I managed a team of 9 at a store, built the rota and trained 6 new starters. I have not worked in eye care, so I would like to learn the insurance billing quickly, and I have started reading about how direct billing works. I am available to start in March. Jordan Leclerc
+
+Notice what they share. Each names something about the clinic or the job, gives 1 or 2 real examples, and says plainly what the writer is still learning.
+
+## Mistakes that cost an interview
+
+A letter that opens with "To whom it may concern" when the clinic's website names the owner. A letter that repeats the resume line by line. A letter with another clinic's name left in it. A claim about registration that you cannot back up when asked. These are easy to catch if you read the letter out loud once before sending it.
+
 ## On Kestrel
 
 When you apply through Kestrel, you can attach a cover letter to each application, and you can follow what happens next. The clinic can see whether your letter was written for them, and it often makes the difference when 2 candidates look alike on paper.
+
+If you are also sending a resume, our guide to the [eye care resume](/blog/eye-care-resume) covers that side, and the [questions for an optician interview](/blog/optician-interview-questions) help once the letter does its job. For the roles most people start in, see [optometric assistant jobs](/blog/optometric-assistant-jobs-canada).
 
 [Find eye care jobs](/jobs)`,
   },
