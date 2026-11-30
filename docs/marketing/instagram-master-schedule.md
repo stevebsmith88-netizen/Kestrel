@@ -75,7 +75,7 @@ Caption:
 ```text
 Opticians and front desk teams, where are the old glasses today?
 
-#optometry #optician #optometrist #eyecare #opticianlife #optometrylife #eyecarecanada #optometricassistant
+#optometry #optician #eyecare #eyecarecanada #optometricassistant
 ```
 Alt text:
 ```text
@@ -105,7 +105,7 @@ Caption:
 ```text
 We've seen labs, poodles and one very determined beagle. What's the worst chewed pair you've had across the counter?
 
-#optometry #optician #optometrist #eyecare #opticianlife #optometrylife #eyecarecanada #optometricassistant
+#optometry #optician #eyecare #eyecarecanada #optometricassistant
 ```
 Alt text:
 ```text
@@ -256,7 +256,7 @@ Caption:
 ```text
 Your turn. Answers in the comments, and the best ones may become a future post.
 
-#optometry #optician #optometrist #eyecare #opticianlife #optometrylife #eyecarecanada #optometricassistant
+#optometry #optician #eyecare #eyecarecanada #optometricassistant
 ```
 Alt text:
 ```text
@@ -337,7 +337,7 @@ Caption:
 ```text
 If you know, you know. What did your first autorefractor show you, a house, a balloon or a barn?
 
-#optometry #optician #optometrist #eyecare #opticianlife #optometrylife #eyecarecanada #optometricassistant
+#optometry #optician #eyecare #eyecarecanada #optometricassistant
 ```
 Alt text:
 ```text
@@ -597,7 +597,7 @@ Caption:
 ```text
 The most repeated advice in dispensing. Opticians, is it 2 weeks in your clinic, or something else?
 
-#optometry #optician #optometrist #eyecare #opticianlife #optometrylife #eyecarecanada #optometricassistant
+#optometry #optician #eyecare #eyecarecanada #optometricassistant
 ```
 Alt text:
 ```text
@@ -629,7 +629,7 @@ Caption:
 ```text
 To every patient who has jumped back from the tonometer: we're sorry. Every single time. Pretesters, what's your record for "sorry" in one shift?
 
-#optometry #optician #optometrist #eyecare #opticianlife #optometrylife #eyecarecanada #optometricassistant
+#optometry #optician #eyecare #eyecarecanada #optometricassistant
 ```
 Alt text:
 ```text
@@ -643,7 +643,7 @@ Caption:
 ```text
 Optometrists, what's the best answer you've had to this one?
 
-#optometry #optician #optometrist #eyecare #opticianlife #optometrylife #eyecarecanada #optometricassistant
+#optometry #optician #eyecare #eyecarecanada #optometricassistant
 ```
 Alt text:
 ```text
@@ -677,7 +677,7 @@ Caption:
 ```text
 The oldest question in eye care. Optometrists, how many times today?
 
-#optometry #optician #optometrist #eyecare #opticianlife #optometrylife #eyecarecanada #optometricassistant
+#optometry #optician #eyecare #eyecarecanada #optometricassistant
 ```
 Alt text:
 ```text

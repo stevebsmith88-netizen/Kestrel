@@ -23,6 +23,7 @@ The files live in `design/social-and-merch/instagram-guides/` (each Reel has a `
 - **The logo is never redrawn.** The kestrel illustration (`kestrel-bird-side.mjs`) and its Christmas pieces (`kestrel-christmas.mjs`: hat, visible beak, tree, branch) are our own drawings and can be dressed up.
 - **On navy backgrounds use the visible beak** (`BEAK` in `kestrel-christmas.mjs`), because the original navy beak disappears.
 - **Captions** use the full name Kestrel Eye Care Jobs at least once, and follow `docs/marketing/brand-voice.md`.
+- **5 hashtags at most** per post (Instagram's limit, Steve, 30th November 2026): the song or artist, #CanadianClassics where it fits, then the 3 most relevant eye care tags.
 - **Pay wording** is "typical" or "median", never "average". Check figures against the current Job Bank data before using them.
 - **Wording that could sting a partner** (an association, a regulator, clinics) stays factual, never a complaint (for example the licence fee cover, 27th November 2026).
 - **1 Reel or feed post a day** at 7 pm; Stories can share a day at 12 pm. A trend or a milestone can be the exception.

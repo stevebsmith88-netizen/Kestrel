@@ -16,7 +16,7 @@ Which irony have you seen the most? Tell us in the comments 👇
 
 Kestrel Eye Care Jobs is the Canada-wide eye care job board, opening early 2027. Pre launch is open: link in bio.
 
-#EyeCareJobs #Optometry #Optician #OptometricAssistant #EyeCareCanada #HiringInEyeCare #OptometryCanada #PayTransparency`,
+#Ironic #CanadianClassics #EyeCareJobs #HiringInEyeCare #PayTransparency`,
     "An animated Kestrel Eye Care Jobs Reel. A kestrel sits on a branch while cards list 5 hiring ironies, each stamped \"Ironic.\": a job ad that isn't clear, 5 years' experience for an entry level role, the best candidate finding the job by accident, 200 resumes to find 1 local person, and leaving the pay off the ad. It ends on \"Every job on Kestrel shows its pay.\" and the Kestrel logo.",
     ["Music: Ironic (Alanis Morissette). Drag the start to \"a little too ironic\", about 6 seconds before the chorus kicks in.", CALL, "For clinics: also share it on LinkedIn."]),
   reel("2026-12-09", "Look at this job ad (Photograph)", "photograph-reel", `Look at this job ad. Every time we read one, we have questions. 📸
@@ -31,7 +31,7 @@ Job ads worth a second look. Pre launch is open: link in bio.
 
 What's the most confusing line you've seen in a job ad? Tell us below 👇
 
-#Photograph #Nickelback #CanadianClassics #EyeCareJobs #OptometricAssistant #Optometry #PayTransparency`,
+#Nickelback #CanadianClassics #EyeCareJobs #OptometricAssistant #PayTransparency`,
     "A short animation on cream. Text reads: Look at this job ad. An example ad for an optometric assistant is taped up like an old photo: Fast paced environment, Competitive salary, 5+ years required, Entry level position, Send your resume. Lines are circled one by one while sticky notes appear beside a stylized kestrel: So what does it pay? Translation: short staffed. 5 years, for entry level? Text reads: Now look at this one. A second example ad for an optometric assistant, full time, shows $20 to $24 an hour, Existing vacancy: Yes, and Uses AI to screen candidates: No. Text reads: Every job on Kestrel shows its pay. Ends with the Kestrel Eye Care Jobs logo, Job ads worth a second look, and Pre launch is open: link in bio.",
     ["Music: Photograph (Nickelback), starting where your screen recording starts.", CALL]),
   reel("2026-12-08", "It's beginning to look a lot like launch", "buble-reel", `It's beginning to look a lot like launch 🎄
@@ -48,7 +48,7 @@ Optometrists, opticians, assistants, technicians, practice managers and patient 
 
 Happy holidays from the Kestrel team.
 
-#EyeCareJobs #Optometry #Optician #OptometricAssistant #EyeCareCanada #CanadianClassics #MichaelBuble #ChristmasInCanada`,
+#MichaelBuble #CanadianClassics #EyeCareJobs #Optometry #EyeCareCanada`,
     "An animated Kestrel Eye Care Jobs Reel on a snowy navy night. A kestrel in a Christmas hat sits on top of a bare tree under the words \"It's beginning to look a lot like… launch.\" 4 features appear one by one: pay on every job, job alerts for roles that fit, save jobs and follow clinics, and free to post at launch. Baubles pop onto the tree with each one. The garland lights up for \"Pre launch is open\", and it ends on the Kestrel logo with \"Happy holidays from the Kestrel team\".",
     ["Music: It's Beginning to Look a Lot Like Christmas (Michael Bublé), starting where your screen recording starts.", CALL]),
   reel("2026-12-21", "Started from the bottom (career ladder)", "bottom-reel", `Started at the front desk? Plenty of eye care careers do.
@@ -57,7 +57,7 @@ Front desk, optometric assistant, optician, practice manager: people climb this 
 
 Pre launch is open: link in bio.
 
-#StartedFromTheBottom #Drake #CanadianClassics #EyeCareCareers #OptometricAssistant #Opticians #EyeCareJobs`,
+#StartedFromTheBottom #CanadianClassics #EyeCareCareers #OptometricAssistant #EyeCareJobs`,
     "A short animation on cream. Text reads: Started at the front desk? A stylized kestrel climbs a ladder 1 rung at a time: Front desk, Optometric assistant, Optician, Practice manager, and celebrates at the top. Text reads: Wherever you start, Kestrel shows you the next step. Alerts for the role you want next. Every job shows its pay. Ends with the Kestrel Eye Care Jobs logo, Your next step in eye care, and Pre launch is open: link in bio.",
     ["Music: Started From the Bottom (Edited Version), Drake. Keep the start where Instagram puts it.", CALL]),
 ];
