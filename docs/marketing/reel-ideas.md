@@ -67,9 +67,30 @@ Stories built: 6 Story polls, Small Business Saturday (3), Maple Monday (2).
 
 Bublé and Ironic are built (29th November 2026). Steve (29th November 2026): build heavy before launch, "strike with what we're building right now", and move posts that work any time of year to make room. Open slots: 24th December, 1st January and 8th January, plus any December static post Steve agrees to swap for a Reel.
 
+### Green lit by Steve, 30th November 2026
+
+Launch is mid to late January 2027. Each Reel goes into the calendar only once it is built and approved. Steve records the section shown from Instagram's music picker and sends it with rough line times.
+
+| Night | Song | Record | Our angle | For |
+| --- | --- | --- | --- | --- |
+| 2nd December | Photograph (Nickelback) | "Look at this photograph…" | "Look at this job ad": the ads we have all seen, then a Kestrel ad with the pay | Both |
+| 5th December | Heart of Gold (Neil Young) | "I want to live, I want to give…" to "heart of gold" | Searching for a clinic (or a team member) with a heart of gold | Both |
+| 9th December | Working Man (Rush) | "I get up at 7, yeah, and I go to work at 9" | Know the hours and the pay before you apply | Candidates |
+| 12th December | Big Yellow Taxi (Joni Mitchell) | "Don't it always seem to go…" | You don't know what you've got till they've gone: keeping good staff | Clinics |
+| 15th December | My Heart Will Go On (Celine Dion) | The key change chorus | Eye care jobs coast to coast, wonderfully over the top | Everyone |
+| 24th December | Mistletoe (Justin Bieber) | The chorus | Kestrel's Christmas Eve card | Everyone |
+| 1st January | I'm Like a Bird (Nelly Furtado) | The chorus | The kestrel brand Reel for the new year | Everyone |
+| 3rd January | The Hockey Song (Stompin' Tom Connors) | "Oh, the good old hockey game" | World Juniors weekend; the best team in eye care | Everyone |
+| 5th January | Call Me Maybe (Carly Rae Jepsen) | "Hey, I just met you…" | "Here's my number": the pay, up front | Candidates |
+| 6th January | Life Is a Highway (Tom Cochrane) | The chorus | Supplier and rep roles, beside the LinkedIn post on them | Candidates |
+| 8th January | If I Had $1,000,000 (Barenaked Ladies) | The first chorus | Pay, playfully, ahead of launch | Everyone |
+| Mid January | Summer of '69 (Bryan Adams) | "Those were the best days of my life" | Your first job in eye care, as launch nears | Candidates |
+
+18th December is left open as a spare. Heart of Gold is Neil Young (Canadian), not Neil Diamond.
+
 ## Parked, and why
 
-- **Summer of '69** (Bryan Adams), for candidates: first jobs in eye care, the first patient checked in, the first pre test, the first glasses fitted. **Wait for summer** (Steve: it's winter right now). Good for June, around graduations.
+- **Summer of '69** (Bryan Adams): green lit for mid January on 30th November 2026 (see above); still good again in June, around graduations.
 - **That don't impress me much** (Shania Twain): built (`build-impress-reel.mjs`), but the song only sings its title line twice in the section, so stamping 4 ads did not match what people hear. A version matched line by line was proposed. **Parked** by Steve on 29th November 2026.
 - **Founder Reel**: script in `docs/marketing/founder-reel-script.md`. Waits until after Steve's disclosure conversation.
 - **Launch posts**: Takes flight and the countdown Stories wait for a confirmed launch date.
