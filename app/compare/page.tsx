@@ -150,7 +150,8 @@ export default async function Compare() {
             </tbody>
           </table>
 
-          <h2>How to read this</h2>
+          <details className="moreopts">
+          <summary>How to read this</summary>
           <p>
             Eluta is a search engine that sells placement. Indeed, LinkedIn and ZipRecruiter are general job sites. Indeed and LinkedIn offer a free basic post and charge for promotion against a
             budget, and ZipRecruiter charges by the day for each active job. OJobs, Jobs4ECPs and Kestrel are eye care job boards. Kestrel adds a form that asks for the
@@ -176,6 +177,7 @@ export default async function Compare() {
               <a href={ZIPRECRUITER_URL}>ZipRecruiter</a>.
             </li>
           </ul>
+          </details>
           <section className="card cmp-cta" aria-labelledby="cmp-cta-h">
             <h2 id="cmp-cta-h">Why Kestrel</h2>
             <p>
