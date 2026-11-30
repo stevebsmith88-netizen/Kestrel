@@ -20,7 +20,7 @@ export const metadata: Metadata = shareMetadata({
   path: "/fake-jobs",
 });
 
-const UPDATED = "13th November 2026";
+const UPDATED = "28th November 2026";
 
 export default async function FakeJobs() {
   return (
@@ -32,7 +32,7 @@ export default async function FakeJobs() {
           <p className="updated">Last updated {UPDATED}</p>
 
           <p>
-            A person at Kestrel reads every job before it goes live. Even so, if a job looks wrong to you, please tell us. You do not need an account.
+            During launch, a person at Kestrel reads every job before it goes live. Even so, if a job looks wrong to you, please tell us. You do not need an account.
           </p>
 
           <h2>What we treat as fake or fraudulent</h2>

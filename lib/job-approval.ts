@@ -10,6 +10,9 @@ import { cancelPaymentForJob, chargeForJob } from "@/lib/job-payment-flow";
 import { expiryFrom, isQuebecJob, longDate } from "@/lib/jobs";
 import { postDaysFor } from "@/lib/stripe-catalog";
 import { notify } from "@/lib/notifications";
+import { roleChanged } from "@/lib/notify-text";
+import { planRoleChange } from "@/lib/role-change";
+import { levelsForRole, suggestTitle } from "@/lib/job-title";
 import { cardRefused, jobApproved, jobNeedsChange } from "@/lib/notify-text";
 import { supabaseAdmin } from "@/lib/supabase-server";
 
@@ -106,4 +109,38 @@ export async function rejectJobNow(id: string, note: string, via?: string): Prom
   await emailClinic(db, id, "needs-change", { note });
   refreshJobPages();
   return { key: "rejected" };
+}
+
+// The reviewer corrects the role on a job waiting for review (build list C5). The title follows the role, and so does the price. If the new role
+// costs more than the clinic agreed to, the job goes back to the clinic with a plain note and no card is charged (lib/role-change.ts). Otherwise the
+// role is changed in place, the clinic is told in its inbox, and the job stays in the queue to be approved.
+export async function changeRoleNow(id: string, toRole: string): Promise<ApprovalResult> {
+  const db = supabaseAdmin();
+  if (!UUID.test(id) || !db) return { key: "error" };
+  const { data: job } = await db
+    .from("jobs")
+    .select("title, role_category, employment_type, tags_specialties, pay_period, pay_percent_min, employer_id, status")
+    .eq("id", id)
+    .maybeSingle();
+  if (!job || job.status !== "in_review") return { key: "error", why: "This job is not waiting for review any more." };
+  const { data: payment } = await db.from("job_payments").select("status").eq("job_id", id).order("created_at", { ascending: false }).limit(1).maybeSingle();
+  const plan = planRoleChange({ from: job.role_category, to: toRole, paymentStatus: (payment as { status?: string } | null)?.status ?? null, payPeriod: job.pay_period, payPercentMin: job.pay_percent_min });
+  if (!plan.ok) return { key: "error", why: plan.message };
+  // The clinic's own level word (Lead, Senior, Associate) is kept when the new role has it (audit PC-10).
+  const keepLevel = (levelsForRole(toRole) as readonly string[]).find((l) => new RegExp(`^${l}\\b`, "i").test(String(job.title ?? ""))) ?? "";
+  const title = suggestTitle({ role: toRole, employmentType: job.employment_type ?? "", specialties: (job.tags_specialties as string[] | null) ?? [], level: keepLevel });
+  const { data: changed, error } = await db.from("jobs").update({ role_category: toRole, title }).eq("id", id).eq("status", "in_review").select("id");
+  if (error || !changed?.length) {
+    console.error("Role change failed:", error?.code, error?.message);
+    return { key: "error" };
+  }
+  await logJobActivity(db, id, `Role changed from ${job.role_category ?? "none"} to ${toRole} by Kestrel (price ${plan.oldCents / 100} to ${plan.newCents / 100} before HST)`, { actor: "admin" });
+  refreshJobPages();
+  if (plan.outcome === "send_back") {
+    const sent = await rejectJobNow(id, plan.note, "role changed");
+    return sent.key === "rejected" ? { key: "role-sent-back" } : sent;
+  }
+  const { data: owner } = await db.from("employers").select("owner_id").eq("id", job.employer_id).maybeSingle();
+  await notify(db, owner?.owner_id, roleChanged({ jobTitle: title, note: plan.note }));
+  return { key: "role-changed" };
 }

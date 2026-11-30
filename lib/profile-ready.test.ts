@@ -33,3 +33,10 @@ test("the dashboard meter and ready to apply always agree (P1-30)", async () => 
   // The old meter counted years of experience and licence provinces, so these 3 plus extras could read 100 without the town:
   assert.equal(profileStrength({ profession: "x", cv_path: "x", home_city: "Leeds" }), 67);
 });
+
+test("someone planning to move to Canada is ready with a province and no town", () => {
+  const base = { profession: "Optician", cv_path: "x.pdf", home_province: "Alberta" };
+  assert.equal(readyToApply({ ...base, moving_to_canada: true }), true);
+  assert.equal(readyToApply({ ...base, moving_to_canada: false }), false);
+  assert.equal(readyToApply({ ...base, home_province: null, moving_to_canada: true }), false);
+});

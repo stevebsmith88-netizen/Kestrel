@@ -27,7 +27,7 @@ test("applicant actions never take the level from the picked location", () => {
 
 test("every action that changes an applicant checks the level at the job's own clinic", () => {
   const all = actions(read("lib/applicant-actions.ts"));
-  const moving = ["declineSelected", "shortlistSelectedQuiet", "declineSelectedQuiet", "fillRole", "setApplicationStatus"];
+  const moving = ["declineSelected", "shortlistSelectedQuiet", "declineSelectedQuiet", "fillRole", "fillOneOpening", "setApplicationStatus"];
   for (const name of moving) {
     const body = all.get(name);
     assert.ok(body, `${name} is missing from lib/applicant-actions.ts`);

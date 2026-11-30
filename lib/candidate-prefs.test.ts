@@ -15,6 +15,14 @@ test("an unknown town, or a town with no province, is explained", () => {
   assert.ok(cleanPrefs({ homeCity: "Nowheresville", homeProvince: "Ontario" }, "Optician").errors.homeCity);
   assert.ok(cleanPrefs({ homeCity: "Toronto", homeProvince: "" }, "Optician").errors.homeProvince);
   assert.deepEqual(cleanPrefs({}, "Optician").errors, {});
+  // Planning to move to Canada (migration 0066): a province is enough, and it is added to where they would work.
+  const mover = cleanPrefs({ homeCity: "", homeProvince: "Alberta", moving: true }, "Optician");
+  assert.deepEqual(mover.errors, {});
+  assert.equal(mover.row.home_city, null);
+  assert.equal(mover.row.home_province, "Alberta");
+  assert.deepEqual(mover.row.pref_provinces, ["Alberta"]);
+  assert.ok(cleanPrefs({ homeCity: "", homeProvince: "", moving: true }, "Optician").errors.homeProvince);
+  assert.equal(cleanPrefs({ homeCity: "", homeProvince: "Alberta" }, "Optician").row.home_province, null, "without the tick a province alone is not kept");
 });
 
 test("a minimum pay needs a year or an hour, and bad amounts are explained", () => {

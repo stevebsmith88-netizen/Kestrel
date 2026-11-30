@@ -16,7 +16,7 @@ export const metadata: Metadata = shareMetadata({
   path: "/privacy",
 });
 
-const UPDATED = "15th November 2026";
+const UPDATED = "29th November 2026";
 const EMAIL = "privacy@eyecarejobs.ca";
 
 export default function Privacy() {
@@ -81,6 +81,24 @@ export default function Privacy() {
               <strong>Optional links to your pages online:</strong> a clinic or company can add its Instagram, Facebook and LinkedIn page to
               its profile, and these show as small icons on its public page. A candidate can add their own LinkedIn profile, which a clinic
               sees only with an application the candidate sends to it, as it was the day they applied.
+            </li>
+            <li>
+              <strong>A clinic or company logo:</strong> an optional picture the owner uploads. It is public, shown on the clinic&apos;s page, job
+              pages and job cards once a job has been approved. We resize it and remove any hidden details such as location, and delete it when the
+              owner removes it or deletes the account. Clinics should upload their own logo only, with no photos of patients.
+            </li>
+            <li>
+              <strong>Skills you list:</strong> tests and equipment you can use, dispensing and contact lens skills, languages, and the practice
+              software you know, all chosen from a list. They are private to you, and we use the software only to put matching jobs higher in your
+              list. If you switch on sharing, a clinic sees them only inside an application you have sent it, marked as listed by you and not
+              verified by Kestrel. They are read from your profile at the moment the clinic looks, not copied, so switching sharing off or
+              deleting your account takes them away at once. If a job lists must-haves, the clinic also sees how many of them you have listed, for example 4 of 5, never used to rank or hide anyone.
+            </li>
+            <li>
+              <strong>If you tick that you are planning to move to Canada:</strong> that you are planning to move, and the province or territory
+              you plan to move to. A clinic sees it only with an application you send to it, as it was the day you applied, together with
+              your Available from date if you gave one. Kestrel does not check work status, visas or registration, and does not ask which
+              country you live in now. You can untick it at any time.
             </li>
             <li>
               <strong>If you are an optometrist or optician and give your registration number:</strong> the number your College issued you,
@@ -149,7 +167,7 @@ export default function Privacy() {
           </p>
           <p>
             <strong>Emails about your account or an application.</strong> These are sent whether or not you ticked the consent box, because you need them to use Kestrel.
-            They include the link to confirm your email address, a password reset, an update on an application you sent, and a new applicant for a clinic. The job alerts you set up yourself keep coming until you delete the alert or unsubscribe.
+            They include the link to confirm your email address, a password reset, an update on an application you sent, and a new applicant for a clinic. The job alerts you set up yourself keep coming until you delete the alert or turn off job alert emails. Job alert emails and news, tips and offers are separate choices. Each kind of email has its own unsubscribe link, which stops that kind only, and the unsubscribe page also offers to stop everything.
             Kestrel also has a short series of tips for getting started, for new accounts. They go only to people who ticked the consent box, and they are switched off today, so nobody is sent them.
           </p>
           <p>
@@ -207,9 +225,10 @@ export default function Privacy() {
             <li><strong>Waitlist sign ups never confirmed:</strong> deleted after 30 days. A confirmed sign up is kept while you are on the list.</li>
             <li><strong>Your account, profile and resume:</strong> kept while your account is open. You can replace or delete your resume in your profile at any time.</li>
             <li><strong>Messages in your Kestrel inbox:</strong> deleted after 12 months.</li>
-            <li><strong>Applications, and the copy of your resume sent with each:</strong> kept for 2 years after the job closes, then deleted.</li>
+            <li><strong>Applications, and the copy of your resume sent with each:</strong> kept for 2 years after the job ends (it closes, expires or is filled), then deleted. A job that is renewed and goes live again starts that 2 years again from when it next ends.</li>
             <li><strong>&quot;Keep my details for future roles&quot;:</strong> if you tick this when you apply, the clinic may keep your application to consider you for later roles for 12 months. You can ask the clinic, or us, to remove it at any time.</li>
-            <li><strong>Job posts as published:</strong> kept for 3 years after they close.</li>
+            <li><strong>Job posts as published:</strong> kept for 3 years after the job ends, then deleted. Before a post is deleted we save its pay range, role, province and year on their own, with nothing that names the clinic, the job or anyone who applied, so we can show how pay moves from year to year. That record is kept.</li>
+            <li><strong>Payment and invoice records, once we take payments:</strong> kept for 6 years, because Canadian tax rules ask for it. They are not deleted when a job or an application is.</li>
             <li><strong>Reports about a job, and claims of a listing:</strong> deleted after 2 years.</li>
             <li><strong>Jobs you saved:</strong> kept while your account is open, and deleted with it. A saved job also goes when the clinic deletes the job.</li>
             <li><strong>Clinics and companies you follow:</strong> kept while your account is open, and deleted with it.</li>

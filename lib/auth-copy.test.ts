@@ -48,3 +48,20 @@ test("the first step is wired to carry the next address through every hop", asyn
   assert.match(read("components/FirstStepForm.tsx"), /name="next"/);
   assert.match(read("lib/candidate-actions.ts"), /withNext\("\/candidate\/profile", String\(form\.get\("next"\)/);
 });
+
+import { signUpProblems } from "./auth-copy.ts";
+
+test("a sign up with nothing filled in lists every problem at once, each for its own box", () => {
+  const errors = signUpProblems({ accountType: "", firstName: "", lastName: "", email: "", password: "", agree: false });
+  assert.deepEqual(Object.keys(errors).sort(), ["accountType", "agree", "email", "firstName", "lastName", "password"]);
+});
+
+test("a sign up with only the email wrong lists only the email", () => {
+  const errors = signUpProblems({ accountType: "candidate", firstName: "Sam", lastName: "Lee", email: "sam@", password: "a long enough password", agree: true });
+  assert.deepEqual(Object.keys(errors), ["email"]);
+  assert.match(errors.email, /example@mysite\.com/);
+});
+
+test("a complete sign up has no problems", () => {
+  assert.deepEqual(signUpProblems({ accountType: "clinic", firstName: "Sam", lastName: "Lee", email: "sam@clinic.ca", password: "a long enough password", agree: true }), {});
+});

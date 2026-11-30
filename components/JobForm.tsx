@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { MAX_MUST_HAVES, MUST_HAVE_GROUPS, MUST_HAVES_NOTE } from "@/lib/must-haves";
 import { Choices, Field, RequiredNote } from "@/components/Field";
 import { useServerForm } from "@/components/useServerForm";
 import { buildAd } from "@/lib/ad-builder";
@@ -39,10 +40,12 @@ export type JobFormValues = {
   pay_expected_period?: string;
   pay_is_minimum: string; // "yes" when the dollar amounts are a guaranteed minimum
   pay_days: string; // days a week, for a daily rate
+  must_haves?: string[];
   tags_software: string[];
   tags_equipment: string[];
   tags_specialties: string[];
   headline?: string;
+  openings?: string;
 };
 
 // What the dollar boxes show as examples for each unit.
@@ -144,6 +147,11 @@ export default function JobForm({ initial, adBuilder = false, live = false, empl
           <input ref={titleRef} id="jf-title" name="title" type="text" readOnly defaultValue={initial.title} placeholder="Choose a role" />
         </Field>
       </div>
+      <Field id="jf-openings" label="How many people are you hiring for this role?" required error={e.openings} hint="The same role, pay and place. It counts as 1 post. If the pay or the place is different, post it separately.">
+        <select id="jf-openings" name="openings" defaultValue={initial.openings ?? "1"}>
+          {[1, 2, 3, 4, 5].map((n) => <option key={n} value={String(n)}>{n}</option>)}
+        </select>
+      </Field>
       <Field id="jf-headline" label="Headline (optional)" error={e.headline} hint="One line in your own words, shown under the title. Up to 70 characters, for example: Join a 4 doctor family practice with a new dispensary.">
         <input id="jf-headline" name="headline" type="text" maxLength={70} defaultValue={initial.headline ?? ""} />
       </Field>
@@ -263,6 +271,23 @@ export default function JobForm({ initial, adBuilder = false, live = false, empl
         </fieldset>
       ))}
 
+      <h2 className="formh">Must-haves</h2>
+      <p className="help formnote">Optional. Tick up to {MAX_MUST_HAVES} things the person really needs. {MUST_HAVES_NOTE}</p>
+      {e.mustHaves && <p className="err" role="alert">{e.mustHaves}</p>}
+      {MUST_HAVE_GROUPS.map((g) => (
+        <fieldset className="row tagrow" key={g.label}>
+          <legend className="lab">{g.label}</legend>
+          <div className="choices">
+            {g.list.map((name) => (
+              <label className="choice" key={name}>
+                <input type="checkbox" name="mustHaves" value={name} defaultChecked={(initial.must_haves ?? []).includes(name)} />
+                <span>{name}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ))}
+
       <h2 className="formh">2 quick questions</h2>
       <Choices name="existingVacancy" label="Is this an existing vacancy?" options={YES_NO} value={initial.is_existing_vacancy} error={e.existingVacancy} hint="Choose No if you are building a pool of candidates for the future." />
       <Choices name="usesAi" label="Do you use AI to screen or select candidates?" options={YES_NO} value={initial.uses_ai_screening} error={e.usesAi} hint="Ontario requires employers to say so from 1st January 2026." />
@@ -320,7 +345,7 @@ export default function JobForm({ initial, adBuilder = false, live = false, empl
         <button type="submit" name="intent" value="submit" className="btn" disabled={pending}>{pending ? "Saving" : live ? "Send my changes for review" : "Submit for review"}</button>
         {!live && <button type="submit" name="intent" value="draft" className="btn ghost" disabled={pending}>Save draft</button>}
       </div>
-      <p className="help">{employerId ? "This goes to the review queue, where you approve it. A draft stays with the clinic to finish." : "Our team checks every post, usually within 1 business day, before it goes live."}</p>
+      <p className="help">{employerId ? "This goes to the review queue, where you approve it. A draft stays with the clinic to finish." : "During launch, our team checks every post, usually within 1 business day, before it goes live."}</p>
     </form>
   );
 }

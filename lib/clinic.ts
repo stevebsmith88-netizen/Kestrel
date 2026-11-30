@@ -42,6 +42,8 @@ export type MyJob = {
   pay_expected_max?: number | null;
   pay_expected_period?: string | null;
   headline?: string | null;
+  openings?: number | null;
+  must_haves?: string[] | null;
   tags_software: string[] | null;
   tags_equipment: string[] | null;
   tags_specialties: string[] | null;

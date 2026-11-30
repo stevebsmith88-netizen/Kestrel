@@ -1,4 +1,5 @@
 import { unsubscribeByAddress, unsubscribeById } from "@/lib/unsubscribe-core";
+import { scopeFrom } from "@/lib/unsubscribe-link";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +12,7 @@ export async function POST(request: Request) {
   const url = new URL(request.url);
   const id = url.searchParams.get("id");
   const s = url.searchParams.get("s") ?? "";
-  const done = id ? await unsubscribeById(id, s) : await unsubscribeByAddress(url.searchParams.get("e") ?? "", s);
+  const done = id ? await unsubscribeById(id, s, scopeFrom(url.searchParams.get("w"))) : await unsubscribeByAddress(url.searchParams.get("e") ?? "", s);
   return new Response(done ? "Unsubscribed." : "That link doesn't look right.", { status: done ? 200 : 400, headers });
 }
 
@@ -20,6 +21,7 @@ export async function GET(request: Request) {
   const url = new URL(request.url);
   const id = url.searchParams.get("id");
   const s = url.searchParams.get("s") ?? "";
-  const page = id ? `/unsubscribe/${encodeURIComponent(id)}?s=${encodeURIComponent(s)}` : `/unsubscribe/address?e=${encodeURIComponent(url.searchParams.get("e") ?? "")}&s=${encodeURIComponent(s)}`;
+  const w = url.searchParams.get("w");
+  const page = id ? `/unsubscribe/${encodeURIComponent(id)}?s=${encodeURIComponent(s)}${w === "alerts" || w === "news" ? `&w=${w}` : ""}` : `/unsubscribe/address?e=${encodeURIComponent(url.searchParams.get("e") ?? "")}&s=${encodeURIComponent(s)}`;
   return Response.redirect(new URL(page, url.origin), 303);
 }

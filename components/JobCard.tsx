@@ -1,6 +1,9 @@
 import Link from "next/link";
+import { jobPath } from "@/lib/job-url";
+import ClinicLogo from "@/components/ClinicLogo";
 import { employmentLabel, longDate, practiceLabel } from "@/lib/jobs";
 import { payChips } from "@/lib/job-pay";
+import { postedLines } from "@/lib/renewed";
 import { tagLine, tagsFromRow } from "@/lib/job-tags";
 import type { JobSummary } from "@/lib/public-jobs";
 import SaveJobButton from "@/components/SaveJobButton";
@@ -12,13 +15,14 @@ export default function JobCard({ job: j, applied = false, saved }: { job: JobSu
   return (
     <article className="card jobcard">
       <div>
-        <h2><Link href={`/jobs/${j.id}`}>{j.title}</Link></h2>
+        <h2><Link href={jobPath(j)}>{j.title}</Link></h2>
         {j.headline && <p className="headline">{j.headline}</p>}
         <p className="meta">
-          {j.employers?.clinic_name} · {j.city}, {j.province}
+          <ClinicLogo clinic={j.employers} size={28} />{j.employers?.clinic_name} · {j.city}, {j.province}
         </p>
         <p className="chips">
           <span className="chip">{employmentLabel(j.employment_type)}</span>
+          {(j.openings ?? 1) > 1 && <span className="chip">Hiring {j.openings}</span>}
           {payChips(j).map((c) => <span className="chip paychip" key={c}>{c}</span>)}
           <span className="chip">{practiceLabel(j.employers?.practice_type)}</span>
           {j.work_arrangement === "field" && <span className="chip">Field based</span>}
@@ -28,8 +32,12 @@ export default function JobCard({ job: j, applied = false, saved }: { job: JobSu
       </div>
       <div className="jobside">
         {applied && <span className="badge a-applied">Applied</span>}
-        <span className="meta">Posted {longDate(j.posted_at)}</span>
-        <Link href={`/jobs/${j.id}`} className="btn sm" aria-label={`View job: ${j.title}`}>View job</Link>
+        {(() => {
+          // A renewed job shows when it was renewed and keeps its first posting date (Steve, 20th November 2026).
+          const dates = postedLines(j, longDate);
+          return dates.renewed ? <><span className="meta">Renewed {dates.renewed}</span><span className="meta">First posted {dates.posted}</span></> : <span className="meta">Posted {dates.posted}</span>;
+        })()}
+        <Link href={jobPath(j)} className="btn sm" aria-label={`View job: ${j.title}`}>View job</Link>
         {saved !== undefined && !applied && <SaveJobButton jobId={j.id} initial={saved ? "saved" : "not-saved"} small />}
       </div>
     </article>

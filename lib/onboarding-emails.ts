@@ -56,7 +56,7 @@ function clinicEmail(day: number, f: ClinicFacts, name: string): Built {
             hello,
             "Thanks for registering with Kestrel. If you would like a hand with your first advert, reply to this email and we will help, or post it for you.",
             "Write a few lines about the role and the ad builder gives you a draft to edit. Put the pay range in: candidates on Kestrel see the pay on every job, and a post cannot go live without it.",
-            "A person reads each post before it goes live, usually within 1 business day.",
+            "During launch, a person reads each post before it goes live, usually within 1 business day.",
             "While you are there, add your clinic's Instagram, Facebook or LinkedIn page and tell candidates more about your team in the About box. A complete profile helps attract more candidates.",
           ],
           buttonText: "Post a job",
@@ -88,7 +88,7 @@ function clinicEmail(day: number, f: ClinicFacts, name: string): Built {
       return {
         subject: "Your post is with our team",
         heading: "What happens to your post",
-        paragraphs: [hello, "A person reads every post before it goes live, usually within 1 business day. If we ask for a change, the note is in your dashboard and the post goes back to you to edit.", "If it has been longer than 1 business day, reply to this email and we will look at it."],
+        paragraphs: [hello, "During launch, a person reads every post before it goes live, usually within 1 business day. If we ask for a change, the note is in your dashboard and the post goes back to you to edit.", "If it has been longer than 1 business day, reply to this email and we will look at it."],
         buttonText: "See my post",
         buttonPath: "/clinic",
       };
@@ -166,7 +166,7 @@ function candidateEmail(day: number, f: CandidateFacts, name: string): Built {
   return {
     subject: "Ready to apply to your first job?",
     heading: "Applying takes a few minutes",
-    paragraphs: [hello, f.profileReady ? "Your resume and details are saved, so applying is a short form. You can write a cover letter, save it as a draft, and keep it to reuse on later applications." : "Once your role, town and resume are saved, applying is a short form. You can write a cover letter, save it as a draft, and keep it to reuse on later applications.", "Every job shows its pay, and every post was read by a person before it went live."],
+    paragraphs: [hello, f.profileReady ? "Your resume and details are saved, so applying is a short form. You can write a cover letter, save it as a draft, and keep it to reuse on later applications." : "Once your role, town and resume are saved, applying is a short form. You can write a cover letter, save it as a draft, and keep it to reuse on later applications.", "Every job shows its pay."],
     buttonText: "Find jobs",
     buttonPath: "/jobs",
   };

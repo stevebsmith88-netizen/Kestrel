@@ -19,6 +19,7 @@ export function stripContacts(text: string): string {
 
 export type SlackAdJob = PayFields & {
   headline?: string | null;
+  openings?: number | null;
   title: string;
   role_category: string;
   employment_type: string;
@@ -36,7 +37,7 @@ export function adLines(job: SlackAdJob): string[] {
   const cut = text.length > AD_MAX ? `${text.slice(0, AD_MAX).replace(/\s+\S*$/, "")} ... (the ad continues, read the rest in the review queue)` : text;
   return [
     ...(job.headline ? [stripContacts(job.headline)] : []),
-    `${job.role_category}, ${job.employment_type}, ${job.city}, ${job.province}`,
+    `${job.role_category}, ${job.employment_type}, ${job.city}, ${job.province}${(job.openings ?? 1) > 1 ? `. Hiring ${job.openings} people.` : ""}`,
     `Pay: ${payText(job)}`,
     `Existing vacancy: ${yn(job.is_existing_vacancy)}. Uses AI to screen candidates: ${yn(job.uses_ai_screening)}.`,
     ...(cut ? ["The ad:", cut] : ["The ad is empty."]),

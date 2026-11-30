@@ -1,5 +1,7 @@
 // The rules for clinics and jobs, in one place: what a clinic can enter, what makes a
 // post valid, and how a job is shown. Kept free of imports from the app so the rules
+import { jobPath } from "./job-url.ts";
+import { cleanMustHaves, MAX_MUST_HAVES } from "./must-haves.ts";
 // can be tested on their own (see lib/jobs.test.ts).
 
 import { PROVINCES, QUEBEC, QUEBEC_JOB_MESSAGE, ROLES } from "./waitlist.ts";
@@ -77,6 +79,7 @@ export type JobInput = {
   title: string;
   titleLevel: string; // a level word added to the suggested title: Lead, Senior or Associate
   headline: string; // an optional one line from the clinic, up to 70 characters, shown under the title
+  openings: string; // how many people the job is hiring for, 1 to 5 (migration 0065)
   roleCategory: string;
   employmentType: string;
   province: string;
@@ -104,6 +107,7 @@ export type JobInput = {
   tagsSoftware: string[];
   tagsEquipment: string[];
   tagsSpecialties: string[];
+  mustHaves: string[]; // up to 5 skills, tests or software the person really needs (migration 0069)
 };
 
 export type JobFormState = { error?: string; message?: string; errors?: Record<string, string>; ad?: string };
@@ -177,6 +181,14 @@ export function mentionsCanadianExperience(text: string) {
 export const HEADLINE_MAX = 70;
 const HEADLINE_NOT_ALLOWED = /https?:\/\/|www\.|\S+@\S+|\$\s?\d/i;
 
+export const MAX_OPENINGS = 5;
+// A whole number from 1 to 5, as text. Nothing typed means 1. Anything else is kept as typed so the form can say what is wrong.
+export function cleanOpenings(raw: unknown): string {
+  const text = clean(raw, 6);
+  return text === "" ? "1" : text;
+}
+export const openingsNumber = (text: string): number => (/^[1-9]$/.test(text) && Number(text) <= MAX_OPENINGS ? Number(text) : 1);
+
 export function cleanJob(raw: Partial<Record<keyof JobInput, unknown>>): JobInput {
   const roleCategory = clean(raw.roleCategory, 80);
   const employmentType = clean(raw.employmentType, 30);
@@ -189,6 +201,7 @@ export function cleanJob(raw: Partial<Record<keyof JobInput, unknown>>): JobInpu
     title: levelsForRole(roleCategory).length ? suggested : tidyTitle(clean(raw.title, 120)),
     titleLevel,
     headline: clean(raw.headline, HEADLINE_MAX),
+    openings: cleanOpenings(raw.openings),
     roleCategory,
     employmentType,
     province: clean(raw.province, 40),
@@ -213,6 +226,7 @@ export function cleanJob(raw: Partial<Record<keyof JobInput, unknown>>): JobInpu
     payIsMinimum: clean(raw.payIsMinimum, 3) === "yes" ? "yes" : "",
     payDays: clean(raw.payDays, 2),
     tagsSoftware: cleanTags(raw.tagsSoftware, SOFTWARE_TAGS),
+    mustHaves: cleanMustHaves(raw.mustHaves),
     tagsEquipment: cleanTags(raw.tagsEquipment, EQUIPMENT_TAGS),
     tagsSpecialties,
   };
@@ -225,6 +239,8 @@ export function validateJob(job: JobInput, submit: boolean) {
   if (job.description && mentionsCanadianExperience(`${job.title} ${job.description}`)) {
     errors.description = "Please take out any mention of Canadian experience, even to say you do not ask for it. We do not allow the phrase in job posts.";
   }
+  if (job.mustHaves.length > MAX_MUST_HAVES) errors.mustHaves = `Choose up to ${MAX_MUST_HAVES} must-haves. You chose ${job.mustHaves.length}.`;
+  if (!/^[1-9]$/.test(job.openings) || Number(job.openings) > MAX_OPENINGS) errors.openings = `Choose a number from 1 to ${MAX_OPENINGS}. For more than ${MAX_OPENINGS} people, post the job again.`;
   if (job.headline && mentionsCanadianExperience(job.headline)) errors.headline = "Please take out any mention of Canadian experience, even to say you do not ask for it. We do not allow the phrase in job posts.";
   else if (job.headline && HEADLINE_NOT_ALLOWED.test(job.headline)) errors.headline = "Keep the headline to words about the job and the clinic. Pay, web addresses and email addresses go in their own boxes.";
   if (job.territory && mentionsCanadianExperience(job.territory)) errors.territory = "Please take out any mention of Canadian experience, even to say you do not ask for it. We do not allow the phrase in job posts.";
@@ -371,7 +387,7 @@ const SCHEMA_EMPLOYMENT: Record<string, string | string[]> = { "Full time": "FUL
 
 type PublicJob = PayFields & {
   id: string; title: string; description: string; employment_type: string; province: string; city: string;
-  apply_method: string; apply_url: string | null;
+  apply_method: string; apply_url: string | null; openings?: number | null;
   posted_at: string; expires_at: string; territory?: string | null; pay_extras?: string | null; work_arrangement?: string | null;
 };
 type PublicClinic = { clinic_name: string; website: string | null };
@@ -402,6 +418,8 @@ export function jobPostingJsonLd(job: PublicJob, clinic: PublicClinic, siteUrl: 
     datePosted: new Date(job.posted_at).toISOString().slice(0, 10),
     validThrough: new Date(job.expires_at).toISOString(),
     employmentType: SCHEMA_EMPLOYMENT[job.employment_type] ?? "OTHER",
+    // Shown on the page as "Hiring N", so the two match.
+    ...(job.openings && job.openings > 1 ? { totalJobOpenings: job.openings } : {}),
     // The clinic website is not shown on the job page, so it is not given to Google either.
     hiringOrganization: { "@type": "Organization", name: clinic.clinic_name },
     jobLocation: {
@@ -413,7 +431,7 @@ export function jobPostingJsonLd(job: PublicJob, clinic: PublicClinic, siteUrl: 
       ? { baseSalary: { "@type": "MonetaryAmount", currency: "CAD", value: { "@type": "QuantitativeValue", minValue: salary.min, maxValue: salary.max, unitText: salary.unitText } } }
       : {}),
     directApply: job.apply_method === "kestrel",
-    url: `${siteUrl}/jobs/${job.id}`,
+    url: `${siteUrl}${jobPath({ ...(job as { id: string; title: string; city?: string; province?: string }), employers: { clinic_name: clinic.clinic_name } })}`,
     identifier: { "@type": "PropertyValue", name: "Kestrel Eye Care Jobs", value: job.id },
   };
 }

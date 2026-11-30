@@ -32,7 +32,7 @@ export const HELP: HelpSection[] = [
         keywords: ["about", "overview", "who are you", "job board", "optometry", "opticians"],
         answer: [
           "Kestrel is a job board for eye care across Canada. Optometrists, opticians, optometric assistants and technicians, practice managers and patient care teams look for work here, and independent and corporate practices post side by side. Suppliers and manufacturers that hire directly can post field based roles too, such as sales, training and service.",
-          "Every job shows its pay, and a person on our team reads every post before it goes live. Candidates can apply through Kestrel with a saved resume, or on the clinic's own website when the clinic prefers that.",
+          "Every job shows its pay, and during launch a person on our team reads every post before it goes live. Candidates can apply through Kestrel with a saved resume, or on the clinic's own website when the clinic prefers that.",
         ],
         links: [{ label: "Find jobs", href: "/jobs" }],
       },
@@ -42,7 +42,7 @@ export const HELP: HelpSection[] = [
         keywords: ["cost", "price", "pricing", "fee", "fees", "charge", "credit card", "subscription", "free trial"],
         answer: [
           "Creating an account is free, and so is searching and applying. Candidates never pay to use Kestrel. The costs are all on the clinic side.",
-          "Posting a job is free during the free launch, which runs for the opening 30 to 60 days, and you do not need a credit card to post. When fees begin, we will say so on the site first. The For clinics page always shows the current plans.",
+          "Posting a job is free during the free launch, the first 30 to 60 days, and you do not need a credit card to post. Jobs that go live then stay up for 60 days. When fees begin, we will say so on the site first. The For clinics page always shows the current plans.",
         ],
         links: [{ label: "For clinics", href: "/clinics" }],
       },
@@ -155,7 +155,7 @@ export const HELP: HelpSection[] = [
         keywords: ["unsubscribe", "notifications", "newsletter", "stop emails", "mute", "marketing", "consent"],
         answer: [
           "You can choose what we email you about. We always email you about your security, such as a password reset, and about your account, such as a job we have had to take down. Every news or job alert email also has an unsubscribe link.",
-          "Candidates can choose news and job alert emails, and whether to be emailed when a clinic updates an application. Clinics can choose how often to be emailed about new applicants, and whether to be reminded when an application has waited 2 weeks without being opened.",
+          "Candidates can choose news emails and job alert emails separately, and whether to be emailed when a clinic updates an application. Clinics can choose how often to be emailed about new applicants, and whether to be reminded when an application has waited 2 weeks without being opened.",
         ],
         steps: [
           "Open the menu under your initials at the top of the page and press the **gear** beside your name. On a phone, open **Menu** and choose **Account settings**.",
@@ -210,6 +210,7 @@ export const HELP: HelpSection[] = [
         keywords: ["close account", "remove account", "erase", "export", "my data", "copy of my data", "privacy request", "cancel account"],
         answer: [
           "You can do both yourself, any time you are signed in. The download is a file with the account details we hold about you. For everyone it covers your job alerts, inbox messages, and any help requests and feedback you sent us. For a candidate it also covers your profile (with your LinkedIn and registration number if you gave them), the private preferences behind Recommended for you (including the lowest pay you would accept), the jobs you marked Not interested, your applications, saved letters, saved jobs, the clinics you follow and the clinics you told us you would like to work for. For a clinic it covers each location's profile, jobs, templates, payments and passes, and the clinic teams you are on. Your resume file is downloaded separately, with the **Download** button on your profile page.",
+          "Applications are not kept for ever. Each one, with the copy of your resume sent with it, is deleted 2 years after the job ends. The privacy policy lists how long everything else is kept.",
           "Deleting is permanent. It removes your profile, your resume and your applications. A clinic that already received your application may have kept its own copy of what you sent. Write to privacy@eyecarejobs.ca and we will ask that clinic to remove it. If you are a clinic, deleting your account also removes your jobs, and you lose access to the applications they received. Candidates keep their own copy of what they sent, marked closed.",
         ],
         steps: [
@@ -293,6 +294,30 @@ export const HELP: HelpSection[] = [
           "To change what appears, choose **Edit what you are looking for**.",
         ],
         links: [{ label: "Find jobs", href: "/jobs" }, { label: "What you are looking for", href: "/candidate/profile#looking-for" }],
+      },
+      {
+        id: "share-skills",
+        title: "Can clinics see my skills?",
+        keywords: ["skills", "software", "languages", "equipment", "tests", "dispensing", "contact lens", "share", "visible", "private"],
+        answer: [
+          "Only if you switch it on. Under **Your skills** on your profile, tick the tests and equipment you can use, your dispensing and contact lens skills, and the languages you can help patients in. The practice software you tick is included. All of it is private until you tick **Share my skills and practice software with a clinic when I apply to it**.",
+          "With sharing on, a clinic sees your skills only inside an application you have sent it, marked **Listed by the candidate, not verified by Kestrel**. They are read from your profile at that moment, so if you switch sharing off or change the list, every clinic stops seeing them. Skills are not sent with applications made on a clinic's own website.",
+        ],
+        steps: [
+          "Open **Profile and resume**, then **More about you**.",
+          "Find **Your skills**, tick what applies, and choose whether to share them.",
+          "Press **Save my details**.",
+        ],
+        links: [{ label: "Profile and resume", href: "/candidate/profile" }],
+      },
+      {
+        id: "moving-to-canada",
+        title: "I am planning to move to Canada. Can I use Kestrel?",
+        keywords: ["move to canada", "moving", "abroad", "overseas", "immigrate", "newcomer", "international", "relocate", "visa", "work permit"],
+        answer: [
+          "Yes. On your profile, tick **I am planning to move to Canada**, then choose the province or territory you plan to move to. You do not need a Canadian town. Kestrel then shows you jobs in that province, and you can apply like anyone else.",
+          "A clinic that receives your application sees a plain line: planning to move to Canada, with the province, and your **Available from** date if you gave one. Kestrel does not check work status, visas or registration, and cannot tell you whether you can work or be registered in Canada. For that, ask the regulator for your profession and the clinic. You can untick the box at any time.",
+        ],
       },
       {
         id: "registration-number",
@@ -408,8 +433,8 @@ export const HELP: HelpSection[] = [
         title: "How do I set up job alerts?",
         keywords: ["alert", "notifications", "email me", "subscribe", "new jobs", "daily", "weekly", "monthly"],
         answer: [
-          "A job alert emails you when a new job is posted that matches what you choose. You can have up to 5 alerts. You get one email with everything new, never one email per job, and every email has an unsubscribe link. Unsubscribing stops your job alert emails as well as news, but keeps your alerts, and the Job alerts page tells you so. To get them again, tick the news and job alerts box under **Email choices** on your account page.",
-          "Alerts match on role, province or territory and type of employer. They do not use distance. If you turn off news and job alert emails under Account settings, your alerts are kept but no emails are sent until you turn them back on.",
+          "A job alert emails you when a new job is posted that matches what you choose. You can have up to 5 alerts. You get one email with everything new, never one email per job, and every email has its own unsubscribe link. Job alert emails are their own choice, apart from news, tips and offers. Turning one off does not turn off the other. The unsubscribe link in an alert email stops alerts only, and the page also offers to stop everything. Your alerts are kept, and to get the emails again, tick **Email me the job alerts I have set up** under **Email choices** on your account page.",
+          "Alerts match on role, province or territory and type of employer. They do not use distance. If you turn off job alert emails under Account settings, your alerts are kept but no emails are sent until you turn them back on.",
         ],
         steps: [
           "Choose **Job alerts** in the bar at the top of the page. On a phone, open **Menu** first.",
@@ -496,6 +521,7 @@ export const HELP: HelpSection[] = [
           "Under **Who are you hiring for?**, choose an independent clinic, a corporate clinic or group, or a supplier or manufacturer. The questions below change to match. Then fill in the name, and your city and province or territory. How many people work for you is optional.",
           "To save typing, type your website and press **Fill in from my website**. Kestrel reads the name, description and address your website gives search engines, along with your Instagram, Facebook and LinkedIn pages if your website links to them, shows you what it found, and fills in only what you tick. Nothing is saved until you save the form.",
           "Add your website and a few lines **About your clinic** (or company) if you like. They are shown on your job posts.",
+          "Once your profile is saved, the owner can add a logo under **Your logo** further down the same page. Use a PNG, JPG or WebP picture under 4 MB of your own logo, with no photos of patients. Kestrel resizes it and takes out hidden details such as location. Logos are public. It shows on your public page, your job pages and job cards once a job of yours is approved, and you can replace or remove it at any time.",
           "Check the private address that new applicant alerts go to. It starts as the email you signed up with, and you can change it.",
           "Tick the box confirming that you hire directly and are not a recruiter, staffing agency or job broker, and press **Create my clinic profile** (or company profile). You go straight on to posting your first job.",
         ],
@@ -560,6 +586,8 @@ export const HELP: HelpSection[] = [
         ],
         steps: [
           "Choose **Post a job** in the bar at the top of the page.",
+          "Under **Must-haves**, tick up to 5 things the person really needs, such as a piece of practice software or a test. They show on the job post. On an application you see how many the candidate listed, for example **4 of 5 must-haves listed**, only when the candidate chose to share their skills, and always marked as listed by the candidate and not verified by Kestrel. It never sorts or ranks applicants, so check what matters at the interview.",
+          "Hiring more than 1 person for the same role, pay and place? Choose the number (up to 5) under **How many people are you hiring for this role?** and post once. It counts as 1 post, and candidates see **Hiring 3**. When 1 is filled, open the job's applicants page and press **Mark 1 filled**. When the last one is filled, use **The role is filled** and the job closes.",
           "Under **The role**, choose a role and an employment type, and add a level such as Lead or Senior if you like. The job title is set for you from those choices and any specialty you tick, so every post reads the same way and candidates and Google find it. Add a headline if you like, one line of up to 70 characters in your own words that shows under the title. Then say whether the person works on site or in the field, a city and a province or territory. Choose **Fixed term** for a job with an end date, such as maternity cover. A field based job also asks for the area covered.",
           "Under **Pay**, fill in the pay range. The next topic explains the options.",
           "Under **Tools and specialties**, tick anything that applies. It is optional, and candidates can search by it.",
@@ -587,7 +615,7 @@ export const HELP: HelpSection[] = [
         title: "What happens after I submit a job?",
         keywords: ["review", "approval", "approved", "rejected", "sent back", "in review", "how long", "moderation", "publish"],
         answer: [
-          "A person on our team reads every post before it goes live, usually within 1 business day. Your dashboard shows the job as **In review**, with the line \"With our team\".",
+          "During launch, a person on our team reads every post before it goes live, usually within 1 business day. Your dashboard shows the job as **In review**, with the line \"With our team\".",
           "If it is approved, it goes live and we email you. A job that goes live during the free launch runs for 60 days, and after the free launch a job runs for 30 days. Your dashboard also shows a message about it for 7 days, with a **See your job** button and a **Dismiss** button. If 3 or more jobs are approved at about the same time, they share 1 message with a **Dismiss all** button. Nothing can be published without that check, and you cannot publish a job yourself.",
           "If we send it back, your dashboard shows a note headed **What to change**. Change what the note asks for and send it again. While a job is in review you can press **Take back to edit** to change it yourself first.",
         ],
@@ -668,12 +696,12 @@ export const HELP: HelpSection[] = [
       {
         id: "extend-close-fill-and-post-again",
         title: "How do I extend, close, mark filled and post again?",
-        keywords: ["renew", "repost", "expire", "expired", "delete job", "close job", "filled", "hired", "relist", "unpublish"],
+        keywords: ["renew", "renewed", "free repost", "second chance", "repost", "expire", "expired", "delete job", "close job", "filled", "hired", "relist", "unpublish"],
         answer: [
-          "**Extend.** In the last 7 days of a live job, and for 7 days after it ends, an **Extend 30 days** button appears on your dashboard. It puts the job straight back up with the same wording and no new review. Extending is free while we launch. We also email you 3 days before a job ends, and the email links to a page where you can say it is filled or extend it.",
+          "**Extend.** In the last 7 days of a live job, and for 7 days after it ends, an **Extend 30 days** button appears on your dashboard. It puts the job straight back up with the same wording and no new review. Extending is free while we launch. An extended job moves back to the top of the Newest list, marked **Renewed** with its first posting date kept, and it does not send job alerts again. We also email you 3 days before a job ends, and the email links to a page where you can say it is filled or extend it.",
           "**Mark filled.** When you have found someone, press **Filled it?** next to the job and choose how you found the person, if you like. If you choose **Kestrel Eye Care Jobs**, a second list asks **Who did you hire?** and shows everyone who applied. The person you pick is marked **Hired** and told by email and in their account, and is not sent the \"role filled\" message. That closes the job and tells everyone else still waiting, kindly, that it has been filled. Anyone at the interview or offer step is listed under **People you are still talking to**, each with a kind message you can edit, and hears first, by email and in their account. Tick **Don't close this one yet** next to anyone you want to leave open, for example if an offer might still fall through. The same questions are on the applicants page as **Role filled?**",
           "**Close.** **Close** takes a job off Kestrel without messaging anyone, and keeps the record so candidates can still see that they applied. A job that was never live and has no applicants shows **Delete** instead.",
-          "**Post again.** A closed or ended job has a **Post again** button. It copies the job into a new draft, which you can change and send for review like any other. It counts towards your 10 open jobs.",
+          "**Post again.** A closed or ended job has a **Post again** button. It copies the job into a new draft, which you can change and send for review like any other. It counts towards your 10 open jobs. If the older job ran 3 months and you did not mark a hire through Kestrel, the button reads **Post again, free**: you can post that job again once at no charge, for the same role, and it is read before it goes live like any other.",
         ],
         steps: [
           "Open your dashboard and find the job under **Your jobs**.",

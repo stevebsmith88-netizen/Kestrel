@@ -9,6 +9,8 @@ test("the retention periods are the ones Steve chose and the privacy policy stat
   assert.equal(RETENTION_DAYS.inboxMessages, 365);
   assert.equal(RETENTION_DAYS.reportsAndClaims, 730);
   assert.equal(RETENTION_DAYS.applicationsAfterClinicLeft, 730);
+  assert.equal(RETENTION_DAYS.applicationsAfterJobEnded, 730);
+  assert.equal(RETENTION_DAYS.jobPostsAfterEnded, 1095);
   const privacy = readFileSync("app/privacy/page.tsx", "utf8");
   for (const words of ["30 days", "12 months", "2 years"]) assert.ok(privacy.includes(words), `the privacy policy should mention ${words}`);
 });
@@ -26,4 +28,11 @@ test("the daily job deletes on these periods", () => {
   assert.match(cron, /from\("applications"\)\.delete\(\)\.in\("id"/, "kept applications are deleted 2 years after the clinic left");
   assert.match(cron, /applicationsAfterClinicLeft/);
   for (const table of ["waitlist", "notifications", "job_reports", "listing_claims"]) assert.ok(cron.includes(`from("${table}").delete()`), `the daily job should clear old ${table}`);
+});
+
+test("the daily job also clears ended jobs, and never touches payment records", () => {
+  const cron = readFileSync("app/api/cron/daily/route.ts", "utf8");
+  assert.match(cron, /deleteEndedJobData\(/);
+  const jobs = readFileSync("lib/retention-jobs.ts", "utf8");
+  for (const table of ["job_payments", "location_passes", "founding_clinics"]) assert.ok(!jobs.includes(table), `ended job clean up must not touch ${table}`);
 });

@@ -15,6 +15,8 @@ export type ProfileForApplication = {
   licence_number?: string | null;
   licence_does?: string[] | null;
   licence_not_yet?: boolean | null;
+  moving_to_canada?: boolean | null; // optional (migration 0066)
+  home_province?: string | null; // the province they plan to move to, when moving_to_canada is on
 };
 
 export type Applicant = {
@@ -26,6 +28,7 @@ export type Applicant = {
   years_experience: string | null;
   available_from: string | null;
   linkedin_url: string | null;
+  moving_to?: string | null; // the province a candidate says they plan to move to Canada for, only when they ticked it (migration 0066)
   licence?: Licence | null; // an optometrist or optician's registration number as the candidate entered it, never checked by Kestrel
 };
 
@@ -49,13 +52,24 @@ export function applicantSnapshot(who: { name: string; email: string }, p: Profi
     available_from: p.available_from ?? null,
     linkedin_url: p.linkedin_url ?? null,
     ...(licence ? { licence } : {}),
+    ...(p.moving_to_canada && p.home_province ? { moving_to: p.home_province } : {}),
   };
+}
+
+export const MOVING_NOTE = "Kestrel does not check work status, visas or registration.";
+
+// What the apply page says about skills. They are never copied into the application: the clinic sees them from the profile only while sharing is on.
+export function skillsSentValue(count: number, sharing: boolean): string {
+  if (!sharing) return "Not shared. You can switch sharing on in your profile";
+  if (count === 0) return "Sharing is on, but you have not listed any skills yet";
+  return `${count} listed, shared with the clinic while sharing is on. Listed by you, not verified by Kestrel`;
 }
 
 export const NOT_GIVEN = "Not given";
 
 // Every detail the clinic receives, in the order the apply page shows them. The resume file goes with the application too.
-export function sentDetails(a: Applicant, resumeFilename: string | null | undefined, formatDate: (iso: string) => string): { label: string; value: string }[] {
+// `skillsValue` is given only once the database has the skills columns (migration 0068): what the clinic will see of the candidate's skills.
+export function sentDetails(a: Applicant, resumeFilename: string | null | undefined, formatDate: (iso: string) => string, skillsValue?: string): { label: string; value: string }[] {
   const asked = licenceRole(a.profession);
   return [
     { label: "Name", value: a.name || NOT_GIVEN },
@@ -67,7 +81,9 @@ export function sentDetails(a: Applicant, resumeFilename: string | null | undefi
     ...(asked === "Optician" && a.licence?.does.length ? [{ label: "Registered for", value: doesSummary(a.licence) }] : []),
     { label: "Years of experience", value: a.years_experience || NOT_GIVEN },
     { label: "Available from", value: a.available_from ? formatDate(a.available_from) : NOT_GIVEN },
+    ...(a.moving_to ? [{ label: "Moving to Canada", value: `Planning to move to Canada, to ${a.moving_to}. ${MOVING_NOTE}` }] : []),
     { label: "LinkedIn", value: a.linkedin_url?.trim() || NOT_GIVEN },
+    ...(skillsValue ? [{ label: "Skills", value: skillsValue }] : []),
     { label: "Resume", value: resumeFilename || NOT_GIVEN },
   ];
 }

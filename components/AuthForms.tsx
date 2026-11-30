@@ -43,13 +43,13 @@ function useAuthForm(action: Action) {
 }
 
 // A password box with an eye to show or hide what has been typed.
-function PasswordField({ id, name, label, autoComplete, hint, minLength }: { id: string; name: string; label: string; autoComplete: string; hint?: string; minLength?: number }) {
+function PasswordField({ id, name, label, autoComplete, hint, minLength, error }: { id: string; name: string; label: string; autoComplete: string; hint?: string; minLength?: number; error?: string }) {
   const [shown, setShown] = useState(false);
   return (
-    <div className="row">
+    <div className={`row ${error ? "invalid" : ""}`}>
       <label className="lab" htmlFor={id}>{label}</label>
       <div className="pw">
-        <input id={id} name={name} type={shown ? "text" : "password"} autoComplete={autoComplete} minLength={minLength} required aria-describedby={hint ? `${id}-hint` : undefined} />
+        <input id={id} name={name} type={shown ? "text" : "password"} autoComplete={autoComplete} minLength={minLength} required aria-describedby={[hint && `${id}-hint`, error && `${id}-err`].filter(Boolean).join(" ") || undefined} aria-invalid={error ? true : undefined} />
         <button type="button" className="pw-toggle" onClick={() => setShown(!shown)} aria-pressed={shown} aria-label={shown ? "Hide password" : "Show password"}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
@@ -59,6 +59,7 @@ function PasswordField({ id, name, label, autoComplete, hint, minLength }: { id:
         </button>
       </div>
       {hint && <p className="help" id={`${id}-hint`}>{hint}</p>}
+      {error && <p className="err" id={`${id}-err`} role="alert">{error}</p>}
     </div>
   );
 }
@@ -147,7 +148,11 @@ export function SignUpForm({ defaultType = "candidate", google = false, inviteOn
       <p className="auth-intro">
         Free to join. {postingSoon ? "We are in our pre launch phase, so create an account to look around and tell us what you think. Clinics can set up a profile now, and posting opens at our launch in early 2027." : "Candidates can save a resume and follow their applications, and clinics can post jobs."} Tick the second box below if you would also like launch news and tips for getting started.
       </p>
-      <p className="help">Looking for a job? Your profile and resume stay private until you apply. A clinic sees only what you send with an application.</p>
+      {defaultType === "clinic" ? (
+        <p className="help">Hiring? Choose I&apos;m hiring below. You set up your clinic profile next, and your alert email stays private.</p>
+      ) : (
+        <p className="help">Looking for a job? Your profile and resume stay private until you apply. A clinic sees only what you send with an application.</p>
+      )}
       </>
       )}
       {google && !team && <GoogleButton next={`/welcome?type=${defaultType}${next ? `&next=${encodeURIComponent(next)}` : ""}`} note="Next, you will choose whether you are looking for a job or hiring." />}
@@ -159,9 +164,9 @@ export function SignUpForm({ defaultType = "candidate", google = false, inviteOn
           <input type="hidden" name="team" value={team.code} />
         </>
       ) : (
-      <div className="row">
+      <div className={`row ${state.errors?.accountType ? "invalid" : ""}`}>
         <p className="lab" id="su-type">I am</p>
-        <div className="choices" role="radiogroup" aria-labelledby="su-type">
+        <div className="choices" role="radiogroup" aria-labelledby="su-type" aria-describedby={state.errors?.accountType ? "su-type-err" : undefined} aria-invalid={state.errors?.accountType ? true : undefined}>
           {ACCOUNT_TYPES.map((a) => (
             <label className="choice" key={a.value}>
               <input type="radio" name="accountType" value={a.value} defaultChecked={a.value === defaultType} />
@@ -169,21 +174,25 @@ export function SignUpForm({ defaultType = "candidate", google = false, inviteOn
             </label>
           ))}
         </div>
+        {state.errors?.accountType && <p className="err" id="su-type-err" role="alert">{state.errors.accountType}</p>}
       </div>
       )}
       <div className="pair">
-        <div className="row">
+        <div className={`row ${state.errors?.firstName ? "invalid" : ""}`}>
           <label className="lab" htmlFor="su-first">First name</label>
-          <input id="su-first" name="firstName" type="text" autoComplete="given-name" required />
+          <input id="su-first" name="firstName" type="text" autoComplete="given-name" required aria-invalid={state.errors?.firstName ? true : undefined} aria-describedby={state.errors?.firstName ? "su-first-err" : undefined} />
+          {state.errors?.firstName && <p className="err" id="su-first-err" role="alert">{state.errors.firstName}</p>}
         </div>
-        <div className="row">
+        <div className={`row ${state.errors?.lastName ? "invalid" : ""}`}>
           <label className="lab" htmlFor="su-last">Last name</label>
-          <input id="su-last" name="lastName" type="text" autoComplete="family-name" required />
+          <input id="su-last" name="lastName" type="text" autoComplete="family-name" required aria-invalid={state.errors?.lastName ? true : undefined} aria-describedby={state.errors?.lastName ? "su-last-err" : undefined} />
+          {state.errors?.lastName && <p className="err" id="su-last-err" role="alert">{state.errors.lastName}</p>}
         </div>
       </div>
-      <div className="row">
+      <div className={`row ${state.errors?.email ? "invalid" : ""}`}>
         <label className="lab" htmlFor="su-email">Email</label>
-        <input id="su-email" name="email" type="email" autoComplete="email" required defaultValue={team?.email} />
+        <input id="su-email" name="email" type="email" autoComplete="email" required defaultValue={team?.email} aria-invalid={state.errors?.email ? true : undefined} aria-describedby={state.errors?.email ? "su-email-err" : undefined} />
+        {state.errors?.email && <p className="err" id="su-email-err" role="alert">{state.errors.email}</p>}
       </div>
       {!team && (
         <details className="teamcodebox">
@@ -198,14 +207,15 @@ export function SignUpForm({ defaultType = "candidate", google = false, inviteOn
       {invitation && <input type="hidden" name="invite" value={invitation} />}
       {invitation && <p className="help">You have an invitation, so you can create your account now.</p>}
       {inviteOnly && !invitation && !team && <InviteField id="su-invite" />}
-      <PasswordField id="su-password" name="password" label="Password" autoComplete="new-password" minLength={MIN_PASSWORD} hint={`At least ${MIN_PASSWORD} characters. A few words you will remember work well.`} />
-      <div className="row">
+      <PasswordField id="su-password" name="password" label="Password" error={state.errors?.password} autoComplete="new-password" minLength={MIN_PASSWORD} hint={`At least ${MIN_PASSWORD} characters. A few words you will remember work well.`} />
+      <div className={`row ${state.errors?.agree ? "invalid" : ""}`}>
         <label className="consent">
-          <input name="agree" type="checkbox" />
+          <input name="agree" type="checkbox" aria-invalid={state.errors?.agree ? true : undefined} aria-describedby={state.errors?.agree ? "su-agree-err" : undefined} />
           <span>
             I agree to the <Link href="/terms" target="_blank">terms of use<span className="sr"> (opens in a new tab)</span></Link> and the <Link href="/privacy" target="_blank">privacy policy<span className="sr"> (opens in a new tab)</span></Link>.
           </span>
         </label>
+        {state.errors?.agree && <p className="err" id="su-agree-err" role="alert">{state.errors.agree}</p>}
       </div>
       <div className="row">
         <label className="consent">

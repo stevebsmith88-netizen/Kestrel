@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import { licenceRequiredFor } from "@/lib/licence";
+import ClinicLogo from "@/components/ClinicLogo";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { jobPath, jobSlug } from "@/lib/job-url";
 import AppFooter from "@/components/AppFooter";
 import Icon from "@/components/Icon";
 import InfoTip from "@/components/InfoTip";
@@ -11,6 +14,7 @@ import { AI_SCREENING_EXPLAINER, answerLabel, employmentExplainer, EXISTING_VACA
 import { estimateText, payChips, payText } from "@/lib/job-pay";
 import { TAG_GROUPS, tagsFromRow } from "@/lib/job-tags";
 import { getLiveJob } from "@/lib/public-jobs";
+import { isRenewed, newestDate } from "@/lib/renewed";
 import { clinicHrefFor } from "@/lib/public-clinics";
 import FollowButton from "@/components/FollowButton";
 import SaveJobButton from "@/components/SaveJobButton";
@@ -36,7 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     title: `${job.title} at ${clinic}, ${where}`,
     shareTitle: `${job.title} at ${clinic}`,
     description: `${job.title} in ${where}. ${payText(job)}.`,
-    path: `/jobs/${job.id}`,
+    path: jobPath(job),
   });
 }
 
@@ -44,6 +48,8 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
   const { id } = await params;
   const job = await getLiveJob(id);
   if (!job) notFound();
+  // The old address (the id alone) and any address with out of date words go to the one right address, permanently, so search engines keep 1 page.
+  if (id !== jobSlug(job)) permanentRedirect(jobPath(job));
   const clinic = job.employers;
   const clinicPage = await clinicHrefFor(job.employer_id);
   // Structured data is only added while the job is live, and it matches what is on the page. A found listing that the clinic
@@ -63,9 +69,10 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
           <header className="jobhead">
             <h1>{job.title}</h1>
             {job.headline && <p className="headline">{job.headline}</p>}
-            <p className="meta">{clinicPage ? <Link href={clinicPage}>{clinic?.clinic_name}</Link> : clinic?.clinic_name} · {job.city}, {job.province}</p>
+            <p className="meta"><ClinicLogo clinic={clinic} size={36} />{clinicPage ? <Link href={clinicPage}>{clinic?.clinic_name}</Link> : clinic?.clinic_name} · {job.city}, {job.province}</p>
             <p className="chips">
               <span className="chip">{employmentLabel(job.employment_type)}</span>
+              {(job.openings ?? 1) > 1 && <span className="chip">Hiring {job.openings}</span>}
               {payChips(job).map((c) => <span className="chip paychip" key={c}>{c}</span>)}
               <span className="chip">{practiceLabel(clinic?.practice_type)}</span>
               {job.work_arrangement === "field" && <span className="chip">Field based</span>}
@@ -101,12 +108,14 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
                     const names = tagsFromRow(job)[g.key];
                     return names.length > 0 ? <div key={g.key}><dt>{g.label}</dt><dd>{names.join(", ")}</dd></div> : null;
                   })}
+                  {(job.must_haves ?? []).length > 0 && <div className="wide"><dt>Must have</dt><dd>{(job.must_haves ?? []).join(", ")}</dd></div>}
                   {job.pay_extras && <div><dt>Also part of the pay</dt><dd>{job.pay_extras}</dd></div>}
                   <div><dt>{job.work_arrangement === "field" ? "Based in" : "Location"}</dt><dd>{job.city}, {job.province}</dd></div>
                   {job.work_arrangement === "field" && job.territory && <div><dt>Area covered</dt><dd>{job.territory}</dd></div>}
                   <div><dt>Existing vacancy</dt><dd>{answerLabel(job.is_existing_vacancy)}<InfoTip label="Existing vacancy" text={EXISTING_VACANCY_EXPLAINER} /></dd></div>
                   <div><dt>Uses AI to screen candidates</dt><dd>{answerLabel(job.uses_ai_screening)}<InfoTip label="Uses AI to screen candidates" text={AI_SCREENING_EXPLAINER} /></dd></div>
-                  <div><dt>Posted</dt><dd>{longDate(job.posted_at)}</dd></div>
+                  <div><dt>{isRenewed(job) ? "First posted" : "Posted"}</dt><dd>{longDate(job.posted_at)}</dd></div>
+                  {isRenewed(job) && <div><dt>Renewed</dt><dd>{longDate(new Date(newestDate(job)).toISOString())}<InfoTip label="Renewed" text="The clinic is still hiring and extended this post. It keeps its first posting date, and moves back up the list." /></dd></div>}
                   <div><dt>Closes</dt><dd>{longDate(job.expires_at)}</dd></div>
                 </dl>
               </section>
@@ -125,6 +134,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
                   <>
                     <p>Use your saved resume and, if you like, a short cover note. It takes about a minute, and you can follow your application as the employer reviews it.</p>
                     <p className="help">Your profile stays private. The clinic sees only what you send with this application.</p>
+                    {licenceRequiredFor(job.role_category, job) && <p className="help">This job asks for your College registration number when you apply, or you can say you are not registered yet.</p>}
                     <ApplyLink jobId={job.id} href={`/jobs/${job.id}/apply`}>Quick Apply</ApplyLink>
                   </>
                 )}

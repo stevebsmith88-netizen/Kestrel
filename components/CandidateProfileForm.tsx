@@ -5,7 +5,9 @@ import { Field, RequiredNote } from "@/components/Field";
 import { useServerForm } from "@/components/useServerForm";
 import { saveCandidateProfile } from "@/lib/candidate-actions";
 import { SOFTWARE_TAGS } from "@/lib/job-tags";
+import { QUEBEC_PROFILE_NOTE } from "@/lib/waitlist";
 import { EMPLOYMENT_TYPES, PAY_PERIODS, PROVINCES, ROLE_CATEGORIES, employmentLabel } from "@/lib/jobs";
+import { SKILL_GROUPS, SKILLS_NOT_VERIFIED } from "@/lib/skills";
 import { canHaveFieldRoles, openToField, otherRolesOffered } from "@/lib/role-fit";
 import { BC_NOTE, DOES, DOES_LABELS, licenceProvinces, licenceRole, registerFor } from "@/lib/licence";
 
@@ -20,6 +22,9 @@ type Initial = {
   licence_number?: string | null;
   licence_does?: string[] | null;
   licence_not_yet?: boolean | null;
+  moving_to_canada?: boolean | null;
+  skills?: string[] | null;
+  share_skills?: boolean | null;
   home_city: string | null;
   home_province: string | null;
   pref_radius_km: number;
@@ -46,6 +51,8 @@ export default function CandidateProfileForm({ initial }: { initial: Initial | n
   // The other roles offered depend on the role chosen above, so keep it in step as it changes.
   const [profession, setProfession] = useState(initial?.profession ?? "");
   const [licProvince, setLicProvince] = useState(initial?.licence_province ?? "");
+  const [moving, setMoving] = useState(Boolean(initial?.moving_to_canada));
+  const [homeProv, setHomeProv] = useState(initial?.home_province ?? "");
   const [licNotYet, setLicNotYet] = useState(Boolean(initial?.licence_not_yet));
   const licRole = licenceRole(profession);
   const licRegister = registerFor(licRole, licProvince);
@@ -72,11 +79,11 @@ export default function CandidateProfileForm({ initial }: { initial: Initial | n
       </Field>
 
       <div className="pair">
-        <Field id="cpf-city" label="Your town or city" required error={e.homeCity} hint="Used to show jobs near you. Clinics never see it.">
+        <Field id="cpf-city" label={moving ? "Your town or city in Canada (optional)" : "Your town or city"} required={!moving} error={e.homeCity} hint={moving ? "Leave it blank if you do not know yet." : "Used to show jobs near you. Clinics never see it."}>
           <input id="cpf-city" name="homeCity" type="text" autoComplete="address-level2" defaultValue={initial?.home_city ?? ""} />
         </Field>
-        <Field id="cpf-home-province" label="Its province or territory" required error={e.homeProvince}>
-          <select id="cpf-home-province" name="homeProvince" defaultValue={initial?.home_province ?? ""}>
+        <Field id="cpf-home-province" label={moving ? "The province or territory you plan to move to" : "Its province or territory"} required error={e.homeProvince}>
+          <select id="cpf-home-province" name="homeProvince" value={homeProv} onChange={(ev) => setHomeProv(ev.target.value)}>
             <option value="">Choose one</option>
             {PROVINCES.map((p) => (
               <option key={p} value={p}>{p}</option>
@@ -84,6 +91,13 @@ export default function CandidateProfileForm({ initial }: { initial: Initial | n
           </select>
         </Field>
       </div>
+
+      {homeProv === "Quebec" && <p className="help" role="status">{QUEBEC_PROFILE_NOTE}</p>}
+
+      <label className="consent">
+        <input type="checkbox" name="movingToCanada" checked={moving} onChange={(ev) => setMoving(ev.target.checked)} />
+        <span>I am planning to move to Canada. Clinics see this line with an application: planning to move to Canada, with the province and your Available from date if you give one. Kestrel does not check work status, visas or registration.</span>
+      </label>
 
       {profession && (
         <fieldset className="row provinces otherroles" id="other-roles">
@@ -241,7 +255,7 @@ export default function CandidateProfileForm({ initial }: { initial: Initial | n
 
         <fieldset className="row provinces">
           <legend className="lab">Practice software you have used</legend>
-          <p className="help">Private to you: clinics do not see it, and it is not sent with an application. We use it only to put jobs that use your software higher in your list.</p>
+          <p className="help">Private to you unless you switch on sharing in the next section. We use it to put jobs that use your software higher in your list.</p>
           <div className="checkgrid">
             {SOFTWARE_TAGS.map((name) => (
               <label className="consent" key={name}>
@@ -251,6 +265,26 @@ export default function CandidateProfileForm({ initial }: { initial: Initial | n
             ))}
           </div>
         </fieldset>
+
+        <h3 className="formh" id="skills">Your skills</h3>
+        <p className="help">Tick what you can do. Skills are private until you switch on sharing below.</p>
+        {SKILL_GROUPS.map((g) => (
+          <fieldset className="row provinces" key={g.key}>
+            <legend className="lab">{g.label}</legend>
+            <div className="checkgrid">
+              {g.list.map((name) => (
+                <label className="consent" key={name}>
+                  <input type="checkbox" name="skills" value={name} defaultChecked={(initial?.skills ?? []).includes(name)} />
+                  <span>{name}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+        <label className="consent">
+          <input type="checkbox" name="shareSkills" defaultChecked={Boolean(initial?.share_skills)} />
+          <span>Share my skills and practice software with a clinic when I apply to it. {SKILLS_NOT_VERIFIED}. You can switch this off at any time and they disappear from every application you have sent.</span>
+        </label>
       </details>
 
       {state.error && <p className="err form-err" role="alert">{state.error}</p>}

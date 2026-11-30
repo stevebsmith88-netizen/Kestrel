@@ -2,7 +2,7 @@
 // so both follow exactly the same rules (pay range, the 2 questions, no Canadian experience).
 import { payColumns, type PayFields } from "./job-pay.ts";
 import { tagsFromRow } from "./job-tags.ts";
-import { cleanJob, validateJob } from "./jobs.ts";
+import { cleanJob, openingsNumber, validateJob } from "./jobs.ts";
 
 const field = (form: FormData, key: string) => form.get(key) ?? "";
 
@@ -11,6 +11,7 @@ export function jobFromForm(form: FormData, submit: boolean) {
     title: field(form, "title"),
     titleLevel: field(form, "titleLevel"),
     headline: field(form, "headline"),
+    openings: field(form, "openings"),
     roleCategory: field(form, "roleCategory"),
     employmentType: field(form, "employmentType"),
     province: field(form, "province"),
@@ -34,6 +35,7 @@ export function jobFromForm(form: FormData, submit: boolean) {
     payExpectedPeriod: field(form, "payExpectedPeriod"),
     payIsMinimum: field(form, "payIsMinimum"),
     payDays: field(form, "payDays"),
+    mustHaves: form.getAll("mustHaves"),
     tagsSoftware: form.getAll("tagsSoftware"),
     tagsEquipment: form.getAll("tagsEquipment"),
     tagsSpecialties: form.getAll("tagsSpecialties"),
@@ -42,6 +44,7 @@ export function jobFromForm(form: FormData, submit: boolean) {
   const row = {
     title: job.title,
     headline: job.headline || null,
+    openings: openingsNumber(job.openings),
     role_category: job.roleCategory || null,
     employment_type: job.employmentType || null,
     province: job.province || null,
@@ -55,6 +58,7 @@ export function jobFromForm(form: FormData, submit: boolean) {
     work_arrangement: job.workArrangement,
     territory: job.workArrangement === "field" ? job.territory || null : null,
     pay_extras: job.payExtras || null,
+    must_haves: job.mustHaves,
     tags_software: job.tagsSoftware,
     tags_equipment: job.tagsEquipment,
     tags_specialties: job.tagsSpecialties,
@@ -63,7 +67,7 @@ export function jobFromForm(form: FormData, submit: boolean) {
   return { job, row, errors };
 }
 
-type PayAndTagsRow = PayFields & { headline?: string | null; tags_software?: string[] | null; tags_equipment?: string[] | null; tags_specialties?: string[] | null };
+type PayAndTagsRow = PayFields & { headline?: string | null; openings?: number | null; must_haves?: string[] | null; tags_software?: string[] | null; tags_equipment?: string[] | null; tags_specialties?: string[] | null };
 
 // The pay and tag boxes of the job form, filled in from a saved job or template (for editing, reposting or starting from a template).
 export function payAndTagValues(row: PayAndTagsRow | null | undefined) {
@@ -72,6 +76,7 @@ export function payAndTagValues(row: PayAndTagsRow | null | undefined) {
   const tags = tagsFromRow(r);
   return {
     headline: r.headline ?? "",
+    openings: String(r.openings ?? 1),
     pay_period: r.pay_period ?? "year",
     pay_min: text(r.pay_min),
     pay_max: text(r.pay_max),
@@ -83,6 +88,7 @@ export function payAndTagValues(row: PayAndTagsRow | null | undefined) {
     pay_expected_period: r.pay_expected_period ?? "day",
     pay_is_minimum: r.pay_is_minimum === true ? "yes" : "",
     pay_days: text(r.pay_days_per_week),
+    must_haves: r.must_haves ?? [],
     tags_software: tags.software,
     tags_equipment: tags.equipment,
     tags_specialties: tags.specialties,

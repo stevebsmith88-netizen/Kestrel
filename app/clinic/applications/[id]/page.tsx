@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { matchMustHaves, matchText } from "@/lib/must-haves";
+import { loadSharedSkills } from "@/lib/applicant-skills";
+import { SKILLS_NOT_VERIFIED, skillsCount } from "@/lib/skills";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AppBar from "@/components/AppBar";
@@ -9,7 +12,7 @@ import RegisterCheck from "@/components/RegisterCheck";
 import { DOES, type Does } from "@/lib/licence";
 import StatusForm from "@/components/StatusForm";
 import { requireRole } from "@/lib/auth";
-import { levelForJob } from "@/lib/clinic";
+import { getMyJob, levelForJob } from "@/lib/clinic";
 import { canEdit, VIEW_ONLY_TEXT } from "@/lib/team";
 import { APP_LABELS, type AppStatus } from "@/lib/applications";
 import { getApplicationForClinic } from "@/lib/candidate";
@@ -49,6 +52,10 @@ export default async function ClinicApplication({ params }: { params: Promise<{ 
   const db = await supabaseServer();
   const { data: noteRow } = db ? await db.from("application_notes").select("note").eq("application_id", id).maybeSingle() : { data: null };
   const who = a.applicant;
+  // Skills the candidate chose to share, read now from their profile (migration 0068). Nothing when sharing is off.
+  const skills = await loadSharedSkills(id);
+  const jobForMatch = a.job_id ? await getMyJob(a.job_id) : null;
+  const match = matchMustHaves(jobForMatch?.must_haves, skills);
   // Re-checked on the way out, so only a real LinkedIn profile address can ever become a link a clinic clicks.
   const linkedinUrl = cleanSocialUrl("linkedin", who.linkedin_url, "candidate").url || null;
 
@@ -83,9 +90,22 @@ export default async function ClinicApplication({ params }: { params: Promise<{ 
                   <div><dt>Licensed in</dt><dd>{who.licensed_provinces?.length ? who.licensed_provinces.join(", ") : "Not given"}</dd></div>
                   <div><dt>Experience</dt><dd>{who.years_experience ?? "Not given"}</dd></div>
                   <div><dt>Available from</dt><dd>{who.available_from ? longDate(who.available_from) : "Not given"}</dd></div>
+                  {who.moving_to && <div><dt>Moving to Canada</dt><dd>Planning to move to Canada, to {who.moving_to}. Kestrel does not check work status, visas or registration.</dd></div>}
                   <div><dt>Applied</dt><dd>{longDate(a.created_at)}</dd></div>
                   <div><dt>May keep details for future roles</dt><dd>{a.keep_details ? "Yes" : "No"}</dd></div>
                 </dl>
+                {!skills && match && <p className="help">Skills not shared by the candidate. This job lists {match.total} must-have{match.total === 1 ? "" : "s"}, so ask about them if they matter.</p>}
+                {skills && skillsCount(skills) > 0 && (
+                  <div className="skillsbox">
+                    <h3>Skills</h3>
+                    <p className="help">{SKILLS_NOT_VERIFIED}.</p>
+                    {match && <p><strong>{matchText(match)}</strong>{match.names.length > 0 ? `: ${match.names.join(", ")}` : ""}</p>}
+                    <dl className="facts">
+                      {skills.software.length > 0 && <div><dt>Practice software</dt><dd>{skills.software.join(", ")}</dd></div>}
+                      {skills.groups.map((g) => <div key={g.label}><dt>{g.label}</dt><dd>{g.names.join(", ")}</dd></div>)}
+                    </dl>
+                  </div>
+                )}
                 {a.cv_filename && (
                   <>
                     <p><a className="btn sm" href={`/clinic/applications/${a.id}/cv`}>Download their resume ({a.cv_filename})</a></p>

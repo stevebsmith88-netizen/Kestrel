@@ -1,4 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
+import { alertEmailsAreOff } from "@/lib/alerts-switch";
 import { POSTS } from "@/content/posts";
 import { APP_LABELS } from "@/lib/applications";
 import { DIGEST_GAP_HOURS, applicantDigestEmail, digestDue, jobEndingEmail } from "@/lib/clinic-emails";
@@ -11,6 +12,7 @@ import { employerHref } from "@/lib/clinic-pages";
 import { listPublicClinics } from "@/lib/public-clinics";
 import { withExpected } from "@/lib/expected-columns";
 import { retentionCutoffs } from "@/lib/retention";
+import { deleteEndedJobData, type RetentionDb } from "@/lib/retention-jobs";
 import type { PayFields } from "@/lib/job-pay";
 import { notifyAdmin } from "@/lib/notify-admin";
 import { sendDailyDigest, sendWaitingReminder } from "@/lib/slack-digest";
@@ -325,8 +327,8 @@ async function runDaily(request: Request) {
       leftForTomorrow += 1;
       continue;
     }
-    const { data: profile } = await admin.from("profiles").select("unsubscribed_at").eq("id", userId).maybeSingle();
-    if (!profile || profile.unsubscribed_at) continue;
+    // Job alert emails have their own switch (migration 0071), apart from news.
+    if ((await alertEmailsAreOff(admin, userId)) !== "on") continue;
     const found = new Map<string, AlertJob>();
     for (const alert of mine) {
       let query = admin
@@ -403,7 +405,7 @@ async function runDaily(request: Request) {
       budget.refund();
       continue;
     }
-    const unsubscribeUrl = unsubscribeIdUrl(userId);
+    const unsubscribeUrl = unsubscribeIdUrl(userId, "alerts");
     const mail = emailLayout({
       heading: alertHeading(found.size + closingFound.size, followedFound.size, closingFound.size),
       paragraphs: [
@@ -419,7 +421,7 @@ async function runDaily(request: Request) {
       buttonUrl: `${SITE_URL}/jobs`,
       unsubscribeUrl,
     });
-    if (note(await deliverEmail({ to: email, subject: alertSubject(found.size + closingFound.size, followedFound.size, closingFound.size), unsubscribeUrl, ...mail }))) {
+    if (note(await deliverEmail({ to: email, subject: alertSubject(found.size + closingFound.size, followedFound.size, closingFound.size), unsubscribeUrl, kind: "alerts", ...mail }))) {
       summary.alertsSent += 1;
     } else {
       await putBack();
@@ -442,8 +444,8 @@ async function runDaily(request: Request) {
         if (!claimed?.length) continue;
         const href = employerHref(slug, match.practice_type);
         await notify(admin, row.candidate_id, { kind: "clinic_joined", title: INTEREST_JOINED_TITLE(match.clinic_name), body: INTEREST_JOINED_BODY, href });
-        const [{ email, wants }, { data: asker }] = await Promise.all([candidateRecipient(admin, row.candidate_id), admin.from("profiles").select("unsubscribed_at").eq("id", row.candidate_id).maybeSingle()]);
-        if (!email || !wants || asker?.unsubscribed_at) continue;
+        const [{ email, wants }, alertsState] = await Promise.all([candidateRecipient(admin, row.candidate_id), alertEmailsAreOff(admin, row.candidate_id)]);
+        if (!email || !wants || alertsState !== "on") continue;
         if (!budget.take()) {
           summary.emailsHeldBack += 1;
           continue;
@@ -566,6 +568,17 @@ async function runDaily(request: Request) {
     if (files.length) await admin.storage.from("cvs").remove(files);
     const { error } = await admin.from("applications").delete().in("id", oldKept.map((a) => a.id));
     if (error) console.error("Retention clean up (applications):", error.code, error.message);
+  }
+
+  // Applications 2 years after their job ended, and the job post 3 years after (migration 0064, lib/retention-jobs.ts). Before 0064 the ended
+  // date is missing and this is only logged. Nothing can fall due before about November 2028.
+  try {
+    const ended = await deleteEndedJobData(admin as unknown as RetentionDb, cut);
+    for (const message of ended.errors) console.error("Retention clean up (ended jobs):", message);
+    if (ended.jobs) await refreshJobPages();
+    if (ended.applications || ended.jobs) console.log(`Retention clean up (ended jobs): ${ended.applications} applications and ${ended.jobs} job posts deleted.`);
+  } catch (e) {
+    console.error("Retention clean up (ended jobs) failed:", e instanceof Error ? e.message : e);
   }
 
   // Record the run, so a missed or failing day shows up in the health check.

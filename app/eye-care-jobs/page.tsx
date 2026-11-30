@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     ...shareMetadata({
       title: "Eye care jobs in Canada, by province and role",
-      description: "Browse eye care jobs across Canada by province and role. Every job shows its pay, and a person reads every post before it goes live.",
+      description: "Browse eye care jobs across Canada by province and role, from independent and corporate practices. Every job shows its pay.",
       path: "/eye-care-jobs",
     }),
     ...(landingIndexable(total) ? {} : { robots: { index: false, follow: true } }),

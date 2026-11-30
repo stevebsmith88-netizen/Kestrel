@@ -21,7 +21,7 @@ test("the ticket is issued only after the terms tick, the invitation code and th
     return i;
   };
   const ticket = at("await issueSignupTicket()");
-  for (const check of ["if (!agree)", "clinicInviteOk(invite)", "passesTurnstile("]) assert.ok(at(check) < ticket, `${check} comes first`);
+  for (const check of ["signUpProblems(", "clinicInviteOk(invite)", "passesTurnstile("]) assert.ok(at(check) < ticket, `${check} comes first`);
 });
 
 test("migration 0041 is in the combined file, with its row in the final check", () => {

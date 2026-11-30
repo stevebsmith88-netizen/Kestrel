@@ -124,6 +124,17 @@ export const isPublished = (post: { date: string }, now: Date = new Date()) => p
 
 export const scheduledPostsVisible = () => process.env.VERCEL_ENV !== "production";
 
+// A link to another post that is not out yet shows as plain words until that post's date, then turns into a link by itself, so it can be written
+// now and nothing has to be remembered later (Steve, 28th November 2026). Any other link is live. A link to a post that does not exist is never live
+// (lib/blog.test.ts also refuses to build with one). Previews show scheduled posts, so their links work too.
+export function blogLinkIsLive(href: string, posts: { slug: string; date: string }[], now: Date = new Date(), showScheduled: boolean = scheduledPostsVisible()): boolean {
+  const match = href.match(/^\/blog\/([a-z0-9-]+)$/);
+  if (!match) return true;
+  const target = posts.find((p) => p.slug === match[1]);
+  if (!target) return false;
+  return showScheduled || isPublished(target, now);
+}
+
 export function visiblePosts<T extends { date: string }>(posts: T[], now: Date = new Date(), showScheduled: boolean = scheduledPostsVisible()): T[] {
   return showScheduled ? posts : posts.filter((p) => isPublished(p, now));
 }

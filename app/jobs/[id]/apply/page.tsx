@@ -6,7 +6,8 @@ import AppFooter from "@/components/AppFooter";
 import ApplyForm from "@/components/ApplyForm";
 import ApplySetup from "@/components/ApplySetup";
 import SiteHeader from "@/components/SiteHeader";
-import { applicantSnapshot, sentDetails } from "@/lib/application-details";
+import { applicantSnapshot, sentDetails, skillsSentValue } from "@/lib/application-details";
+import { sharedSkillsFrom, skillsCount } from "@/lib/skills";
 import { getSession } from "@/lib/auth";
 import { getMyCandidateProfile, profileReady } from "@/lib/candidate";
 import { longDate } from "@/lib/jobs";
@@ -18,7 +19,12 @@ import { LICENCE_MISSING_TEXT, licenceComplete, licenceRequiredFor } from "@/lib
 import { getLiveJob } from "@/lib/public-jobs";
 import { supabaseServer } from "@/lib/supabase/server";
 
-export const metadata: Metadata = { title: "Apply | Kestrel Eye Care Jobs", robots: { index: false } };
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params;
+  const job = await getLiveJob(id);
+  const title = job ? `Apply to ${job.title}${job.employers?.clinic_name ? ` at ${job.employers.clinic_name}` : ""} | Kestrel Eye Care Jobs` : "Apply | Kestrel Eye Care Jobs";
+  return { title, robots: { index: false } };
+}
 
 export const dynamic = "force-dynamic";
 
@@ -93,7 +99,7 @@ export default async function Apply({ params }: { params: Promise<{ id: string }
         </section>
       );
     } else {
-      const details = sentDetails(applicantSnapshot({ name: session.fullName || session.email, email: session.email }, profile ?? {}), profile?.cv_filename, longDate);
+      const details = sentDetails(applicantSnapshot({ name: session.fullName || session.email, email: session.email }, profile ?? {}), profile?.cv_filename, longDate, profile && profile.skills !== undefined ? skillsSentValue(skillsCount(sharedSkillsFrom({ ...profile, software_skills: profile.software_skills })), Boolean(profile.share_skills)) : undefined);
       body = (
         <>
           <section className="card">

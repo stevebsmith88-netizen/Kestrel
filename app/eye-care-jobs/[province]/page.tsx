@@ -32,7 +32,7 @@ export default async function ProvincePage({ params }: { params: Promise<{ provi
   return (
     <LandingView
       heading={provinceTitle(province)}
-      lede={`Live eye care jobs in ${province}, from independent and corporate practices. Every job shows its pay, and a person reads every post before it goes live.`}
+      lede={`Live eye care jobs in ${province}, from independent and corporate practices. Every job shows its pay.`}
       crumbs={[{ name: "Eye care jobs", href: "/eye-care-jobs" }, { name: province, href: provinceHref(province) }]}
       jobs={jobs}
       total={total}

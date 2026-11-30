@@ -10,7 +10,7 @@ export function llmsText(site: string, posts: readonly LlmsPost[]): string {
     "",
     "> A Canada-wide job board for eye care: optometrists, opticians, optometric assistants and technicians, practice managers, patient care teams, and supplier and field based roles. Independent and corporate practices post side by side. Every job shows its pay.",
     "",
-    "Kestrel Eye Care Jobs is at eyecarejobs.ca and is in English. Jobs based in Quebec are not listed for now. Every post must give a pay range (optometrist jobs may give a percentage, with the clinic's expected earnings in dollars), say whether it is for an existing vacancy, and say whether the employer uses AI to screen applicants. Posts are reviewed by a person before they go live and expire after 30 days. Pay figures on the resources pages come from Job Bank, the Government of Canada's labour market service.",
+    "Kestrel Eye Care Jobs is at eyecarejobs.ca and is in English. Jobs based in Quebec are not listed for now. Every post must give a pay range (optometrist jobs may give a percentage, with the clinic's expected earnings in dollars), say whether it is for an existing vacancy, and say whether the employer uses AI to screen applicants. During launch, posts are reviewed by a person before they go live. Posts expire after 30 days. Pay figures on the resources pages come from Job Bank, the Government of Canada's labour market service.",
     "",
     "## Jobs",
     "",

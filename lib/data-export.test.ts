@@ -295,3 +295,10 @@ test("the newer parts of the download are empty, not an error, before their SQL 
   assert.deepEqual(clinic.passes, []);
   assert.deepEqual(clinic.clinicTeamsIAmOn, []);
 });
+
+test("a clinic's download adds the headline, hiring number and must-haves to each job, and no internal id", async () => {
+  const { withJobExtras } = await import("./data-export.ts");
+  const out = withJobExtras([{ id: "j1", title: "Optician" }, { id: "j2", title: "Assistant" }], [{ id: "j1", headline: "Friendly team", openings: 3, must_haves: ["OCT"] }]);
+  assert.deepEqual(out, [{ title: "Optician", headline: "Friendly team", openings: 3, must_haves: ["OCT"] }, { title: "Assistant" }]);
+  assert.equal(withJobExtras([{ id: "j1", title: "X" }], []).length, 1, "before the SQL the jobs still download");
+});

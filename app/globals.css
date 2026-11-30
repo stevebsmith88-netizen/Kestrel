@@ -448,13 +448,13 @@ textarea{resize:vertical;line-height:1.5}
 .a-kept{background:#D9E1F0;color:#1B2B4B}
 .a-not_selected,.a-role_filled,.a-no_update,.a-withdrawn{background:#ECEEF0;color:#4A5560}
 .steps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;list-style:none;margin:14px 0 0;padding:0}
-.step{font-size:0.8125rem;color:var(--slate);line-height:1.2;min-width:0;overflow-wrap:anywhere}
+.step{font-size:0.8125rem;color:var(--slate);line-height:1.2;min-width:0;overflow-wrap:break-word;word-break:normal;hyphens:none}
 .step .bar{height:6px;border-radius:3px;background:var(--line);margin-bottom:5px}
 .step.done .bar{background:var(--navy)}
 .step.now .bar{background:var(--chestnut)}
 .step.now{color:var(--chestnut-d);font-weight:700}
 .step.mute .bar{background:#B7BEC5}
-@media (max-width:480px){.step{font-size:0.75rem}}
+@media (max-width:480px){.step{font-size:0.75rem}.steps{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:10px}}
 .tl{list-style:none;margin:0;padding:0}
 .tl li{position:relative;padding:0 0 18px 26px;border-left:2px solid var(--line);margin-left:6px;display:flex;flex-direction:column}
 .tl li::before{content:"";position:absolute;left:-7px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--navy)}
@@ -1153,3 +1153,17 @@ input[readonly]{background:var(--paper);color:var(--navy-2)}
 .clinicbtns{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:16px 0 0}
 .applybox p.savewrap{margin:16px 0 0}
 .tilebtns{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:16px 0 0}
+
+/* A clinic or company logo (migration 0067): fits inside a square without stretching, on white so a transparent picture still reads. */
+.cliniclogo{object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;vertical-align:middle;margin-right:8px}
+.clinichead .cliniclogo{display:block;margin:0 0 12px;margin-right:0}
+
+/* Wide tables scroll inside their own box on a phone instead of pushing the whole page sideways (post clean up audit PC-03). */
+.tablescroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* The skills box a clinic sees on an application (PC-07) and a little room round the long tick sentences on the candidate profile (PC-06). */
+.skillsbox{margin:0 0 16px;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+.skillsbox h3{margin:0 0 4px;font:600 1rem/1.3 var(--f-body,inherit)}
+.formpanel > label.consent,.formpanel details > label.consent{margin:14px 0 20px}
+
+/* The filter boxes keep a visible label once a value is chosen, so nobody has to remember what a box was (outside review finding AC-02). The keyword box keeps its hidden label. */
+.sf-filters label.sr,.sf-place label.sr{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;display:block;margin:0 0 4px;font-size:0.8125rem;font-weight:600;color:var(--navy-2)}

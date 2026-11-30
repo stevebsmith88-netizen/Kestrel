@@ -22,8 +22,8 @@ export async function generateMetadata(): Promise<Metadata> {
   if (mode === "coming-soon") return {};
   // Its own title, description and canonical address, so search engines are not left with the default "Coming soon" title.
   // Bing's checker wants a title under about 70 characters (the site name is added to the end) and a description of about 70 to 160.
-  if (mode === "prelaunch") return shareMetadata({ title: "Optician and Optometrist Jobs in Canada", shareTitle: "Eye care jobs across Canada, opening soon", description: "A Canada-wide eye care job board for optometrists, opticians, assistants and clinic teams. Every job shows its pay. Join the waitlist.", path: "/" });
-  return shareMetadata({ title: "Optician and Optometrist Jobs in Canada", shareTitle: "Eye care jobs across Canada", description: "A Canada-wide eye care job board for optometrists, opticians, assistants and clinic teams. Independent and corporate practices, and every job shows its pay.", path: "/" });
+  if (mode === "prelaunch") return shareMetadata({ title: "Eye Care Job Board Canada", shareTitle: "The eye care job board for Canada, opening soon", description: "A Canada-wide eye care job board for optometrists, opticians, assistants and clinic teams. Every job shows its pay. Join the waitlist.", path: "/" });
+  return shareMetadata({ title: "Eye Care Job Board Canada", shareTitle: "The eye care job board for Canada", description: "A Canada-wide eye care job board for optometrists, opticians, assistants and clinic teams. Independent and corporate practices, and every job shows its pay.", path: "/" });
 }
 
 // At launch the sign up gate opens (docs/launch-checklist.md) and the launch layout takes over from the coming soon page by itself.
@@ -56,12 +56,12 @@ function ComingSoon() {
             </svg>
             <p className="board">Canada-wide eye care job board</p>
             <p className="lede">
-              A job board for eye care in Canada, built by someone with over 20 years in the industry. Optometrists, opticians, assistants, clinic teams and suppliers, in one place. Every job shows its pay, and a person reads every post before it goes live. We&apos;re launching soon.
+              A job board for eye care in Canada, built by someone with over 20 years in the industry. Optometrists, opticians, assistants, clinic teams and suppliers, in one place. Every job shows its pay. We&apos;re launching soon.
             </p>
             <a className="btn" href="#join">Join the waitlist</a>
           </div>
           <div className="skyline" aria-hidden="true">
-            <Image src="/skyline.png" alt="Illustration of Canadian mountains, forest and a city skyline" width={2000} height={462} priority sizes="100vw" />
+            <Image src="/skyline.png" alt="Illustration of Canadian mountains, forest and a city skyline" width={2000} height={462} priority sizes="(min-width: 2000px) 2000px, 100vw" />
           </div>
         </section>
 

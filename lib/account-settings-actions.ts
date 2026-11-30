@@ -93,6 +93,11 @@ export async function savePreferences(_prev: JobFormState, form: FormData): Prom
 
   if (session.role === "candidate") {
     await admin.from("profiles").update({ notify_application_updates: form.get("applicationUpdates") === "yes" }).eq("id", session.userId);
+    // Job alert emails are their own choice (migration 0071). On a database without it the update fails quietly and nothing else changes.
+    const { error: alertsError } = form.get("alerts") === "yes"
+      ? await admin.from("profiles").update({ alerts_unsubscribed_at: null }).eq("id", session.userId)
+      : await admin.from("profiles").update({ alerts_unsubscribed_at: now }).eq("id", session.userId).is("alerts_unsubscribed_at", null);
+    if (alertsError) console.error("Saving the job alert email choice:", alertsError.code, alertsError.message);
   } else {
     // The email choices belong to the location being worked in (migration 0047), and only its owner sets them.
     const current = await getMyEmployer(session.userId);

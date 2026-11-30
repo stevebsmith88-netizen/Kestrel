@@ -3,6 +3,9 @@
 import { applicantSnapshot } from "./application-details.ts";
 import { candidateLinkedinReady, withCandidateLinkedin } from "@/lib/social-columns";
 import { licenceReady, withLicence } from "@/lib/licence-columns";
+import { movingReady, withMoving } from "@/lib/moving-columns";
+import { skillsReady } from "@/lib/skills-columns";
+import { cleanSkills } from "@/lib/skills";
 import { LICENCE_MISSING_TEXT, cleanLicence, licenceComplete, licenceRequiredFor, licenceRole } from "@/lib/licence";
 import { cleanSocialUrl } from "@/lib/social-links";
 import { APPLY_LIMIT_TEXT, MAX_APPLICATIONS_PER_DAY, applyWindowStart, overApplyLimit } from "@/lib/apply-limit";
@@ -69,6 +72,7 @@ export async function saveCandidateProfile(_prev: JobFormState, form: FormData):
   const prefs = cleanPrefs(
     {
       homeCity: text(form, "homeCity", 80),
+      moving: form.get("movingToCanada") === "on",
       homeProvince: text(form, "homeProvince", 40),
       radius: text(form, "radius", 4),
       extraProvinces: form.getAll("extraProvinces").map(String),
@@ -94,7 +98,7 @@ export async function saveCandidateProfile(_prev: JobFormState, form: FormData):
   const db = await supabaseServer();
   if (!db) return { error: NOT_CONNECTED };
   // Left out until the database has the column (migration 0054), so saving a profile never fails because of it.
-  const row = { profession, licensed_provinces: provinces, years_experience: years || null, available_from: available || null, phone: phone || null, ...((await candidateLinkedinReady()) ? { linkedin_url: linkedin.url || null } : {}), ...((await licenceReady()) && licence.licence ? { licence_province: licence.licence.province, licence_number: licence.licence.number, licence_does: licence.licence.does, licence_not_yet: licence.licence.notYet } : {}), ...prefs.row };
+  const row = { profession, licensed_provinces: provinces, years_experience: years || null, available_from: available || null, phone: phone || null, ...((await candidateLinkedinReady()) ? { linkedin_url: linkedin.url || null } : {}), ...((await licenceReady()) && licence.licence ? { licence_province: licence.licence.province, licence_number: licence.licence.number, licence_does: licence.licence.does, licence_not_yet: licence.licence.notYet } : {}), ...((await skillsReady()) ? { skills: cleanSkills(form.getAll("skills")), share_skills: form.get("shareSkills") === "on" } : {}), ...((await movingReady()) ? { moving_to_canada: form.get("movingToCanada") === "on" } : {}), ...prefs.row };
 
   const { data: existing } = await db.from("candidate_profiles").select("user_id").eq("user_id", session.userId).maybeSingle();
   const { error } = existing
@@ -217,8 +221,8 @@ export async function applyToJob(_prev: JobFormState, form: FormData): Promise<J
   if (!job || job.status !== "live" || new Date(job.expires_at) <= new Date() || !clinicName) return { error: "This job is no longer open for applications." };
   if (job.apply_method !== "kestrel") return { error: "This job takes applications on the clinic's own website." };
 
-  const { data: profileRow } = await admin.from("candidate_profiles").select(await withLicence(await withCandidateLinkedin("profession, pref_other_roles, licensed_provinces, years_experience, available_from, phone, cv_path, cv_filename, home_city, home_province"))).eq("user_id", session.userId).maybeSingle();
-  const profile = profileRow as unknown as { profession: string | null; pref_other_roles: string[] | null; licensed_provinces: string[] | null; years_experience: string | null; available_from: string | null; phone: string | null; cv_path: string | null; cv_filename: string | null; home_city: string | null; home_province: string | null; linkedin_url?: string | null; licence_province?: string | null; licence_number?: string | null; licence_does?: string[] | null; licence_not_yet?: boolean | null } | null;
+  const { data: profileRow } = await admin.from("candidate_profiles").select(await withMoving(await withLicence(await withCandidateLinkedin("profession, pref_other_roles, licensed_provinces, years_experience, available_from, phone, cv_path, cv_filename, home_city, home_province")))).eq("user_id", session.userId).maybeSingle();
+  const profile = profileRow as unknown as { profession: string | null; pref_other_roles: string[] | null; licensed_provinces: string[] | null; years_experience: string | null; available_from: string | null; phone: string | null; cv_path: string | null; cv_filename: string | null; home_city: string | null; home_province: string | null; moving_to_canada?: boolean | null; linkedin_url?: string | null; licence_province?: string | null; licence_number?: string | null; licence_does?: string[] | null; licence_not_yet?: boolean | null } | null;
   if (!profile || !readyToApply(profile)) return { error: `Please add ${missingSentence(profile ?? null)} to your profile first.` };
   if (!profile.profession || !profile.cv_path) return { error: "Please finish your profile and save your resume first." };
   // The role on the profile has to fit the job (lib/role-fit.ts). The job page and the apply page say so first, and this stops it from the server too.

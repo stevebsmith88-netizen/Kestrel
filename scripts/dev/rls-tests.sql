@@ -474,5 +474,186 @@ select t.try('0059', 'a clinic cannot see who saved its job', 'clinic_c', 'count
 select t.try('0059', 'a visitor cannot read saved jobs', 'visitor', 'count', 'select * from public.saved_jobs', 'refused');
 select t.try('0059', 'the admin cannot read saved jobs with their own sign in either (the server does)', 'admin', 'count', 'select * from public.saved_jobs', 'refused');
 select t.try('0059', 'a saved job goes when the candidate or the job goes', 'server', 'value', $$select string_agg(confdeltype::text, ',' order by confdeltype::text) from pg_constraint where conrelid = 'public.saved_jobs'::regclass and contype = 'f'$$, 'c,c');
+
+-- ---------------------------------------------------------------- 0061: renewed jobs and the free second chance
+select t.try('0061', 'a visitor can read the sort date of a job', 'visitor', 'count', 'select sort_at from public.jobs', 'not refused');
+select t.try('0061', 'extending a job moves its sort date past the date it went live', 'server', 'value', $$with u as (update public.jobs set last_extended_at = now() + interval '1 day' where id = '{job_c_live}' returning sort_at, posted_at) select (sort_at > posted_at)::text from u$$, 'true');
+select t.try('0061', 'nobody can write the sort date, it is worked out by the database', 'server', 'write', $$update public.jobs set sort_at = now() where id = '{job_c_live}'$$, 'refused');
+select t.try('0061', 'a visitor cannot read which jobs are free second chances', 'visitor', 'count', 'select free_repost_of from public.jobs', 'refused');
+select t.try('0061', 'a clinic cannot mark its own job as a free second chance', 'clinic_c', 'write', $$update public.jobs set free_repost_of = '{job_c_live}' where id = '{job_c_draft}'$$, 'refused');
+select t.try('0061', 'a clinic cannot add a job already marked as a free second chance', 'clinic_c', 'write', $$insert into public.jobs (employer_id, title, free_repost_of) values ('{employer_c}', 'Optician', '{job_c_live}')$$, 'refused');
+select t.try('0061', 'the server marks a job as the free second chance for an older one', 'server', 'write', $$update public.jobs set free_repost_of = '{job_c_live}' where id = '{job_c_draft}'$$, '1 rows');
+select t.try('0061', 'an older job can have only 1 free second chance', 'server', 'value', $$select count(*)::text from pg_indexes where schemaname = 'public' and indexname = 'jobs_one_free_repost' and indexdef like '%UNIQUE%'$$, '1');
 select t.try('0059', 'a candidate cannot read or change when she was reminded', 'ann', 'write', $$update public.saved_jobs set reminded_at = now()$$, 'refused');
 select t.try('0059', 'the server records that a candidate was reminded a saved job is closing', 'server', 'write', $$update public.saved_jobs set reminded_at = now()$$, 'not refused');
+
+-- ---------------------------------------------------------------- 0060: Canada only places
+select t.try('0060', 'a clinic cannot send a job in Texas for review', 'clinic_c', 'write', $$insert into public.jobs (employer_id, title, role_category, employment_type, province, city, pay_period, pay_min, pay_max, is_existing_vacancy, uses_ai_screening, description, status) values ('{employer_c}', 'Optician', 'Optician', 'Full time', 'Texas', 'Austin', 'year', 50000, 60000, true, false, 'A made up job used only by the access tests in scripts/dev.', 'in_review')$$, 'refused');
+select t.try('0060', 'a clinic cannot even save a draft job in Texas', 'clinic_c', 'write', $$insert into public.jobs (employer_id, title, role_category, employment_type, province, city, pay_period, pay_min, pay_max, is_existing_vacancy, uses_ai_screening, description, status) values ('{employer_c}', 'Optician', 'Optician', 'Full time', 'Texas', 'Austin', 'year', 50000, 60000, true, false, 'A made up job used only by the access tests in scripts/dev.', 'draft')$$, 'refused');
+select t.try('0060', 'a clinic cannot misspell a province to get round it', 'clinic_c', 'write', $$insert into public.jobs (employer_id, title, role_category, employment_type, province, city, pay_period, pay_min, pay_max, is_existing_vacancy, uses_ai_screening, description, status) values ('{employer_c}', 'Optician', 'Optician', 'Full time', 'Ontaro', 'Guelph', 'year', 50000, 60000, true, false, 'A made up job used only by the access tests in scripts/dev.', 'draft')$$, 'refused');
+select t.try('0060', 'a clinic can still save a draft job in a Canadian province', 'clinic_c', 'write', $$insert into public.jobs (employer_id, title, role_category, employment_type, province, city, pay_period, pay_min, pay_max, is_existing_vacancy, uses_ai_screening, description, status) values ('{employer_c}', 'Optician', 'Optician', 'Full time', 'Ontario', 'Guelph', 'year', 50000, 60000, true, false, 'A made up job used only by the access tests in scripts/dev.', 'draft')$$, '1 rows');
+select t.try('0060', 'an early draft with no province is still allowed', 'clinic_c', 'write', $$insert into public.jobs (employer_id, title, status) values ('{employer_c}', 'Optician', 'draft')$$, '1 rows');
+select t.try('0060', 'even the server cannot move a job outside Canada', 'server', 'write', $$update public.jobs set province = 'Texas' where id = '{job_c_live}'$$, 'refused');
+select t.try('0060', 'a clinic cannot move its profile outside Canada', 'clinic_c', 'write', $$update public.employers set province = 'Texas' where id = '{employer_c}'$$, 'refused');
+select t.try('0060', 'a clinic cannot create a second location outside Canada', 'clinic_c', 'write', $$insert into public.employers (owner_id, clinic_name, practice_type, province, city) values ('{clinic_c}', 'Second', 'independent', 'Texas', 'Austin')$$, 'refused');
+select t.try('0060', 'a clinic profile can still be in any of the 13 provinces and territories, Quebec included', 'clinic_c', 'write', $$update public.employers set province = 'Quebec' where id = '{employer_c}'$$, '1 rows');
+select t.try('0060', 'and back to Ontario', 'clinic_c', 'write', $$update public.employers set province = 'Ontario' where id = '{employer_c}'$$, '1 rows');
+select t.try('0060', 'the Quebec job rule still stands beside it', 'clinic_c', 'write', $$insert into public.jobs (employer_id, title, role_category, employment_type, province, city, pay_period, pay_min, pay_max, is_existing_vacancy, uses_ai_screening, description, status) values ('{employer_c}', 'Optician', 'Optician', 'Full time', 'Quebec', 'Gatineau', 'year', 50000, 60000, true, false, 'A made up job used only by the access tests in scripts/dev.', 'in_review')$$, 'refused');
+
+-- ---------------------------------------------------------------- 0062: a clinic's public page address (the server alone writes it)
+select t.try('0062', 'a visitor cannot read the saved page addresses', 'visitor', 'count', 'select public_slug from public.employers', 'refused');
+select t.try('0062', 'a clinic cannot choose its own page address', 'clinic_c', 'write', $$update public.employers set public_slug = 'my-own-address' where id = '{employer_c}'$$, 'refused');
+select t.try('0062', 'a clinic cannot create a second location with a page address already chosen', 'clinic_c', 'write', $$insert into public.employers (owner_id, clinic_name, practice_type, province, city, public_slug) values ('{clinic_c}', 'Second', 'independent', 'Ontario', 'Guelph', 'second-guelph')$$, 'refused');
+select t.try('0062', 'a candidate cannot set one either', 'ann', 'write', $$update public.employers set public_slug = 'nope'$$, 'refused');
+select t.try('0062', 'the website saves a clinic page address', 'server', 'write', $$update public.employers set public_slug = 'clinic-c-guelph' where id = '{employer_c}'$$, '1 rows');
+select t.try('0062', 'no 2 clinics can share a page address', 'server', 'write', $$update public.employers set public_slug = 'the-same-address' where id in ('{employer_c}', '{employer_d}')$$, 'refused');
+select t.try('0062', 'an address is lowercase letters and numbers joined by single hyphens', 'server', 'write', $$update public.employers set public_slug = 'Bad Address!' where id = '{employer_d}'$$, 'refused');
+select t.try('0062', 'no double hyphens or leading hyphens', 'server', 'write', $$update public.employers set public_slug = '-bad--address' where id = '{employer_d}'$$, 'refused');
+select t.try('0062', 'a clinic with no saved address yet is fine (before its page is published)', 'server', 'write', $$update public.employers set public_slug = null where id = '{employer_d}'$$, '1 rows');
+select t.try('0062', 'a clinic can still read its own row', 'clinic_c', 'count', $$select id from public.employers where id = '{employer_c}'$$, '1 rows');
+
+-- ---------------------------------------------------------------- 0063: a clinic's own record of jobs listed (the database alone writes it)
+select t.try('0063', 'a visitor cannot read the listing record', 'visitor', 'count', 'select jobs_listed_count from public.employers', 'refused');
+select t.try('0063', 'a clinic cannot change its own count', 'clinic_c', 'write', $$update public.employers set jobs_listed_count = 99 where id = '{employer_c}'$$, 'refused');
+select t.try('0063', 'a clinic cannot change its own last listed date', 'clinic_c', 'write', $$update public.employers set last_job_listed_at = now() where id = '{employer_c}'$$, 'refused');
+select t.try('0063', 'a clinic cannot create a clinic with a count already chosen', 'clinic_c', 'write', $$insert into public.employers (owner_id, clinic_name, practice_type, province, city, jobs_listed_count) values ('{clinic_c}', 'Second', 'independent', 'Ontario', 'Guelph', 50)$$, 'refused');
+select t.try('0063', 'the count can never be negative', 'server', 'write', $$update public.employers set jobs_listed_count = -1 where id = '{employer_c}'$$, 'refused');
+select t.try('0063', 'a clinic can still read its own row, count included', 'clinic_c', 'count', $$select jobs_listed_count from public.employers where id = '{employer_c}'$$, '1 rows');
+select t.try('0063', 'the fixture clinic with a live job already has a record', 'server', 'value', $$select (jobs_listed_count >= 1 and last_job_listed_at is not null)::text from public.employers where id = '{employer_c}'$$, 'true');
+select t.try('0063', 'a job going live adds 1 to its clinic''s count, and deleting it never takes it back', 'server', 'write', $do$do $body$ declare before_n int; mid_n int; after_n int; jid uuid; begin
+  select jobs_listed_count into before_n from public.employers where id = '{employer_c}';
+  insert into public.jobs (employer_id, title, role_category, employment_type, province, city, pay_period, pay_min, pay_max, is_existing_vacancy, uses_ai_screening, description, status, posted_at, expires_at) values ('{employer_c}', 'Optician', 'Optician', 'Full time', 'Ontario', 'Guelph', 'year', 50000, 60000, true, false, 'A made up job used only by the access tests in scripts/dev.', 'live', now(), now() + interval '30 days') returning id into jid;
+  select jobs_listed_count into mid_n from public.employers where id = '{employer_c}';
+  if mid_n <> before_n + 1 then raise exception 'count did not go up by 1 (% to %)', before_n, mid_n; end if;
+  delete from public.jobs where id = jid;
+  select jobs_listed_count into after_n from public.employers where id = '{employer_c}';
+  if after_n <> mid_n then raise exception 'deleting the job changed the count (% to %)', mid_n, after_n; end if;
+end $body$$do$, 'not refused');
+select t.try('0063', 'extending a job never counts it again', 'server', 'write', $do$do $body$ declare before_n int; after_n int; begin
+  select jobs_listed_count into before_n from public.employers where id = '{employer_c}';
+  update public.jobs set last_extended_at = now(), expires_at = now() + interval '60 days' where id = '{job_c_live}';
+  select jobs_listed_count into after_n from public.employers where id = '{employer_c}';
+  if after_n <> before_n then raise exception 'extending changed the count (% to %)', before_n, after_n; end if;
+end $body$$do$, 'not refused');
+select t.try('0063', 'a draft that has never been live does not count', 'server', 'write', $do$do $body$ declare before_n int; after_n int; begin
+  select jobs_listed_count into before_n from public.employers where id = '{employer_c}';
+  insert into public.jobs (employer_id, title, status) values ('{employer_c}', 'Optician', 'draft');
+  select jobs_listed_count into after_n from public.employers where id = '{employer_c}';
+  if after_n <> before_n then raise exception 'a draft changed the count (% to %)', before_n, after_n; end if;
+end $body$$do$, 'not refused');
+
+-- ---------------------------------------------------------------- 0064: when a job ended, and anonymous pay kept by year (the database alone writes them)
+select t.try('0064', 'a visitor cannot read when a job ended', 'visitor', 'count', 'select ended_at from public.jobs', 'refused');
+select t.try('0064', 'a clinic cannot set an ended date', 'clinic_c', 'write', $$update public.jobs set ended_at = now() where id = '{job_c_draft}'$$, 'refused');
+select t.try('0064', 'a visitor cannot read the pay history', 'visitor', 'count', 'select * from public.pay_history', 'refused');
+select t.try('0064', 'a clinic cannot read the pay history', 'clinic_c', 'count', 'select * from public.pay_history', 'refused');
+select t.try('0064', 'a candidate cannot read the pay history', 'ann', 'count', 'select * from public.pay_history', 'refused');
+select t.try('0064', 'a clinic cannot write the pay history', 'clinic_c', 'write', $$insert into public.pay_history (year, role_category, province, pay_period, pay_min, pay_max, source_key) values (2026, 'Optician', 'Ontario', 'year', 1, 2, 'x')$$, 'refused');
+select t.try('0064', 'a job that expires gets its due date as its ended date', 'server', 'write', $do$do $body$ declare e timestamptz; d timestamptz; begin
+  select expires_at into d from public.jobs where id = '{job_c_live}';
+  update public.jobs set status = 'expired' where id = '{job_c_live}';
+  select ended_at into e from public.jobs where id = '{job_c_live}';
+  if e is null or e > now() or abs(extract(epoch from (e - least(d, now())))) > 1 then raise exception 'wrong ended date (%)', e; end if;
+end $body$$do$, 'not refused');
+select t.try('0064', 'a job that goes live again loses its ended date, so the 2 years start again', 'server', 'write', $do$do $body$ declare e timestamptz; begin
+  update public.jobs set status = 'expired' where id = '{job_c_live}';
+  update public.jobs set status = 'live', expires_at = now() + interval '30 days' where id = '{job_c_live}';
+  select ended_at into e from public.jobs where id = '{job_c_live}';
+  if e is not null then raise exception 'ended date was not cleared (%)', e; end if;
+end $body$$do$, 'not refused');
+select t.try('0064', 'a job a clinic closes gets today as its ended date', 'server', 'write', $do$do $body$ declare e timestamptz; begin
+  update public.jobs set status = 'closed' where id = '{job_c_live}';
+  select ended_at into e from public.jobs where id = '{job_c_live}';
+  if e is null or abs(extract(epoch from (now() - e))) > 5 then raise exception 'wrong ended date (%)', e; end if;
+end $body$$do$, 'not refused');
+select t.try('0064', 'deleting a published job keeps its pay by year, with nothing that names the clinic or the job', 'server', 'write', $do$do $body$ declare n int; r record; begin
+  delete from public.jobs where id = '{job_c_live}';
+  select count(*) into n from public.pay_history where role_category = 'Optician' and province = 'Ontario' and pay_min = 50000 and pay_max = 60000;
+  if n <> 1 then raise exception 'pay was not kept (% rows)', n; end if;
+  if exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'pay_history' and column_name in ('job_id', 'employer_id', 'title', 'description', 'city')) then raise exception 'pay_history names a clinic, a job or a place'; end if;
+end $body$$do$, 'not refused');
+select t.try('0064', 'deleting a draft keeps no pay', 'server', 'write', $do$do $body$ declare before_n int; after_n int; begin
+  select count(*) into before_n from public.pay_history;
+  delete from public.jobs where id = '{job_c_draft}';
+  select count(*) into after_n from public.pay_history;
+  if after_n <> before_n then raise exception 'a draft left pay behind'; end if;
+end $body$$do$, 'not refused');
+select t.try('0064', 'payment records survive a job being deleted', 'server', 'write', $do$do $body$ begin
+  if to_regclass('public.job_payments') is null then raise exception 'job_payments missing'; end if;
+  if exists (select 1 from pg_constraint where conrelid = 'public.job_payments'::regclass and contype = 'f' and confrelid = 'public.jobs'::regclass and confdeltype = 'c') then raise exception 'payments are deleted with the job'; end if;
+end $body$$do$, 'not refused');
+
+-- ---------------------------------------------------------------- 0065: how many people a job is hiring for (public, like the title)
+select t.try('0065', 'a visitor reads the openings column on a live job', 'visitor', 'count', 'select openings from public.jobs', 'not refused');
+select t.try('0065', 'a clinic can set the openings on its own draft job', 'clinic_c', 'write', $$update public.jobs set openings = 3 where id = '{job_c_draft}'$$, '1 rows');
+select t.try('0065', 'a clinic cannot set the openings on another clinic''s job', 'clinic_d', 'write', $$update public.jobs set openings = 3 where id = '{job_c_draft}'$$, 'blocked');
+select t.try('0065', 'a candidate cannot set the openings', 'ann', 'write', $$update public.jobs set openings = 3 where id = '{job_c_draft}'$$, 'blocked');
+select t.try('0065', 'openings cannot be 0', 'server', 'write', $$update public.jobs set openings = 0 where id = '{job_c_draft}'$$, 'refused');
+select t.try('0065', 'openings cannot be more than 5', 'server', 'write', $$update public.jobs set openings = 6 where id = '{job_c_draft}'$$, 'refused');
+select t.try('0065', 'a job with no number said starts at 1', 'server', 'value', $$select openings::text from public.jobs where id = '{job_c_live}'$$, '1');
+select t.try('0065', 'a clinic cannot change the openings of a live job (only the website can, when 1 is filled)', 'clinic_c', 'write', $$update public.jobs set openings = 4 where id = '{job_c_live}'$$, 'refused');
+
+-- ---------------------------------------------------------------- 0066: planning to move to Canada (private to the candidate)
+select t.try('0066', 'Ann can set her own move to Canada tick', 'ann', 'write', $$update public.candidate_profiles set moving_to_canada = true where user_id = '{ann}'$$, '1 rows');
+select t.try('0066', 'Ann reads her own tick', 'ann', 'count', 'select moving_to_canada from public.candidate_profiles', '1 rows');
+select t.try('0066', 'Bo cannot read Ann''s tick', 'bo', 'count', $$select moving_to_canada from public.candidate_profiles where user_id = '{ann}'$$, 'blocked');
+select t.try('0066', 'Bo cannot change Ann''s tick', 'bo', 'write', $$update public.candidate_profiles set moving_to_canada = true where user_id = '{ann}'$$, 'blocked');
+select t.try('0066', 'a clinic cannot read the tick with its own sign in', 'clinic_c', 'count', 'select moving_to_canada from public.candidate_profiles', 'blocked');
+select t.try('0066', 'a visitor cannot read the tick', 'visitor', 'count', 'select moving_to_canada from public.candidate_profiles', 'blocked');
+select t.try('0066', 'a visitor cannot write the tick', 'visitor', 'write', $$update public.candidate_profiles set moving_to_canada = true where user_id = '{ann}'$$, 'refused');
+
+-- ---------------------------------------------------------------- 0067: clinic logo path (public to read, written only by the website)
+select t.try('0067', 'a visitor reads the logo path', 'visitor', 'count', 'select logo_path from public.employers', 'not refused');
+select t.try('0067', 'a clinic cannot set its own logo path', 'clinic_c', 'write', $$update public.employers set logo_path = 'x/y.webp' where id = '{employer_c}'$$, 'refused');
+select t.try('0067', 'a clinic cannot point at another clinic''s logo', 'clinic_d', 'write', $$update public.employers set logo_path = 'c/y.webp' where id = '{employer_d}'$$, 'refused');
+select t.try('0067', 'a candidate cannot set a logo path', 'ann', 'write', $$update public.employers set logo_path = 'x/y.webp' where id = '{employer_c}'$$, 'blocked');
+select t.try('0067', 'the website can save a logo path', 'server', 'write', $$update public.employers set logo_path = 'c/y.webp' where id = '{employer_c}'$$, '1 rows');
+select t.try('0067', 'a logo path cannot be absurdly long', 'server', 'write', $$update public.employers set logo_path = repeat('a', 300) where id = '{employer_c}'$$, 'refused');
+
+-- ---------------------------------------------------------------- 0068: a candidate's skills and sharing switch (private to them)
+select t.try('0068', 'Ann can list her own skills and switch sharing on', 'ann', 'write', $$update public.candidate_profiles set skills = array['OCT','French'], share_skills = true where user_id = '{ann}'$$, '1 rows');
+select t.try('0068', 'Ann reads her own skills', 'ann', 'count', 'select skills, share_skills from public.candidate_profiles', '1 rows');
+select t.try('0068', 'sharing is off unless she switches it on', 'server', 'value', $$select share_skills::text from public.candidate_profiles where user_id = '{bo}'$$, 'false');
+select t.try('0068', 'Bo cannot read Ann''s skills', 'bo', 'count', $$select skills from public.candidate_profiles where user_id = '{ann}'$$, 'blocked');
+select t.try('0068', 'Bo cannot change Ann''s sharing switch', 'bo', 'write', $$update public.candidate_profiles set share_skills = true where user_id = '{ann}'$$, 'blocked');
+select t.try('0068', 'a clinic cannot read skills with its own sign in', 'clinic_c', 'count', 'select skills from public.candidate_profiles', 'blocked');
+select t.try('0068', 'a visitor cannot read skills', 'visitor', 'count', 'select skills from public.candidate_profiles', 'blocked');
+select t.try('0068', 'a visitor cannot write skills', 'visitor', 'write', $$update public.candidate_profiles set skills = array['OCT'] where user_id = '{ann}'$$, 'refused');
+select t.try('0068', 'no more than 30 skills', 'server', 'write', $$update public.candidate_profiles set skills = (select array_agg(g::text) from generate_series(1, 31) g) where user_id = '{ann}'$$, 'refused');
+
+-- ---------------------------------------------------------------- 0069: must-haves on a job (public, like the tags)
+select t.try('0069', 'a visitor reads the must-haves on a live job', 'visitor', 'count', 'select must_haves from public.jobs', 'not refused');
+select t.try('0069', 'a clinic can set must-haves on its own draft job', 'clinic_c', 'write', $$update public.jobs set must_haves = array['OCT','Wink'] where id = '{job_c_draft}'$$, '1 rows');
+select t.try('0069', 'a clinic cannot set must-haves on another clinic''s job', 'clinic_d', 'write', $$update public.jobs set must_haves = array['OCT'] where id = '{job_c_draft}'$$, 'blocked');
+select t.try('0069', 'a candidate cannot set must-haves', 'ann', 'write', $$update public.jobs set must_haves = array['OCT'] where id = '{job_c_draft}'$$, 'blocked');
+select t.try('0069', 'no more than 5 must-haves', 'server', 'write', $$update public.jobs set must_haves = array['a','b','c','d','e','f'] where id = '{job_c_draft}'$$, 'refused');
+select t.try('0069', 'a clinic cannot change the must-haves of a live job', 'clinic_c', 'write', $$update public.jobs set must_haves = array['OCT'] where id = '{job_c_live}'$$, 'refused');
+
+-- ---------------------------------------------------------------- 0070: the pay history salt is a real secret
+select t.try('0070', 'a visitor cannot read the secrets table', 'visitor', 'count', 'select * from public.app_secrets', 'refused');
+select t.try('0070', 'a candidate cannot read the secrets table', 'ann', 'count', 'select * from public.app_secrets', 'refused');
+select t.try('0070', 'a clinic cannot read the secrets table', 'clinic_c', 'count', 'select * from public.app_secrets', 'refused');
+select t.try('0070', 'a clinic cannot write the secrets table', 'clinic_c', 'write', $$update public.app_secrets set value = 'x'$$, 'refused');
+select t.try('0070', 'the salt exists and is long', 'server', 'value', $$select (char_length(value) >= 32)::text from public.app_secrets where name = 'pay_history_salt'$$, 'true');
+select t.try('0070', 'the fingerprint is not the old guessable one, is stable for 1 clinic and differs between clinics', 'server', 'write', $do$do $body$ declare a1 text; a2 text; b1 text; old_guess text; begin
+  delete from public.pay_history;
+  insert into public.jobs (employer_id, title, role_category, employment_type, province, city, pay_period, pay_min, pay_max, is_existing_vacancy, uses_ai_screening, description, status, posted_at, expires_at) values ('{employer_c}', 'Optician', 'Optician', 'Full time', 'Ontario', 'Guelph', 'year', 50000, 60000, true, false, 'A made up description that is long enough to pass the checks.', 'live', now(), now() + interval '30 days');
+  insert into public.jobs (employer_id, title, role_category, employment_type, province, city, pay_period, pay_min, pay_max, is_existing_vacancy, uses_ai_screening, description, status, posted_at, expires_at) values ('{employer_c}', 'Optician', 'Optician', 'Full time', 'Ontario', 'Guelph', 'year', 51000, 61000, true, false, 'A made up description that is long enough to pass the checks.', 'live', now(), now() + interval '30 days');
+  insert into public.jobs (employer_id, title, role_category, employment_type, province, city, pay_period, pay_min, pay_max, is_existing_vacancy, uses_ai_screening, description, status, posted_at, expires_at) values ('{employer_d}', 'Optician', 'Optician', 'Full time', 'Ontario', 'Guelph', 'year', 52000, 62000, true, false, 'A made up description that is long enough to pass the checks.', 'live', now(), now() + interval '30 days');
+  delete from public.jobs where employer_id in ('{employer_c}', '{employer_d}') and pay_min in (50000, 51000, 52000);
+  select source_key into a1 from public.pay_history where pay_min = 50000;
+  select source_key into a2 from public.pay_history where pay_min = 51000;
+  select source_key into b1 from public.pay_history where pay_min = 52000;
+  old_guess := md5('kestrel-pay-history-2026:' || '{employer_c}');
+  if a1 is null or a1 <> a2 then raise exception 'same clinic gave different fingerprints (% and %)', a1, a2; end if;
+  if a1 = b1 then raise exception 'two clinics share a fingerprint'; end if;
+  if a1 = old_guess or a1 not like 'k:%' then raise exception 'still using the old fingerprint'; end if;
+end $body$$do$, 'not refused');
+
+-- ---------------------------------------------------------------- 0071: job alert emails have their own switch (written only by the website)
+select t.try('0071', 'a visitor cannot read the job alerts switch', 'visitor', 'count', 'select alerts_unsubscribed_at from public.profiles', 'refused');
+select t.try('0071', 'Ann can read her own job alerts switch', 'ann', 'count', 'select alerts_unsubscribed_at from public.profiles', '1 rows');
+select t.try('0071', 'Ann cannot switch her own alerts off or on directly (only the website does)', 'ann', 'write', $$update public.profiles set alerts_unsubscribed_at = now() where id = '{ann}'$$, 'refused');
+select t.try('0071', 'Bo cannot change Ann''s switch', 'bo', 'write', $$update public.profiles set alerts_unsubscribed_at = now() where id = '{ann}'$$, 'refused');
+select t.try('0071', 'the website can set and clear it', 'server', 'write', $$update public.profiles set alerts_unsubscribed_at = now() where id = '{ann}'$$, '1 rows');
+select t.try('0071', 'alerts are on unless someone turned them off', 'server', 'value', $$select (alerts_unsubscribed_at is null)::text from public.profiles where id = '{bo}'$$, 'true');

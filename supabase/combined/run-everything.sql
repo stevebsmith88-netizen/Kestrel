@@ -1,4 +1,4 @@
--- KESTREL: everything the database needs, in order (migrations 0001 to 0059), plus a check at the end.
+-- KESTREL: everything the database needs, in order (migrations 0001 to 0071), plus a check at the end.
 -- Safe to run more than once. Paste ALL of it into the Supabase SQL editor and press Run.
 
 -- ======================================================================
@@ -3412,6 +3412,419 @@ revoke all on public.saved_jobs from anon, authenticated;
 
 
 -- ======================================================================
+-- 0060_canada_only_places.sql
+-- ======================================================================
+-- 0060: Canada only places (Steve, 20th November 2026, built 28th November 2026). Safe to run twice.
+--
+-- Kestrel is Canada only for now. The website already checks that a job's province and a clinic's province are 1 of the 13 provinces and
+-- territories, but the database stored the province as free text, and a clinic's own sign in can write to those columns. A job or clinic sent
+-- straight to the database API could carry a province such as "Texas" and only the review queue would catch it. These rules make the
+-- database refuse it, for drafts and live jobs alike.
+--
+-- Quebec stays a valid province: a clinic or company in Quebec can keep a profile, and the Quebec JOB rule (0040) is a separate rule.
+-- A job's province may be empty (an early draft), a clinic's may not.
+--
+-- "not valid" means the rows already in the table are left alone and only new and changed rows are checked, so this cannot fail on
+-- today's data. To see whether any existing row falls outside the list (it should be none), run the 2 selects at the bottom.
+
+alter table public.jobs drop constraint if exists jobs_province_canada;
+alter table public.jobs add constraint jobs_province_canada check (
+  province is null or province in (
+    'Alberta', 'British Columbia', 'Manitoba', 'New Brunswick', 'Newfoundland and Labrador', 'Northwest Territories', 'Nova Scotia',
+    'Nunavut', 'Ontario', 'Prince Edward Island', 'Quebec', 'Saskatchewan', 'Yukon')
+) not valid;
+
+alter table public.employers drop constraint if exists employers_province_canada;
+alter table public.employers add constraint employers_province_canada check (
+  province in (
+    'Alberta', 'British Columbia', 'Manitoba', 'New Brunswick', 'Newfoundland and Labrador', 'Northwest Territories', 'Nova Scotia',
+    'Nunavut', 'Ontario', 'Prince Edward Island', 'Quebec', 'Saskatchewan', 'Yukon')
+) not valid;
+
+-- Optional check, not part of the migration: rows that already sit outside the list. Both should return 0.
+--   select count(*) from public.jobs where province is not null and province not in ('Alberta','British Columbia','Manitoba','New Brunswick','Newfoundland and Labrador','Northwest Territories','Nova Scotia','Nunavut','Ontario','Prince Edward Island','Quebec','Saskatchewan','Yukon');
+--   select count(*) from public.employers where province not in ('Alberta','British Columbia','Manitoba','New Brunswick','Newfoundland and Labrador','Northwest Territories','Nova Scotia','Nunavut','Ontario','Prince Edward Island','Quebec','Saskatchewan','Yukon');
+
+-- ======================================================================
+-- 0061_renewed_jobs_and_free_repost.sql
+-- ======================================================================
+-- 0061: renewed jobs go back to the top, and a free second chance (Steve, 20th November 2026). Safe to run twice.
+-- (0060 is the Canada only province rule.)
+--
+-- 1. `sort_at` is the date the Newest list sorts on: the later of when a job went live and when it was last extended, so every
+--    extension moves the job back to the top. It is worked out by the database from the 2 dates already there, so no code has to
+--    keep it in step. The Google JobPosting date and the alert emails still use `posted_at`, which never moves.
+-- 2. `free_repost_of` marks a job that is the one free second chance for an older job that ran 3 months with no hire marked through
+--    Kestrel. Only the website's server can set it (no grant to a clinic's own sign in), and a unique index means an older job can
+--    have 1 such copy, so a clinic cannot claim it twice.
+
+alter table public.jobs add column if not exists sort_at timestamptz generated always as (greatest(posted_at, last_extended_at)) stored;
+create index if not exists jobs_sort_at_idx on public.jobs (sort_at desc) where status = 'live';
+grant select (sort_at) on public.jobs to anon;
+grant select (sort_at) on public.jobs to authenticated;
+
+alter table public.jobs add column if not exists free_repost_of uuid references public.jobs (id) on delete set null;
+create unique index if not exists jobs_one_free_repost on public.jobs (free_repost_of) where free_repost_of is not null;
+revoke select (free_repost_of) on public.jobs from anon;
+
+-- ======================================================================
+-- 0062_public_page_addresses.sql
+-- ======================================================================
+-- 0062: a clinic's public page address is saved, not worked out each time (Steve, 20th November 2026, built 28th November 2026). Safe to run twice.
+--
+-- Until now the address of a clinic's page (/clinics/name-town) was worked out from the name and town of every clinic, so when a second clinic
+-- with the same name and town signed up, the first clinic's address gained a code on the end and its links and Google's record of the page broke.
+-- `public_slug` holds the address, saved the first time the page is published and never changed again by the website.
+--
+-- Only the website's server can WRITE it: it is not granted to a clinic's own sign in, so a clinic cannot pick its address. Visitors cannot read
+-- it either (the address is public on the page itself, but the column is not offered to the visitor key). A clinic can read its own row.
+-- The first time the website runs after this SQL, it saves the address every live page has TODAY, so no existing address changes.
+-- Two clinics can never hold the same address (the unique index), and an address is lowercase letters and numbers joined by single hyphens.
+
+alter table public.employers add column if not exists public_slug text;
+
+alter table public.employers drop constraint if exists employers_public_slug_format;
+alter table public.employers add constraint employers_public_slug_format check (
+  public_slug is null or (public_slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$' and char_length(public_slug) <= 200)
+);
+
+create unique index if not exists employers_public_slug_key on public.employers (public_slug) where public_slug is not null;
+
+-- ======================================================================
+-- 0063_clinic_listing_record.sql
+-- ======================================================================
+-- 0063: each clinic keeps its own record of how many jobs it has listed and when it last listed one (Steve, 20th November 2026, CLAUDE.md
+-- item 26b, built 28th November 2026). Safe to run twice.
+--
+-- A clinic or company page used to exist only while at least 1 of its jobs could still be found in the jobs table. Once old job posts are deleted
+-- (they will be, 3 years after they close), a clinic with only old jobs would have lost its page. These 2 numbers live on the clinic itself and
+-- only ever grow, so deleting a job never lowers them and a page never disappears:
+--   jobs_listed_count    how many jobs have ever gone live for this clinic (counted once, the first time a job gets its posting date)
+--   last_job_listed_at   when the most recent of them went live
+-- They are worked out by the database whenever a job first goes live (a trigger), so no website code has to keep them in step, and a renewal or
+-- extension never counts again. The page shows them ("Last listed November 2026", "12 jobs listed on Kestrel").
+--
+-- Only the database changes these 2 columns: a clinic's own sign in can read its own row (it already could) but cannot write them, and visitors
+-- cannot read them (the page reads them with the website's server key).
+
+alter table public.employers add column if not exists jobs_listed_count integer not null default 0;
+alter table public.employers add column if not exists last_job_listed_at timestamptz;
+
+alter table public.employers drop constraint if exists employers_jobs_listed_count_check;
+alter table public.employers add constraint employers_jobs_listed_count_check check (jobs_listed_count >= 0);
+
+create or replace function public.note_job_listed() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if new.posted_at is not null and (tg_op = 'INSERT' or old.posted_at is null) then
+    update public.employers
+       set jobs_listed_count = jobs_listed_count + 1,
+           last_job_listed_at = greatest(coalesce(last_job_listed_at, new.posted_at), new.posted_at)
+     where id = new.employer_id;
+  end if;
+  return null;
+end $$;
+revoke all on function public.note_job_listed() from public, anon, authenticated;
+
+drop trigger if exists jobs_note_listed on public.jobs;
+create trigger jobs_note_listed after insert or update of posted_at on public.jobs
+  for each row execute function public.note_job_listed();
+
+-- The record for jobs that are already there. Only a clinic still at its starting values is filled in, so running this again changes nothing.
+update public.employers e
+   set jobs_listed_count = s.n, last_job_listed_at = s.last
+  from (select employer_id, count(*) as n, max(posted_at) as last from public.jobs where posted_at is not null group by employer_id) s
+ where e.id = s.employer_id and e.jobs_listed_count = 0 and e.last_job_listed_at is null;
+
+-- ======================================================================
+-- 0064_retention_job_ended_and_pay_history.sql
+-- ======================================================================
+-- 0064: retention builds, stage 2 (Steve, 20th and 28th November 2026, CLAUDE.md item 26). Safe to run twice.
+--
+-- 1. jobs.ended_at: the moment a job ended (expired or closed). The daily job deletes applications 2 years after it, and the job post 3 years
+--    after it. A job that goes live again (renewed or extended) has it cleared, so its 2 years start again from its next end.
+-- 2. pay_history: when a job that was published is deleted, its pay is kept for good, by year, with nothing that names a clinic, a job or a
+--    person. source_key is a one way fingerprint of the clinic with a private salt, used only to count how many different clinics a figure
+--    comes from (the 10 posts from 3 clinics rule), and cannot be turned back into a clinic by anyone without the salt.
+-- Payment and invoice records (job_payments, passes) are not touched: they are kept 6 years and never deleted with a job.
+
+alter table public.jobs add column if not exists ended_at timestamptz;
+
+create or replace function public.note_job_ended()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if new.status is distinct from old.status then
+    if new.status in ('expired', 'closed') then
+      -- An expiry counts from the day it was due, a close from today.
+      new.ended_at := case when new.status = 'expired' and old.expires_at is not null then least(old.expires_at, now()) else now() end;
+    else
+      new.ended_at := null;
+    end if;
+  end if;
+  return new;
+end;
+$$;
+revoke all on function public.note_job_ended() from public, anon, authenticated;
+
+drop trigger if exists jobs_note_ended on public.jobs;
+create trigger jobs_note_ended before update of status on public.jobs
+  for each row execute function public.note_job_ended();
+
+-- Jobs that have already ended. Only those still without a date are filled in.
+update public.jobs set ended_at = coalesce(expires_at, updated_at) where status in ('expired', 'closed') and ended_at is null;
+
+create index if not exists jobs_ended_at_idx on public.jobs (ended_at) where ended_at is not null;
+
+-- Anonymous pay, by year, kept for good. For the server only.
+create table if not exists public.pay_history (
+  id            uuid primary key default gen_random_uuid(),
+  year          int not null check (year between 2020 and 2200),
+  role_category text not null,
+  province      text not null,
+  pay_period    text not null,
+  pay_min       numeric(10, 2) not null,
+  pay_max       numeric(10, 2) not null,
+  source_key    text not null,
+  created_at    timestamptz not null default now()
+);
+create index if not exists pay_history_lookup_idx on public.pay_history (role_category, province, year);
+alter table public.pay_history enable row level security;
+revoke all on public.pay_history from anon, authenticated;
+
+create or replace function public.keep_pay_history()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if old.posted_at is not null and old.status in ('live', 'expired', 'closed') and coalesce(old.is_seeded, false) = false
+     and old.role_category is not null and old.province is not null and old.pay_period is not null
+     and old.pay_min is not null and old.pay_max is not null then
+    insert into public.pay_history (year, role_category, province, pay_period, pay_min, pay_max, source_key)
+    values (extract(year from old.posted_at)::int, old.role_category, old.province, old.pay_period, old.pay_min, old.pay_max,
+            md5('kestrel-pay-history-2026:' || old.employer_id::text));
+  end if;
+  return old;
+end;
+$$;
+revoke all on function public.keep_pay_history() from public, anon, authenticated;
+
+drop trigger if exists jobs_keep_pay_history on public.jobs;
+create trigger jobs_keep_pay_history before delete on public.jobs
+  for each row execute function public.keep_pay_history();
+
+-- ======================================================================
+-- 0065_job_openings.sql
+-- ======================================================================
+-- 0065: how many people a job is hiring for (Steve, 20th November 2026, CLAUDE.md item 27, built 28th November 2026). Safe to run twice.
+--
+-- A clinic hiring 3 associates or 2 assistants posts 1 job and says so, instead of posting the same job again. The number is 1 to 5 and counts as
+-- 1 live post. "Mark 1 filled" (done by the website with the server key, since a live job cannot be edited by the clinic) takes 1 off, and the
+-- job closes when the last opening is filled. Pricing for extra openings is not decided yet, so nothing here charges for them.
+
+alter table public.jobs add column if not exists openings int not null default 1;
+
+alter table public.jobs drop constraint if exists jobs_openings_range;
+alter table public.jobs add constraint jobs_openings_range check (openings between 1 and 5);
+
+grant select (openings) on public.jobs to anon;
+grant insert (openings) on public.jobs to authenticated;
+grant update (openings) on public.jobs to authenticated;
+
+-- The copy kept when a live job is edited includes it, so the review queue can show what changed.
+create or replace function public.keep_live_version()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if old.status = 'live' and new.status = 'in_review' then
+    insert into public.job_versions (job_id, snapshot)
+    values (old.id, jsonb_build_object(
+      'title', old.title, 'headline', old.headline, 'openings', old.openings, 'role_category', old.role_category, 'employment_type', old.employment_type,
+      'province', old.province, 'city', old.city, 'pay_period', old.pay_period, 'pay_min', old.pay_min, 'pay_max', old.pay_max,
+      'pay_is_minimum', old.pay_is_minimum, 'pay_days_per_week', old.pay_days_per_week,
+      'pay_percent_min', old.pay_percent_min, 'pay_percent_max', old.pay_percent_max,
+      'pay_percent_of', old.pay_percent_of,
+      'pay_expected_min', old.pay_expected_min, 'pay_expected_max', old.pay_expected_max, 'pay_expected_period', old.pay_expected_period,
+      'tags_software', old.tags_software, 'tags_equipment', old.tags_equipment,
+      'tags_specialties', old.tags_specialties,
+      'is_existing_vacancy', old.is_existing_vacancy, 'uses_ai_screening', old.uses_ai_screening, 'description', old.description,
+      'apply_method', old.apply_method, 'apply_url', old.apply_url, 'work_arrangement', old.work_arrangement,
+      'territory', old.territory, 'pay_extras', old.pay_extras, 'posted_at', old.posted_at, 'expires_at', old.expires_at));
+  end if;
+  return null;
+end;
+$$;
+revoke execute on function public.keep_live_version() from public, anon, authenticated;
+
+-- ======================================================================
+-- 0066_moving_to_canada.sql
+-- ======================================================================
+-- 0066: "I am planning to move to Canada" on a candidate profile (Steve, 28th November 2026, build list B6). Safe to run twice.
+--
+-- A tick on the candidate's own profile. When it is on, the candidate gives the province they plan to move to instead of a town, and a clinic sees
+-- a plain line inside an application (never anywhere else). Kestrel does not check work status, visas or registration and says so. The planned
+-- province is kept in the existing home_province column, and the move date is the existing "Available from" date.
+
+alter table public.candidate_profiles add column if not exists moving_to_canada boolean not null default false;
+
+-- Private to the candidate, like the rest of their profile: only they can write it, and a clinic sees it only inside an application.
+grant insert (moving_to_canada) on public.candidate_profiles to authenticated;
+grant update (moving_to_canada) on public.candidate_profiles to authenticated;
+
+-- ======================================================================
+-- 0067_clinic_logo.sql
+-- ======================================================================
+-- 0067: a clinic or company logo (Steve, 28th November 2026, build list B1). Safe to run twice.
+--
+-- The picture itself lives in a public storage bucket called clinic-logos (made by the website the first time a logo is uploaded). The website
+-- checks and resizes it, takes off any location data, and saves its path here. Only the website's server can write the path: it is not granted to
+-- a clinic's own sign in, so a clinic cannot point at someone else's picture. Anyone may read it, because logos are public. A logo is shown
+-- only for a clinic that is claimed (a found listing never gets one) and only on pages that exist because a job was approved.
+
+alter table public.employers add column if not exists logo_path text;
+
+alter table public.employers drop constraint if exists employers_logo_path_length;
+alter table public.employers add constraint employers_logo_path_length check (logo_path is null or char_length(logo_path) <= 200);
+
+grant select (logo_path) on public.employers to anon, authenticated;
+
+-- ======================================================================
+-- 0068_candidate_skills.sql
+-- ======================================================================
+-- 0068: skills a candidate can list, and a switch to share them (Steve, 28th November 2026, build list B2). Safe to run twice.
+--
+-- `skills` holds the tests and equipment, dispensing and contact lens skills and languages a candidate ticked from the list kept in the website's
+-- code (lib/skills.ts). Practice software stays in the existing software_skills column. Both are private to the candidate unless share_skills is
+-- on, which is off by default. When it is on, a clinic sees them only inside an application it has received, read from the profile at that moment,
+-- so switching it off, editing the list or deleting the account takes them away at once. Never sent to anyone else.
+
+alter table public.candidate_profiles add column if not exists skills text[] not null default '{}';
+alter table public.candidate_profiles add column if not exists share_skills boolean not null default false;
+
+alter table public.candidate_profiles drop constraint if exists candidate_profiles_skills_count;
+alter table public.candidate_profiles add constraint candidate_profiles_skills_count check (cardinality(skills) <= 30);
+
+grant insert (skills, share_skills) on public.candidate_profiles to authenticated;
+grant update (skills, share_skills) on public.candidate_profiles to authenticated;
+
+-- ======================================================================
+-- 0069_job_must_haves.sql
+-- ======================================================================
+-- 0069: up to 5 must-haves on a job (Steve, 28th November 2026, build list B3). Safe to run twice.
+--
+-- The clinic ticks up to 5 skills, tests or software from the lists in the website's code (lib/must-haves.ts) that the person really needs.
+-- They are shown on the job post. On an application, the clinic sees how many a candidate has listed ("4 of 5 listed"), only when the candidate
+-- chose to share skills (migration 0068), and never sorted, ranked or used to turn anyone away. Jobs already live are left as they are.
+
+alter table public.jobs add column if not exists must_haves text[] not null default '{}';
+
+alter table public.jobs drop constraint if exists jobs_must_haves_count;
+alter table public.jobs add constraint jobs_must_haves_count check (cardinality(must_haves) <= 5);
+
+grant select (must_haves) on public.jobs to anon;
+grant insert (must_haves) on public.jobs to authenticated;
+grant update (must_haves) on public.jobs to authenticated;
+
+-- The copy kept when a live job is edited includes it, so the review queue can show what changed.
+create or replace function public.keep_live_version()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if old.status = 'live' and new.status = 'in_review' then
+    insert into public.job_versions (job_id, snapshot)
+    values (old.id, jsonb_build_object(
+      'title', old.title, 'headline', old.headline, 'openings', old.openings, 'must_haves', old.must_haves, 'role_category', old.role_category, 'employment_type', old.employment_type,
+      'province', old.province, 'city', old.city, 'pay_period', old.pay_period, 'pay_min', old.pay_min, 'pay_max', old.pay_max,
+      'pay_is_minimum', old.pay_is_minimum, 'pay_days_per_week', old.pay_days_per_week,
+      'pay_percent_min', old.pay_percent_min, 'pay_percent_max', old.pay_percent_max,
+      'pay_percent_of', old.pay_percent_of,
+      'pay_expected_min', old.pay_expected_min, 'pay_expected_max', old.pay_expected_max, 'pay_expected_period', old.pay_expected_period,
+      'tags_software', old.tags_software, 'tags_equipment', old.tags_equipment,
+      'tags_specialties', old.tags_specialties,
+      'is_existing_vacancy', old.is_existing_vacancy, 'uses_ai_screening', old.uses_ai_screening, 'description', old.description,
+      'apply_method', old.apply_method, 'apply_url', old.apply_url, 'work_arrangement', old.work_arrangement,
+      'territory', old.territory, 'pay_extras', old.pay_extras, 'posted_at', old.posted_at, 'expires_at', old.expires_at));
+  end if;
+  return null;
+end;
+$$;
+revoke execute on function public.keep_live_version() from public, anon, authenticated;
+
+-- ======================================================================
+-- 0070_pay_history_secret_salt.sql
+-- ======================================================================
+-- 0070: a real secret salt for the pay history fingerprint (post clean up audit PC-02, Steve, 29th November 2026). Safe to run twice.
+--
+-- Migration 0064 made each saved pay row carry a one way fingerprint of the clinic, used only to count how many different clinics a figure comes
+-- from. Its "private salt" was a fixed phrase written in that file, so anyone with the repository could recompute a clinic's fingerprint. The salt
+-- now lives in a table only the database's own functions can read (never written in the repository), is made once, and is never shown or changed.
+-- Rows saved before this migration have no way to be re-keyed (the clinic is not kept), so they are all given the same label, "legacy", which
+-- counts as 1 clinic. That can only make the "10 posts from 3 clinics" rule stricter, never looser.
+
+create table if not exists public.app_secrets (
+  name       text primary key,
+  value      text not null,
+  created_at timestamptz not null default now()
+);
+alter table public.app_secrets enable row level security;
+revoke all on public.app_secrets from anon, authenticated;
+
+-- Made once. Running this again keeps the first value.
+insert into public.app_secrets (name, value)
+values ('pay_history_salt', encode(sha256(convert_to(gen_random_uuid()::text || gen_random_uuid()::text || clock_timestamp()::text, 'utf8')), 'hex'))
+on conflict (name) do nothing;
+
+create or replace function public.keep_pay_history()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  salt text;
+begin
+  if old.posted_at is not null and old.status in ('live', 'expired', 'closed') and coalesce(old.is_seeded, false) = false
+     and old.role_category is not null and old.province is not null and old.pay_period is not null
+     and old.pay_min is not null and old.pay_max is not null then
+    select value into salt from public.app_secrets where name = 'pay_history_salt';
+    insert into public.pay_history (year, role_category, province, pay_period, pay_min, pay_max, source_key)
+    values (extract(year from old.posted_at)::int, old.role_category, old.province, old.pay_period, old.pay_min, old.pay_max,
+            'k:' || encode(sha256(convert_to(coalesce(salt, 'unset') || ':' || old.employer_id::text, 'utf8')), 'hex'));
+  end if;
+  return old;
+end;
+$$;
+revoke all on function public.keep_pay_history() from public, anon, authenticated;
+
+-- Rows from before this migration used the old, guessable fingerprint. They share 1 label.
+update public.pay_history set source_key = 'legacy' where source_key not like 'k:%' and source_key <> 'legacy';
+
+-- ======================================================================
+-- 0071_alert_email_choice.sql
+-- ======================================================================
+-- 0071: job alert emails get their own switch, apart from news (Steve, 29th November 2026, outside review finding TR-03). Safe to run twice.
+--
+-- Until now one Unsubscribe stopped everything, alerts included, so turning off the news box also stopped the alerts a person had set up. Now
+-- profiles.unsubscribed_at means "no news, tips or offers" and profiles.alerts_unsubscribed_at means "no job alert emails" (the alerts a
+-- person sets up, the clinics they follow and the saved job reminders). Each kind of email carries its own unsubscribe link, and a third
+-- link stops everything. Only the website's server writes it. A person who had already unsubscribed keeps their alerts off.
+
+alter table public.profiles add column if not exists alerts_unsubscribed_at timestamptz;
+
+update public.profiles set alerts_unsubscribed_at = unsubscribed_at where unsubscribed_at is not null and alerts_unsubscribed_at is null;
+
+-- ======================================================================
 select thing, case when present then 'OK' when thing = 'private resume storage' then 'NOT YET (normal: it is created when the first resume is uploaded)' else 'MISSING' end as status
 from (
   values
@@ -3523,6 +3936,23 @@ from (
     ('table: employer_follows (candidates following a clinic or company, for the server only, 0057)', to_regclass('public.employer_follows') is not null and not has_table_privilege('anon', 'public.employer_follows', 'SELECT') and not has_table_privilege('authenticated', 'public.employer_follows', 'SELECT')),
     ('columns: who has been told a clinic they asked about joined, still for the server only (0058)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'employer_interest' and column_name = 'notified_at') and not has_table_privilege('authenticated', 'public.employer_interest', 'SELECT') and not has_column_privilege('authenticated', 'public.employer_interest', 'notified_at', 'SELECT')),
     ('table: saved_jobs (jobs candidates saved to apply for later, for the server only, 0059)', to_regclass('public.saved_jobs') is not null and not has_table_privilege('anon', 'public.saved_jobs', 'SELECT') and not has_table_privilege('authenticated', 'public.saved_jobs', 'SELECT')),
+    ('rule: a job or clinic province must be 1 of Canada''s 13 provinces and territories (0060)', exists (select 1 from pg_constraint where conname = 'jobs_province_canada' and conrelid = 'public.jobs'::regclass) and exists (select 1 from pg_constraint where conname = 'employers_province_canada' and conrelid = 'public.employers'::regclass)),
+    ('no existing job or clinic sits outside Canada''s provinces (should be 0 problems, 0060)', not exists (select 1 from public.jobs where province is not null and province not in ('Alberta','British Columbia','Manitoba','New Brunswick','Newfoundland and Labrador','Northwest Territories','Nova Scotia','Nunavut','Ontario','Prince Edward Island','Quebec','Saskatchewan','Yukon')) and not exists (select 1 from public.employers where province not in ('Alberta','British Columbia','Manitoba','New Brunswick','Newfoundland and Labrador','Northwest Territories','Nova Scotia','Nunavut','Ontario','Prince Edward Island','Quebec','Saskatchewan','Yukon'))),
+    ('columns: a job''s sort date (the later of live and last extended) readable by visitors, and the free second chance marker for the server only (0061)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'jobs' and column_name = 'sort_at') and has_column_privilege('anon', 'public.jobs', 'sort_at', 'SELECT') and exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'jobs' and column_name = 'free_repost_of') and not has_column_privilege('anon', 'public.jobs', 'free_repost_of', 'SELECT') and not has_column_privilege('authenticated', 'public.jobs', 'free_repost_of', 'INSERT') and not has_column_privilege('authenticated', 'public.jobs', 'free_repost_of', 'UPDATE')),
+    ('column: a clinic page address saved once and never worked out again, the server alone can write it (0062)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'employers' and column_name = 'public_slug') and not has_column_privilege('anon', 'public.employers', 'public_slug', 'SELECT') and not has_column_privilege('authenticated', 'public.employers', 'public_slug', 'UPDATE') and not has_column_privilege('authenticated', 'public.employers', 'public_slug', 'INSERT')),
+    ('rule: no 2 clinics can share a page address (0062)', exists (select 1 from pg_indexes where schemaname = 'public' and indexname = 'employers_public_slug_key')),
+    ('columns: a clinic keeps its own count of jobs listed and when it last listed one, worked out by the database, not writable by a clinic (0063)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'employers' and column_name = 'jobs_listed_count') and exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'employers' and column_name = 'last_job_listed_at') and exists (select 1 from pg_trigger where tgname = 'jobs_note_listed' and tgrelid = 'public.jobs'::regclass) and not has_column_privilege('anon', 'public.employers', 'jobs_listed_count', 'SELECT') and not has_column_privilege('authenticated', 'public.employers', 'jobs_listed_count', 'UPDATE') and not has_column_privilege('authenticated', 'public.employers', 'last_job_listed_at', 'UPDATE')),
+    ('every clinic that has had a job go live has a listing record (should be 0 problems, 0063)', not exists (select 1 from public.employers e where coalesce((to_jsonb(e) ->> 'jobs_listed_count')::int, 0) = 0 and exists (select 1 from public.jobs j where j.employer_id = e.id and j.posted_at is not null))),
+    ('columns: a job''s ended date, for the server only, and the table of anonymous pay kept by year, for the server only (0064)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'jobs' and column_name = 'ended_at') and to_regclass('public.pay_history') is not null and not has_column_privilege('anon', 'public.jobs', 'ended_at', 'SELECT') and not has_column_privilege('authenticated', 'public.jobs', 'ended_at', 'UPDATE') and not has_table_privilege('anon', 'public.pay_history', 'SELECT') and not has_table_privilege('authenticated', 'public.pay_history', 'SELECT') and exists (select 1 from pg_trigger where tgname = 'jobs_note_ended' and tgrelid = 'public.jobs'::regclass) and exists (select 1 from pg_trigger where tgname = 'jobs_keep_pay_history' and tgrelid = 'public.jobs'::regclass)),
+    ('every ended job has an ended date (should be 0 problems, 0064)', not exists (select 1 from public.jobs j where j.status in ('expired','closed') and to_jsonb(j) ->> 'ended_at' is null)),
+    ('column: how many people a job is hiring for, 1 to 5, readable by visitors (0065)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'jobs' and column_name = 'openings') and exists (select 1 from pg_constraint where conname = 'jobs_openings_range' and conrelid = 'public.jobs'::regclass) and has_column_privilege('anon', 'public.jobs', 'openings', 'SELECT')),
+    ('column: a candidate says they are planning to move to Canada, private to them (0066)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'candidate_profiles' and column_name = 'moving_to_canada') and not has_column_privilege('anon', 'public.candidate_profiles', 'moving_to_canada', 'SELECT')),
+    ('column: a clinic logo path, readable by visitors, written only by the website (0067)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'employers' and column_name = 'logo_path') and has_column_privilege('anon', 'public.employers', 'logo_path', 'SELECT') and not has_column_privilege('authenticated', 'public.employers', 'logo_path', 'UPDATE') and not has_column_privilege('authenticated', 'public.employers', 'logo_path', 'INSERT')),
+    ('columns: a candidate''s skills and the switch to share them, private to them and off by default (0068)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'candidate_profiles' and column_name = 'skills') and exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'candidate_profiles' and column_name = 'share_skills' and column_default = 'false') and not has_column_privilege('anon', 'public.candidate_profiles', 'skills', 'SELECT') and not has_column_privilege('anon', 'public.candidate_profiles', 'share_skills', 'SELECT')),
+    ('column: up to 5 must-haves on a job, readable by visitors (0069)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'jobs' and column_name = 'must_haves') and exists (select 1 from pg_constraint where conname = 'jobs_must_haves_count' and conrelid = 'public.jobs'::regclass) and has_column_privilege('anon', 'public.jobs', 'must_haves', 'SELECT')),
+    ('table: app_secrets holds the pay history salt, for the database functions only, and pay history no longer uses the old guessable fingerprint (0070)', to_regclass('public.app_secrets') is not null and not has_table_privilege('anon', 'public.app_secrets', 'SELECT') and not has_table_privilege('authenticated', 'public.app_secrets', 'SELECT') and exists (select 1 from public.app_secrets where name = 'pay_history_salt' and char_length(value) >= 32) and not exists (select 1 from public.pay_history where source_key not like 'k:%' and source_key <> 'legacy')),
+    ('column: job alert emails have their own switch, apart from news, written only by the website (0071)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'profiles' and column_name = 'alerts_unsubscribed_at') and not has_column_privilege('anon', 'public.profiles', 'alerts_unsubscribed_at', 'SELECT') and not has_column_privilege('authenticated', 'public.profiles', 'alerts_unsubscribed_at', 'UPDATE')),
+    ('everyone who unsubscribed before keeps their job alerts off (should be 0 problems, 0071)', not exists (select 1 from public.profiles p where p.unsubscribed_at is not null and p.alerts_unsubscribed_at is null)),
     ('people without a profile (should be 0 problems)', not exists (select 1 from auth.users u where not exists (select 1 from public.profiles p where p.id = u.id)))
 ) as checks(thing, present)
 order by 2, 1;

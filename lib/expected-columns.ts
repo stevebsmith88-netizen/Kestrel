@@ -1,5 +1,6 @@
 import "server-only";
 import { supabaseAdmin } from "@/lib/supabase-server";
+import { withLogoEmbed } from "@/lib/logo-columns";
 
 // Expected earnings (migration 0043) live in 3 new job columns. Until Steve has run the SQL on a database, asking for them would break
 // every page that reads jobs, so they are added to a read only once the database has them, and left out of a write until then.
@@ -32,11 +33,70 @@ export async function headlineColumnReady(): Promise<boolean> {
   return headlineIsReady;
 }
 
-// ", pay_expected_min, pay_expected_max, pay_expected_period" and ", headline" once the database has them, otherwise nothing.
+// How many people a job is hiring for (migration 0065), held back the same way.
+let openingsIsReady = false;
+let openingsCheckedAt = 0;
+
+export async function openingsColumnReady(): Promise<boolean> {
+  if (openingsIsReady || Date.now() - openingsCheckedAt < 5 * 60 * 1000) return openingsIsReady;
+  openingsCheckedAt = Date.now();
+  const admin = supabaseAdmin();
+  if (!admin) return false;
+  const { error } = await admin.from("jobs").select("openings").limit(1);
+  openingsIsReady = !error;
+  return openingsIsReady;
+}
+
+// Must-haves (migration 0069), held back the same way.
+let mustIsReady = false;
+let mustCheckedAt = 0;
+
+export async function mustHavesColumnReady(): Promise<boolean> {
+  if (mustIsReady || Date.now() - mustCheckedAt < 5 * 60 * 1000) return mustIsReady;
+  mustCheckedAt = Date.now();
+  const admin = supabaseAdmin();
+  if (!admin) return false;
+  const { error } = await admin.from("jobs").select("must_haves").limit(1);
+  mustIsReady = !error;
+  return mustIsReady;
+}
+
+// The sort date (migration 0061) is held back the same way. Until the SQL is run, Newest keeps sorting on posted_at.
+let sortIsReady = false;
+let sortCheckedAt = 0;
+
+export async function sortColumnReady(): Promise<boolean> {
+  if (sortIsReady || Date.now() - sortCheckedAt < 5 * 60 * 1000) return sortIsReady;
+  sortCheckedAt = Date.now();
+  const admin = supabaseAdmin();
+  if (!admin) return false;
+  const { error } = await admin.from("jobs").select("sort_at").limit(1);
+  sortIsReady = !error;
+  return sortIsReady;
+}
+
+// The column the Newest list is ordered by: the later of when a job went live and when it was last extended, so an extended job goes back
+// to the top (Steve, 20th November 2026). posted_at itself never moves: Google's date, the alert emails and the "first posted" date use it.
+export async function newestColumn(): Promise<"sort_at" | "posted_at"> {
+  return (await sortColumnReady()) ? "sort_at" : "posted_at";
+}
+
+// Columns for a public read of jobs: the usual ones plus the sort date once the database has it. Never used for a write, because the sort date is
+// worked out by the database and cannot be saved.
+export async function withPublic(columns: string): Promise<string> {
+  const base = await withExpected(columns);
+  const withSort = (await sortColumnReady()) ? `${base}, sort_at` : base;
+  // A clinic's logo (migration 0067) rides along in the embedded clinic once the database has it.
+  return withLogoEmbed(withSort);
+}
+
+// ", pay_expected_min, pay_expected_max, pay_expected_period" ", headline" and ", openings" once the database has them, otherwise nothing.
 export async function withExpected(columns: string): Promise<string> {
   let out = columns;
   if (await expectedColumnsReady()) out = `${out}, ${EXPECTED_COLUMNS.join(", ")}`;
   if (await headlineColumnReady()) out = `${out}, headline`;
+  if (await openingsColumnReady()) out = `${out}, openings`;
+  if (await mustHavesColumnReady()) out = `${out}, must_haves`;
   return out;
 }
 
@@ -45,5 +105,7 @@ export async function fitExpected<T extends Record<string, unknown>>(row: T): Pr
   const copy: Record<string, unknown> = { ...row };
   if (!(await expectedColumnsReady())) for (const c of EXPECTED_COLUMNS) delete copy[c];
   if (!(await headlineColumnReady())) delete copy.headline;
+  if (!(await openingsColumnReady())) delete copy.openings;
+  if (!(await mustHavesColumnReady())) delete copy.must_haves;
   return copy as T;
 }

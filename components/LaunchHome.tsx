@@ -42,7 +42,7 @@ export default async function LaunchHome() {
             <p className="lh-sub">Hiring for your clinic? {postingOn() ? <Link href="/clinics" className="btn sm ghost">Post a job</Link> : <><span>Posting opens at launch, early 2027.</span> <Link href="/sign-up?type=clinic" className="btn sm ghost">Create a clinic account</Link></>}</p>
           </div>
           <div className="lh-skyline" aria-hidden="true">
-            <Image src="/skyline.png" alt="Illustration of Canadian mountains, forest and a city skyline" width={2000} height={462} priority sizes="100vw" />
+            <Image src="/skyline.png" alt="Illustration of Canadian mountains, forest and a city skyline" width={2000} height={462} priority sizes="(min-width: 2000px) 2000px, 100vw" />
           </div>
         </section>
 
@@ -89,10 +89,10 @@ export default async function LaunchHome() {
             <div>
               <p className="kicker">For clinics</p>
               <h2 id="lh-clinics-h">Hire people who chose eye care</h2>
-              <p>Candidates pick a role, a province and the kind of practice before they see your post, so the people who apply have picked you for a reason. Every post shows its pay range, <Link href="/posting-policy" className="quietlink">a person reads it before it goes live</Link>, and agencies cannot post. Anyone can <Link href="/fake-jobs" className="quietlink">report a fake job</Link>.</p>
+              <p>Candidates pick a role, a province and the kind of practice before they see your post, so the people who apply have picked you for a reason. Every post shows its pay range and follows our <Link href="/posting-policy" className="quietlink">posting policy</Link>, and agencies cannot post. Anyone can <Link href="/fake-jobs" className="quietlink">report a fake job</Link>.</p>
             </div>
             <div className="lh-offer">
-              <p className="lh-offerhead">{postingOn() ? "Free to post while we launch, and first jobs stay up for 60 days" : "Posting opens at launch in early 2027, and it will be free while we launch"}</p>
+              <p className="lh-offerhead">{postingOn() ? "Free to post during the free launch, and those jobs stay up for 60 days" : "Posting opens at launch in early 2027, and it will be free while we launch"}</p>
               <p>After that, a 30 day post starts at {dollars(ROLE_BANDS[0].price)}, or the Clinic pass is {dollars(CLINIC_PASS.monthly)} a month for up to {CLINIC_PASS.livePosts} live posts. No charge by the click.</p>
               <p className="lh-offeractions">
                 <Link href={postingOn() ? "/clinics" : "/sign-up?type=clinic"} className="btn">{postingOn() ? "Post a job" : "Create a clinic account"}</Link>

@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { loadMustHaveMatches } from "@/lib/applicant-skills";
+import { matchText } from "@/lib/must-haves";
+import { SKILLS_NOT_VERIFIED } from "@/lib/skills";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AppBar from "@/components/AppBar";
@@ -12,7 +15,7 @@ import { levelForJob } from "@/lib/clinic";
 import { canEdit, VIEW_ONLY_TEXT } from "@/lib/team";
 import { GROUP_LABELS } from "@/lib/applications";
 import { FILTERS, WAITING, loadApplicants } from "@/lib/applicant-list";
-import { declineSelected, declineSelectedQuiet, fillRole, shortlistSelectedQuiet } from "@/lib/applicant-actions";
+import { declineSelected, declineSelectedQuiet, fillOneOpening, fillRole, shortlistSelectedQuiet } from "@/lib/applicant-actions";
 import { BULK_PROBLEMS, declinedText } from "@/lib/bulk-notices";
 import { RESPONSE_NOTE } from "@/lib/clinic-emails";
 import { getMyJob } from "@/lib/clinic";
@@ -35,6 +38,7 @@ export default async function Applicants({ params, searchParams }: { params: Pro
   const job = await getMyJob(id);
   if (!job) notFound();
   const { rows, active, shown, count, waiting, hireCandidates, talking, clinicName, anyTick } = await loadApplicants(await supabaseServer(), id, filter);
+  const matches = await loadMustHaveMatches(job.must_haves, shown.map((r) => r.id)); // only when the job lists must-haves, and never used to sort
   const sentCount = Number.parseInt(sent ?? "", 10);
   const editor = canEdit(await levelForJob(session.userId, id)); // the level at this job's own clinic (audit P2-01)
 
@@ -79,6 +83,7 @@ export default async function Applicants({ params, searchParams }: { params: Pro
                     <h2><Link href={`/clinic/applications/${r.id}`}>{r.applicant.name ?? "Applicant"}</Link></h2>
                     <p className="meta">{[r.applicant.profession, r.applicant.years_experience, r.applicant.licensed_provinces?.length ? `Licensed in ${r.applicant.licensed_provinces.join(", ")}` : null].filter(Boolean).join(" · ")}</p>
                     <p className="meta">Applied {longDate(r.created_at)} · {r.cover_letter ? "Includes a cover letter" : "No cover letter"}</p>
+                    {matches[r.id] && <p className="meta" title={SKILLS_NOT_VERIFIED}>{matchText(matches[r.id])}. {SKILLS_NOT_VERIFIED}.</p>}
                   </div>
                   <div className="jobside">
                     <AppStatusBadge status={r.status} />
@@ -94,6 +99,14 @@ export default async function Applicants({ params, searchParams }: { params: Pro
           )}
 
           {!editor && <p className="help">{VIEW_ONLY_TEXT}</p>}
+          {editor && job.status === "live" && (job.openings ?? 1) > 1 && (
+            <form action={fillOneOpening} className="card bulkfill">
+              <input type="hidden" name="jobId" value={id} />
+              <h2>Hiring {job.openings} people</h2>
+              <p className="help">When 1 of them is filled, press the button and the job shows 1 fewer. Nobody is told and the job stays open. When the last one is filled, use The role is filled below.</p>
+              <div><button type="submit" className="btn sm ghost">Mark 1 filled</button></div>
+            </form>
+          )}
           {editor && (waiting.length > 0 || talking.length > 0) && job.status === "live" && (
             <form action={fillRole} className="card bulkfill">
               <input type="hidden" name="jobId" value={id} />

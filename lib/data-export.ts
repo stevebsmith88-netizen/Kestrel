@@ -5,6 +5,16 @@ import { candidateHistory, candidateStatus } from "./applications.ts";
 
 type Result = { data: unknown; error: { message: string } | null };
 type Chain = PromiseLike<Result> & { eq(c: string, v: string): Chain; in(c: string, v: string[]): Chain; order(c: string, o?: object): Chain; maybeSingle(): PromiseLike<Result> };
+// Adds the newer job columns to each job by its id, then drops the id (a download never shows an internal id).
+export function withJobExtras(jobs: Record<string, unknown>[], extras: Record<string, unknown>[]): Record<string, unknown>[] {
+  const byId = new Map(extras.map((e) => [String(e.id), e]));
+  return jobs.map((j) => {
+    const { id, ...rest } = j;
+    const e = byId.get(String(id));
+    return e ? { ...rest, headline: e.headline ?? null, openings: e.openings ?? null, must_haves: e.must_haves ?? [] } : rest;
+  });
+}
+
 export type ExportDb = { from(table: string): { select(columns: string): Chain } };
 
 const PREFS = "home_city, home_province, pref_radius_km, pref_provinces, pref_employment_types, pref_other_roles, pref_min_pay, pref_pay_period, pref_practice";
@@ -61,6 +71,8 @@ type Row = Record<string, unknown>;
 // A clinic's download covers its own profile and jobs, never other people's applications (audit P1-19, tested in lib/data-export.test.ts).
 export async function buildDataExport(db: ExportDb, who: { userId: string; email: string; role: string }) {
   const { userId: id, email } = who;
+  // The job alert email switch (migration 0071) is read apart, so the download still works before that SQL is run.
+  const alertSwitch = await db.from("profiles").select("alerts_unsubscribed_at").eq("id", id).maybeSingle();
   const [profile, alerts] = await Promise.all([
     db.from("profiles").select("role, first_name, last_name, full_name, marketing_consent, marketing_consent_text, marketing_consent_at, unsubscribed_at, created_at").eq("id", id).maybeSingle(),
     db.from("job_alerts").select("role_category, province, practice_type, frequency, created_at").eq("user_id", id),
@@ -69,7 +81,7 @@ export async function buildDataExport(db: ExportDb, who: { userId: string; email
   const data: Record<string, unknown> = {
     exportedAt: new Date().toISOString(),
     note: "This is the personal information Kestrel Eye Care Jobs holds about your account. Your resume file can be downloaded from your profile page.",
-    account: { email: email, ...(profile.data ?? {}) },
+    account: { email: email, ...(profile.data ?? {}), ...(alertSwitch.error ? {} : (alertSwitch.data ?? {})) },
     jobAlerts: alerts.data ?? [],
     inbox: (await db.from("notifications").select("kind, title, body, href, read_at, created_at").eq("user_id", id).order("created_at", { ascending: false })).data ?? [],
   };
@@ -94,7 +106,11 @@ export async function buildDataExport(db: ExportDb, who: { userId: string; email
     const li = await db.from("candidate_profiles").select("linkedin_url").eq("user_id", id).maybeSingle();
     // The registration number (migration 0056) is read apart too, so the download works before the SQL is run.
     const lic = await db.from("candidate_profiles").select("licence_province, licence_number, licence_does, licence_not_yet").eq("user_id", id).maybeSingle();
-    data.candidateProfile = cp.data ? { ...cp.data, ...(li.error ? {} : { linkedin_url: (li.data as { linkedin_url?: string | null } | null)?.linkedin_url ?? null }), ...(lic.error ? {} : (lic.data ?? {})) } : null;
+    // The planning to move to Canada tick (migration 0066) too.
+    const mv = await db.from("candidate_profiles").select("moving_to_canada").eq("user_id", id).maybeSingle();
+    // The skills list and sharing switch (migration 0068).
+    const sk = await db.from("candidate_profiles").select("skills, share_skills").eq("user_id", id).maybeSingle();
+    data.candidateProfile = cp.data ? { ...cp.data, ...(li.error ? {} : { linkedin_url: (li.data as { linkedin_url?: string | null } | null)?.linkedin_url ?? null }), ...(lic.error ? {} : (lic.data ?? {})), ...(mv.error ? {} : (mv.data ?? {})), ...(sk.error ? {} : (sk.data ?? {})) } : null;
     // What the candidate chose for "Recommended for you", the career stage answer, hidden jobs and the name change date. All private to them.
     const extras = await candidateExtras(db, id);
     data.preferences = extras.preferences;
@@ -118,14 +134,16 @@ export async function buildDataExport(db: ExportDb, who: { userId: string; email
     const one = async (employer: { id: string } & Record<string, unknown>) => {
       const contact = await db.from("employer_contacts").select("notify_email, employee_band").eq("employer_id", employer.id).maybeSingle();
       const contactRow = contact.data as { notify_email?: string | null; employee_band?: string | null } | null;
-      const jobs = await db.from("jobs").select("title, role_category, employment_type, province, city, pay_period, pay_min, pay_max, pay_is_minimum, pay_days_per_week, pay_percent_min, pay_percent_max, pay_percent_of, tags_software, tags_equipment, tags_specialties, pay_extras, is_existing_vacancy, uses_ai_screening, description, apply_method, apply_url, status, posted_at, expires_at, created_at").eq("employer_id", employer.id).order("created_at", { ascending: false });
+      const jobs = await db.from("jobs").select("id, title, role_category, employment_type, province, city, pay_period, pay_min, pay_max, pay_is_minimum, pay_days_per_week, pay_percent_min, pay_percent_max, pay_percent_of, tags_software, tags_equipment, tags_specialties, pay_extras, is_existing_vacancy, uses_ai_screening, description, apply_method, apply_url, status, posted_at, expires_at, created_at").eq("employer_id", employer.id).order("created_at", { ascending: false });
+      // The headline, hiring number and must-haves (migrations 0053, 0065, 0069) are read apart, so the download still works before that SQL is run.
+      const extras = await db.from("jobs").select("id, headline, openings, must_haves").eq("employer_id", employer.id);
       const templates = await db.from("job_templates").select("name, title, role_category, employment_type, province, city, pay_period, pay_min, pay_max, pay_is_minimum, pay_days_per_week, pay_percent_min, pay_percent_max, pay_percent_of, tags_software, tags_equipment, tags_specialties, description, apply_method, apply_url, work_arrangement, territory, pay_extras, updated_at").eq("employer_id", employer.id);
       // The location's payments and passes (migrations 0048 and 0051, audit P2-04): what was paid and when, never a Stripe id. Empty before the SQL is run.
       const payments = await db.from("job_payments").select("job_title, band, amount_cents, currency, status, created_at, charged_at").eq("employer_id", employer.id).order("created_at", { ascending: false });
       const passes = await db.from("location_passes").select("plan, billing_interval, status, current_period_end, cancel_at_period_end, created_at, canceled_at").eq("employer_id", employer.id).order("created_at", { ascending: false });
       return {
         clinic: { ...employer, id: undefined, alertEmail: contactRow?.notify_email ?? null, employeeCount: contactRow?.employee_band ?? null },
-        jobs: (jobs.data ?? []) as unknown[],
+        jobs: withJobExtras((jobs.data ?? []) as Record<string, unknown>[], extras.error ? [] : ((extras.data ?? []) as Record<string, unknown>[])),
         jobTemplates: (templates.data ?? []) as unknown[],
         payments: payments.error ? [] : list<Row>(payments.data),
         passes: passes.error ? [] : list<Row>(passes.data),
