@@ -80,8 +80,9 @@ const POSTS = [
     list: ["Highest: Newfoundland and Labrador, $30.03 an hour", "Ontario: $29.00 an hour", "Lowest: New Brunswick, $27.63 an hour"],
     alt: "Kestrel guide: Typical optician pay, by province. Highest, Newfoundland and Labrador at $30.03 an hour. Lowest, New Brunswick at $27.63 an hour. Ontario at $29.00 an hour." },
   { file: "g12-ai-chatbots", bg: C.mist, fg: C.navy, label: C.navy, accent: C.chestnut, line: C.navy, k: "kestrel-k-mark.svg", tr: "On the blog", icon: "question", size: 100,
-    head: "We asked the AI chatbots", head2: "about eye care jobs.", sub: "We were named in 0 of 21 answers. What they got right, and what they got wrong.",
-    alt: "Kestrel blog: We asked the AI chatbots about eye care jobs. We were named in 0 of 21 answers. What they got right, and what they got wrong." },
+    // Steve, 30th November 2026: reframed around people asking AI where to find jobs; the "0 of 21" result is the blog's dated baseline.
+    head: "Asking AI where to", head2: "find an eye care job?", sub: "What the chatbots got right, what they got wrong, and how to use them well.",
+    alt: "Kestrel blog: Asking AI where to find an eye care job? What the chatbots got right, what they got wrong, and how to use them well." },
   { file: "g13-pay-summary", bg: C.chestnutD, fg: C.cream, label: C.buff, accent: C.buff, line: C.cream, k: "kestrel-k-mark-reversed.svg", tr: "Pay summary", icon: "pin", size: 92,
     head: "2 of 4 eye care roles", head2: "pay most in British Columbia.", sub: "Assistants and patient care teams. Our 2026 pay summary, from Job Bank figures.",
     alt: "Kestrel pay summary: 2 of 4 eye care roles pay most in British Columbia. Assistants and patient care teams. Our 2026 pay summary, from Job Bank figures." },
@@ -169,7 +170,7 @@ ${middle}
 mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 2 });
-for (const p of POSTS) {
+for (const p of POSTS.filter((x) => !process.env.ONLY || process.env.ONLY.split(",").includes(x.file))) { // ONLY=g12-ai-chatbots renders just that one
   const file = join(OUT, `${p.file}.html`);
   writeFileSync(file, html(p));
   await page.goto(pathToFileURL(file).href);
