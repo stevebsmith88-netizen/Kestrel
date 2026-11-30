@@ -12,6 +12,7 @@ import { FOCUS } from "./batch-2026-11-22-focus.mjs";
 import { otherChannels, CHECKS } from "./other-channels.mjs";
 import { DRY, MOVES } from "./batch-2026-11-28.mjs";
 import { HOLIDAYS, HOLIDAY_MOVES } from "./batch-2026-11-28-holidays.mjs";
+import { CLASSICS, CLASSIC_MOVES, GRID, POSTED, REEL_TIMES, ON_GRID } from "./batch-2026-11-29-classics.mjs";
 
 const ROOT = resolve(".");
 const OUT = join(ROOT, "docs/marketing/kestrel-social-calendar.ics");
@@ -194,7 +195,7 @@ events.push(...BATCH.map((e) => ({ ...e, batch: "2026-11-22" })));
 events.push(...WEEKEND.map((e) => ({ ...e, batch: "2026-11-21-weekend" })));
 events.push(...FOCUS.map((e) => ({ ...e, batch: "2026-11-22-focus" })));
 // LinkedIn, Facebook and Reddit (22nd November 2026), and the monthly numbers check.
-events.push(...DRY, ...HOLIDAYS.map((e) => ({ ...e, batch: "holidays" })));
+events.push(...DRY, ...HOLIDAYS.map((e) => ({ ...e, batch: "holidays" })), ...CLASSICS.map((e) => ({ ...e, batch: "classics" })));
 events.push(...otherChannels(readDoc("docs/marketing/reddit-and-linkedin-calendar.md"), readDoc("docs/marketing/reddit-seed-posts.md")), ...CHECKS);
 // The launch posts stay where they are, but are marked until Steve confirms the date.
 for (const e of events) if (e.date === "2027-01-25") e.title += " (launch date to confirm)";
@@ -220,11 +221,27 @@ for (const st of ig.filter((e) => isStory(e) && !e.fixed)) {
   st.time = "1200";
 }
 // Moves Steve asked for after the spacing (28th November 2026), then a check that no day has 2 Reels or posts.
-for (const e of ig) for (const [t, d] of Object.entries({ ...MOVES, ...HOLIDAY_MOVES })) if (e.title.startsWith(t)) { if (HOLIDAY_MOVES[t]) e.batch = "holidays"; e.date = d; }
+for (const e of ig) for (const [t, d] of Object.entries({ ...MOVES, ...HOLIDAY_MOVES, ...CLASSIC_MOVES })) if (e.title.startsWith(t)) { if (HOLIDAY_MOVES[t]) e.batch = "holidays"; if (CLASSIC_MOVES[t]) e.batch = "classics"; e.date = d; }
+// Already posted (POSTED): taken out after the spacing, so nothing else shifts.
+for (const list of [events, ig]) for (let i = list.length - 1; i >= 0; i--) if (POSTED.some((t) => list[i].title.startsWith(t))) list.splice(i, 1);
+// No Reels on LinkedIn or Reddit (Steve, 30th November 2026): those channels point to the blog posts, so share notes come out.
+for (const e of ig) e.notes = (e.notes ?? []).filter((n) => !/^Share (to|on) LinkedIn/.test(n));
+// Grid posts in the morning (GRID), so a day can carry 1 grid post and 1 Reel.
+for (const e of ig) { const g = GRID[(e.title.match(/^Post \d+/) || [])[0]]; if (g) { e.date = g[0]; e.time = g[1]; e.batch = "classics"; if (g[2]) e.notes = ["Already scheduled in Meta Business Suite: nothing to do unless it needs changing.", ...(e.notes ?? [])]; } }
+// Reel times and grid (Steve, 30th November 2026): weekday Reels at 8 pm Toronto, weekend Reels at 12 pm, named ones at their own time;
+// the grid posts not yet scheduled in Meta go at 9:30 am; the chosen Reels are shown on the profile grid as well.
+for (const e of ig) {
+  if (/^Reel/.test(e.title)) {
+    const day = new Date(e.date + "T12:00:00Z").getUTCDay(), named = Object.entries(REEL_TIMES).find(([k]) => e.title.startsWith(k));
+    e.time = named ? named[1] : day === 0 || day === 6 ? "1200" : "2000";
+    if (ON_GRID.some((k) => e.title.startsWith(k))) { e.type = "Reel. Show in profile grid: ON (the cover is made for the grid)"; e.batch = "classics"; }
+    e.batch = e.batch ?? "classics";
+  } else if (!isStory(e) && !(GRID[(e.title.match(/^Post \d+/) || [])[0]] || [])[2] && (e.time ?? "1900") === "1900") e.time = "0930";
+}
 // Launch day has the Takes flight Reel; the launch photo (post 25) moves to the next day so there is 1 post a day.
 for (const e of events) if (/^Post 25/.test(e.title)) { e.date = addDays(e.date, 1); e.notes = (e.notes ?? []).map((n) => n.replace(/^Launch day\./, "The day after launch.")); }
 const perDay = {};
-for (const e of ig.filter((x) => !isStory(x))) { if (perDay[e.date]) throw new Error(`2 Instagram posts on ${e.date}: ${perDay[e.date]} and ${e.title}`); perDay[e.date] = e.title; }
+for (const e of ig.filter((x) => !isStory(x) && !GRID[(x.title.match(/^Post \d+/) || [])[0]])) { if (perDay[e.date]) throw new Error(`2 Instagram posts on ${e.date}: ${perDay[e.date]} and ${e.title}`); perDay[e.date] = e.title; }
 // Notes and captions that named a time or day that no longer fits.
 for (const e of ig) {
   e.notes = (e.notes ?? []).filter((n) => !/^1 pm|Sunday evening|same evening as the Better/.test(n))
@@ -236,6 +253,26 @@ const BLOG = { "Post 12": "2026-11-17", "Post 14": "2026-11-24", "Post 15": "202
 for (const e of ig) { const b = BLOG[(e.title.match(/^Post \d+/) || [])[0]]; if (b && e.date < b) throw new Error(`${e.title} would go out before its blog post (${b})`); }
 const poll = ig.find((e) => /Better 1/.test(e.title)), fit = ig.find((e) => /Find the right fit/.test(e.title));
 if (poll && fit && poll.date >= fit.date) throw new Error("The Better 1 or 2 poll must come before the Find the right fit Reel");
+
+// Hashtags (Steve, 30th November 2026): at most 5 (Instagram's limit), and every one about eye care, optical or Canada. Song, artist
+// and general job tags are swapped for eye care ones, repeats are dropped, and a short caption is topped up from the eye care tags.
+const TAG_SWAP = { "#AI": "#EyeCareCanada", "#CareerAdvice": "#EyeCareCareers", "#CareerChange": "#EyeCareCareers", "#FieldSales": "#OpticalIndustry",
+  "#Hiring": "#OptometryJobs", "#Interview": "#EyeCareCareers", "#InterviewTips": "#EyeCareCareers", "#JobInterview": "#EyeCareCareers", "#JobSearch": "#EyeCareJobs",
+  "#NewGrad": "#OptometryStudent", "#NewYearNewJob": "#EyeCareCareers", "#Onboarding": "#PracticeManagement", "#Pay": "#EyeCareJobs",
+  "#PayTransparency": "#OptometryJobs", "#Resume": "#EyeCareCareers", "#Retention": "#PracticeManagement", "#SeasonalJobs": "#CanadaJobs",
+  "#ClinicOwner": "#OptometryPractice", "#HiringInEyeCare": "#OptometryJobs" };
+const TAG_DROP = new Set(["#HappyHolidays", "#HappyNewYear", "#Ironic", "#LastChristmas", "#MichaelBuble", "#MostWonderfulTime", "#Nickelback",
+  "#StartedFromTheBottom", "#CanadianClassics", "#12DaysOfChristmas", "#Drake", "#AvrilLavigne", "#Complicated"]);
+const TAG_FILL = ["#EyeCareCanada", "#EyeCareJobs", "#Optometry", "#Opticians", "#CanadaJobs"];
+const tidyTags = (caption) => String(caption ?? "").split("\n").map((line) => {
+  const tags = line.trim().split(/\s+/);
+  if (!line.trim() || !tags.every((t) => /^#\w+$/.test(t))) return line;
+  const seen = new Map();
+  for (const t of tags) { if (TAG_DROP.has(t)) continue; const n = TAG_SWAP[t] ?? t; if (!seen.has(n.toLowerCase())) seen.set(n.toLowerCase(), n); }
+  for (const t of TAG_FILL) { if (seen.size >= 5) break; if (!seen.has(t.toLowerCase())) seen.set(t.toLowerCase(), t); }
+  return [...seen.values()].slice(0, 5).join(" ");
+}).join("\n");
+for (const e of events) if (e.platform === "Instagram") e.caption = tidyTags(e.caption);
 
 // 3. Write the calendar: 7 pm Toronto, 30 minutes, with a reminder 30 minutes before.
 const esc = (s) => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
@@ -274,5 +311,6 @@ function calendar(list) {
 const kept = events.filter((e) => e.date >= TODAY).sort((a, b) => (a.date + a.platform).localeCompare(b.date + b.platform));
 writeFileSync(OUT, calendar(kept));
 writeFileSync(OUT.replace(".ics", "-added-holidays.ics"), calendar(kept.filter((e) => e.batch === "holidays")));
+writeFileSync(OUT.replace(".ics", "-changes-classics.ics"), calendar(kept.filter((e) => e.batch === "classics")));
 console.log(`Wrote ${kept.length} posts to ${OUT}`);
 for (const e of kept) console.log(e.date, e.platform.padEnd(9), e.title, e.notes?.some((n) => n.startsWith("CHECK")) ? "  [CHECK]" : "");
