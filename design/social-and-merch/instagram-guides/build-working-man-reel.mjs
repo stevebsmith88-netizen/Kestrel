@@ -12,7 +12,7 @@ import { spawn } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { PERCH } from "./kestrel-bird-side.mjs";
+import { FLY, PERCH } from "./kestrel-bird-side.mjs";
 import { BEAK } from "./kestrel-christmas.mjs";
 import { QUEENS_PARK, QP_PERCH } from "./queens-park.mjs";
 
@@ -22,19 +22,21 @@ const font = (f) => pathToFileURL(join(ROOT, "node_modules/@fontsource", f)).hre
 const brand = (f) => pathToFileURL(join(ROOT, "public/brand", f)).href;
 // Steve, 30th November 2026: no more branch; the kestrel perches on the Ontario Legislative Building at Queen's Park (the building in
 // Rush's Moving Pictures cover photo), drawn flat in queens-park.mjs.
-const GROUND = 1840, [TIPX, TIPY] = QP_PERCH(GROUND);
+const GROUND = 1840, [TIPX, TIPY] = QP_PERCH(GROUND), PEAK = [455, GROUND - 540]; // the right dome, and the top of the central roof
 const C = { navy: "#1B2B4B", chestnut: "#A4502C", deep: "#8C4024", cream: "#F7F1E6", paper: "#FBF8F2", line: "#E3D9C8", buff: "#D8B48A", slate: "#5A6672" };
 const FPS = 30;
-const SECONDS = 29;
-const T = { seven: 0.05, nine: 1.75, spin: 3.4, lived: 7.3, man: 10.5, pay: 14.0, type: 15.8, women: 19.6, fit: 22.4, end: 25.0 };
+const SECONDS = 28.1;
+// Steve re-recorded on 30th November 2026 (the song from "I get up at 7"): line 1 at 0 s ("work at 9" about 3.0 s), line 2 at about
+// 6.0 s ("working all the time" about 9.3 s), the riff from about 12.5 s. The kestrel flies on the riff so nothing hangs.
+const T = { seven: 0.05, nine: 3.0, spin: 6.0, lived: 9.3, riff: 12.5, pay: 13.2, type: 15.0, women: 19.2, fly2: 21.6, fit: 21.8, end: 24.4 };
 export const LOGO_AT = T.end;
 const CX = 470, CY = 860, R = 240; // the clock
 const CARDS = [
-  { t: "First patient", at: T.nine + 0.2, x: 600, y: 600, r: 4 },
+  { t: "First patient", at: T.nine + 0.15, x: 600, y: 600, r: 4 },
   { t: "Pre tests", at: T.spin + 0.2, x: 90, y: 640, r: -5 },
   { t: "Fittings", at: T.spin + 1.0, x: 640, y: 960, r: 5 },
   { t: "Lunch at the desk", at: T.spin + 1.8, x: 60, y: 930, r: -3 },
-  { t: "Last patient, 6:15", at: T.spin + 2.6, x: 60, y: 1205, r: -3 },
+  { t: "Last patient, 6:15", at: T.spin + 2.9, x: 60, y: 1205, r: -3 },
 ];
 const TYPES = ["Full time", "Part time", "Contract", "Locum"];
 
@@ -51,11 +53,11 @@ body{margin:0}p{margin:0}
 #cov{position:absolute;inset:0;background:${C.cream};display:none}
 </style></head><body><div id="f">
 <p class="abs head" id="h1">A day in <span style="color:${C.deep}">eye care.</span></p>
-<p class="abs head" id="h2">Working all the time? <span style="color:${C.deep}">You should at least know what it pays.</span></p>
+<div class="abs head" id="h2">Working all the time?<p id="h2b" style="color:${C.deep};margin-top:6px;opacity:0">You should at least know what it pays.</p></div>
 <div class="abs head" id="h3">Every job on Kestrel <span style="color:${C.deep}">shows its pay,</span>
 <p id="h3b" style="font-family:'DM Serif Display';font-size:56px;line-height:1.15;color:${C.navy};margin-top:30px;opacity:0">and the type of work:</p>
 <div id="chips" style="margin-top:24px">${TYPES.map((x, i) => `<span class="chip" id="ch${i}">${x}</span>`).join("")}</div></div>
-<div class="abs" id="ex" style="left:80px;width:640px;top:820px;padding:36px 40px;box-sizing:border-box;background:${C.paper};border:3px solid ${C.line};border-radius:14px;box-shadow:0 18px 36px rgba(27,43,75,.12);opacity:0">
+<div class="abs" id="ex" style="left:80px;width:640px;top:810px;padding:28px 40px;box-sizing:border-box;background:${C.paper};border:3px solid ${C.line};border-radius:14px;box-shadow:0 18px 36px rgba(27,43,75,.12);opacity:0">
 <p style="position:absolute;right:30px;top:24px;font-family:Poppins;font-weight:600;font-size:24px;letter-spacing:.16em;color:${C.slate}">EXAMPLE</p>
 <p style="font-family:'DM Serif Display';font-size:56px;color:${C.navy}">Practice manager</p>
 <p style="font-family:Poppins;font-weight:600;font-size:34px;color:${C.slate};margin-top:8px">Full time</p>
@@ -73,6 +75,7 @@ ${Array.from({ length: 12 }, (_, i) => { const a = (i * 30 - 90) * Math.PI / 180
 ${CARDS.map((c, i) => `<div class="card" id="cd${i}" style="left:${c.x}px;top:${c.y}px">${c.t}</div>`).join("")}
 <svg class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920">${QUEENS_PARK(GROUND)}</svg>
 <svg class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920"><g id="perch">${PERCH.replace('id="perch"', 'id="pb"')}${BEAK(16, -186)}</g></svg>
+<svg class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920"><g id="bird">${FLY}${BEAK(96, -14)}</g></svg>
 <div id="end">
 <img src="${brand("kestrel-lockup-full.svg")}" alt="" style="width:820px;display:block">
 <p id="e1" style="font-family:'DM Serif Display';font-size:60px;color:${C.navy};margin-top:80px">Know what your time is worth.</p>
@@ -90,7 +93,7 @@ ${Array.from({ length: 12 }, (_, i) => { const a = (i * 30 - 90) * Math.PI / 180
 </div>
 </div>
 <script>
-const TIPX = ${TIPX}, TIPY = ${TIPY}, T = ${JSON.stringify(T)}, CARDS = ${JSON.stringify(CARDS)}, CX = ${CX}, CY = ${CY}, N = ${TYPES.length};
+const TIPX = ${TIPX}, TIPY = ${TIPY}, PEAK = ${JSON.stringify(PEAK)}, T = ${JSON.stringify(T)}, CARDS = ${JSON.stringify(CARDS)}, CX = ${CX}, CY = ${CY}, N = ${TYPES.length};
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const span = (t, a, b) => clamp((t - a) / (b - a));
 const out = (x) => 1 - Math.pow(1 - x, 3);
@@ -100,28 +103,45 @@ const el = (id) => document.getElementById(id);
 const fmt = (mins) => { const h = Math.floor(mins / 60) % 24, m = Math.floor(mins % 60); return ((h % 12) || 12) + ":" + String(m).padStart(2, "0") + (h < 12 ? " am" : " pm"); };
 window.render = (t) => {
   const fade = (id, a, gone) => { const v = out(span(t, a, a + 0.45)); el(id).style.opacity = v * (1 - span(t, gone - 0.3, gone)); el(id).style.transform = "translateY(" + 22 * (1 - v) + "px)"; };
-  fade("h1", 0.0, T.lived); fade("h2", T.lived, T.pay); fade("h3", T.pay, T.women); fade("h3b", T.type, T.women); fade("h4", T.women, T.fit); fade("h5", T.fit, T.end);
+  fade("h1", 0.0, T.lived); fade("h2", T.lived, T.riff); fade("h2b", T.lived + 1.4, T.riff); fade("h3", T.pay, T.women); fade("h3b", T.type, T.women); fade("h4", T.women, T.fit); fade("h5", T.fit, T.end);
   { const v = span(t, T.type + 2.4, T.type + 2.9); el("ex").style.opacity = clamp(v * 2) * (1 - span(t, T.women - 0.3, T.women)); el("ex").style.transform = "translateY(" + 40 * (1 - out(v)) + "px) rotate(-1.5deg)"; }
   for (let i = 0; i < N; i++) { const v = span(t, T.type + 0.6 + i * 0.38, T.type + 0.9 + i * 0.38), e = el("ch" + i); e.style.opacity = clamp(v * 2); e.style.transform = "scale(" + (v <= 0 ? 0.6 : 0.6 + 0.4 * back(v)) + ")"; }
   // The clock: 7:00, snaps to 9:00, then spins through the day to 6:15 pm.
   let mins = 7 * 60;
   if (t >= T.nine) mins = 7 * 60 + 120 * back(span(t, T.nine, T.nine + 0.35));
-  if (t >= T.spin) mins = 9 * 60 + (18 * 60 + 15 - 9 * 60) * io(span(t, T.spin, T.spin + 3.0));
+  if (t >= T.spin) mins = 9 * 60 + (18 * 60 + 15 - 9 * 60) * io(span(t, T.spin, T.spin + 3.2));
   const ma = (mins % 60) * 6 * Math.PI / 180, ha = ((mins / 60) % 12) * 30 * Math.PI / 180;
   el("mh").setAttribute("x2", CX + Math.sin(ma) * 185); el("mh").setAttribute("y2", CY - Math.cos(ma) * 185);
   el("hh").setAttribute("x2", CX + Math.sin(ha) * 120); el("hh").setAttribute("y2", CY - Math.cos(ha) * 120);
   el("dig").textContent = fmt(mins);
   const ring = t < 1.2 ? 4 * Math.sin(t * 60) * (1 - span(t, 0.05, 1.2)) : 0;
-  const cg = 1 - span(t, T.lived - 0.3, T.lived + 0.2);
+  const cg = 1 - span(t, T.riff - 0.4, T.riff);
   el("clock").setAttribute("opacity", cg * out(span(t, -0.1, 0.25)));
   el("clock").setAttribute("transform", "rotate(" + ring + " " + CX + " " + CY + ")");
   CARDS.forEach((c, i) => { const v = span(t, c.at, c.at + 0.3), e = el("cd" + i);
     e.style.opacity = clamp(v * 2) * cg; e.style.transform = "rotate(" + c.r + "deg) scale(" + (v <= 0 ? 0.6 : 0.6 + 0.4 * back(v)) + ")"; });
-  // The kestrel: jolted awake at 7, a nod at 9, droops as the day spins, perks up for the pay.
+  // The kestrel: jolted awake at 7, droops as the day spins. On the riff it takes off from the dome, loops over the screen and lands
+  // on the central roof; for the last line it flies back to the dome.
   const jolt = 22 * Math.sin(Math.PI * span(t, 0.05, 0.4));
-  const droop = 10 * span(t, T.spin, T.spin + 3) * (1 - span(t, T.pay, T.pay + 0.4));
-  const hop = 28 * Math.sin(Math.PI * span(t, T.pay, T.pay + 0.35)) + 20 * Math.sin(Math.PI * span(t, T.women, T.women + 0.35));
-  el("perch").setAttribute("transform", "translate(" + TIPX + " " + (TIPY + 4 - jolt - hop) + ") scale(0.85) rotate(" + droop + " 0 -100)");
+  const droop = 10 * span(t, T.spin, T.spin + 3.2) * (t < T.riff ? 1 : 0);
+  const bez = (p0, p1, p2, p3, k) => { const u = 1 - k; return u * u * u * p0 + 3 * u * u * k * p1 + 3 * u * k * k * p2 + k * k * k * p3; };
+  const D = [TIPX, TIPY], P = PEAK, F1 = [T.riff, T.riff + 2.4], F2 = [T.fly2, T.fly2 + 1.6];
+  let flying = false, bx = 0, by = 0, dir = 1, at = D;
+  if (t >= F1[0] && t < F1[1]) { flying = true; const k = io(span(t, F1[0], F1[1]));
+    bx = bez(D[0], 860, 120, P[0], k); by = bez(D[1] - 60, 560, 640, P[1] - 60, k);
+    const k2 = Math.min(1, k + 0.02); dir = bez(D[0], 860, 120, P[0], k2) >= bx ? 1 : -1; }
+  else if (t >= F2[0] && t < F2[1]) { flying = true; const k = io(span(t, F2[0], F2[1]));
+    bx = bez(P[0], 520, 760, D[0], k); by = bez(P[1] - 60, 900, 900, D[1] - 60, k); dir = 1; }
+  if (t >= F1[1] && t < F2[0]) at = P;
+  const flap = Math.sin(t * 2 * Math.PI * 4), kk = 0.1 + 0.9 * flap;
+  const wing = (dx, dy, m) => "translate(" + (10 + dx) + " " + (-18 + dy) + ") scale(" + 1.5 * m + " " + 1.5 * kk * m + ") rotate(28) translate(-10 18)";
+  el("nearwing").setAttribute("transform", wing(0, 0, 1)); el("farwing").setAttribute("transform", wing(16, -6, 0.9));
+  el("bird").setAttribute("transform", "translate(" + bx + " " + by + ") scale(" + (0.95 * dir) + " 0.95)");
+  el("bird").style.opacity = flying ? 1 : 0;
+  const landHop = (a) => 26 * Math.sin(Math.PI * span(t, a, a + 0.35));
+  const hop = landHop(F1[1]) + landHop(F2[1]) + 20 * Math.sin(Math.PI * span(t, T.women, T.women + 0.35));
+  el("perch").setAttribute("transform", "translate(" + at[0] + " " + (at[1] + 4 - jolt - hop) + ") scale(0.85) rotate(" + droop + " 0 -100)");
+  el("perch").style.opacity = flying ? 0 : 1;
   el("end").style.opacity = span(t, T.end, T.end + 0.4);
   const show = (id, a) => { const v = out(span(t, a, a + 0.45)); el(id).style.opacity = v; el(id).style.transform = "translateY(" + 18 * (1 - v) + "px)"; };
   show("e1", T.end + 0.6); show("e2", T.end + 1.2);
@@ -138,7 +158,7 @@ await tab.evaluate(() => document.fonts.ready);
 await tab.waitForTimeout(300);
 const frame = tab.locator("#f");
 if (process.env.STILLS) {
-  for (const t of [0.6, 6.6, 19.0, 21.0]) {
+  for (const t of [4.0, 8.5, 11.5, 13.6, 17.5, 20.5, 22.4]) {
     await tab.evaluate((x) => window.render(x), t);
     await frame.screenshot({ path: join(process.env.STILLS, `wm-${String(t).replace(".", "-")}.jpg`), type: "jpeg", quality: 80 });
   }
