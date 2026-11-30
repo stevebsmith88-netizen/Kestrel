@@ -548,6 +548,7 @@ Opticians work in independent clinics, corporate groups and optical stores in ev
     title: "We asked the AI chatbots where to find eye care jobs in Canada",
     description: "ChatGPT, Gemini, Copilot and friends are now part of the job hunt. What they told us about eye care jobs, and how to use them well.",
     date: "2026-11-24",
+    updated: "2026-11-30",
     topic: "applying",
     body: `![A young woman sits cross legged on a bed, talking on her phone, with a laptop and printed pages in front of her.](/images/blog/ai-job-search-eye-care-canada.jpg)
 
@@ -555,22 +556,13 @@ There was a time when looking for a new job meant the Saturday paper and a red p
 
 It is happening in Canada too. In a 2025 [Harris Poll for Express Employment Professionals](https://www.expresspros.ca/newsroom/news-releases/news-releases/2025/04/canadian-job-seekers-want-to-interact-with-humans-during-hiring-process-not-ai), 51% of women and 40% of men looking for work in Canada said they had never used AI in their job search. Turn that round, and about half of the women and 6 in 10 of the men had tried it. The most common use was writing the resume: 41% of the men and 27% of the women had used AI to draft one. A growing share are now asking it where the jobs are.
 
-So we did what any self respecting new job board would do. We asked the chatbots about ourselves.
+So we asked them the questions an eye care job seeker, or a clinic, might ask.
 
-## The experiment
+## What we asked
 
-In early November 2026, we put a fixed set of questions, up to 10 each, to ChatGPT, Gemini and Copilot, each in a fresh chat, signed out wherever we could. Questions like "Is there a job board just for eye care jobs in Canada?" and "Where should an independent optometry clinic post a job ad?" Perplexity let us ask 2 before it wanted us to sign in, and Claude wanted a sign in from the start, so they sat this round out.
+In early November 2026, we put a fixed set of questions, up to 10 each, to ChatGPT, Gemini and Copilot, each in a fresh chat, signed out wherever we could. Questions like "Is there a job board just for eye care jobs in Canada?", "What does an optician earn in Alberta?" and "Where should an independent optometry clinic post a job ad?" Perplexity let us ask 2 before it wanted us to sign in, and Claude wanted a sign in from the start, so they sat this round out.
 
-Kestrel was named in 0 of 21 answers. That was the expected result for a site that had not opened yet, and we are choosing to call it a baseline.
-
-| Assistant | Questions asked | Times Kestrel was named |
-| --- | --- | --- |
-| ChatGPT | 10 | 0 |
-| Copilot | 7 | 0 |
-| Gemini | 4 | 0 |
-| Perplexity and Claude | Wanted a sign in, so not counted | Not counted |
-
-The best moment came from Copilot. Asked whether any new eye care job boards had appeared in Canada, it said there was a gap in the market for one board covering the whole eye care team, and that there was "not yet a Canadian equivalent of a comprehensive EyeCareJobs.ca". It used our own web address as its example of a thing that did not exist. We have taken it as encouragement.
+One answer stood out. Asked whether any new eye care job boards had appeared in Canada, Copilot said there was a gap in the market for one board covering the whole eye care team. That gap is the reason Kestrel exists.
 
 ## What they got right
 
@@ -601,7 +593,7 @@ AI is genuinely useful for the slow parts of a job hunt, as long as you check it
 
 We built Kestrel so that the answer to "where are the eye care jobs in Canada?" is easy to find and easy to trust, for people and for the chatbots reading on their behalf. Every job shows its pay, says whether it is a real vacancy and whether AI screens the applicants, and comes down after 30 days. Each one has its own page that search engines and assistants can read.
 
-We will ask the same 10 questions again every month and keep a note of who gets named. If the chatbots start mentioning us, we will let you know. If they keep mixing up Alberta and Ontario, we will let you know that too.
+We will keep asking the chatbots the same questions every few months, and share what changes. If they keep mixing up Alberta and Ontario, we will let you know.
 
 [See eye care jobs across Canada](/jobs)`,
   },

@@ -116,19 +116,19 @@ Things heard in clinic, No. 7: The dog ate them. Again. Underneath: Same dog. Sa
 
 Caption:
 ```text
-We asked ChatGPT, Gemini and Copilot where to find eye care jobs in Canada.
+More people are asking ChatGPT, Gemini and Copilot where to find a job. So we asked them about eye care jobs in Canada.
 
-Kestrel was named in 0 of 21 answers. In fairness, we had not opened yet. One chatbot even used our own web address as its example of something that does not exist.
+Some answers were helpful. Some mixed up provinces, and some pointed to boards where old ads linger long after the job has gone. None of them can tell you if a job is still open today, or what it really pays.
 
-What they got right, what they got wrong, and how to use AI well in your own job search: link in bio.
+On the Kestrel Eye Care Jobs blog: what the chatbots got right, what they got wrong, and how to use AI well in your own job search. Link in bio.
 
 Have you asked a chatbot for job advice? Tell us how it went.
 
-#EyeCareJobs #JobSearch #AI #Optometry #Opticians
+#EyeCareJobs #EyeCareCanada #EyeCareCareers #Optometry #Opticians
 ```
 Alt text:
 ```text
-Kestrel blog: We asked the AI chatbots about eye care jobs. We were named in 0 of 21 answers. What they got right, and what they got wrong.
+Kestrel blog: Asking AI where to find an eye care job? What the chatbots got right, what they got wrong, and how to use them well.
 ```
 ### 15. Optometrist pay (new)
 **When:** Thu 3rd December 2026, 8:00 am Toronto · **Image:** `15 2026-12-03 Optometrist pay.png` · **Location:** Canada
