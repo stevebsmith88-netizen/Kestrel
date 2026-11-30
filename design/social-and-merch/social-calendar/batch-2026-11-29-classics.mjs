@@ -90,6 +90,21 @@ Find a role that fits your life. Pre launch is open: link in bio.
 #EyeCareJobs #EyeCareCanada #Optometry #Opticians #OntarioJobs`,
     "A short animation on cream. A stylized kestrel perches on a dome of the Ontario Legislative Building at Queen's Park, drawn in soft buff tones. Text reads: A day in eye care. A clock jumps to 7:00 am, then 9:00 am, as cards pop up: First patient, Pre tests, Fittings, Lunch at the desk, Last patient, 6:15, while the hands spin to 6:15 pm. Text reads: Working all the time? You should at least know what it pays. As the guitar riff kicks in, the kestrel takes off, loops over the screen and lands on the central roof. Every job on Kestrel shows its pay, and the type of work: Full time, Part time, Contract, Locum, with an example card for a full time practice manager at $55,000 to $65,000 a year. Then: Working man? Most of eye care is working women. Find a role that fits your life. Ends with the Kestrel Eye Care Jobs logo, Know what your time is worth, and Pre launch is open: link in bio.",
     ["Music: Working Man (Rush). Start it at \"I get up at 7, yeah\", where your second screen recording starts.", CALL]),
+  reel("2026-12-15", "Big yellow taxi (keeping good people)", "taxi-reel", `Don't know what you've got till they're gone? 🚕
+
+Your best optician hands in their notice, and suddenly there's an empty chair. Keeping good people starts with the basics:
+
+1. Show the pay, and review it.
+2. Say thank you, often.
+3. Give them a path up.
+
+And when you do need to fill the chair: Kestrel Eye Care Jobs is built only for eye care, and candidates apply for the roles that fit them. Free to post during the launch.
+
+Pre launch is open: link in bio.
+
+#OptometryPractice #EyeCareJobs #EyeCareCanada #Opticians #Optometry`,
+    "A short animation on cream. Text reads: Your clinic team. 4 tiles show an optometrist, an optician, an assistant and the front desk. The optician tile glows, then a note lands on it: Two weeks' notice. Text reads: Your best optician just gave notice. The tile slides away, leaving an empty chair. Text reads: Need to fill the chair? A big yellow taxi pulls in with a stylized kestrel at the wheel in a driver's cap, and a new optician tile hops out into the empty spot. Text reads: Kestrel Eye Care Jobs: built only for eye care. Candidates apply for the roles that fit them. Ends with the Kestrel Eye Care Jobs logo, The right people, right to your door, Free to post during the launch, and Pre launch is open: link in bio.",
+    ["Music: Big Yellow Taxi (Joni Mitchell, the original), starting where your screen recording starts (\"Don't it always seem to go\" comes in after about a second).", CALL, "For clinics: also share it on LinkedIn."]),
   reel("2026-12-21", "Started from the bottom (career ladder)", "bottom-reel", `Started at the front desk? Plenty of eye care careers do.
 
 Front desk, optometric assistant, optician, practice manager: people climb this ladder every day. On Kestrel Eye Care Jobs, set alerts for the role you want next, and see the pay on every job.

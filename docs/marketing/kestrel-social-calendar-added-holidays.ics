@@ -24,7 +24,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:kestrel-social-20261130-story-maple-monday-2-stories-v2@eyecarejobs.ca
-DTSTAMP:20261130T031944Z
+DTSTAMP:20261130T034945Z
 DTSTART;TZID=America/Toronto:20261130T120000
 DTEND;TZID=America/Toronto:20261130T123000
 SUMMARY:Instagram + Facebook: Story: Maple Monday (2 Stories)
@@ -48,7 +48,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261211-reel-the-12-days-of-christmas-10-reasons-v2@ey
  ecarejobs.ca
-DTSTAMP:20261130T031944Z
+DTSTAMP:20261130T034945Z
 DTSTART;TZID=America/Toronto:20261211T190000
 DTEND;TZID=America/Toronto:20261211T193000
 SUMMARY:Instagram + Facebook: Reel: The 12 days of Christmas (10 reasons)
@@ -90,7 +90,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261216-reel-it-s-the-most-wonderful-time-sign-up-v2@e
  yecarejobs.ca
-DTSTAMP:20261130T031944Z
+DTSTAMP:20261130T034945Z
 DTSTART;TZID=America/Toronto:20261216T190000
 DTEND;TZID=America/Toronto:20261216T193000
 SUMMARY:Instagram + Facebook: Reel: It's the most wonderful time (sign up)
@@ -130,7 +130,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261219-reel-last-christmas-for-candidates-v2@eyecarej
  obs.ca
-DTSTAMP:20261130T031944Z
+DTSTAMP:20261130T034945Z
 DTSTART;TZID=America/Toronto:20261219T190000
 DTEND;TZID=America/Toronto:20261219T193000
 SUMMARY:Instagram + Facebook: Reel: Last Christmas (for candidates)
@@ -169,7 +169,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261222-reel-your-job-our-job-v2@eyecarejobs.ca
-DTSTAMP:20261130T031944Z
+DTSTAMP:20261130T034945Z
 DTSTART;TZID=America/Toronto:20261222T190000
 DTEND;TZID=America/Toronto:20261222T193000
 SUMMARY:Instagram + Facebook: Reel: Your job / Our job
@@ -208,7 +208,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261223-reel-all-i-want-for-christmas-is-a-job-in-eye-
  care-v2@eyecarejobs.ca
-DTSTAMP:20261130T031944Z
+DTSTAMP:20261130T034945Z
 DTSTART;TZID=America/Toronto:20261223T190000
 DTEND;TZID=America/Toronto:20261223T193000
 SUMMARY:Instagram + Facebook: Reel: All I want for Christmas is a job in e
@@ -247,7 +247,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261228-reel-licence-fees-hours-of-work-by-province-v2
  @eyecarejobs.ca
-DTSTAMP:20261130T031944Z
+DTSTAMP:20261130T034945Z
 DTSTART;TZID=America/Toronto:20261228T190000
 DTEND;TZID=America/Toronto:20261228T193000
 SUMMARY:Instagram + Facebook: Reel: Licence fees: hours of work\, by provi
@@ -294,7 +294,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261231-reel-new-year-new-job-in-eye-care-v2@eyecarejo
  bs.ca
-DTSTAMP:20261130T031944Z
+DTSTAMP:20261130T034945Z
 DTSTART;TZID=America/Toronto:20261231T140000
 DTEND;TZID=America/Toronto:20261231T143000
 SUMMARY:Instagram + Facebook: Reel: New year\, new job in eye care
@@ -332,7 +332,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270109-reel-guess-the-pay-front-desk-british-columbia
  -v2@eyecarejobs.ca
-DTSTAMP:20261130T031944Z
+DTSTAMP:20261130T034945Z
 DTSTART;TZID=America/Toronto:20270109T190000
 DTEND;TZID=America/Toronto:20270109T193000
 SUMMARY:Instagram + Facebook: Reel: Guess the pay\, front desk\, British C
@@ -371,7 +371,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270114-reel-guess-the-pay-optician-nova-scotia-v2@eye
  carejobs.ca
-DTSTAMP:20261130T031944Z
+DTSTAMP:20261130T034945Z
 DTSTART;TZID=America/Toronto:20270114T190000
 DTEND;TZID=America/Toronto:20270114T193000
 SUMMARY:Instagram + Facebook: Reel: Guess the pay\, optician\, Nova Scotia
@@ -408,7 +408,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270116-reel-guess-the-pay-practice-manager-ontario-v2
  @eyecarejobs.ca
-DTSTAMP:20261130T031944Z
+DTSTAMP:20261130T034945Z
 DTSTART;TZID=America/Toronto:20270116T190000
 DTEND;TZID=America/Toronto:20270116T193000
 SUMMARY:Instagram + Facebook: Reel: Guess the pay\, practice manager\, Ont
