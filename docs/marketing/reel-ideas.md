@@ -81,7 +81,7 @@ Launch is mid to late January 2027. Each Reel goes into the calendar only once i
 | 15th December | Big Yellow Taxi (Joni Mitchell), built 30th November; the kestrel drives the taxi and brings a new hire | "Don't it always seem to go…" | You don't know what you've got till they've gone: keeping good staff | Clinics |
 | 18th December | My Heart Will Go On (Celine Dion), built 30th November; the kestrel spreads its wings at the bow of a ship | The key change chorus | Eye care jobs coast to coast, wonderfully over the top | Everyone |
 | 24th December | Snowman (Sia), built 30th November | "I want you to know…" | Snowed under with resumes; the kestrel becomes a snowman and shakes it off; a holiday thank you, however you celebrate (Steve chose an inclusive song over Mistletoe and Snowbird) | Everyone |
-| 1st January | I'm Like a Bird (Nelly Furtado) | The chorus | The kestrel brand Reel for the new year | Everyone |
+| 1st January | I'm Like a Bird (Nelly Furtado), built 30th November; dawn over the skyline, the kestrel hovers then lands on the CN Tower | The chorus | The kestrel brand Reel for the new year | Everyone |
 | 3rd January | The Hockey Song (Stompin' Tom Connors) | "Oh, the good old hockey game" | World Juniors weekend; the best team in eye care | Everyone |
 | 5th January | Call Me Maybe (Carly Rae Jepsen) | "Hey, I just met you…" | "Here's my number": the pay, up front | Candidates |
 | 6th January | Life Is a Highway (Tom Cochrane) | The chorus | Supplier and rep roles, beside the LinkedIn post on them | Candidates |

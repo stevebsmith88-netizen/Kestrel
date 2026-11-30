@@ -116,6 +116,20 @@ Pre launch is open: link in bio.
 #EyeCareJobs #EyeCareCanada #CanadaJobs #Optometry #Opticians`,
     "A short animation on a starry navy night at sea. Text reads: Looking for your next role in eye care? Map pins drop: Down the street, Across the province, Coast to coast. A ship sails in with a stylized kestrel standing at the very tip of the bow. As the music swells, the kestrel spreads its wings wide and gold sparkles burst around it. Text reads: Set a job alert for your role and province. We'll find you wherever you are. Every job shows its pay. Yes, this is dramatic. So is finding the right clinic. Ends with the Kestrel Eye Care Jobs logo, Near, far, wherever you are, and Pre launch is open: link in bio.",
     ["Music: My Heart Will Go On (Celine Dion), starting where your screen recording starts (\"You're here, there's nothing I fear\", the key change chorus).", CALL]),
+  reel("2027-01-01", "New year, spread your wings (I'm like a bird)", "like-a-bird-reel", `Happy new year from the Kestrel team. 🌅
+
+Not sure where you'll land in 2027? Kestrel Eye Care Jobs, the Canada-wide job board for eye care, opens this month:
+
+• Job alerts for your role and province
+• Clinic pages to look around
+• Follow the clinics you'd love to work for
+• And every job shows its pay
+
+New year. Spread your wings. Pre launch is open: link in bio.
+
+#EyeCareJobs #EyeCareCanada #CanadaJobs #Optometry #Opticians`,
+    "A short animation at dawn over a soft skyline of mountains, forest, a lake and the Toronto skyline. Text reads: Happy new year from the Kestrel team. 2027. A stylized kestrel takes off from the mountains and flies across the sky. Text reads: Not sure where you'll land this year? The kestrel hovers as 3 lines appear: Job alerts for your role and province. Clinic pages to look around. Follow the clinics you'd love to work for. The kestrel lands on top of the CN Tower. Text reads: Every job shows its pay. Ends with the Kestrel Eye Care Jobs logo, Opening this month, and Pre launch is open: link in bio.",
+    ["Music: I'm Like a Bird (Nelly Furtado), starting where your screen recording starts (the music comes in after about a second).", CALL, "If the launch date is confirmed by then, change \"opens this month\" in the caption to the date (the Reel says Opening this month)."]),
   reel("2026-12-21", "Started from the bottom (career ladder)", "bottom-reel", `Started at the front desk? Plenty of eye care careers do.
 
 Front desk, optometric assistant, optician, practice manager: people climb this ladder every day. On Kestrel Eye Care Jobs, set alerts for the role you want next, and see the pay on every job.
