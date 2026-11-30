@@ -75,6 +75,19 @@ Happy holidays, however you celebrate, from the Kestrel team. Pre launch is open
 #EyeCareJobs #EyeCareCanada #Optometry #Opticians #OptometricAssistant`,
     "A short animation on a snowy navy night. Text reads: Hiring this winter? Snowed under with resumes? Snow and resume cards fall and pile onto a stylized kestrel in a holiday hat until it becomes a snowman wearing glasses and a scarf. Text reads: And most of them aren't right for the role. The snowman trembles and bursts, and the kestrel flies out of the top as the snow and resumes tumble away, then lands back on its branch and shakes off the last of the snow. Text reads: On Kestrel, candidates apply for the roles that fit them. And every job shows its pay. Then: To every eye care team working through the holiday rush: Optometrists seeing the emergencies. Opticians fitting last minute glasses. Assistants covering extra shifts. The front desk juggling the bookings. Thank you. Happy holidays, however you celebrate. Ends with the Kestrel Eye Care Jobs logo, Happy holidays from the Kestrel team, and Pre launch is open: link in bio.",
     ["Music: Snowman (Sia), starting where your screen recording starts (\"I want you to know that I'm never leaving\").", CALL]),
+  reel("2026-12-12", "Working man (a day in eye care)", "working-man-reel", `7:00 alarm. First patient at 9. Pre tests, fittings, lunch at the desk, last patient at 6:15. 🕖
+
+Working all the time? You should at least know what it pays.
+
+Every job on Kestrel Eye Care Jobs shows its pay, and whether it's full time, part time, contract or locum.
+
+(Working man? Most of eye care is working women. 😉)
+
+Find a role that fits your life. Pre launch is open: link in bio.
+
+#EyeCareJobs #EyeCareCanada #Optometry #Opticians #OptometricAssistant`,
+    "A short animation on cream above the Toronto skyline. A stylized kestrel perches on top of the CN Tower. Text reads: A day in eye care. A clock jumps to 7:00 am, then 9:00 am, as cards pop up: First patient, Pre tests, Fittings, Lunch at the desk, Last patient, 6:15, while the hands spin to 6:15 pm. Text reads: Working all the time? You should at least know what it pays. Every job on Kestrel shows its pay, and the type of work: Full time, Part time, Contract, Locum, with an example card for a full time practice manager at $55,000 to $65,000 a year. Then: Working man? Most of eye care is working women. Find a role that fits your life. Ends with the Kestrel Eye Care Jobs logo, Know what your time is worth, and Pre launch is open: link in bio.",
+    ["Music: Working Man (Rush). Start it at \"I get up at 7, yeah\", where the music starts in your screen recording.", CALL]),
   reel("2026-12-21", "Started from the bottom (career ladder)", "bottom-reel", `Started at the front desk? Plenty of eye care careers do.
 
 Front desk, optometric assistant, optician, practice manager: people climb this ladder every day. On Kestrel Eye Care Jobs, set alerts for the role you want next, and see the pay on every job.
