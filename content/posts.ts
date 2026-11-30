@@ -1505,6 +1505,7 @@ Post your job on Kestrel and our ad builder will help you turn a few lines into 
     title: "How to write a cover letter for an optical or optometry job",
     description: "A short, honest way to write a cover letter for an optician, optometric assistant or optometry role, with what to say in each part.",
     date: "2026-10-30",
+    updated: "2026-11-30",
     topic: "applying",
     body: `![Hands typing on a laptop on a white marble desk, beside a notebook and a printed page.](/images/blog/cover-letter-optical-job.jpg)
 
