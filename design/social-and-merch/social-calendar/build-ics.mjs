@@ -242,6 +242,26 @@ for (const e of ig) { const b = BLOG[(e.title.match(/^Post \d+/) || [])[0]]; if 
 const poll = ig.find((e) => /Better 1/.test(e.title)), fit = ig.find((e) => /Find the right fit/.test(e.title));
 if (poll && fit && poll.date >= fit.date) throw new Error("The Better 1 or 2 poll must come before the Find the right fit Reel");
 
+// Hashtags (Steve, 30th November 2026): at most 5 (Instagram's limit), and every one about eye care, optical or Canada. Song, artist
+// and general job tags are swapped for eye care ones, repeats are dropped, and a short caption is topped up from the eye care tags.
+const TAG_SWAP = { "#AI": "#EyeCareCanada", "#CareerAdvice": "#EyeCareCareers", "#CareerChange": "#EyeCareCareers", "#FieldSales": "#OpticalIndustry",
+  "#Hiring": "#OptometryJobs", "#Interview": "#EyeCareCareers", "#InterviewTips": "#EyeCareCareers", "#JobInterview": "#EyeCareCareers", "#JobSearch": "#EyeCareJobs",
+  "#NewGrad": "#OptometryStudent", "#NewYearNewJob": "#EyeCareCareers", "#Onboarding": "#PracticeManagement", "#Pay": "#EyeCareJobs",
+  "#PayTransparency": "#OptometryJobs", "#Resume": "#EyeCareCareers", "#Retention": "#PracticeManagement", "#SeasonalJobs": "#CanadaJobs",
+  "#ClinicOwner": "#OptometryPractice", "#HiringInEyeCare": "#OptometryJobs" };
+const TAG_DROP = new Set(["#HappyHolidays", "#HappyNewYear", "#Ironic", "#LastChristmas", "#MichaelBuble", "#MostWonderfulTime", "#Nickelback",
+  "#StartedFromTheBottom", "#CanadianClassics", "#12DaysOfChristmas", "#Drake", "#AvrilLavigne", "#Complicated"]);
+const TAG_FILL = ["#EyeCareCanada", "#EyeCareJobs", "#Optometry", "#Opticians", "#CanadaJobs"];
+const tidyTags = (caption) => String(caption ?? "").split("\n").map((line) => {
+  const tags = line.trim().split(/\s+/);
+  if (!line.trim() || !tags.every((t) => /^#\w+$/.test(t))) return line;
+  const seen = new Map();
+  for (const t of tags) { if (TAG_DROP.has(t)) continue; const n = TAG_SWAP[t] ?? t; if (!seen.has(n.toLowerCase())) seen.set(n.toLowerCase(), n); }
+  for (const t of TAG_FILL) { if (seen.size >= 5) break; if (!seen.has(t.toLowerCase())) seen.set(t.toLowerCase(), t); }
+  return [...seen.values()].slice(0, 5).join(" ");
+}).join("\n");
+for (const e of events) if (e.platform === "Instagram") e.caption = tidyTags(e.caption);
+
 // 3. Write the calendar: 7 pm Toronto, 30 minutes, with a reminder 30 minutes before.
 const esc = (s) => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
 const fold = (line) => { const out = []; let cur = ""; for (const ch of line) { if (Buffer.byteLength(cur + ch) > 74) { out.push(cur); cur = " " + ch; } else cur += ch; } out.push(cur); return out.join("\r\n"); };
