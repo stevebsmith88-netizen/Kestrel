@@ -34,6 +34,19 @@ What's the most confusing line you've seen in a job ad? Tell us below 👇
 #OptometricAssistant #EyeCareJobs #OptometryJobs #EyeCareCanada #Optometry`,
     "A short animation on cream. Text reads: Look at this job ad. An example ad for an optometric assistant is taped up like an old photo: Fast paced environment, Competitive salary, 5+ years required, Entry level position, Send your resume. Lines are circled one by one while sticky notes appear beside a stylized kestrel: So what does it pay? Translation: short staffed. 5 years, for entry level? Text reads: Now look at this one. A second example ad for an optometric assistant, full time, shows $20 to $24 an hour, Existing vacancy: Yes, and Uses AI to screen candidates: No. Text reads: Every job on Kestrel shows its pay. Ends with the Kestrel Eye Care Jobs logo, Job ads worth a second look, and Pre launch is open: link in bio.",
     ["Music: Photograph (Nickelback), starting where your screen recording starts.", CALL]),
+  reel("2026-12-05", "Heart of gold (coast to coast)", "heart-of-gold-reel", `Looking for a clinic with a heart of gold? 💛
+
+From Victoria to Halifax, good people are looking for good clinics, and good clinics are looking for good people.
+
+On Kestrel Eye Care Jobs, every job shows its pay up front, every clinic has its own page to look around, and you can follow the clinics you'd love to work for.
+
+Clinics: the people with hearts of gold are looking for you too.
+
+Find each other on Kestrel. Pre launch is open: link in bio.
+
+#EyeCareJobs #EyeCareCanada #Optometry #Opticians #CanadaJobs`,
+    "A short animation on cream. Text reads: Looking for a clinic with a heart of gold? Searching coast to coast. A stylized kestrel flies across a dotted route as map pins drop at Victoria, Calgary, Winnipeg, Toronto and Halifax. A heart draws itself and fills with gold, and the kestrel lands on it. Text reads: A heart of gold, on Kestrel: The pay, up front. The clinic's own page to look around. Follow the clinics you'd love to work for. Then: Clinics, the people with hearts of gold are looking for you too. Find each other on Kestrel. Ends with the Kestrel Eye Care Jobs logo, Good people, good clinics, and Pre launch is open: link in bio.",
+    ["Music: Heart of Gold (Neil Young), starting where your screen recording starts (\"I've been to Hollywood\").", CALL]),
   reel("2026-12-08", "It's beginning to look a lot like launch", "buble-reel", `It's beginning to look a lot like launch 🎄
 
 While the tree goes up, we're putting the finishing touches on Kestrel Eye Care Jobs, the Canada-wide eye care job board opening early 2027.

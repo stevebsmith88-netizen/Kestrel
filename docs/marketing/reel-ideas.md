@@ -74,7 +74,7 @@ Launch is mid to late January 2027. Each Reel goes into the calendar only once i
 
 | Night | Song | Record | Our angle | For |
 | --- | --- | --- | --- | --- |
-| 5th December | Heart of Gold (Neil Young) | "I want to live, I want to give…" to "heart of gold" | Searching for a clinic (or a team member) with a heart of gold | Both |
+| 5th December | Heart of Gold (Neil Young), built 30th November | "I want to live, I want to give…" to "heart of gold" | Searching for a clinic (or a team member) with a heart of gold | Both |
 | 9th December | Photograph (Nickelback), built 30th November | "Look at this photograph…" | "Look at this job ad": the ads we have all seen, then a Kestrel ad with the pay | Both |
 | 12th December | Working Man (Rush) | "I get up at 7, yeah, and I go to work at 9" | Know the hours and the pay before you apply | Candidates |
 | 15th December | Big Yellow Taxi (Joni Mitchell) | "Don't it always seem to go…" | You don't know what you've got till they've gone: keeping good staff | Clinics |
