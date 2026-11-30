@@ -38,15 +38,15 @@ The files live in `design/social-and-merch/instagram-guides/` (each Reel has a `
 | --- | --- | --- | --- |
 | Hover eye (pinned) | | Everyone | Posted, pinned |
 | Cut the noise (candidates, clinics) | | Both | Posted |
-| Auto apply | | Clinics | In the calendar |
-| Find the right fit (trial lens) | | Candidates | In the calendar |
-| Find us | | Everyone | In the calendar |
+| Auto apply | | Clinics | Posted |
+| Find the right fit (trial lens) | | Candidates | Posted |
+| Find us | | Everyone | Posted |
 | 3 questions to ask in an optician interview | | Candidates | In the calendar |
 | Guess the pay (4 episodes) | | Candidates | In the calendar |
 | Job ad makeover, phrases translated, hiring rewritten, the law | | Clinics | In the calendar |
 | Myth or fact, 4 ways into eye care, pre testing explained, new ODs, follow the feather | | Candidates | In the calendar |
 | Quest (GTA 6 weekend) | | Candidates | Posted |
-| Which comes first? (twin kestrels) | | Both | In the calendar |
+| Which comes first? (twin kestrels) | | Both | Posted |
 | Nearly 100 followers, 100 followers thank you | | Everyone | Both posted |
 | Licence fees, hours of work by province | Cornfield Chase | Opticians | 28th December |
 | I'm not crying (Things heard, winter edition) | Sad violin or winter strings | Everyone | Posted 28th November |
@@ -68,7 +68,6 @@ Stories built: 6 Story polls, Small Business Saturday (3), Maple Monday (2).
 
 ## Waiting on Steve (30th November 2026)
 
-- New dates for Which comes first? (twin kestrels), Auto apply and Find the right fit (trial lens), if they have not gone out; they were dated before 30th November so dropped off the calendar.
 - The launch date (between 18th January and 2nd February 2027) for Takes flight, the countdown Stories and the launch photo.
 - The January recordings: Call Me Maybe, The Hockey Song, Life Is a Highway, If I Had $1,000,000, Summer of '69 (on hold at Steve's request).
 
