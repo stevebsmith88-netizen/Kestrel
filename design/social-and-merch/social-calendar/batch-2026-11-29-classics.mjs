@@ -64,6 +64,17 @@ Happy holidays from the Kestrel team.
 #EyeCareJobs #EyeCareCanada #Optometry #Opticians #CanadaJobs`,
     "An animated Kestrel Eye Care Jobs Reel on a snowy navy night. A kestrel in a Christmas hat sits on top of a bare tree under the words \"It's beginning to look a lot like… launch.\" 4 features appear one by one: pay on every job, job alerts for roles that fit, save jobs and follow clinics, and free to post at launch. Baubles pop onto the tree with each one. The garland lights up for \"Pre launch is open\", and it ends on the Kestrel logo with \"Happy holidays from the Kestrel team\".",
     ["Music: It's Beginning to Look a Lot Like Christmas (Michael Bublé), starting where your screen recording starts.", CALL]),
+  reel("2026-12-24", "Snowed under? (holiday thank you)", "snowman-reel", `Hiring this winter? Snowed under with resumes? ❄️
+
+On Kestrel Eye Care Jobs, candidates apply for the roles that fit them, and every job shows its pay.
+
+And to every eye care team working through the holiday rush: the opticians fitting last minute glasses, the assistants covering extra shifts, the front desk juggling the bookings. Thank you.
+
+Happy holidays, however you celebrate, from the Kestrel team. Pre launch is open: link in bio.
+
+#EyeCareJobs #EyeCareCanada #Optometry #Opticians #OptometricAssistant`,
+    "A short animation on a snowy navy night. Text reads: Hiring this winter? Snowed under with resumes? Snow and resume cards fall and pile onto a stylized kestrel in a holiday hat until it becomes a snowman wearing glasses and a scarf. Text reads: And most of them aren't right for the role. The kestrel shakes the snow and resumes off. Text reads: On Kestrel, candidates apply for the roles that fit them. And every job shows its pay. Then: To every eye care team working through the holiday rush: The opticians fitting last minute glasses. The assistants covering extra shifts. The front desk juggling the bookings. Thank you. Happy holidays, however you celebrate. Ends with the Kestrel Eye Care Jobs logo, Happy holidays from the Kestrel team, and Pre launch is open: link in bio.",
+    ["Music: Snowman (Sia), starting where your screen recording starts (\"I want you to know that I'm never leaving\").", CALL]),
   reel("2026-12-21", "Started from the bottom (career ladder)", "bottom-reel", `Started at the front desk? Plenty of eye care careers do.
 
 Front desk, optometric assistant, optician, practice manager: people climb this ladder every day. On Kestrel Eye Care Jobs, set alerts for the role you want next, and see the pay on every job.
