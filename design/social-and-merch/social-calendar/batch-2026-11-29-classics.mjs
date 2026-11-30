@@ -105,6 +105,17 @@ Pre launch is open: link in bio.
 #OptometryPractice #EyeCareJobs #EyeCareCanada #Opticians #Optometry`,
     "A short animation on cream. Text reads: Your clinic team. 4 tiles show an optometrist, an optician, an assistant and the front desk. The optician tile glows, then a note lands on it: Two weeks' notice. Text reads: Your best optician just gave notice. The tile slides away, leaving an empty chair. Text reads: Need to fill the chair? A big yellow taxi pulls in with a stylized kestrel at the wheel in a driver's cap, and a new optician tile hops out into the empty spot. Text reads: Kestrel Eye Care Jobs: built only for eye care. Candidates apply for the roles that fit them. Ends with the Kestrel Eye Care Jobs logo, The right people, right to your door, Free to post during the launch, and Pre launch is open: link in bio.",
     ["Music: Big Yellow Taxi (Joni Mitchell, the original), starting where your screen recording starts (\"Don't it always seem to go\" comes in after about a second).", CALL, "For clinics: also share it on LinkedIn."]),
+  reel("2026-12-18", "My heart will go on (near or far)", "heart-go-on-reel", `Your next role in eye care, near or far. 🚢
+
+Down the street, across the province, or coast to coast: set a job alert for your role and province on Kestrel Eye Care Jobs, and we'll find you wherever you are. Every job shows its pay.
+
+Yes, this is dramatic. So is finding the right clinic. 💙
+
+Pre launch is open: link in bio.
+
+#EyeCareJobs #EyeCareCanada #CanadaJobs #Optometry #Opticians`,
+    "A short animation on a starry navy night at sea. Text reads: Looking for your next role in eye care? Map pins drop: Down the street, Across the province, Coast to coast. A ship sails in with a stylized kestrel standing at the very tip of the bow. As the music swells, the kestrel spreads its wings wide and gold sparkles burst around it. Text reads: Set a job alert for your role and province. We'll find you wherever you are. Every job shows its pay. Yes, this is dramatic. So is finding the right clinic. Ends with the Kestrel Eye Care Jobs logo, Near, far, wherever you are, and Pre launch is open: link in bio.",
+    ["Music: My Heart Will Go On (Celine Dion), starting where your screen recording starts (\"You're here, there's nothing I fear\", the key change chorus).", CALL]),
   reel("2026-12-21", "Started from the bottom (career ladder)", "bottom-reel", `Started at the front desk? Plenty of eye care careers do.
 
 Front desk, optometric assistant, optician, practice manager: people climb this ladder every day. On Kestrel Eye Care Jobs, set alerts for the role you want next, and see the pay on every job.
