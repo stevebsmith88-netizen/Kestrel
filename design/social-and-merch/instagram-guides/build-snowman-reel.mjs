@@ -13,7 +13,7 @@ import { spawn } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { PERCH } from "./kestrel-bird-side.mjs";
+import { FLY, PERCH } from "./kestrel-bird-side.mjs";
 import { HAT, BEAK, BRANCH } from "./kestrel-christmas.mjs";
 
 const ROOT = resolve(".");
@@ -40,9 +40,9 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>
 body{margin:0}p{margin:0}
 #f{width:1080px;height:1920px;position:relative;overflow:hidden;background:${C.navy}}
 .abs{position:absolute}
-.head{left:80px;right:160px;top:290px;font-family:'DM Serif Display';font-size:86px;line-height:1.05;color:${C.cream};opacity:0}
+.head{left:80px;right:180px;top:290px;font-family:'DM Serif Display';font-size:86px;line-height:1.05;color:${C.cream};opacity:0}
 .sub{font-family:Poppins;font-weight:600;font-size:40px;line-height:1.4;color:${C.buff};margin-top:26px;opacity:0}
-.ty{font-family:'DM Serif Display';font-size:48px;line-height:1.15;color:${C.cream};margin-top:22px;opacity:0}
+.ty{font-family:'DM Serif Display';font-size:48px;line-height:1.15;color:${C.buff};margin-top:26px;opacity:0;white-space:nowrap}
 #end{position:absolute;inset:0;background:${C.cream};opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 80px}
 #cov{position:absolute;inset:0;background:${C.navy};display:none}
 </style></head><body><div id="f">
@@ -50,8 +50,8 @@ body{margin:0}p{margin:0}
 <div class="abs head" id="h1">Hiring this winter?<p class="sub" id="h1b">Snowed under with resumes?</p></div>
 <div class="abs head" id="h2" style="font-size:72px">And most of them aren&apos;t <span style="color:${C.buff}">right for the role.</span></div>
 <div class="abs head" id="h3" style="font-size:72px">On Kestrel, candidates apply for <span style="color:${C.buff}">the roles that fit them.</span><p class="sub" id="h3b">And every job shows its pay.</p></div>
-<div class="abs head" id="h4" style="font-size:64px">To every eye care team working through the holiday rush:
-<p class="ty" id="ty0">The opticians fitting last minute glasses.</p><p class="ty" id="ty1">The assistants covering extra shifts.</p><p class="ty" id="ty2">The front desk juggling the bookings.</p></div>
+<div class="abs head" id="h4" style="font-size:58px">To every eye care team working through the holiday rush:
+${["Optometrists seeing the emergencies.", "Opticians fitting last minute glasses.", "Assistants covering extra shifts.", "The front desk juggling the bookings."].map((x, i) => `<p class="ty" id="ty${i}">${x}</p>`).join("")}</div>
 <div class="abs head" id="h5" style="top:420px;font-size:96px">Thank you. <span style="color:${C.buff}">Happy holidays,</span> however you celebrate.</div>
 <svg class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920"><g id="perch" transform="translate(${BX} ${BY}) scale(1.3)">${BRANCH}${PERCH.replace('id="perch"', 'id="pb"')}${BEAK(16, -186)}${HAT(16, -186)}</g></svg>
 <svg class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920"><g id="man">
@@ -61,7 +61,9 @@ ${CARDS.map((c, i) => `<g id="cd${i}" opacity="0">${resume}</g>`).join("")}
 <circle cx="${BX - 36}" cy="852" r="7" fill="${C.navy}"/><circle cx="${BX + 36}" cy="852" r="7" fill="${C.navy}"/><path d="M${BX - 4} 880 l40 10 l-40 8 Z" fill="${C.chestnut}"/></g>
 <path id="scarf" d="M${BX - 110} 940 Q${BX} 975 ${BX + 110} 940 L${BX + 112} 966 Q${BX} 1000 ${BX - 112} 966 Z M${BX + 60} 960 l20 90 l30 -6 l-14 -86 Z" fill="${C.chestnut}" opacity="0"/>
 </g>
-<g id="burst"></g></svg>
+<g id="burst">${Array.from({ length: 34 }, (_, i) => `<circle id="ch${i}" r="${14 + (i % 5) * 7}" fill="${C.snow}" opacity="0"/>`).join("")}</g>
+<g id="puff">${Array.from({ length: 10 }, (_, i) => `<circle id="pf${i}" r="${8 + (i % 3) * 5}" fill="${C.snow}" opacity="0"/>`).join("")}</g></svg>
+<svg class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920"><g id="bird">${FLY}${BEAK(96, -14)}${HAT(96, -14)}</g></svg>
 <div id="end">
 <img src="${brand("kestrel-lockup-full.svg")}" alt="" style="width:820px;display:block">
 <p id="e1" style="font-family:'DM Serif Display';font-size:60px;color:${C.navy};margin-top:80px">Happy holidays</p>
@@ -90,24 +92,43 @@ window.render = (t) => {
   SNOW.forEach((s, i) => { const c = el("sn" + i); c.setAttribute("cx", s.x + 18 * Math.sin(t * 0.8 + s.w)); c.setAttribute("cy", (s.y + s.v * t * speed) % 1960 - 20); });
   const fade = (id, a, gone) => { const v = out(span(t, a, a + 0.45)); el(id).style.opacity = v * (1 - span(t, gone - 0.3, gone)); el(id).style.transform = "translateY(" + 22 * (1 - v) + "px)"; };
   fade("h1", 0.3, T.mostly); fade("h1b", T.snowed, T.mostly); fade("h2", T.mostly, T.shake); fade("h3", T.fix, T.thanks); fade("h3b", T.fix2, T.thanks);
-  fade("h4", T.thanks, T.happy); [0, 1, 2].forEach((i) => fade("ty" + i, T.thanks + 1.1 + i * 2 * BEAT, T.happy)); fade("h5", T.happy, T.end);
-  // The pile: resume cards fall and stick, the balls grow on the beat, then everything bursts away on the shake.
-  const sh = span(t, T.shake, T.shake + 0.7), shOut = out(sh);
+  fade("h4", T.thanks, T.happy); [0, 1, 2, 3].forEach((i) => fade("ty" + i, T.thanks + 0.6 + i * 1.5 * BEAT, T.happy)); fade("h5", T.happy, T.end);
+  // The pile: resume cards fall and stick, the balls grow on the beat. On the shake: a tremble, a squash, then the snowman breaks
+  // into chunks that tumble and fall, the resumes flutter away, and the kestrel bursts out of the top.
+  const S = T.shake, pop = S + 0.35;
+  const tremble = t > S - 1.2 && t < pop ? 6 * Math.sin(t * 50) * span(t, S - 1.2, S) : 0;
+  const squash = span(t, S, pop), sq = Math.sin(Math.PI * squash * 0.5);
+  const broke = t >= pop, bk = span(t, pop, pop + 1.6);
+  el("man").setAttribute("transform", "translate(" + (BX + tremble) + " 1445) scale(" + (1 + 0.07 * sq) + " " + (1 - 0.09 * sq) + ") translate(" + (-BX) + " -1445)");
   CARDS.forEach((c, i) => { const v = span(t, c.at, c.at + 0.7), g = el("cd" + i);
-    const ang = (i * 47) % 360 * Math.PI / 180, fly = 900 * shOut;
-    const x = c.x + Math.cos(ang) * fly, y = (-80 + (c.land + 80) * out(v)) + Math.sin(ang) * fly - 300 * shOut;
-    g.setAttribute("transform", "translate(" + x + " " + y + ") rotate(" + (c.r + 200 * sh * (i % 2 ? 1 : -1)) + ")");
-    g.setAttribute("opacity", (t >= c.at ? 1 : 0) * (1 - sh)); });
+    const dt = Math.max(0, t - pop), dir = i % 2 ? 1 : -1, vx = dir * (180 + (i * 53) % 260), vy = -(300 + (i * 71) % 380);
+    const x = c.x + vx * dt, y = (-80 + (c.land + 80) * out(v)) + vy * dt + 900 * dt * dt;
+    g.setAttribute("transform", "translate(" + x + " " + y + ") rotate(" + (c.r + dir * 260 * dt) + ")");
+    g.setAttribute("opacity", (t >= c.at ? 1 : 0) * (1 - span(t, pop + 1.0, pop + 1.6))); });
   BALLS.forEach((b, i) => { const v = span(t, b.at, b.at + 0.5), e = el("ball" + i);
-    e.setAttribute("r", b.r * (v <= 0 ? 0 : back(v)) * (1 + 0.4 * shOut)); e.setAttribute("opacity", clamp(v * 3) * (1 - sh)); });
-  el("specs").setAttribute("opacity", clamp(span(t, B(13), B(13) + 0.3) * 3) * (1 - sh));
-  el("scarf").setAttribute("opacity", clamp(span(t, B(15), B(15) + 0.3) * 3) * (1 - sh));
-  // The kestrel: hidden in the snowman, wriggles as the pile grows, then the big shake and a happy hop.
-  const wig = t > B(16) && t < T.shake ? 4 * Math.sin(t * 22) * span(t, B(16), T.shake) : 0;
-  const shake = 14 * Math.sin(t * 40) * (1 - sh) * (t >= T.shake ? 1 : 0) * (sh < 1 ? 1 : 0);
-  const hop = 40 * Math.sin(Math.PI * span(t, T.shake + 0.6, T.shake + 1.1));
-  el("perch").setAttribute("transform", "translate(" + BX + " " + (BY - hop) + ") scale(1.3) rotate(" + (wig + shake) + " 0 -100)");
-  el("man").setAttribute("transform", "translate(" + (wig * 2) + " 0)");
+    e.setAttribute("r", b.r * (v <= 0 ? 0 : back(v))); e.setAttribute("opacity", broke ? 0 : clamp(v * 3)); });
+  el("specs").setAttribute("opacity", broke ? 0 : clamp(span(t, B(13), B(13) + 0.3) * 3));
+  el("scarf").setAttribute("opacity", broke ? 0 : clamp(span(t, B(15), B(15) + 0.3) * 3));
+  for (let i = 0; i < 34; i++) { const ball = BALLS[i % 3], a = (i * 137.5) * Math.PI / 180, rr = ball.r * (0.3 + 0.6 * ((i * 7) % 10) / 10);
+    const dt = Math.max(0, t - pop), x0 = BX + Math.cos(a) * rr, y0 = ball.y + Math.sin(a) * rr;
+    const vx = Math.cos(a) * (220 + (i % 4) * 90), vy = Math.sin(a) * 260 - 420;
+    const c = el("ch" + i); c.setAttribute("cx", x0 + vx * dt); c.setAttribute("cy", y0 + vy * dt + 1100 * dt * dt);
+    c.setAttribute("opacity", broke ? 1 - span(t, pop + 0.9, pop + 1.5) : 0); }
+  // The kestrel: hidden in the snowman, bursts out of the top flapping, arcs up and lands back on the branch with a shake and a puff.
+  const land = pop + 1.3, fl = span(t, pop, land), flying = t >= pop && t < land;
+  const flap = Math.sin(t * 2 * Math.PI * 4), kk = 0.1 + 0.9 * flap;
+  const wing = (dx, dy, m) => "translate(" + (10 + dx) + " " + (-18 + dy) + ") scale(" + 1.5 * m + " " + 1.5 * kk * m + ") rotate(28) translate(-10 18)";
+  el("nearwing").setAttribute("transform", wing(0, 0, 1)); el("farwing").setAttribute("transform", wing(16, -6, 0.9));
+  const fx = BX + 150 * Math.sin(Math.PI * fl), fy = 860 - 420 * Math.sin(Math.PI * Math.min(1, fl * 1.1)) + (BY - 200 - 860) * fl;
+  el("bird").setAttribute("transform", "translate(" + fx + " " + fy + ") scale(1.05) rotate(" + (-20 + 30 * fl) + ")");
+  el("bird").style.opacity = flying ? 1 : 0;
+  const shk = t >= land ? 10 * Math.sin((t - land) * 45) * (1 - span(t, land, land + 0.5)) : 0;
+  const hop = t >= land ? 30 * Math.sin(Math.PI * span(t, land, land + 0.35)) : 0;
+  el("perch").setAttribute("transform", "translate(" + BX + " " + (BY - hop) + ") scale(1.3) rotate(" + shk + " 0 -100)");
+  el("perch").style.opacity = flying ? 0 : 1;
+  for (let i = 0; i < 10; i++) { const a = i * 36 * Math.PI / 180, k = span(t, land, land + 0.7), p = el("pf" + i);
+    p.setAttribute("cx", BX + Math.cos(a) * (60 + 110 * out(k))); p.setAttribute("cy", BY - 160 + Math.sin(a) * (60 + 90 * out(k)) + 60 * k);
+    p.setAttribute("opacity", t >= land ? 0.9 * (1 - k) : 0); }
   el("end").style.opacity = span(t, T.end, T.end + 0.4);
   const show = (id, a) => { const v = out(span(t, a, a + 0.45)); el(id).style.opacity = v; el(id).style.transform = "translateY(" + 18 * (1 - v) + "px)"; };
   show("e1", T.end + 0.6); show("e1b", T.end + 1.2); show("e2", T.end + 2.0);
@@ -125,7 +146,7 @@ await tab.evaluate(() => document.fonts.ready);
 await tab.waitForTimeout(300);
 const frame = tab.locator("#f");
 if (process.env.STILLS) {
-  for (const t of [2.5, 6.0, 9.5, 12.6, 13.0, 15.0, 23.8, 26.0, 29.5]) {
+  for (const t of [2.5, 9.5, 13.35, 13.7, 14.2, 23.0]) {
     await tab.evaluate((x) => window.render(x), t);
     await frame.screenshot({ path: join(process.env.STILLS, `sm-${String(t).replace(".", "-")}.jpg`), type: "jpeg", quality: 80 });
   }

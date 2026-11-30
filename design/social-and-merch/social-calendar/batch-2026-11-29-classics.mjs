@@ -68,12 +68,12 @@ Happy holidays from the Kestrel team.
 
 On Kestrel Eye Care Jobs, candidates apply for the roles that fit them, and every job shows its pay.
 
-And to every eye care team working through the holiday rush: the opticians fitting last minute glasses, the assistants covering extra shifts, the front desk juggling the bookings. Thank you.
+And to every eye care team working through the holiday rush: the optometrists seeing the emergencies, the opticians fitting last minute glasses, the assistants covering extra shifts, and the front desk juggling the bookings. Thank you.
 
 Happy holidays, however you celebrate, from the Kestrel team. Pre launch is open: link in bio.
 
 #EyeCareJobs #EyeCareCanada #Optometry #Opticians #OptometricAssistant`,
-    "A short animation on a snowy navy night. Text reads: Hiring this winter? Snowed under with resumes? Snow and resume cards fall and pile onto a stylized kestrel in a holiday hat until it becomes a snowman wearing glasses and a scarf. Text reads: And most of them aren't right for the role. The kestrel shakes the snow and resumes off. Text reads: On Kestrel, candidates apply for the roles that fit them. And every job shows its pay. Then: To every eye care team working through the holiday rush: The opticians fitting last minute glasses. The assistants covering extra shifts. The front desk juggling the bookings. Thank you. Happy holidays, however you celebrate. Ends with the Kestrel Eye Care Jobs logo, Happy holidays from the Kestrel team, and Pre launch is open: link in bio.",
+    "A short animation on a snowy navy night. Text reads: Hiring this winter? Snowed under with resumes? Snow and resume cards fall and pile onto a stylized kestrel in a holiday hat until it becomes a snowman wearing glasses and a scarf. Text reads: And most of them aren't right for the role. The snowman trembles and bursts, and the kestrel flies out of the top as the snow and resumes tumble away, then lands back on its branch and shakes off the last of the snow. Text reads: On Kestrel, candidates apply for the roles that fit them. And every job shows its pay. Then: To every eye care team working through the holiday rush: Optometrists seeing the emergencies. Opticians fitting last minute glasses. Assistants covering extra shifts. The front desk juggling the bookings. Thank you. Happy holidays, however you celebrate. Ends with the Kestrel Eye Care Jobs logo, Happy holidays from the Kestrel team, and Pre launch is open: link in bio.",
     ["Music: Snowman (Sia), starting where your screen recording starts (\"I want you to know that I'm never leaving\").", CALL]),
   reel("2026-12-21", "Started from the bottom (career ladder)", "bottom-reel", `Started at the front desk? Plenty of eye care careers do.
 
