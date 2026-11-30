@@ -77,15 +77,17 @@ Happy holidays, however you celebrate, from the Kestrel team. Pre launch is open
     ["Music: Snowman (Sia), starting where your screen recording starts (\"I want you to know that I'm never leaving\").", CALL]),
   reel("2026-12-12", "Working man (a day in eye care)", "working-man-reel", `7:00 alarm. First patient at 9. Pre tests, fittings, lunch at the desk, last patient at 6:15. 🕖
 
-Working all the time? You should at least know what it pays.
+Working all the time? Then don't rush into your next job without knowing what it pays.
 
-Every job on Kestrel Eye Care Jobs shows its pay, and whether it's full time, part time, contract or locum.
+On Kestrel Eye Care Jobs, every job shows its pay up front, and whether it's full time, part time, contract or locum. No guessing, no rushing.
 
 (Working man? Most of eye care is working women. 😉)
 
+Rush fans: spot where the kestrel's perched? 🏛️
+
 Find a role that fits your life. Pre launch is open: link in bio.
 
-#EyeCareJobs #EyeCareCanada #Optometry #Opticians #OptometricAssistant`,
+#EyeCareJobs #EyeCareCanada #Optometry #Opticians #OntarioJobs`,
     "A short animation on cream. A stylized kestrel perches on a dome of the Ontario Legislative Building at Queen's Park, drawn in soft buff tones. Text reads: A day in eye care. A clock jumps to 7:00 am, then 9:00 am, as cards pop up: First patient, Pre tests, Fittings, Lunch at the desk, Last patient, 6:15, while the hands spin to 6:15 pm. Text reads: Working all the time? You should at least know what it pays. As the guitar riff kicks in, the kestrel takes off, loops over the screen and lands on the central roof. Every job on Kestrel shows its pay, and the type of work: Full time, Part time, Contract, Locum, with an example card for a full time practice manager at $55,000 to $65,000 a year. Then: Working man? Most of eye care is working women. Find a role that fits your life. Ends with the Kestrel Eye Care Jobs logo, Know what your time is worth, and Pre launch is open: link in bio.",
     ["Music: Working Man (Rush). Start it at \"I get up at 7, yeah\", where your second screen recording starts.", CALL]),
   reel("2026-12-21", "Started from the bottom (career ladder)", "bottom-reel", `Started at the front desk? Plenty of eye care careers do.
