@@ -118,7 +118,7 @@ Caption:
 ```text
 More people are asking ChatGPT, Gemini and Copilot where to find a job. So we asked them about eye care jobs in Canada.
 
-Some answers were helpful. Some pointed to boards that barely list eye care roles, and one even used our own web address as its example of something that does not exist (we had not opened yet).
+Some answers were helpful. Some mixed up provinces, and some pointed to boards where old ads linger long after the job has gone. None of them can tell you if a job is still open today, or what it really pays.
 
 On the Kestrel Eye Care Jobs blog: what the chatbots got right, what they got wrong, and how to use AI well in your own job search. Link in bio.
 
