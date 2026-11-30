@@ -20,7 +20,7 @@ The files live in `design/social-and-merch/instagram-guides/` (each Reel has a `
 - **Instagram safe area** (Steve, 29th November 2026): nothing that matters in the top 250 pixels, the bottom 440 (caption and buttons) or the right 180 (like, comment, share). A branch or a shape can come in from an edge, but anything people need to see stays inside. Claude checks stills against this outline.
 - **Covers are designed**, not a frame from the video, and kept simple (Steve: busy covers do not work). Keep them inside the 4:5 grid crop.
 - **Every claim must be true of Kestrel today** (check `CLAUDE.md`). Example job cards are marked "Example". No real clinic or person is named without a written yes.
-- **Vary the setting** (Steve, 30th November 2026): the branch is overused. Use Steve's skyline artwork (`public/skyline.png`, as is) with the kestrel on the CN Tower, the tree, the heart, or a new perch.
+- **Vary the setting** (Steve, 30th November 2026): the branch is overused. Use Steve's skyline artwork (`public/skyline.png`, as is), a landmark drawn in brand tones (Queen's Park for Rush, `queens-park.mjs`), the tree, the heart, or a new perch.
 - **The logo is never redrawn.** The kestrel illustration (`kestrel-bird-side.mjs`) and its Christmas pieces (`kestrel-christmas.mjs`: hat, visible beak, tree, branch) are our own drawings and can be dressed up.
 - **On navy backgrounds use the visible beak** (`BEAK` in `kestrel-christmas.mjs`), because the original navy beak disappears.
 - **Captions** use the full name Kestrel Eye Care Jobs at least once, and follow `docs/marketing/brand-voice.md`.

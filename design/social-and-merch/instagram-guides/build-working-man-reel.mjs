@@ -14,15 +14,15 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { PERCH } from "./kestrel-bird-side.mjs";
 import { BEAK } from "./kestrel-christmas.mjs";
+import { QUEENS_PARK, QP_PERCH } from "./queens-park.mjs";
 
 const ROOT = resolve(".");
 const OUT = join(ROOT, "design/social-and-merch/instagram-guides");
 const font = (f) => pathToFileURL(join(ROOT, "node_modules/@fontsource", f)).href;
 const brand = (f) => pathToFileURL(join(ROOT, "public/brand", f)).href;
-// Steve's skyline artwork (public/skyline.png, 2000 x 462), used as is: the Toronto half, along the bottom of the screen, so the kestrel
-// can perch on the tip of the CN Tower (at about x 1547, y 10 in the artwork). Steve, 30th November 2026: no more branch.
-const SKY = pathToFileURL(join(ROOT, "public/skyline.png")).href, SKX = 1050, SKS = 1080 / (2000 - SKX), SKH = 462 * SKS;
-const TIPX = (1547 - SKX) * SKS, TIPY = 1920 - SKH + 10 * SKS;
+// Steve, 30th November 2026: no more branch; the kestrel perches on the Ontario Legislative Building at Queen's Park (the building in
+// Rush's Moving Pictures cover photo), drawn flat in queens-park.mjs.
+const GROUND = 1840, [TIPX, TIPY] = QP_PERCH(GROUND);
 const C = { navy: "#1B2B4B", chestnut: "#A4502C", deep: "#8C4024", cream: "#F7F1E6", paper: "#FBF8F2", line: "#E3D9C8", buff: "#D8B48A", slate: "#5A6672" };
 const FPS = 30;
 const SECONDS = 29;
@@ -34,7 +34,7 @@ const CARDS = [
   { t: "Pre tests", at: T.spin + 0.2, x: 90, y: 640, r: -5 },
   { t: "Fittings", at: T.spin + 1.0, x: 640, y: 960, r: 5 },
   { t: "Lunch at the desk", at: T.spin + 1.8, x: 60, y: 930, r: -3 },
-  { t: "Last patient, 6:15", at: T.spin + 2.6, x: 80, y: 1200, r: -3 },
+  { t: "Last patient, 6:15", at: T.spin + 2.6, x: 60, y: 1205, r: -3 },
 ];
 const TYPES = ["Full time", "Part time", "Contract", "Locum"];
 
@@ -55,11 +55,11 @@ body{margin:0}p{margin:0}
 <div class="abs head" id="h3">Every job on Kestrel <span style="color:${C.deep}">shows its pay,</span>
 <p id="h3b" style="font-family:'DM Serif Display';font-size:56px;line-height:1.15;color:${C.navy};margin-top:30px;opacity:0">and the type of work:</p>
 <div id="chips" style="margin-top:24px">${TYPES.map((x, i) => `<span class="chip" id="ch${i}">${x}</span>`).join("")}</div></div>
-<div class="abs" id="ex" style="left:80px;width:740px;top:840px;padding:40px 44px;box-sizing:border-box;background:${C.paper};border:3px solid ${C.line};border-radius:14px;box-shadow:0 18px 36px rgba(27,43,75,.12);opacity:0">
+<div class="abs" id="ex" style="left:80px;width:640px;top:820px;padding:36px 40px;box-sizing:border-box;background:${C.paper};border:3px solid ${C.line};border-radius:14px;box-shadow:0 18px 36px rgba(27,43,75,.12);opacity:0">
 <p style="position:absolute;right:30px;top:24px;font-family:Poppins;font-weight:600;font-size:24px;letter-spacing:.16em;color:${C.slate}">EXAMPLE</p>
-<p style="font-family:'DM Serif Display';font-size:60px;color:${C.navy}">Practice manager</p>
+<p style="font-family:'DM Serif Display';font-size:56px;color:${C.navy}">Practice manager</p>
 <p style="font-family:Poppins;font-weight:600;font-size:34px;color:${C.slate};margin-top:8px">Full time</p>
-<p style="font-family:'DM Serif Display';font-size:56px;color:${C.chestnut};margin-top:18px;white-space:nowrap">$55,000 to $65,000 a year</p></div>
+<p style="font-family:'DM Serif Display';font-size:50px;color:${C.chestnut};margin-top:16px;white-space:nowrap">$55,000 to $65,000 a year</p></div>
 <p class="abs head" id="h4" style="top:420px;font-size:92px">Working man? <span style="color:${C.deep}">Most of eye care is working women.</span></p>
 <p class="abs head" id="h5" style="top:500px;font-size:100px">Find a role that <span style="color:${C.deep}">fits your life.</span></p>
 <svg class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920"><g id="clock">
@@ -71,7 +71,7 @@ ${Array.from({ length: 12 }, (_, i) => { const a = (i * 30 - 90) * Math.PI / 180
 <text id="dig" x="${CX}" y="${CY + R + 70}" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="52" fill="${C.chestnut}">7:00 am</text>
 </g></svg>
 ${CARDS.map((c, i) => `<div class="card" id="cd${i}" style="left:${c.x}px;top:${c.y}px">${c.t}</div>`).join("")}
-<div class="abs" style="left:0;bottom:0;width:1080px;height:${SKH}px;overflow:hidden"><img src="${SKY}" alt="" style="position:absolute;left:${-SKX * SKS}px;bottom:0;width:${2000 * SKS}px"></div>
+<svg class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920">${QUEENS_PARK(GROUND)}</svg>
 <svg class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920"><g id="perch">${PERCH.replace('id="perch"', 'id="pb"')}${BEAK(16, -186)}</g></svg>
 <div id="end">
 <img src="${brand("kestrel-lockup-full.svg")}" alt="" style="width:820px;display:block">
@@ -85,7 +85,7 @@ ${CARDS.map((c, i) => `<div class="card" id="cd${i}" style="left:${c.x}px;top:${
 ${Array.from({ length: 12 }, (_, i) => { const a = (i * 30 - 90) * Math.PI / 180, r1 = R - 26, r2 = R - (i % 3 ? 44 : 64); return `<line x1="${CX + Math.cos(a) * r1}" y1="${CY + Math.sin(a) * r1}" x2="${CX + Math.cos(a) * r2}" y2="${CY + Math.sin(a) * r2}" stroke="${i % 3 ? C.slate : C.navy}" stroke-width="${i % 3 ? 6 : 10}" stroke-linecap="round"/>`; }).join("")}
 <line x1="${CX}" y1="${CY}" x2="${CX + 104}" y2="${CY + 60}" stroke="${C.navy}" stroke-width="16" stroke-linecap="round"/>
 <line x1="${CX}" y1="${CY}" x2="${CX - 160}" y2="${CY + 92}" stroke="${C.chestnut}" stroke-width="10" stroke-linecap="round"/><circle cx="${CX}" cy="${CY}" r="16" fill="${C.navy}"/></g></svg>
-<div class="abs" style="left:0;bottom:0;width:1080px;height:${SKH}px;overflow:hidden"><img src="${SKY}" alt="" style="position:absolute;left:${-SKX * SKS}px;bottom:0;width:${2000 * SKS}px"></div>
+<svg class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920">${QUEENS_PARK(GROUND)}</svg>
 <svg class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920"><g transform="translate(${TIPX} ${TIPY + 4}) scale(0.85)">${PERCH.replace('id="perch"', 'id="cpb"')}${BEAK(16, -186)}</g></svg>
 </div>
 </div>
