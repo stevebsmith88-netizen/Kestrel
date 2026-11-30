@@ -47,7 +47,7 @@ The files live in `design/social-and-merch/instagram-guides/` (each Reel has a `
 | Myth or fact, 4 ways into eye care, pre testing explained, new ODs, follow the feather | | Candidates | In the calendar |
 | Quest (GTA 6 weekend) | | Candidates | Posted |
 | Which comes first? (twin kestrels) | | Both | In the calendar |
-| Nearly 100 followers, 100 followers thank you | | Everyone | Thank you Reel waits for 100 |
+| Nearly 100 followers, 100 followers thank you | | Everyone | Both posted |
 | Licence fees, hours of work by province | Cornfield Chase | Opticians | 28th December |
 | I'm not crying (Things heard, winter edition) | Sad violin or winter strings | Everyone | Posted 28th November |
 | Your job / Our job | Warm piano | Everyone | 22nd December |
@@ -65,6 +65,12 @@ The files live in `design/social-and-merch/instagram-guides/` (each Reel has a `
 | Countdown Stories (7 days, 3 days, tomorrow), Takes flight | | Everyone | Held until the launch date is confirmed |
 
 Stories built: 6 Story polls, Small Business Saturday (3), Maple Monday (2).
+
+## Waiting on Steve (30th November 2026)
+
+- New dates for Which comes first? (twin kestrels), Auto apply and Find the right fit (trial lens), if they have not gone out; they were dated before 30th November so dropped off the calendar.
+- The launch date (between 18th January and 2nd February 2027) for Takes flight, the countdown Stories and the launch photo.
+- The January recordings: Call Me Maybe, The Hockey Song, Life Is a Highway, If I Had $1,000,000, Summer of '69 (on hold at Steve's request).
 
 ## Next up
 
@@ -96,7 +102,7 @@ Launch is mid to late January 2027. Each Reel goes into the calendar only once i
 ## Parked, and why
 
 - **Summer of '69** (Bryan Adams): green lit for mid January on 30th November 2026 (see above); still good again in June, around graduations.
-- **That don't impress me much** (Shania Twain): built (`build-impress-reel.mjs`), but the song only sings its title line twice in the section, so stamping 4 ads did not match what people hear. A version matched line by line was proposed. **Parked** by Steve on 29th November 2026.
+- **That don't impress me much** (Shania Twain): built (`build-impress-reel.mjs`), but the song only sings its title line twice in the section, so stamping 4 ads did not match what people hear. A version matched line by line was proposed. **Parked** by Steve on 29th November 2026; on 30th November he said the vibe did not flow, so it is one for next year.
 - **Founder Reel**: script in `docs/marketing/founder-reel-script.md`. Waits until after Steve's disclosure conversation.
 - **Launch posts**: Takes flight and the countdown Stories wait for a confirmed launch date.
 
