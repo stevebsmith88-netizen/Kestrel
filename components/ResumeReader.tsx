@@ -21,7 +21,7 @@ export default function ResumeReader() {
       )}
       {rows.length > 0 && !saved.message && (
         <form onSubmit={submit} noValidate className="stackform">
-          <p><strong>Here is what we found.</strong> Untick anything that is wrong.</p>
+          <p><strong>Here is what was found.</strong> Untick anything that is wrong.</p>
           <ul className="readerlist">
             {rows.map((r) => (
               <li key={r.key}>

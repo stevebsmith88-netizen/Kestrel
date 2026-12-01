@@ -27,7 +27,7 @@ export default function AccountView({ role, email, first, last, nameLockedUntil,
         <div className="wrap narrow">
           <p className="back"><Link href={home}>Back to my dashboard</Link></p>
           <h1>Your account</h1>
-          {emailNotice === "confirmed" && <p className="notice" role="status">Thank you, that is confirmed. If we asked you to confirm from both your old and new address, make sure you have opened both emails.</p>}
+          {emailNotice === "confirmed" && <p className="notice" role="status">Thank you, that is confirmed. If a link went to both your old and new address, make sure you have opened both emails.</p>}
 
           <div className="stackcards">
             <section className="card" aria-labelledby="ac-details">
@@ -59,7 +59,7 @@ export default function AccountView({ role, email, first, last, nameLockedUntil,
               {/* Asks for the password first, as delete does (P1-49). A plain form, so the browser saves the file it gets back. */}
               <form method="post" action="/account/export" className="stackform" noValidate>
                 {hasPassword ? (
-                  <Field id="dl-password" label="Your password" required error={downloadProblem && downloadProblem !== "wrong-email" ? EXPORT_PROBLEMS[downloadProblem] : undefined} hint="So we know it is you.">
+                  <Field id="dl-password" label="Your password" required error={downloadProblem && downloadProblem !== "wrong-email" ? EXPORT_PROBLEMS[downloadProblem] : undefined} hint="To confirm it is you.">
                     <input id="dl-password" name="password" type="password" autoComplete="current-password" />
                   </Field>
                 ) : (

@@ -64,7 +64,7 @@ export default function ApplySetup({ needsResume, needsRole, needsTown, current 
       {resumeDone && (needsRole || needsTown) && (
         <form onSubmit={basics.submit} noValidate className="stackform" key={`${role}|${city}|${province}`}>
           {reading && <p className="help" aria-live="polite">Reading your resume</p>}
-          {(found.profession || found.city) && <p className="help">We filled in what we found on your resume. Please check it.</p>}
+          {(found.profession || found.city) && <p className="help">Filled in from your resume. Please check it.</p>}
           {needsRole && (
             <Field id="as-role" label="Your role" required error={basics.state.errors?.profession}>
               <select id="as-role" name="profession" defaultValue={role}>

@@ -34,7 +34,7 @@ export function HelpRequestForm({ owner }: { owner: boolean }) {
           <p className="help">Optional, but it lets us fix things for you instead of explaining by email. You can take it back at any time on this page.</p>
         </div>
       ) : (
-        <p className="help">We will answer you by email. If we need to change something in the clinic&apos;s account, we will ask the owner for permission.</p>
+        <p className="help">Answers come by email. Changes to a clinic&apos;s account need the owner&apos;s permission first.</p>
       )}
       <Result state={state} />
       <button type="submit" className="btn" disabled={pending}>{pending ? "Sending" : "Send to Kestrel"}</button>

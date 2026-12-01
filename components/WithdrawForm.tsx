@@ -15,7 +15,7 @@ export default function WithdrawForm({ id, clinicName }: { id: string; clinicNam
         <button type="button" className="btn ghost" onClick={() => { setAsking(true); setTimeout(() => confirmRef.current?.focus(), 0); }}>Withdraw my application</button>
       ) : (
         <div className="note" role="alert">
-          <p><strong>Withdraw your application to {clinicName}?</strong> You can&apos;t apply to this job again. We will let the clinic know.</p>
+          <p><strong>Withdraw your application to {clinicName}?</strong> You can&apos;t apply to this job again. The clinic is told.</p>
           <div className="formbtns">
             <button ref={confirmRef} type="submit" className="btn">Yes, withdraw it</button>
             <button type="button" className="btn ghost" onClick={() => setAsking(false)}>Keep my application</button>

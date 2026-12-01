@@ -24,7 +24,7 @@ export default function ClaimForm({ jobId, defaultEmail, host }: { jobId: string
     <form onSubmit={submit} noValidate className="card">
       <h3>Start your claim</h3>
       <input type="hidden" name="jobId" value={jobId} />
-      <Field id="cl-email" label="Work email" required error={e.workEmail} hint={host ? `Use an address at ${host}, so we can confirm it is you.` : "We do not have the clinic's website, so a person will check your claim."}>
+      <Field id="cl-email" label="Work email" required error={e.workEmail} hint={host ? `Use an address at ${host}, to confirm it is you.` : "The clinic's website is not on file, so a person will check your claim."}>
         <input id="cl-email" name="workEmail" type="email" autoComplete="email" defaultValue={defaultEmail} />
       </Field>
       <Field id="cl-role" label="Your role at the clinic" required error={e.role}>
@@ -40,7 +40,7 @@ export default function ClaimForm({ jobId, defaultEmail, host }: { jobId: string
         </label>
       )}
       {manual && (
-        <Field id="cl-note" label="How can we confirm you work there?" required error={e.note} hint="For example, your role, a phone number for the clinic's main line, or a page on the clinic's website that lists you.">
+        <Field id="cl-note" label="How can you show you work there?" required error={e.note} hint="For example, your role, a phone number for the clinic's main line, or a page on the clinic's website that lists you.">
           <textarea id="cl-note" name="note" rows={4} maxLength={1000} />
         </Field>
       )}

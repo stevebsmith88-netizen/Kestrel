@@ -15,7 +15,7 @@ export default function ClinicInterest({ name, signedIn }: { name: string; signe
       <summary>Looking for a clinic or company that is not on Kestrel yet?</summary>
       {signedIn === "out" ? (
         <>
-        <p>Create a free candidate account, then tell us where you would like to work. If they join Kestrel we will let you know.</p>
+        <p>Create a free candidate account, then name where you would like to work. If they join Kestrel, you hear about it.</p>
         <div className="tilebtns"><Link href="/sign-up?next=%2Fjobs" className="btn sm">Create an account</Link><Link href="/sign-in" className="btn sm ghost">Sign in</Link></div>
         </>
       ) : signedIn === "other" ? (

@@ -36,7 +36,7 @@ export default function JobPaymentTag({ jobId, jobStatus, payment, editor }: { j
     return <p className="meta">Covered by your pass, nothing to pay.</p>;
   }
   if (payment.status === "card_saved" && jobStatus === "in_review") {
-    return <p className="meta">Card saved. We charge {dollars(payment.amount_cents)} plus HST when the job is approved.</p>;
+    return <p className="meta">Card saved. {dollars(payment.amount_cents)} plus HST is charged when the job is approved.</p>;
   }
   return null;
 }

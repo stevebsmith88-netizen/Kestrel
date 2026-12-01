@@ -71,7 +71,7 @@ export default function ClinicProfileForm({ initial, signUpEmail = "", newLocati
           </Field>
         ))}
       </fieldset>
-      <Field id="cp-email" label="Send new applicant alerts to" required error={e.notifyEmail} hint="Private. We never show this address on a job post. Applicants contact you through Kestrel.">
+      <Field id="cp-email" label="Send new applicant alerts to" required error={e.notifyEmail} hint="Private. This address never appears on a job post. Applicants contact you through Kestrel.">
         <input id="cp-email" name="notifyEmail" type="email" autoComplete="email" defaultValue={initial?.notify_email ?? signUpEmail} />
       </Field>
 
@@ -131,7 +131,7 @@ function WebsiteFill() {
       {error && <p className="err" role="alert">{error}</p>}
       {found && (
         <div className="fillfound" role="status">
-          <p>We are not perfect, so please check the information below is correct. Tick the boxes you would like to use to fill in your profile, then press Use these.</p>
+          <p>Please check the information below is correct. Tick the boxes you would like to use to fill in your profile, then press Use these.</p>
           {FILL_FIELDS.filter((f) => found[f.key]).map((f) => (
             <label className="choice" key={f.key}>
               <input type="checkbox" name={`fill-${f.key}`} />

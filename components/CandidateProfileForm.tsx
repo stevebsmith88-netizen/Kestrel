@@ -197,7 +197,7 @@ export default function CandidateProfileForm({ initial }: { initial: Initial | n
 
       <details className="moreopts" id="looking-for" open={lookingOpen || lookingError} onToggle={(ev) => setLookingOpen(ev.currentTarget.open)}>
         <summary>What you are looking for</summary>
-        <p className="help">Optional and private. We use it to choose the jobs in For me and Recommended for you. Clinics never see it.</p>
+        <p className="help">Optional and private. It shapes the jobs in For me and Recommended for you. Clinics never see it.</p>
         <Field id="cpf-radius" label="How far would you travel?">
           <select id="cpf-radius" name="radius" defaultValue={String(initial?.pref_radius_km ?? 25)}>
             {RADIUS.map((r) => (
@@ -255,7 +255,7 @@ export default function CandidateProfileForm({ initial }: { initial: Initial | n
 
         <fieldset className="row provinces">
           <legend className="lab">Practice software you have used</legend>
-          <p className="help">Private to you unless you switch on sharing in the next section. We use it to put jobs that use your software higher in your list.</p>
+          <p className="help">Private to you unless you switch on sharing in the next section. It puts jobs that use your software higher in your list.</p>
           <div className="checkgrid">
             {SOFTWARE_TAGS.map((name) => (
               <label className="consent" key={name}>

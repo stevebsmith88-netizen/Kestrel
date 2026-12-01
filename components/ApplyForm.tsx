@@ -26,7 +26,7 @@ export default function ApplyForm({ jobId, clinicName, draft = "", draftSavedAt 
       <input type="hidden" name="jobId" value={jobId} />
       <section className="card" aria-labelledby="cl-h">
         <h2 id="cl-h">Add a cover note (optional)</h2>
-        <p className="help"><strong>We recommend adding one.</strong> Clinics tend to read the personal ones first: a few honest lines about why {clinicName} and what you would bring.</p>
+        <p className="help"><strong>Adding one is worth the minute.</strong> Clinics tend to read the personal ones first: a few honest lines about why {clinicName} and what you would bring.</p>
         <label className="lab" htmlFor="af-letter">Your cover note</label>
         <textarea id="af-letter" name="coverLetter" rows={6} value={letter} onChange={(e) => setLetter(e.target.value)} placeholder={`Dear ${clinicName} team,\n\nI am writing because...`} />
         <div className="letterfoot">

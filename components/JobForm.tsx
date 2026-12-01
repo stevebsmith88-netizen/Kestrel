@@ -295,7 +295,7 @@ export default function JobForm({ initial, adBuilder = false, live = false, empl
       <h2 className="formh">The ad</h2>
       {adBuilder && (
         <div className="adbuilder">
-          <Field id="jf-brief" label="Tell us about the job in a few lines" error={ad.state.errors?.brief} hint="For example: what the role involves, what you offer, who you are looking for. We will turn it into a draft ad that you can edit.">
+          <Field id="jf-brief" label="Tell us about the job in a few lines" error={ad.state.errors?.brief} hint="For example: what the role involves, what you offer, who you are looking for. It becomes a draft ad that you can edit.">
             <textarea id="jf-brief" name="brief" rows={4} />
           </Field>
           <button type="button" className="btn sm ghost" disabled={ad.pending} onClick={() => form.current && ad.send(new FormData(form.current))}>
@@ -345,7 +345,7 @@ export default function JobForm({ initial, adBuilder = false, live = false, empl
         <button type="submit" name="intent" value="submit" className="btn" disabled={pending}>{pending ? "Saving" : live ? "Send my changes for review" : "Submit for review"}</button>
         {!live && <button type="submit" name="intent" value="draft" className="btn ghost" disabled={pending}>Save draft</button>}
       </div>
-      <p className="help">{employerId ? "This goes to the review queue, where you approve it. A draft stays with the clinic to finish." : "During launch, our team checks every post, usually within 1 business day, before it goes live."}</p>
+      <p className="help">{employerId ? "This goes to the review queue, where you approve it. A draft stays with the clinic to finish." : "During launch, every post is checked by a person, usually within 1 business day, before it goes live."}</p>
     </form>
   );
 }
