@@ -8,6 +8,7 @@ import AppBar from "@/components/AppBar";
 import AppFooter from "@/components/AppFooter";
 import { AppStatusBadge, Steps } from "@/components/AppStatus";
 import NoteForm from "@/components/NoteForm";
+import CalendarButtons from "@/components/CalendarButtons";
 import RegisterCheck from "@/components/RegisterCheck";
 import { DOES, type Does } from "@/lib/licence";
 import StatusForm from "@/components/StatusForm";
@@ -88,15 +89,8 @@ export default async function ClinicApplication({ params }: { params: Promise<{ 
                   </ul>
                   <p>
                     {booked.link && <a className="btn" href={booked.link} target="_blank" rel="noopener noreferrer">Join the meeting<span className="sr"> (opens in a new tab)</span></a>}{" "}
-                    {calendar && (
-                      <>
-                        <a className="btn ghost" href={`/clinic/applications/${a.id}/calendar`}>Add to my calendar</a>{" "}
-                        <a className="btn sm ghost" href={calendar.google} target="_blank" rel="noopener noreferrer">Google Calendar</a>{" "}
-                        <a className="btn sm ghost" href={calendar.outlook} target="_blank" rel="noopener noreferrer">Outlook</a>
-                      </>
-                    )}
                   </p>
-                  <p className="help">&quot;Add to my calendar&quot; downloads a file that opens in Apple Calendar (iCloud), and in most other calendar apps.</p>
+                  {calendar && <CalendarButtons fileHref={`/clinic/applications/${a.id}/calendar`} google={calendar.google} outlook={calendar.outlook} />}
                 </section>
               )}
 

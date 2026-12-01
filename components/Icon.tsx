@@ -91,6 +91,26 @@ const PATHS = {
       <path d="M11.5 16.5v-6M11.5 13a2.5 2.5 0 0 1 5 0v3.5" />
     </>
   ),
+  // Calendar services (Steve, 1st December 2026), drawn like the social icons: simple line shapes, not the companies' own logos.
+  apple: (
+    <>
+      <path d="M12 8.6c-1.2-1-2.8-1.3-4.1-.6C5.9 9 5.4 12 6.7 14.8c.9 2 2.1 4.2 3.6 4.2.9 0 1.2-.5 1.7-.5s.8.5 1.7.5c1.5 0 2.7-2.2 3.6-4.2" />
+      <path d="M17.3 14.8c1.2-2.7.8-5.7-1.2-6.7-1.3-.6-2.9-.3-4.1.5" />
+      <path d="M12 8.6c0-2 1.1-3.5 2.8-4.1" />
+    </>
+  ),
+  google: (
+    <>
+      <path d="M18.6 7.4A7.5 7.5 0 1 0 19.5 12H12.2" />
+    </>
+  ),
+  outlook: (
+    <>
+      <path d="M10.8 8V6.5a1.5 1.5 0 0 1 1.5-1.5h6.7a1.5 1.5 0 0 1 1.5 1.5v11a1.5 1.5 0 0 1-1.5 1.5h-6.7a1.5 1.5 0 0 1-1.5-1.5V16" />
+      <path d="M10.8 9.2l4.6 3 5.1-3" />
+      <circle cx="6.8" cy="12" r="3.7" />
+    </>
+  ),
 } as const;
 
 export type IconName = keyof typeof PATHS;

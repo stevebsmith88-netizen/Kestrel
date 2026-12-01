@@ -33,3 +33,13 @@ test("the wording speaks to each side and carries no more than the application a
   assert.match(clinicReminder({ ...base, message: withInterview("", { ...iv, format: "phone" }, "") }).notice.body ?? "", /You will call the candidate/);
   for (const t of [c.notice.title, c.notice.body ?? "", ...c.paragraphs, k.notice.title, ...k.paragraphs]) assert.doesNotMatch(t, /[\u2013\u2014]/);
 });
+
+test("the reminder job is its own scheduled route, guarded like the daily job", async () => {
+  const { readFileSync } = await import("node:fs");
+  const vercel = JSON.parse(readFileSync("vercel.json", "utf8")) as { crons: { path: string }[] };
+  assert.ok(vercel.crons.some((c) => c.path === "/api/cron/interview-reminders"));
+  const route = readFileSync("app/api/cron/interview-reminders/route.ts", "utf8");
+  assert.match(route, /maintenanceApiResponse/);
+  assert.match(route, /CRON_SECRET/);
+  assert.doesNotMatch(readFileSync("app/api/cron/daily/route.ts", "utf8"), /interview-reminder/);
+});

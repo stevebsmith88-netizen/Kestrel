@@ -1,3 +1,4 @@
+import CalendarButtons from "@/components/CalendarButtons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -63,20 +64,12 @@ export default async function ApplicationDetail({ params, searchParams }: { para
                         {detailsLines(interview, link).map((line) => <li key={line}>{line}</li>)}
                       </ul>
                     )}
-                    {(link || calendar) && (
+                    {link && (
                       <p className="emptyactions">
                         {link && <a className="btn" href={link} target="_blank" rel="noopener noreferrer">Join the meeting</a>}
-                        {calendar && a.status === "interview" && (
-                          <>
-                            {" "}
-                            <a className="btn ghost" href={`/candidate/applications/${a.id}/calendar`}>Add to my calendar</a>{" "}
-                            <a className="btn sm ghost" href={calendar.google} target="_blank" rel="noopener noreferrer">Google Calendar</a>{" "}
-                            <a className="btn sm ghost" href={calendar.outlook} target="_blank" rel="noopener noreferrer">Outlook</a>
-                          </>
-                        )}
                       </p>
                     )}
-                    {calendar && a.status === "interview" && <p className="help">&quot;Add to my calendar&quot; downloads a file that opens in Apple Calendar (iCloud), and in most other calendar apps.</p>}
+                    {calendar && a.status === "interview" && <CalendarButtons fileHref={`/candidate/applications/${a.id}/calendar`} google={calendar.google} outlook={calendar.outlook} />}
                   </>
                 );
               })()}
