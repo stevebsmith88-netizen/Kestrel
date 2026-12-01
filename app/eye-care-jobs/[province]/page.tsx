@@ -37,7 +37,7 @@ export default async function ProvincePage({ params }: { params: Promise<{ provi
       jobs={jobs}
       total={total}
       searchHref={`/jobs?province=${encodeURIComponent(province)}`}
-      empty={`Nobody has posted a job in ${province} yet. Join the waitlist and we will tell you when the first ones appear, or search the rest of Canada.`}
+      empty={`Nobody has posted a job in ${province} yet. Join the waitlist to hear when the first ones appear, or search the rest of Canada.`}
       pay={provincePay(province)}
       payTitle={`Typical pay in ${province}`}
       linkGroups={[

@@ -67,7 +67,7 @@ export default async function Applicants({ params, searchParams }: { params: Pro
           </nav>
 
           {shown.length === 0 ? (
-            <section className="card emptystate"><h2>{rows.length === 0 ? "No applicants yet" : "Nothing here"}</h2><p>{rows.length === 0 ? "When someone applies, they appear here and we email you." : "Try another tab."}</p></section>
+            <section className="card emptystate"><h2>{rows.length === 0 ? "No applicants yet" : "Nothing here"}</h2><p>{rows.length === 0 ? "When someone applies, they appear here and you get an email." : "Try another tab."}</p></section>
           ) : (
             <form action={declineSelected}>
             <input type="hidden" name="jobId" value={id} />

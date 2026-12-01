@@ -50,7 +50,7 @@ export default async function ClaimListing({ params }: { params: Promise<{ id: s
         <div className="wrap">
           <p className="back"><Link href={`/jobs/${job.id}`}>Back to the job</Link></p>
           <h1>Is this your clinic? Claim your listing</h1>
-          <p className="lede2">We found this job on your own website. Claim it to take control of the listing, for free during our launch.</p>
+          <p className="lede2">We found this job on your own website. Claim it to take control of the listing, free during the launch.</p>
 
           <div className="claimgrid">
             <div className="stackcards">

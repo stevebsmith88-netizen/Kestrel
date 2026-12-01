@@ -37,7 +37,7 @@ export default async function ApplicationDetail({ params, searchParams }: { para
           <p className="back"><Link href="/candidate/applications">Back to my applications</Link></p>
           <p className="kicker">{a.clinic_name} · {a.job_location}</p>
           <h1>{a.job_title}</h1>
-          {notice === "applied" && <p className="notice" role="status">Your application is sent. We will email you when the clinic updates it.</p>}
+          {notice === "applied" && <p className="notice" role="status">Your application is sent. You will get an email when the clinic updates it.</p>}
           {notice === "withdrawn" && <p className="notice" role="status">You have withdrawn this application.</p>}
 
           <section className="card">
