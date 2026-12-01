@@ -66,10 +66,10 @@ export default async function Compare() {
             <h2 id="cmp-why-h">Why clinics choose Kestrel</h2>
             <p>Kestrel is built for eye care in Canada and nothing else, so the roles, the filters and the questions all fit the way clinics hire.</p>
             <ul>
+              <li><strong>No credit card is needed to post during the free launch.</strong> You can try Kestrel without putting a card on file, which some other services ask for even on a short free trial.</li>
               <li>Every post shows a pay range and answers 2 questions: is it an existing vacancy, and do you use AI to screen candidates. It is built around Ontario&apos;s rules from 1st January 2026 and British Columbia&apos;s pay range rule.</li>
               <li>Agencies cannot post, so candidates see jobs from the clinics themselves.</li>
               <li>A pay guide shows how your range compares with what is typical for the role and province, and an ad builder drafts the listing for you.</li>
-              <li>No credit card is needed to post during the free launch.</li>
               <li>Applications arrive on one board, with the resume and cover letter, and you update each candidate&apos;s status as you go.</li>
               <li>Candidates get job alerts and a &quot;Recommended for you&quot; list that shows why each job fits.</li>
             </ul>
@@ -181,8 +181,8 @@ export default async function Compare() {
           <section className="card cmp-cta" aria-labelledby="cmp-cta-h">
             <h2 id="cmp-cta-h">Why Kestrel</h2>
             <p>
-              A {POST_DAYS} day post works out to {perDay(lowest)} to {perDay(highest)} a day, and the Clinic pass brings it to {perPassPost(CLINIC_PASS)} a post. For that you get a board built only for eye care, the pay range and
-              both disclosure questions on every job, and one place for your applicants, with no credit card needed while it is free. Clinics that take a pass during the launch keep that pass price for 12 months or until they cancel.
+              No credit card is needed while it is free. A {POST_DAYS} day post works out to {perDay(lowest)} to {perDay(highest)} a day, and the Clinic pass brings it to {perPassPost(CLINIC_PASS)} a post. For that you get a board built only for eye care, the pay range and
+              both disclosure questions on every job, and one place for your applicants. Clinics that take a pass during the launch keep that pass price for 12 months or until they cancel.
             </p>
             <p className="formbtns">
               <Link href="/#join" className="btn">Join the waitlist</Link>

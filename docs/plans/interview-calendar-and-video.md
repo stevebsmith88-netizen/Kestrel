@@ -12,7 +12,6 @@ Revisit after launch only if clinics ask: a reminder before the interview (email
 - Only the clinic owner is reminded, not the rest of the team.
 
 ## Reminder timing (1st December 2026)
-- Now (Vercel Hobby, 1 run a day): the reminder job runs at 14:30 UTC, after the daily job. Each interview is reminded within the 24 hours before it.
-- At launch (Vercel Pro): change the schedule in `vercel.json` from `30 14 * * *` to `0 * * * *` (every hour). Each person is then reminded about 24 hours before their interview. Nothing else changes: the rule is "starts in the next 24 hours, not yet reminded, not booked in the last 3 hours". Hobby refuses a cron more often than daily, so do not change it before Pro.
+- **Vercel is on Pro (Steve, 1st December 2026)**, so the reminder job runs every hour (`0 * * * *` in `vercel.json`). Each person is reminded about 24 hours before their interview. The rule is "starts in the next 24 hours, not yet reminded, not booked in the last 3 hours". If the project ever drops back to Hobby, set it back to once a day, since Hobby refuses a cron that runs more often and the deploy would fail.
 - Scaling: it has its own 50 second limit, its own run lock and the shared daily email budget. Inbox messages always go; if emails are held back, Steve is told.
-- Calendar icons: Apple, Google and Outlook as line icons beside "Add to calendar" (`components/CalendarButtons.tsx`, `Icon.tsx`), the same style as the social icons, for clinics and candidates.
+- Add to calendar buttons (`components/CalendarButtons.tsx`): a calendar glyph beside the name Apple, Google or Outlook, for clinics and candidates. Steve chose this over copying the companies' logos, which the social icons do but which are harder to draw faithfully. Apple downloads the file, which also works for iCloud and other calendar apps.
