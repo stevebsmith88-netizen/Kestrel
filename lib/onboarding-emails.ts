@@ -77,7 +77,7 @@ function clinicEmail(day: number, f: ClinicFacts, name: string): Built {
   if (day === 3) {
     if (!f.hasSubmitted) {
       return {
-        subject: "Stuck on your first post? Reply and we will help",
+        subject: "Stuck on your first post? Reply for a hand",
         heading: "Need a hand?",
         paragraphs: [hello, "If something on the post a job form is unclear, reply to this email and tell us what. We can also post a job for you if the form is giving you trouble."],
         buttonText: "Open my dashboard",
@@ -127,7 +127,7 @@ function clinicEmail(day: number, f: ClinicFacts, name: string): Built {
         buttonPath: "/clinic",
       }
     : {
-        subject: "Can we help you post your first job?",
+        subject: "Need a hand posting your first job?",
         heading: "Your first post is a few minutes away",
         paragraphs: [hello, "You have an account but have not posted yet. If something got in the way, reply and tell us what, and we will fix it or post the job for you."],
         buttonText: "Post a job",

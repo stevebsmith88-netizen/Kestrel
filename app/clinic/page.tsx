@@ -176,7 +176,7 @@ export default async function ClinicHome({ searchParams }: { searchParams: Promi
               )}
 
               {jobs.length === 0 ? (
-                <section className="card"><p>{postingOn() ? <>You have not posted anything yet. When you are ready, choose <strong>Post a job</strong>.</> : <>Posting opens at our launch in early 2027. Have a look around, and we will email you when it does.</>}</p></section>
+                <section className="card"><p>{postingOn() ? <>You have not posted anything yet. When you are ready, choose <strong>Post a job</strong>.</> : <>Posting opens at launch in early 2027. Have a look around, and you will get an email when it does.</>}</p></section>
               ) : shown.length === 0 && show ? (
                 <section className="card"><p>{SHOW_LABELS[show].empty}</p></section>
               ) : (

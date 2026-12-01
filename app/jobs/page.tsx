@@ -228,8 +228,8 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Rec
             <section className="card emptystate">
               {placeNotFound ? (
                 <>
-                  <h2>We could not find that place</h2>
-                  <p>Check the spelling, or try the nearest larger town. We cover towns of about 1,000 people or more. You can also <Link href="/jobs">start again</Link>.</p>
+                  <h2>That place did not come up</h2>
+                  <p>Check the spelling, or try the nearest larger town. Towns of about 1,000 people or more are covered. You can also <Link href="/jobs">start again</Link>.</p>
                 </>
               ) : view === "me" ? (
                 <>
@@ -239,7 +239,7 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Rec
                     <Link href={pageHref(filters, 1, { view: "all" })} className="btn">Show all jobs</Link>{" "}
                     <Link href="/candidate/profile#looking-for" className="btn ghost">Edit what you are looking for</Link>
                   </p>
-                  {alertHref && <p>Or <Link href={alertHref}>set a job alert</Link> and we will email you when a fitting job is posted.</p>}
+                  {alertHref && <p>Or <Link href={alertHref}>set a job alert</Link> and get an email when a fitting job is posted.</p>}
                 </>
               ) : filtered ? (
                 <>
@@ -257,15 +257,15 @@ export default async function Jobs({ searchParams }: { searchParams: Promise<Rec
                     </>
                   ) : session ? null : (
                     <>
-                      <p>New jobs are added all the time. Join the waitlist and we will tell you when Kestrel opens, and you can set a job alert for your role and province.</p>
+                      <p>New jobs are added all the time. Join the waitlist to hear when Kestrel opens, and set a job alert for your role and province.</p>
                       <Link href="/#join" className="btn">Join the waitlist</Link>
                     </>
                   )}
                 </>
               ) : (
                 <>
-                  <h2>We are still building Kestrel</h2>
-                  <p>There are no jobs here yet, and we are sorry to say so. If you know a clinic that is hiring, please tell them we exist. Join the waitlist and we will tell you the moment the first jobs appear.</p>
+                  <h2>The first jobs are on their way</h2>
+                  <p>There are no jobs here yet. Know a clinic that is hiring? Tell them about Kestrel. Join the waitlist and hear the moment the first jobs appear.</p>
                   <p className="emptyactions">
                     <Link href="/#join" className="btn">Join the waitlist</Link>{" "}
                     <a className="btn ghost" href="mailto:?subject=A%20new%20eye%20care%20job%20board&body=Kestrel%20Eye%20Care%20Jobs%20is%20a%20new%20job%20board%20for%20eye%20care%20in%20Canada.%20Clinics%20can%20post%20jobs%20at%20https%3A%2F%2Feyecarejobs.ca%2Fclinics">Tell a clinic you know</a>

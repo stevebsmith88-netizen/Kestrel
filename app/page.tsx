@@ -56,7 +56,7 @@ function ComingSoon() {
             </svg>
             <p className="board">Canada-wide eye care job board</p>
             <p className="lede">
-              A job board for eye care in Canada, built by someone with over 20 years in the industry. Optometrists, opticians, assistants, clinic teams and suppliers, in one place. Every job shows its pay. We&apos;re launching soon.
+              A job board for eye care in Canada, built by someone with over 20 years in the industry. Optometrists, opticians, assistants, clinic teams and suppliers, in one place. Every job shows its pay. Launching soon.
             </p>
             <a className="btn" href="#join">Join the waitlist</a>
           </div>

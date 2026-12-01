@@ -24,7 +24,7 @@ export default function HomeBelowHero() {
               </ul>
               {comparePageOn() && (
                 <p>
-                  <Link href="/compare">See how our prices compare</Link> with other places to advertise an eye care job.
+                  <Link href="/compare">See how the prices compare</Link> with other places to advertise an eye care job.
                 </p>
               )}
             </article>
@@ -49,7 +49,7 @@ export default function HomeBelowHero() {
           <div className="wrap grid">
             <div className="intro">
               <h2>Be first through the door</h2>
-              <p>Kestrel is built by someone with over 20 years in eye care. Whether you&apos;re hiring or looking, join the waitlist and we&apos;ll let you know the moment Kestrel opens.</p>
+              <p>Kestrel is built by someone with over 20 years in eye care. Whether you&apos;re hiring or looking, join the waitlist and be the first to hear when Kestrel opens.</p>
             </div>
             <div className="panel">
               <WaitlistForm />
@@ -60,9 +60,9 @@ export default function HomeBelowHero() {
             </div>
             <div className="next">
               <h3>What happens next</h3>
-              <p>We send a link to confirm your address. Press it and you are on the list.</p>
+              <p>A link arrives to confirm your address. Press it and you are on the list.</p>
               <p>
-                When Kestrel opens, you hear from us first. Clinics post a job with its pay range under our <Link href="/posting-policy" className="quietlink">posting policy</Link>, and candidates see the pay on each job. Anyone can <Link href="/fake-jobs" className="quietlink">report a fake job</Link>.
+                When Kestrel opens, you hear first. Clinics post a job with its pay range under the <Link href="/posting-policy" className="quietlink">posting policy</Link>, and candidates see the pay on each job. Anyone can <Link href="/fake-jobs" className="quietlink">report a fake job</Link>.
               </p>
               <p>
                 While you wait, see <Link href="/resources#pay">typical pay by province</Link> or read the <Link href="/blog">blog</Link> for help with interviews, resumes and job ads.
