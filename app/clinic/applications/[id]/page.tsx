@@ -96,6 +96,7 @@ export default async function ClinicApplication({ params }: { params: Promise<{ 
                       </>
                     )}
                   </p>
+                  <p className="help">&quot;Add to my calendar&quot; downloads a file that opens in Apple Calendar (iCloud), and in most other calendar apps.</p>
                 </section>
               )}
 

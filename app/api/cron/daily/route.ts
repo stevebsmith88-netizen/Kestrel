@@ -20,6 +20,7 @@ import { sendMilestones } from "@/lib/slack-milestones";
 import { notifySlack } from "@/lib/notify-slack";
 import { sendFoundingReminders } from "@/lib/founding-flow";
 import { notify } from "@/lib/notifications";
+import { REMINDER_KIND, candidateReminder, clinicReminder, reminderDue } from "@/lib/interview-reminder";
 import { applicationNoUpdate, closedAfterTalksText } from "@/lib/notify-text";
 import { submitToIndexNow } from "@/lib/indexnow";
 import { recentlyChangedPages } from "@/lib/page-dates";
@@ -45,6 +46,7 @@ const chunks = <T,>(list: T[], size = 100) => Array.from({ length: Math.ceil(lis
 // Runs once a day (see vercel.json). It:
 //  1. marks live jobs that have passed their 30 days as expired,
 //  2. tells clinics when a job closes in 3 days, asking whether it is filled (and how) or offering 30 more days,
+//  2b. reminds the candidate and the clinic about an interview that starts in the next 24 hours,
 //  3. closes out applications still waiting on a job that ended a week ago, and those at Interview or Offer on a job that
 //     ran out 14 days ago without being marked filled, so candidates are never left waiting,
 //  4. reminds clinics about applications they have not opened for 14 days,
@@ -83,7 +85,7 @@ async function runDaily(request: Request) {
   const started = Date.now();
   const outOfTime = () => Date.now() - started > TIME_LIMIT;
   const now = new Date();
-  const summary = { expiredJobs: 0, closingSoonEmails: 0, closedOutApplications: 0, reminders: 0, applicantSummaries: 0, alertsSent: 0, interestTold: 0, onboardingSent: 0, indexNowSent: 0, outreachSent: 0, outreachStopped: 0, emailsFailed: 0, emailsHeldBack: 0 };
+  const summary = { expiredJobs: 0, closingSoonEmails: 0, closedOutApplications: 0, reminders: 0, interviewReminders: 0, applicantSummaries: 0, alertsSent: 0, interestTold: 0, onboardingSent: 0, indexNowSent: 0, outreachSent: 0, outreachStopped: 0, emailsFailed: 0, emailsHeldBack: 0 };
   const problems: string[] = [];
 
   // Only one run at a time. If two copies started together, every email would go twice.
@@ -148,6 +150,57 @@ async function runDaily(request: Request) {
     if (note(await deliverEmail({ to: contact.notify_email, ...mail }))) {
       await admin.from("jobs").update({ expiry_reminded_at: now.toISOString() }).eq("id", job.id);
       summary.closingSoonEmails += 1;
+    }
+  }
+
+  // 2b. Remind both sides about an interview that starts in the next 24 hours (Steve, 1st December 2026): an inbox message and an email to the
+  // candidate (unless they turned application emails off) and to the clinic's owner (unless they turned reminders off). The inbox message is saved
+  // first and doubles as the "already reminded" record, so running the job twice never sends twice. Nothing new is stored.
+  {
+    const { data: booked, error: bookedError } = await admin
+      .from("applications")
+      .select("id, job_id, candidate_id, job_title, clinic_name, clinic_message, applicant")
+      .eq("status", "interview")
+      .not("job_id", "is", null)
+      .limit(1000);
+    if (bookedError) problems.push(`Reading interviews for reminders: ${bookedError.message}`);
+    for (const a of (booked ?? []).filter((row) => reminderDue(row.clinic_message, now))) {
+      if (outOfTime()) break;
+      const candidateName = (a.applicant as { name?: string } | null)?.name ?? null;
+      const base = { jobTitle: a.job_title as string, clinicName: (a.clinic_name as string) ?? "the clinic", applicationId: a.id as string, message: a.clinic_message as string, candidateName };
+      // Has this person already been reminded about this application in the last 2 days?
+      const already = async (userId: string, href: string) => {
+        const { data, error } = await admin.from("notifications").select("id").eq("user_id", userId).eq("kind", REMINDER_KIND).eq("href", href).gte("created_at", new Date(now.getTime() - 2 * DAY).toISOString()).limit(1);
+        if (error) { problems.push(`Checking interview reminders (has migration 0038 been run?): ${error.message}`); return true; }
+        return (data?.length ?? 0) > 0;
+      };
+
+      // The candidate.
+      const mineCandidate = candidateReminder(base);
+      if (a.candidate_id && !(await already(a.candidate_id as string, mineCandidate.href))) {
+        await notify(admin, a.candidate_id as string, mineCandidate.notice);
+        const { email, wants } = await candidateRecipient(admin, a.candidate_id as string, (a.applicant as { email?: string } | null)?.email);
+        if (email && wants && budget.take()) {
+          const mail = emailLayout({ heading: "Your interview is coming up", paragraphs: mineCandidate.paragraphs, buttonText: mineCandidate.buttonText, buttonUrl: `${SITE_URL}${mineCandidate.href}` });
+          note(await deliverEmail({ to: email, subject: mineCandidate.subject, ...mail }));
+        } else if (email && wants) summary.emailsHeldBack += 1;
+        summary.interviewReminders += 1;
+      }
+
+      // The clinic: the owner of the job's clinic.
+      const { data: job } = await admin.from("jobs").select("employer_id").eq("id", a.job_id).maybeSingle();
+      const { data: employer } = job?.employer_id ? await admin.from("employers").select("owner_user_id").eq("id", job.employer_id).maybeSingle() : { data: null };
+      const ownerId = employer?.owner_user_id as string | undefined;
+      const mineClinic = clinicReminder(base);
+      if (ownerId && !(await already(ownerId, mineClinic.href))) {
+        await notify(admin, ownerId, mineClinic.notice);
+        const { data: contact } = await admin.from("employer_contacts").select("notify_email, notify_reminders").eq("employer_id", job?.employer_id).maybeSingle();
+        if (contact?.notify_email && contact.notify_reminders !== false && budget.take()) {
+          const mail = emailLayout({ heading: "You have an interview coming up", paragraphs: mineClinic.paragraphs, buttonText: mineClinic.buttonText, buttonUrl: `${SITE_URL}${mineClinic.href}` });
+          note(await deliverEmail({ to: contact.notify_email, subject: mineClinic.subject, ...mail }));
+        } else if (contact?.notify_email && contact.notify_reminders !== false) summary.emailsHeldBack += 1;
+        summary.interviewReminders += 1;
+      }
     }
   }
 

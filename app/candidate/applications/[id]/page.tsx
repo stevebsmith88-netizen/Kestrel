@@ -76,6 +76,7 @@ export default async function ApplicationDetail({ params, searchParams }: { para
                         )}
                       </p>
                     )}
+                    {calendar && a.status === "interview" && <p className="help">&quot;Add to my calendar&quot; downloads a file that opens in Apple Calendar (iCloud), and in most other calendar apps.</p>}
                   </>
                 );
               })()}
