@@ -16,7 +16,7 @@ export default async function SignIn({ searchParams }: { searchParams: Promise<{
   if (session) redirect(next ? safeNext(next, homeFor(session.role)) : homeFor(session.role));
   const notice =
     error === "link" ? "That link has expired or was already used. Please sign in, or ask for a new one."
-    : error === "closed" ? "Sign up isn't open yet. Join the waitlist and we will email you the moment Kestrel opens."
+    : error === "closed" ? "Sign up isn't open yet. Join the waitlist and get an email the moment Kestrel opens."
     : error === "google" ? "We could not sign you in with Google. Please try again, or use your email and password."
     : undefined;
   return (

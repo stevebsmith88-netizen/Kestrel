@@ -76,7 +76,7 @@ export default async function CandidateHome({ searchParams }: { searchParams: Pr
           <div className="listhead"><h2>Recommended for you</h2><Link href="/candidate/profile#looking-for" className="btn sm ghost">Edit what you are looking for</Link></div>
           {needsRole ? (
             <section className="card">
-              <p>Choose your role in your profile and we will suggest jobs that fit.</p>
+              <p>Choose your role in your profile to see jobs that fit.</p>
               <Link href="/candidate/profile" className="btn sm">Choose my role</Link>
             </section>
           ) : (
@@ -85,7 +85,7 @@ export default async function CandidateHome({ searchParams }: { searchParams: Pr
               {recs.length === 0 ? (
                 <section className="card">
                   <h3>Nothing matches yet</h3>
-                  <p>Clinics add jobs as they post them. You can widen your distance or lower your pay minimum, or set a job alert and we will email you when something fits.</p>
+                  <p>Clinics add jobs as they post them. You can widen your distance or lower your pay minimum, or set a job alert and get an email when something fits.</p>
                   <p className="formbtns">
                     <Link href="/candidate/profile#looking-for" className="btn sm ghost">Change what I am looking for</Link>
                     <Link href="/candidate/alerts" className="btn sm ghost">Job alerts</Link>

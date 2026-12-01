@@ -38,11 +38,11 @@ export function EmailForm({ current, hasPassword = true }: { current: string; ha
   if (state.message) return <p className="ok-msg" role="status">{state.message}</p>;
   return (
     <form onSubmit={submit} noValidate className="stackform">
-      <p className="help">You sign in with <strong>{current}</strong>. To use a different address, enter it here. We will email a link to both addresses, and the change only happens once you have opened both.</p>
+      <p className="help">You sign in with <strong>{current}</strong>. To use a different address, enter it here. A link goes to both addresses, and the change only happens once you have opened both.</p>
       <Field id="ac-email" label="New email address" required error={e.email}>
         <input id="ac-email" name="email" type="email" autoComplete="email" />
       </Field>
-      <Field id="ac-pass" label="Your password" required error={e.password} hint="So we know it is you.">
+      <Field id="ac-pass" label="Your password" required error={e.password} hint="To confirm it is you.">
         <input id="ac-pass" name="password" type="password" autoComplete="current-password" />
       </Field>
       {state.error && !state.errors && <p className="err form-err" role="alert">{state.error}</p>}
@@ -92,7 +92,7 @@ export function PreferencesForm({ role, prefs, hasClinic }: { role: "candidate" 
       ) : (
         <p className="help">Once you have set up your clinic, you can also choose whether to be emailed about new applicants. <Link href="/clinic/profile">Set up your clinic</Link></p>
       )}
-      <p className="help">We always email you about your security (password resets and changing your email) and about your account, such as a job we have had to take down.</p>
+      <p className="help">Emails about your security (password resets and changing your email) and your account, such as a job taken down, always come through.</p>
       {state.error && <p className="err form-err" role="alert">{state.error}</p>}
       {state.message && <p className="ok-msg" role="status">{state.message}</p>}
       <div><button type="submit" className="btn sm" disabled={pending}>{pending ? "Saving" : "Save my email choices"}</button></div>

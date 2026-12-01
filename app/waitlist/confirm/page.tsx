@@ -16,7 +16,7 @@ export default async function ConfirmWaitlist({ searchParams }: { searchParams: 
   if (done) {
     return (
       <AuthShell title="You are on the list">
-        <p className="auth-intro">Thank you. Your email address is confirmed. We will email you the moment Kestrel opens.</p>
+        <p className="auth-intro">Thank you. Your email address is confirmed. You will get an email the moment Kestrel opens.</p>
         <p className="alt"><Link href="/" className="btn sm ghost">Back to Kestrel</Link></p>
       </AuthShell>
     );

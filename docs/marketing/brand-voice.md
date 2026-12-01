@@ -76,6 +76,7 @@ Optometrists and opticians are registered by each province. Any time registratio
 8. Vary sentence and list lengths. Don't default to lists of 3, to "A, B and C" runs of adjectives, or to a row of bullets that each start with a bold phrase. Prefer paragraphs. Few headings. No bold in emails.
 9. No recruiter cliches ("rockstar", "dynamic team", "fast paced environment" without saying what that means) and no generic AI phrasing.
 10. Emails sign off as "The Kestrel team".
+11. Lead with what the reader gets, not with Kestrel (Steve, 1st December 2026). Write "Get an email the day a job matches" instead of "we will email you", and "The pass costs less" instead of "our pick". Keep "we" and "I" only where a named author makes a fact trustworthy: the date we checked a price, the policies and terms, a reply from the founder, and any post that discloses it comes from Kestrel's founder.
 
 ## Fact rules
 

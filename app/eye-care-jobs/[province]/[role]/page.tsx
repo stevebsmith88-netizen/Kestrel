@@ -44,7 +44,7 @@ export default async function ComboPage({ params }: { params: Params }) {
       jobs={jobs}
       total={total}
       searchHref={`/jobs?province=${encodeURIComponent(province)}&role=${encodeURIComponent(role.role)}`}
-      empty={`Nobody has posted a ${role.name.toLowerCase()} job in ${province} yet. Join the waitlist and we will tell you when one appears, or look at the other roles and provinces below.`}
+      empty={`Nobody has posted a ${role.name.toLowerCase()} job in ${province} yet. Join the waitlist to hear when one appears, or look at the other roles and provinces below.`}
       pay={rolePay(province, role.role)}
       payTitle={`Typical pay for ${role.name.toLowerCase()} roles in ${province}`}
       linkGroups={[

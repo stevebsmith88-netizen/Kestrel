@@ -54,7 +54,7 @@ function clinicEmail(day: number, f: ClinicFacts, name: string): Built {
           heading: "Post your first job",
           paragraphs: [
             hello,
-            "Thanks for registering with Kestrel. If you would like a hand with your first advert, reply to this email and we will help, or post it for you.",
+            "Thanks for registering with Kestrel. If you would like a hand with your first advert, reply to this email for a hand, or ask for it to be posted for you.",
             "Write a few lines about the role and the ad builder gives you a draft to edit. Put the pay range in: candidates on Kestrel see the pay on every job, and a post cannot go live without it.",
             "During launch, a person reads each post before it goes live, usually within 1 business day.",
             "While you are there, add your clinic's Instagram, Facebook or LinkedIn page and tell candidates more about your team in the About box. A complete profile helps attract more candidates.",
@@ -77,7 +77,7 @@ function clinicEmail(day: number, f: ClinicFacts, name: string): Built {
   if (day === 3) {
     if (!f.hasSubmitted) {
       return {
-        subject: "Stuck on your first post? Reply and we will help",
+        subject: "Stuck on your first post? Reply for a hand",
         heading: "Need a hand?",
         paragraphs: [hello, "If something on the post a job form is unclear, reply to this email and tell us what. We can also post a job for you if the form is giving you trouble."],
         buttonText: "Open my dashboard",
@@ -127,7 +127,7 @@ function clinicEmail(day: number, f: ClinicFacts, name: string): Built {
         buttonPath: "/clinic",
       }
     : {
-        subject: "Can we help you post your first job?",
+        subject: "Need a hand posting your first job?",
         heading: "Your first post is a few minutes away",
         paragraphs: [hello, "You have an account but have not posted yet. If something got in the way, reply and tell us what, and we will fix it or post the job for you."],
         buttonText: "Post a job",
@@ -158,7 +158,7 @@ function candidateEmail(day: number, f: CandidateFacts, name: string): Built {
     return {
       subject: "Let new jobs find you",
       heading: "Set a job alert",
-      paragraphs: [hello, "Choose a role and a province, and we email you when a matching job appears. You pick how often, daily, weekly or monthly, and you can stop at any time."],
+      paragraphs: [hello, "Choose a role and a province, and get an email when a matching job appears. You pick how often, daily, weekly or monthly, and you can stop at any time."],
       buttonText: "Set up an alert",
       buttonPath: "/candidate/alerts",
     };

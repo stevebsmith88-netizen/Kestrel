@@ -22,7 +22,7 @@ export default function ClinicLogoCard({ path, name, supabaseUrl }: { path: stri
       <form onSubmit={submit} noValidate className="uploadform">
         <label className="lab" htmlFor="logo-file">{path ? "Replace your logo" : "Upload your logo"}</label>
         <input id="logo-file" name="logo" type="file" accept="image/png,image/jpeg,image/webp" />
-        <p className="help">PNG, JPG or WebP, up to 4 MB. We resize it and take out any hidden details such as location. Logos are public. Use your own logo only, with no photos of patients.</p>
+        <p className="help">PNG, JPG or WebP, up to 4 MB. It is resized, and hidden details such as location are removed. Logos are public. Use your own logo only, with no photos of patients.</p>
         {state.error && <p className="err form-err" role="alert">{state.error}</p>}
         {state.message && <p className="ok-msg" role="status">{state.message}</p>}
         <button type="submit" className="btn sm" disabled={pending}>{pending ? "Uploading" : "Upload"}</button>

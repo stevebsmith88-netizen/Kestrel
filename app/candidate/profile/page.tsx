@@ -41,7 +41,7 @@ export default async function CandidateProfilePage({ searchParams }: { searchPar
                   <Link href={back} className="btn">Back to the job</Link>
                 </>
               ) : (
-                <p>Add what is still needed below, and we will take you back to the job you were applying for.</p>
+                <p>Add what is still needed below, and you go straight back to the job you were applying for.</p>
               )}
             </section>
           )}

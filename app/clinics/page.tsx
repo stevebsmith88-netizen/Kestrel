@@ -15,7 +15,7 @@ export const dynamic = "force-static";
 
 export const metadata: Metadata = shareMetadata({
   title: "Post eye care jobs in Canada",
-  description: "Post jobs and reach eye care professionals across Canada. Create an account to look around now. We expect to launch in early 2027, when posting opens.",
+  description: "Post jobs and reach eye care professionals across Canada. Create an account to look around now. Posting opens at launch in early 2027.",
   path: "/clinics",
 });
 
@@ -72,7 +72,7 @@ export default async function Clinics() {
             <div className="passbox">
               <p className="passhead"><strong>Clinic pass</strong> from <span className="price">{dollars(CLINIC_PASS.monthly)}</span> a month</p>
               <p>Up to {CLINIC_PASS.livePosts} live posts at once, {perPassPost()} a post, for support, patient care, optician and practice lead roles, plus a featured clinic profile.</p>
-              <p className="passpick"><strong>Our pick if you are hiring for {pickAt} or more roles at once.</strong> {pickAt} optician posts cost {dollars(pickAt * OPTICIAN_BAND.price)} one at a time and {dollars(CLINIC_PASS.monthly)} on the pass. With 1 or 2 roles, single posts cost less.</p>
+              <p className="passpick"><strong>Hiring for {pickAt} or more roles at once? The pass is the better fit.</strong> {pickAt} optician posts cost {dollars(pickAt * OPTICIAN_BAND.price)} one at a time and {dollars(CLINIC_PASS.monthly)} on the pass. With 1 or 2 roles, single posts cost less.</p>
               <p className="plusrow"><strong>Clinic pass Plus</strong> <span className="price">{dollars(CLINIC_PASS_PLUS.monthly)}</span> a month. {perPassPost(CLINIC_PASS_PLUS)} a post, with optometrist roles included.</p>
             </div>
             <div className="foundbox">
@@ -83,7 +83,7 @@ export default async function Clinics() {
           </section>
           {launched ? (
             <>
-              {!postingOn() && <p>We are in our pre launch phase, and posting opens at our launch in early 2027. Create your clinic account now to set up your profile, look around and send us feedback, and we will email you when you can post.</p>}
+              {!postingOn() && <p>Posting opens at launch in early 2027. Create your clinic account now to set up your profile and look around, and you will get an email the day you can post.</p>}
               <Link href="/sign-up?type=clinic" className="btn">Create your clinic account</Link>
             </>
           ) : (
