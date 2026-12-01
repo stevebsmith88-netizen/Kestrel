@@ -58,3 +58,13 @@ test("the calendar file has the right times, folds long lines and carries the li
   assert.match(links?.outlook ?? "", /^https:\/\/outlook\.live\.com\/calendar\//);
   assert.equal(buildIcs({ ...event, interview: { format: "phone" } }, now), null);
 });
+
+test("the clinic's own calendar copy names the candidate and speaks to the clinic", () => {
+  const event = { id: "abc", jobTitle: "Optician", clinicName: "Brightview", interview: { format: "phone" as const, date: "2026-11-24", time: "14:00", zone: "America/Toronto", minutes: 30 }, link: null, candidateName: "Sam Lee" };
+  const ics = (buildIcs(event, now) ?? "").replace(/\r\n /g, "");
+  assert.match(ics, /SUMMARY:Interview: Sam Lee\\, Optician/);
+  assert.match(ics, /You will call the candidate\./);
+  assert.doesNotMatch(ics, /The clinic will call you/);
+  // The candidate's copy is unchanged when no name is given.
+  assert.match(buildIcs({ ...event, candidateName: undefined }, now) ?? "", /SUMMARY:Interview: Optician at Brightview/);
+});

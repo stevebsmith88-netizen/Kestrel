@@ -1,0 +1,7 @@
+# Interview calendar and video (Steve, 1st December 2026)
+
+Built: the clinic's own **Add to my calendar** (download, Google, Outlook) and **Join the meeting** on the clinic's application page, shown while the application is at Interview (`app/clinic/applications/[id]/calendar/route.ts`, `candidateName` on `CalendarEvent` in `lib/interview-details.ts`). No SQL. The clinic's copy names the candidate and says "You will call the candidate" for phone interviews. Help topic for clinics updated.
+
+Decided: no built in video platform (VidCruiter, HireVue and similar) and no Zoom account linking. Reasons: enterprise price and partner terms, recorded video is sensitive data (Canadian storage, consent, new vendor, no lawyer yet), those tools score candidates (Kestrel does not rank applicants with AI), and the freeze is 18th December 2026. Clinics already use their own Zoom, Teams or phone.
+
+Revisit after launch only if clinics ask: a reminder before the interview (email or inbox), then possibly a Kestrel hosted room with no recording, after the paralegal has seen it.
