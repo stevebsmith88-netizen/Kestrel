@@ -16,7 +16,7 @@ export const HELP: HelpSection[] = [
         title: "How do I report a problem, suggest a feature or ask for help?",
         keywords: ["bug", "broken", "not working", "error", "feature", "idea", "suggestion", "feedback", "support", "contact", "help request"],
         answer: [
-          "Signed in, open the menu under your initials and choose **Help and feedback**. A person at Kestrel reads everything sent there, and we reply by email.",
+          "Signed in, open the menu under your initials and choose **Help and feedback**. A person at Kestrel reads everything sent there, and the reply comes by email.",
           "A clinic can also ask for help with its account there. The owner can tick a box to let our team see and change the clinic's account for up to 7 days, so we can fix things for you. We can then see your profile, your team, open invitations, your job posts and how many people applied, but never applicants' resumes, cover letters or your private notes. Every change we make is recorded, you are told, and you can take the access back at any time on the same page.",
         ],
         steps: [
@@ -32,7 +32,7 @@ export const HELP: HelpSection[] = [
         keywords: ["about", "overview", "who are you", "job board", "optometry", "opticians"],
         answer: [
           "Kestrel is a job board for eye care across Canada. Optometrists, opticians, optometric assistants and technicians, practice managers and patient care teams look for work here, and independent and corporate practices post side by side. Suppliers and manufacturers that hire directly can post field based roles too, such as sales, training and service.",
-          "Every job shows its pay, and during launch a person on our team reads every post before it goes live. Candidates can apply through Kestrel with a saved resume, or on the clinic's own website when the clinic prefers that.",
+          "Every job shows its pay, and during launch a person reads every post before it goes live. Candidates can apply through Kestrel with a saved resume, or on the clinic's own website when the clinic prefers that.",
         ],
         links: [{ label: "Find jobs", href: "/jobs" }],
       },
@@ -42,7 +42,7 @@ export const HELP: HelpSection[] = [
         keywords: ["cost", "price", "pricing", "fee", "fees", "charge", "credit card", "subscription", "free trial"],
         answer: [
           "Creating an account is free, and so is searching and applying. Candidates never pay to use Kestrel. The costs are all on the clinic side.",
-          "Posting a job is free during the free launch, the first 30 to 60 days, and you do not need a credit card to post. Jobs that go live then stay up for 60 days. When fees begin, we will say so on the site first. The For clinics page always shows the current plans.",
+          "Posting a job is free during the free launch, the first 30 to 60 days, and you do not need a credit card to post. Jobs that go live then stay up for 60 days. When fees begin, the site says so first. The For clinics page always shows the current plans.",
         ],
         links: [{ label: "For clinics", href: "/clinics" }],
       },
@@ -154,7 +154,7 @@ export const HELP: HelpSection[] = [
         title: "How do I change which emails I get?",
         keywords: ["unsubscribe", "notifications", "newsletter", "stop emails", "mute", "marketing", "consent"],
         answer: [
-          "You can choose what we email you about. We always email you about your security, such as a password reset, and about your account, such as a job we have had to take down. Every news or job alert email also has an unsubscribe link.",
+          "You choose what you get emailed about. We always email you about your security, such as a password reset, and about your account, such as a job we have had to take down. Every news or job alert email also has an unsubscribe link.",
           "Candidates can choose news emails and job alert emails separately, and whether to be emailed when a clinic updates an application. Clinics can choose how often to be emailed about new applicants, and whether to be reminded when an application has waited 2 weeks without being opened.",
         ],
         steps: [
@@ -215,7 +215,7 @@ export const HELP: HelpSection[] = [
         ],
         steps: [
           "Open the menu under your initials at the top of the page and press the **gear** beside your name. On a phone, open **Menu** and choose **Account settings**.",
-          "To download, find **Download your information**, type your password (or, if you sign in with Google, your email address) so we know it is you, and press **Download my information**.",
+          "To download, find **Download your information**, type your password (or, if you sign in with Google, your email address) to confirm it is you, and press **Download my information**.",
           "To delete, open **Delete my account** further down the page.",
           "Type your password. If you sign in with Google, type your email address instead.",
           "Type DELETE in capital letters and press **Delete my account for good**.",
@@ -248,7 +248,7 @@ export const HELP: HelpSection[] = [
         keywords: ["sign up", "register", "join", "new account", "signup", "google"],
         answer: [
           "It is free. Your password needs at least 10 characters. A few words you will remember work well.",
-          "After you press the button, we email you a confirmation link. Open it to confirm your address, then sign in. If you use Google, there is no password and no confirmation email, and the next screen asks whether you are looking for a job or hiring.",
+          "After you press the button, a confirmation link arrives by email. Open it to confirm your address, then sign in. If you use Google, there is no password and no confirmation email, and the next screen asks whether you are looking for a job or hiring.",
         ],
         steps: [
           "Choose **Create account** at the top of the page. On a phone, open **Menu** first.",
@@ -399,7 +399,7 @@ export const HELP: HelpSection[] = [
         answer: [
           "The **Apply** box on a job page tells you which kind it is. Some clinics take applications through Kestrel, and others send you to their own careers page.",
           "When you apply through Kestrel, the clinic sees your cover note, your resume and your details: your name, email address, phone number if you added one, role, where you are licensed, years of experience and when you are available. You can follow the application under My applications. When a clinic uses its own site, the box says **Apply on the clinic's website** and opens that site in a new tab. Kestrel cannot see what happens there, so that application does not appear in My applications.",
-          "You can apply to a job once, and you can send up to 30 applications in 24 hours. If you reach that, you can apply again the next day. A cover note is optional, but we recommend one, because clinics tend to read the personal ones first.",
+          "You can apply to a job once, and you can send up to 30 applications in 24 hours. If you reach that, you can apply again the next day. A cover note is optional, but adding one is worth the minute, because clinics tend to read the personal ones first.",
         ],
         steps: [
           "Open the job. On a phone, the small **Apply** button near the top jumps down to the Apply box.",
@@ -439,7 +439,7 @@ export const HELP: HelpSection[] = [
         steps: [
           "Choose **Job alerts** in the bar at the top of the page. On a phone, open **Menu** first.",
           "Under **Add an alert**, choose a role, a province or territory and a type of employer. Leave a choice on \"any\" to hear about more jobs.",
-          "Choose how often we should email you: daily, weekly or monthly.",
+          "Choose how often you want emails: daily, weekly or monthly.",
           "Press **Save this alert**.",
           "To stop one, press **Remove** next to it in **Your alerts**.",
         ],
@@ -458,7 +458,7 @@ export const HELP: HelpSection[] = [
           "Read the **Recommended for you** list and the line under each job that starts **Why this fits**.",
           "Press **Not interested** on any job you do not want to see again in the list.",
           "To bring one back, open **Jobs you marked not interested** under the list and press **Show it again**.",
-          "To change what we suggest, choose **Edit what you are looking for**, update your details on the profile page and press **Save my details**.",
+          "To change the jobs suggested to you, choose **Edit what you are looking for**, update your details on the profile page and press **Save my details**.",
         ],
         links: [{ label: "What you are looking for", href: "/candidate/profile#looking-for" }],
       },
@@ -593,7 +593,7 @@ export const HELP: HelpSection[] = [
           "Under **Tools and specialties**, tick anything that applies. It is optional, and candidates can search by it.",
           "Under **2 quick questions**, answer **Is this an existing vacancy?** and **Do you use AI to screen or select candidates?**",
           "Under **The ad**, type a few lines in the box and press **Write my ad**, or write the description yourself in **Describe the job**.",
-          "Under **How people apply**, choose **Through Kestrel (recommended)**, or choose **On our own careers page** and give its address.",
+          "Under **How people apply**, choose **Through Kestrel (recommended)**, or choose **On your own careers page** and give its address.",
           "Press **Submit for review**, or **Save draft** to finish later.",
         ],
         links: [{ label: "Post a job", href: "/clinic/jobs/new" }],
@@ -615,14 +615,14 @@ export const HELP: HelpSection[] = [
         title: "What happens after I submit a job?",
         keywords: ["review", "approval", "approved", "rejected", "sent back", "in review", "how long", "moderation", "publish"],
         answer: [
-          "During launch, a person on our team reads every post before it goes live, usually within 1 business day. Your dashboard shows the job as **In review**, with the line \"With our team\".",
-          "If it is approved, it goes live and we email you. A job that goes live during the free launch runs for 60 days, and after the free launch a job runs for 30 days. Your dashboard also shows a message about it for 7 days, with a **See your job** button and a **Dismiss** button. If 3 or more jobs are approved at about the same time, they share 1 message with a **Dismiss all** button. Nothing can be published without that check, and you cannot publish a job yourself.",
-          "If we send it back, your dashboard shows a note headed **What to change**. Change what the note asks for and send it again. While a job is in review you can press **Take back to edit** to change it yourself first.",
+          "During launch, a person reads every post before it goes live, usually within 1 business day. Your dashboard shows the job as **In review**, with the line \"With our team\".",
+          "If it is approved, it goes live and you get an email. A job that goes live during the free launch runs for 60 days, and after the free launch a job runs for 30 days. Your dashboard also shows a message about it for 7 days, with a **See your job** button and a **Dismiss** button. If 3 or more jobs are approved at about the same time, they share 1 message with a **Dismiss all** button. Nothing can be published without that check, and you cannot publish a job yourself.",
+          "If it is sent back, your dashboard shows a note headed **What to change**. Change what the note asks for and send it again. While a job is in review you can press **Take back to edit** to change it yourself first.",
         ],
         steps: [
           "Press **Submit for review** at the bottom of the Post a job form.",
           "Open your dashboard by choosing **My dashboard** in the bar at the top.",
-          "Find the job under **Your jobs**. It shows **In review** until we have read it.",
+          "Find the job under **Your jobs**. It shows **In review** until it has been read.",
           "If it comes back, read **What to change**, press **Edit**, fix it and submit again.",
         ],
         links: [{ label: "Your dashboard", href: "/clinic" }],
@@ -659,7 +659,7 @@ export const HELP: HelpSection[] = [
         title: "How do I read and manage applicants, one at a time?",
         keywords: ["applicants", "candidates", "resume", "cv download", "notes", "interview", "offer", "reject", "decline", "reply", "response", "shortlist"],
         answer: [
-          "We email you about new applicants as often as you chose under Email choices, and the email has no personal details in it. The applicants are always on your dashboard, newest first. Opening an application marks it **Viewed**, so the candidate can see it has been read. Then you can read the cover letter and details, download the resume, and move the application along.",
+          "You get emails about new applicants as often as you chose under Email choices, and the email has no personal details in it. The applicants are always on your dashboard, newest first. Opening an application marks it **Viewed**, so the candidate can see it has been read. Then you can read the cover letter and details, download the resume, and move the application along.",
           "When you move an application, the candidate is told by email, unless they turned those emails off, and they can always see the update in their account. An interview, an offer, a kind no, role filled and kept for future roles each need a message, and there is a kind one ready for you to edit. Fill in any details shown in square brackets before you send. For an interview you choose how it will happen (in person, online or by phone), and can add the date, time, address and, for online, a Zoom, Microsoft Teams, Google Meet, Webex or Whereby link. The candidate sees it clearly, gets a **Join the meeting** button, and an email with a calendar file they can add to Apple, Google or Outlook calendars in 1 tap. Create the meeting in your own account first, since Kestrel does not link to your Zoom account yet. Your message is sent with a line saying your clinic wrote it, and any web address in it arrives as plain text, not a link, so the candidate can see where it goes before typing it in. **Kept for future roles** is only offered if the candidate agreed to that when they applied.", "**Shortlisting** is your own working list. No message goes with it and the candidate is not emailed, whether you shortlist one person or tick several. A candidate is never shown that they are shortlisted: they see Viewed until you invite them to interview, make an offer or close the application. You see Shortlisted everywhere.", "We encourage clinics to reply to candidates within 5 days, even with a short no, and the applicants page reminds you how many are waiting. If an application has gone 2 weeks unopened, we send you a reminder email, which you can turn off under Email choices. If a job ends and people are still waiting a week later, we close their applications for you so they are never left hanging, and they see **No update from the clinic**.",
           "Your private notes on an application are for you. The candidate never sees them. Kestrel does not use AI to rank applicants, so the list shows everyone in the order they applied.",
           "If a job ends and you have not given a decision, each application still open is closed as **No update from the clinic**, and the candidate is told: a week after the job ends, or 14 days after for anyone at interview or offer. To keep talking to someone after that, mark the job as filled and tick **Don't close this one yet** beside them.",
@@ -726,7 +726,7 @@ export const HELP: HelpSection[] = [
           "Type your **Work email**, using an address at your clinic's own website, and your role at the clinic. Tick the box saying you are authorised to post for the clinic. Press **Send my verification email**.",
           "If you do not have an address at the clinic's website, tick that box instead and explain how we can confirm you work there. Press **Send my claim for checking**, and a person will check by hand.",
           "Open the email, follow the link and press **Confirm my claim**.",
-          "Wait for our team's check. When it is approved, the listing is yours to manage from your dashboard.",
+          "Wait for the check. When it is approved, the listing is yours to manage from your dashboard.",
         ],
       },
       {

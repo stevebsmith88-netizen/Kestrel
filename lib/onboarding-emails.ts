@@ -54,7 +54,7 @@ function clinicEmail(day: number, f: ClinicFacts, name: string): Built {
           heading: "Post your first job",
           paragraphs: [
             hello,
-            "Thanks for registering with Kestrel. If you would like a hand with your first advert, reply to this email and we will help, or post it for you.",
+            "Thanks for registering with Kestrel. If you would like a hand with your first advert, reply to this email for a hand, or ask for it to be posted for you.",
             "Write a few lines about the role and the ad builder gives you a draft to edit. Put the pay range in: candidates on Kestrel see the pay on every job, and a post cannot go live without it.",
             "During launch, a person reads each post before it goes live, usually within 1 business day.",
             "While you are there, add your clinic's Instagram, Facebook or LinkedIn page and tell candidates more about your team in the About box. A complete profile helps attract more candidates.",
@@ -158,7 +158,7 @@ function candidateEmail(day: number, f: CandidateFacts, name: string): Built {
     return {
       subject: "Let new jobs find you",
       heading: "Set a job alert",
-      paragraphs: [hello, "Choose a role and a province, and we email you when a matching job appears. You pick how often, daily, weekly or monthly, and you can stop at any time."],
+      paragraphs: [hello, "Choose a role and a province, and get an email when a matching job appears. You pick how often, daily, weekly or monthly, and you can stop at any time."],
       buttonText: "Set up an alert",
       buttonPath: "/candidate/alerts",
     };
