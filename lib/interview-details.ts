@@ -147,7 +147,8 @@ function fold(line: string) {
   return out.join("\r\n ");
 }
 
-export type CalendarEvent = { id: string; jobTitle: string; clinicName: string; interview: Interview; link: string | null };
+// candidateName is set only for the clinic's own copy of the event: it then names the candidate and speaks to the clinic.
+export type CalendarEvent = { id: string; jobTitle: string; clinicName: string; interview: Interview; link: string | null; candidateName?: string | null };
 
 function eventFacts(e: CalendarEvent) {
   const i = e.interview;
@@ -155,8 +156,11 @@ function eventFacts(e: CalendarEvent) {
   if (!start) return null;
   const end = new Date(start.getTime() + (i.minutes ?? 30) * 60_000);
   const location = i.format === "in_person" ? i.place ?? "" : i.format === "online" ? e.link ?? "Online" : "Phone call";
-  const description = [`Interview for ${e.jobTitle} with ${e.clinicName}.`, `${FORMAT_LABELS[i.format]}.`, e.link ? `Join: ${e.link}` : "", i.format === "phone" ? "The clinic will call you." : ""].filter(Boolean).join("\n");
-  return { start, end, location, description, summary: `Interview: ${e.jobTitle} at ${e.clinicName}` };
+  const forClinic = e.candidateName !== undefined;
+  const who = e.candidateName?.trim() || "the candidate";
+  const description = [forClinic ? `Interview with ${who} for ${e.jobTitle}.` : `Interview for ${e.jobTitle} with ${e.clinicName}.`, `${FORMAT_LABELS[i.format]}.`, e.link ? `Join: ${e.link}` : "", i.format === "phone" ? (forClinic ? "You will call the candidate." : "The clinic will call you.") : ""].filter(Boolean).join("\n");
+  const summary = forClinic ? `Interview: ${who}, ${e.jobTitle}` : `Interview: ${e.jobTitle} at ${e.clinicName}`;
+  return { start, end, location, description, summary };
 }
 
 export function buildIcs(e: CalendarEvent, now = new Date()): string | null {

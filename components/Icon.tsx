@@ -91,6 +91,15 @@ const PATHS = {
       <path d="M11.5 16.5v-6M11.5 13a2.5 2.5 0 0 1 5 0v3.5" />
     </>
   ),
+  // A calendar page, beside the name of the calendar to add an interview to (Steve, 1st December 2026).
+  calendar: (
+    <>
+      <rect x="3.5" y="5" width="17" height="15" rx="2.5" />
+      <path d="M3.5 10h17" />
+      <path d="M8 3v4M16 3v4" />
+      <path d="M12 13.2v4.3M10.4 14.6l1.6-1.4" />
+    </>
+  ),
 } as const;
 
 export type IconName = keyof typeof PATHS;

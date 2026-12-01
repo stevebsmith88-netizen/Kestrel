@@ -8,6 +8,7 @@ import AppBar from "@/components/AppBar";
 import AppFooter from "@/components/AppFooter";
 import { AppStatusBadge, Steps } from "@/components/AppStatus";
 import NoteForm from "@/components/NoteForm";
+import CalendarButtons from "@/components/CalendarButtons";
 import RegisterCheck from "@/components/RegisterCheck";
 import { DOES, type Does } from "@/lib/licence";
 import StatusForm from "@/components/StatusForm";
@@ -17,6 +18,7 @@ import { canEdit, VIEW_ONLY_TEXT } from "@/lib/team";
 import { APP_LABELS, type AppStatus } from "@/lib/applications";
 import { getApplicationForClinic } from "@/lib/candidate";
 import { longDate } from "@/lib/jobs";
+import { calendarLinks, detailsLines, splitInterview } from "@/lib/interview-details";
 import { cleanSocialUrl } from "@/lib/social-links";
 import { supabaseAdmin } from "@/lib/supabase-server";
 import { supabaseServer } from "@/lib/supabase/server";
@@ -59,6 +61,10 @@ export default async function ClinicApplication({ params }: { params: Promise<{ 
   // Re-checked on the way out, so only a real LinkedIn profile address can ever become a link a clinic clicks.
   const linkedinUrl = cleanSocialUrl("linkedin", who.linkedin_url, "candidate").url || null;
 
+  // The booked interview, kept in the last lines of the message the candidate was sent (no extra storage).
+  const booked = a.status === "interview" ? splitInterview(a.clinic_message) : null;
+  const calendar = booked?.interview ? calendarLinks({ id: a.id, jobTitle: a.job_title, clinicName: a.clinic_name ?? "the clinic", interview: booked.interview, link: booked.link, candidateName: who.name ?? null }) : null;
+
   return (
     <>
       <AppBar session={session} current="/clinic" />
@@ -74,6 +80,19 @@ export default async function ClinicApplication({ params }: { params: Promise<{ 
                 <div className="listhead tight"><h2>Where it stands</h2><AppStatusBadge status={a.status} /></div>
                 <Steps current={a.status} history={history.map((h) => h.status)} />
               </section>
+
+              {booked?.interview && (
+                <section className="card">
+                  <h2>Interview</h2>
+                  <ul className="interviewdetails">
+                    {detailsLines(booked.interview, booked.link).map((line) => <li key={line}>{line}</li>)}
+                  </ul>
+                  <p>
+                    {booked.link && <a className="btn" href={booked.link} target="_blank" rel="noopener noreferrer">Join the meeting<span className="sr"> (opens in a new tab)</span></a>}{" "}
+                  </p>
+                  {calendar && <CalendarButtons fileHref={`/clinic/applications/${a.id}/calendar`} google={calendar.google} outlook={calendar.outlook} />}
+                </section>
+              )}
 
               <section className="card">
                 <h2>Cover letter</h2>
