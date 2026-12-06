@@ -32,15 +32,25 @@ const CHW = 640, CHH = 990;
 const TOP = { y: 160, size: 230 };
 const ROWS = [["THANK", 104, 360], ["YOU", 88, 490], ["FOR", 72, 605], ["FOLLOWING", 56, 705], ["KESTREL", 44, 790]];
 const BOTTOM = ["PRE LAUNCH IS OPEN", 30, 890];
+// Small labels down the left of the chart, as on a real Snellen chart: the top line is 20/200, the bottom line 20/20.
+const LABELS = [["20/200", TOP.y], ...["20/100", "20/70", "20/50", "20/40", "20/30"].map((x, i) => [x, ROWS[i][2]]), ["20/20", BOTTOM[2]]];
 const L = { x: 450, y: 880, r: 400 }; // the lens window on screen
 const READ = ["+0.25", "+0.50", "+0.75", "+1.00", "+1.25", "+1.50", "+1.75", "+1.75", "+2.00"];
 // The kestrel in a white coat with lapels and a pen in the pocket, over the illustration's body.
-const COAT = `<path d="M-44 -150 Q0 -170 44 -150 L50 -30 Q0 -16 -50 -30 Z" fill="${C.paper}" stroke="#C9CED6" stroke-width="3"/>
-  <path d="M-22 -156 L0 -96 L22 -156" fill="none" stroke="#C9CED6" stroke-width="4"/>
-  <rect x="14" y="-92" width="22" height="26" rx="3" fill="none" stroke="#C9CED6" stroke-width="3"/><rect x="20" y="-104" width="5" height="22" rx="2" fill="${C.chestnut}"/>`;
+const COAT = `<clipPath id="coatclip"><rect x="-90" y="-151" width="180" height="200"/></clipPath>
+  <g clip-path="url(#coatclip)">
+    <ellipse cx="0" cy="-102" rx="49" ry="78" fill="${C.paper}" stroke="#C9CED6" stroke-width="3" transform="rotate(-12 0 -104)"/>
+    <path d="M-34 -160 C -60 -110, -56 -50, -26 -4 C -10 -50, -6 -112, -14 -164 Z" fill="#F1ECE3" stroke="#C9CED6" stroke-width="3"/>
+    <path d="M-27 -120 C -36 -92, -34 -60, -24 -30" fill="none" stroke="#DAD3C7" stroke-width="2.5"/>
+  </g>
+  <path d="M-6 -151 L7 -106 L-2 -140 Z" fill="#E6DED1" stroke="#C9CED6" stroke-width="2"/>
+  <path d="M24 -151 L11 -106 L21 -138 Z" fill="#E6DED1" stroke="#C9CED6" stroke-width="2"/>
+  <circle cx="9" cy="-88" r="4" fill="#C9CED6"/><circle cx="8" cy="-66" r="4" fill="#C9CED6"/>
+  <rect x="18" y="-132" width="17" height="19" rx="3" fill="none" stroke="#C9CED6" stroke-width="2.5"/><rect x="23" y="-143" width="4.5" height="18" rx="2" fill="${C.chestnut}"/>`;
 const chart = (id) => `<div id="${id}" style="position:absolute;left:0;top:0;width:${CHW}px;height:${CHH}px;background:${C.paper};border:14px solid ${C.body};border-radius:10px;box-sizing:border-box;transform-origin:0 0">
   <div id="${id}top" style="position:absolute;left:0;right:0;top:${TOP.y - 130}px;height:260px;perspective:900px"><div id="${id}big" style="text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:${TOP.size}px;line-height:260px;color:${C.navy}"><span id="${id}E">E</span><span id="${id}200" style="display:none;color:${C.chestnut}">200</span></div></div>
   ${ROWS.map((r, i) => `<p id="${id}r${i}" style="position:absolute;left:0;right:0;top:${r[2]}px;transform:translateY(-50%);margin:0;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:.18em;font-size:${r[1]}px;color:#C9CED6">${r[0]}</p>`).join("")}
+  ${LABELS.map(([x, y]) => `<p style="position:absolute;left:34px;top:${y}px;transform:translateY(-50%);margin:0;font-family:Arial,Helvetica,sans-serif;font-size:20px;color:#A9B0BA">${x}</p>`).join("")}
   <p id="${id}rb" style="position:absolute;left:0;right:0;top:${BOTTOM[2]}px;transform:translateY(-50%);margin:0;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:.18em;font-size:${BOTTOM[1]}px;color:#C9CED6">${BOTTOM[0]}</p></div>`;
 const PHOROPTER = `<g><path d="M-330 -120 Q-330 -190 -250 -190 L250 -190 Q330 -190 330 -120 L330 110 Q330 170 250 170 L-250 170 Q-330 170 -330 110 Z" fill="${C.body}"/>
   <rect x="-40" y="-260" width="80" height="80" rx="14" fill="${C.body}"/><rect x="-14" y="-420" width="28" height="170" fill="#22304A"/>
@@ -116,13 +126,17 @@ window.render = (t) => {
   if (t >= T.better - 0.4) { prev = ROWS[ROWS.length - 1][2]; fy = TOP.y + 120; k = io(span(t, T.better - 0.4, T.better)); }
   const focusY = lerp(prev, fy, k);
   // Blur: soft until the first click, a little soft as the lens moves to each line, then 1 soft, 2 softer, 2 clear.
-  let blur = t < T.flip ? 14 : 0;
-  if (t >= T.flip && t < T.flip + 0.2) blur = 14 * (1 - span(t, T.flip, T.flip + 0.15));
-  for (let i = 0; i < ROWS.length; i++) { const a = rowAt(i); if (t >= a - 0.35 && t < a) blur = 6; if (t >= a && t < a + 0.12) blur = 6 * (1 - span(t, a, a + 0.12)); }
-  if (t >= T.one && t < T.two) blur = 3; if (t >= T.two && t < T.clear) blur = 7; if (t >= T.clear) blur = 7 * (1 - out(span(t, T.clear, T.clear + 0.5)));
+  const steps = [26, 15, 11, 8, 6, 4, 3]; // before the first click, after it, then after each of the 5 lines
+  let level = steps[0];
+  if (t >= T.flip) level = steps[1];
+  for (let i = 0; i < ROWS.length; i++) if (t >= rowAt(i)) level = steps[2 + i];
+  const ease = (from, to, a) => lerp(from, to, out(span(t, a, a + 0.18)));
+  let blur = t < T.flip ? steps[0] : ease(steps[0], steps[1], T.flip);
+  for (let i = 0; i < ROWS.length; i++) { const a = rowAt(i); if (t >= a - 0.35 && t < a) blur = steps[1 + i] + 1.5; if (t >= a) blur = ease(steps[1 + i] + 1.5, steps[2 + i], a); }
+  if (t >= T.one) blur = 3; if (t >= T.two) blur = 6; if (t >= T.clear) blur = 6 * (1 - out(span(t, T.clear, T.clear + 0.5)));
   // The world: inside the lens the chart is big and centred on the line being read; on the pull back it shrinks onto the far wall.
   const pb = io(span(t, T.back, T.back + 1.2));
-  const sIn = 1.45, sOut = 0.5, s = lerp(sIn, sOut, pb);
+  const sIn = 1.22, sOut = 0.5, s = lerp(sIn, sOut, pb);
   const cx = lerp(L.x, 430, pb), cy = lerp(L.y, 720, pb), fyy = lerp(focusY, CHH / 2, pb);
   el("world").style.transform = "translate(" + (cx - (CHW / 2) * s) + "px," + (cy - fyy * s) + "px) scale(" + s + ")";
   el("world").style.filter = "blur(" + blur * (1 - pb) + "px)";
@@ -168,7 +182,7 @@ await tab.evaluate(() => document.fonts.ready);
 await tab.waitForTimeout(300);
 const frame = tab.locator("#f");
 if (process.env.STILLS) {
-  for (const t of [1.6, 3.2, 5.2, 7.6, 11.5, 16.0, 19.0, 21.6, 23.0]) {
+  for (const t of [1.6, 3.2, 4.7, 5.7, 6.7, 7.7, 8.7, 19.0, 23.0]) {
     await tab.evaluate((x) => window.render(x), t);
     await frame.screenshot({ path: join(process.env.STILLS, `pv-${String(t).replace(".", "-")}.jpg`), type: "jpeg", quality: 80 });
   }
