@@ -71,6 +71,10 @@ Stories built: 6 Story polls, Small Business Saturday (3), Maple Monday (2).
 - The launch date (between 18th January and 2nd February 2027) for Takes flight, the countdown Stories and the launch photo.
 - The January recordings: Call Me Maybe, The Hockey Song, Life Is a Highway, If I Had $1,000,000, Summer of '69 (on hold at Steve's request).
 
+## 200 followers (Steve, 6th December 2026)
+
+Eye chart Reel (`build-200-chart-reel.mjs`): the big E on the top line flips to 200, the chart spells THANK YOU FOR FOLLOWING KESTREL, a phoropter asks "Better 1... or 2?", and the bottom line reads "Pre launch is open". Built to a placeholder beat; retime to Steve's recording of I Can See Clearly Now, then post the day the account passes 200. Never make 20/200 vision itself the joke.
+
 ## Next up
 
 **Canadian classics series** (Steve, 29th November 2026): Canadian artists, instantly recognisable, a reason for people to come back.
