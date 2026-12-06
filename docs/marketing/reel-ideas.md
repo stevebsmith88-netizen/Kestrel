@@ -84,7 +84,7 @@ One at a time, each storyboarded properly before building. Order agreed: bingo f
 | --- | --- | --- |
 | Job hunt bingo | Built 6th December 2026 (`build-bingo-reel.mjs`), timed to 1234 (Feist). | Candidates |
 | Peg drop board | Built 6th December 2026 (`build-drop-reel.mjs`, episode 1: Optician, British Columbia, Job Bank median $29.00 an hour). The kestrel flies in and drops the chip from its beak. Song: Blinding Lights, intro, 171 beats a minute (retime the start to Steve's recording). A series: later episodes land on other roles. | Candidates |
-| Cornhole | Built 6th December 2026 (`build-cornhole-reel.mjs`): in a clinic break room with a frame display wall, "Rockstar wanted", "We're like a family" and "Must be flexible" miss; pay shown, existing vacancy and AI screening go in, 3 for 3. Song: Takin' Care of Business (BTO), chorus; placeholder 130 beats a minute until Steve's recording. | Both |
+| Cornhole | Built 6th December 2026 (`build-cornhole-reel.mjs`): in a clinic break room with a frame display wall, "Rockstar wanted", "We're like a family" and "Must be flexible" miss; pay shown, existing vacancy and AI screening go in, 3 for 3. Song: Takin' Care of Business (BTO), chorus, Steve's recording, 129.6 beats a minute; the hits land on "business". | Both |
 | Scratch card | "Scratch to reveal the pay"; on Kestrel, no scratching required. | Candidates |
 | Slot machine | Role, province, pay reels; jackpot: every job shows its pay. A series by province, Job Bank figures labelled. | Both |
 | Claw machine | Vague ads slip from the claw; the job card with the pay is the win. | Candidates |

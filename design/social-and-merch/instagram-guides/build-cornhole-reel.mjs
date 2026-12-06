@@ -1,9 +1,10 @@
 // "Job ad cornhole" Reel (Steve, 6th December 2026), game Reels 3 of 8, for candidates and clinics: in a clinic break room (a frame
 // display wall behind), the kestrel throws bean bags labelled with job ad lines. "Rockstar wanted", "We're like a family" and "Must be
 // flexible" miss; then "Pay shown", "Existing vacancy: Yes" and "AI screening: No" go in, 1 per chorus line: 3 for 3. Every Kestrel job
-// must show its pay and answer both questions. Song: Takin' Care of Business (Bachman-Turner Overdrive), the chorus; built to a
-// placeholder 130 beats a minute until Steve sends the recording (retime B and the hits to land on "business"). Side margins follow
-// the tall phone crop rule. The kestrel call is added at the logo by ../audio/add-kestrel-call.mjs. The bird is the illustration.
+// must show its pay and answer both questions. Song: Takin' Care of Business (Bachman-Turner Overdrive), the chorus, Steve's recording
+// (6th December 2026): 129.6 beats a minute, B(n) = 0.292 + n x 0.4629 s; "business" lands on B(3), B(11), B(19) and B(27). The 3
+// misses are chucked fast in the first line; the 3 hits drop into the hole on the next 3 "business". Side margins follow the tall
+// phone crop rule. The kestrel call is added at the logo by ../audio/add-kestrel-call.mjs. The bird is the illustration.
 // Run from the repo root: node design/social-and-merch/instagram-guides/build-cornhole-reel.mjs
 // 1080 x 1920, 30 frames a second, 21 seconds. Needs ffmpeg. The cover is its own simple design.
 import { createRequire } from "node:module";
@@ -22,19 +23,19 @@ const brand = (f) => pathToFileURL(join(ROOT, "public/brand", f)).href;
 const C = { navy: "#1B2B4B", soft: "#2B3F5F", chestnut: "#A4502C", deep: "#8C4024", cream: "#F7F1E6", paper: "#FBF8F2", line: "#E3D9C8", buff: "#D8B48A", slate: "#5A6672", mist: "#DCE3E6" };
 const FPS = 30;
 const SECONDS = 21;
-const BEAT = 60 / 130, B = (n) => 0.3 + n * BEAT;
+const BEAT = 0.4629, B = (n) => 0.292 + n * BEAT;
 const FLIGHT = 0.8;
 const HOLE = [670, 1075];
 // Each throw: its label, when it leaves the wing, where it ends up, and how it misses.
 const THROWS = [
-  { t: "Rockstar wanted", at: B(4), to: [600, 1440], miss: "short" },
-  { t: "We&apos;re like a family", at: B(8), to: [880, 1300], miss: "side" },
-  { t: "Must be flexible", at: B(12), to: [700, 900], miss: "back" },
-  { t: "Pay shown", at: B(20) - FLIGHT, to: HOLE, hit: 1 },
-  { t: "Existing vacancy: Yes", at: B(24) - FLIGHT, to: HOLE, hit: 2 },
-  { t: "AI screening: No", at: B(28) - FLIGHT, to: HOLE, hit: 3 },
+  { t: "Rockstar wanted", at: B(3) - FLIGHT, to: [600, 1440], miss: "short" },
+  { t: "We&apos;re like a family", at: B(5) - FLIGHT, to: [880, 1300], miss: "side" },
+  { t: "Must be flexible", at: B(7) - FLIGHT, to: [700, 900], miss: "back" },
+  { t: "Pay shown", at: B(11) - FLIGHT, to: HOLE, hit: 1 },
+  { t: "Existing vacancy: Yes", at: B(19) - FLIGHT, to: HOLE, hit: 2 },
+  { t: "AI screening: No", at: B(27) - FLIGHT, to: HOLE, hit: 3 },
 ];
-const T = { title: 0.3, turn: B(16), win: B(30), end: B(36) };
+const T = { title: 0.05, turn: B(8), win: B(29), end: B(36) };
 export const LOGO_AT = T.end;
 const FROM = [330, 1150]; // where the bag leaves the kestrel's wing
 const frames = (x, y, c) => `<g transform="translate(${x} ${y})"><circle cx="-17" cy="0" r="14" fill="none" stroke="${c}" stroke-width="5"/><circle cx="17" cy="0" r="14" fill="none" stroke="${c}" stroke-width="5"/><path d="M-3 -2 h6" stroke="${c}" stroke-width="4"/></g>`;
@@ -90,7 +91,7 @@ body{margin:0}p{margin:0}
 </div>
 <script>
 const T = ${JSON.stringify(T)}, THROWS = ${JSON.stringify(THROWS)}, FROM = ${JSON.stringify(FROM)}, HOLE = ${JSON.stringify(HOLE)}, FLIGHT = ${FLIGHT};
-const BEAT = ${BEAT}, B = (n) => 0.3 + n * BEAT;
+const BEAT = ${BEAT}, B = (n) => 0.292 + n * BEAT;
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const span = (t, a, b) => clamp((t - a) / (b - a));
 const out = (x) => 1 - Math.pow(1 - x, 3);
@@ -101,10 +102,10 @@ window.render = (t) => {
   const fade = (id, a, gone) => { const v = out(span(t, a, a + 0.35)); el(id).style.opacity = v * (1 - span(t, gone - 0.25, gone)); el(id).style.transform = "translateY(" + 18 * (1 - v) + "px)"; };
   fade("h1", T.title, T.turn); fade("h2", T.turn, T.win); fade("h3", T.win, T.end);
   // The label of the bag in the air, big enough to read, in grey for the misses and chestnut for the hits.
-  let lab = null; THROWS.forEach((x) => { if (t >= x.at - 0.25 && t < x.at + FLIGHT + 0.7) lab = x; });
+  let lab = null; THROWS.forEach((x) => { if (t >= x.at - 0.15 && t < x.at + FLIGHT + (x.hit ? 0.7 : 0.15)) lab = x; });
   el("label").innerHTML = lab ? (lab.hit ? "" : "&ldquo;") + lab.t + (lab.hit ? " ✓" : "&rdquo;") : "";
   el("label").style.color = lab && lab.hit ? "${C.chestnut}" : "${C.slate}";
-  el("label").style.opacity = lab ? out(span(t, lab.at - 0.25, lab.at)) * (1 - span(t, lab.at + FLIGHT + 0.45, lab.at + FLIGHT + 0.7)) : 0;
+  el("label").style.opacity = lab ? out(span(t, lab.at - 0.15, lab.at)) * (lab.hit ? 1 - span(t, lab.at + FLIGHT + 0.45, lab.at + FLIGHT + 0.7) : 1) : 0;
   let score = 0, windup = 0;
   THROWS.forEach((x, i) => {
     const g = el("bag" + i), k = span(t, x.at, x.at + FLIGHT), landed = t >= x.at + FLIGHT;
@@ -145,7 +146,7 @@ await tab.evaluate(() => document.fonts.ready);
 await tab.waitForTimeout(300);
 const frame = tab.locator("#f");
 if (process.env.STILLS) {
-  for (const t of [2.3, 3.3, 4.9, 7.0, 8.2, 9.0, 12.0, 13.4, 15.0, 19.0]) {
+  for (const t of [1.3, 2.3, 3.2, 4.4, 5.6, 9.3, 13.0, 14.2, 18.0]) {
     await tab.evaluate((x) => window.render(x), t);
     await frame.screenshot({ path: join(process.env.STILLS, `co-${String(t).replace(".", "-")}.jpg`), type: "jpeg", quality: 80 });
   }

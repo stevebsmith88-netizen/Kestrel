@@ -65,8 +65,8 @@ body{margin:0}p{margin:0}
 </div>
 </div>
 <script>
-const T = {"title":0.3,"turn":7.684615384615385,"win":14.146153846153847,"end":16.915384615384617}, THROWS = [{"t":"Rockstar wanted","at":2.146153846153846,"to":[600,1440],"miss":"short"},{"t":"We&apos;re like a family","at":3.9923076923076923,"to":[880,1300],"miss":"side"},{"t":"Must be flexible","at":5.838461538461538,"to":[700,900],"miss":"back"},{"t":"Pay shown","at":8.730769230769232,"to":[670,1075],"hit":1},{"t":"Existing vacancy: Yes","at":10.576923076923077,"to":[670,1075],"hit":2},{"t":"AI screening: No","at":12.423076923076923,"to":[670,1075],"hit":3}], FROM = [330,1150], HOLE = [670,1075], FLIGHT = 0.8;
-const BEAT = 0.46153846153846156, B = (n) => 0.3 + n * BEAT;
+const T = {"title":0.05,"turn":3.9951999999999996,"win":13.716099999999999,"end":16.956400000000002}, THROWS = [{"t":"Rockstar wanted","at":0.8807,"to":[600,1440],"miss":"short"},{"t":"We&apos;re like a family","at":1.8064999999999996,"to":[880,1300],"miss":"side"},{"t":"Must be flexible","at":2.7322999999999995,"to":[700,900],"miss":"back"},{"t":"Pay shown","at":4.5839,"to":[670,1075],"hit":1},{"t":"Existing vacancy: Yes","at":8.287099999999999,"to":[670,1075],"hit":2},{"t":"AI screening: No","at":11.990299999999998,"to":[670,1075],"hit":3}], FROM = [330,1150], HOLE = [670,1075], FLIGHT = 0.8;
+const BEAT = 0.4629, B = (n) => 0.292 + n * BEAT;
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const span = (t, a, b) => clamp((t - a) / (b - a));
 const out = (x) => 1 - Math.pow(1 - x, 3);
@@ -77,10 +77,10 @@ window.render = (t) => {
   const fade = (id, a, gone) => { const v = out(span(t, a, a + 0.35)); el(id).style.opacity = v * (1 - span(t, gone - 0.25, gone)); el(id).style.transform = "translateY(" + 18 * (1 - v) + "px)"; };
   fade("h1", T.title, T.turn); fade("h2", T.turn, T.win); fade("h3", T.win, T.end);
   // The label of the bag in the air, big enough to read, in grey for the misses and chestnut for the hits.
-  let lab = null; THROWS.forEach((x) => { if (t >= x.at - 0.25 && t < x.at + FLIGHT + 0.7) lab = x; });
+  let lab = null; THROWS.forEach((x) => { if (t >= x.at - 0.15 && t < x.at + FLIGHT + (x.hit ? 0.7 : 0.15)) lab = x; });
   el("label").innerHTML = lab ? (lab.hit ? "" : "&ldquo;") + lab.t + (lab.hit ? " ✓" : "&rdquo;") : "";
   el("label").style.color = lab && lab.hit ? "#A4502C" : "#5A6672";
-  el("label").style.opacity = lab ? out(span(t, lab.at - 0.25, lab.at)) * (1 - span(t, lab.at + FLIGHT + 0.45, lab.at + FLIGHT + 0.7)) : 0;
+  el("label").style.opacity = lab ? out(span(t, lab.at - 0.15, lab.at)) * (lab.hit ? 1 - span(t, lab.at + FLIGHT + 0.45, lab.at + FLIGHT + 0.7) : 1) : 0;
   let score = 0, windup = 0;
   THROWS.forEach((x, i) => {
     const g = el("bag" + i), k = span(t, x.at, x.at + FLIGHT), landed = t >= x.at + FLIGHT;
