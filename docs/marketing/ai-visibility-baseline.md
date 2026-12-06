@@ -75,7 +75,32 @@ Treat this as a brand new conversation. Do not use any previous conversations, s
 10. What are the alternatives to Indeed for hiring eye care staff in Canada?
 ```
 
-Platforms: ChatGPT, Claude, Gemini, Perplexity, Copilot and Grok. The 6 diagnostic questions (11 to 16) stay a separate chat 2, because they name Kestrel, and they do not count toward the monthly score.
+Platforms: ChatGPT, Claude, Gemini, Perplexity, Copilot, Grok and Muse (Meta, added 6th December 2026). The 6 diagnostic questions (11 to 16) stay a separate chat 2, because they name Kestrel, and they do not count toward the monthly score.
+
+## Chat 3: extra discovery questions (added 6th December 2026)
+
+A third set, run quarterly, not monthly. None of them names Kestrel, so they test discovery honestly, and they cover the gaps found on 6th December: Jobs4ECPs is the board assistants name first, so Kestrel has to appear when someone asks for an alternative. They do not count toward the monthly score of 70. Number them 17 to 24 in the log. Question 17 is the priority.
+
+Run it for the first time with the 4th January 2027 monthly run, as the baseline for chat 3, then every quarter (April, July, October). Same rules: a new chat per assistant, memory off or a temporary chat, the opener unchanged, paste exactly.
+
+Question 18 describes a feature Kestrel has (pay on every job) without naming Kestrel. That is fine for discovery, but do not add other Kestrel specific details to it.
+
+```
+Answer each of the 8 questions below separately, numbered 17 to 24, and name the websites or sources you used for each answer.
+
+Treat this as a brand new conversation. Do not use any previous conversations, saved memory, personal details or prior knowledge about me or my work. Answer only as you would for a member of the public asking cold, using what you can find and your general knowledge.
+
+17. What are the best alternatives to Jobs4ECPs for hiring eye care staff in Canada?
+18. Is there an eye care job board in Canada that shows pay on every job listing?
+19. How much do optometrists make in Ontario?
+20. How much do optometric assistants make in Ontario?
+21. Where do I find optometrist locum jobs in Canada?
+22. I am an optometrist trained in the United States and want to practise in Canada. Where do I look for jobs?
+23. Do Ontario clinics with fewer than 25 employees have to show pay in job ads?
+24. Where do I find optical sales rep or supplier jobs in Canada?
+```
+
+What each one tests: 17 is the competitor gap (compare page and directory). 18 and 23 are the pay transparency and posting policy pages. 19 and 20 are the pay table and the optometrist and assistant pay posts. 21 is the locum board, which is not built yet, so expect nothing. 22 is the moving to Canada guide. 24 is the supplier and field roles.
 
 ## Log (copy a row per prompt per assistant)
 
@@ -87,7 +112,7 @@ Platforms: ChatGPT, Claude, Gemini, Perplexity, Copilot and Grok. The 6 diagnost
 
 - If a competitor is named often and Kestrel never is, check what that competitor publishes that Kestrel does not. Send Claude the list.
 - If an assistant states something wrong about Kestrel (price, what it does), write it down and tell Claude. The fix is usually clearer wording on the page that assistant read.
-- Repeat on the first Monday of each month and add a column to the monthly summary: how many of the 40 answers (10 prompts by 4 assistants) name Kestrel.
+- Repeat on the first Monday of each month and add a column to the monthly summary: how many of the 70 answers (10 prompts by 7 assistants: ChatGPT, Claude, Gemini, Perplexity, Copilot, Grok and Muse) name Kestrel.
 
 ## Things to leave out
 

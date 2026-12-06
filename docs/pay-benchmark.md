@@ -81,3 +81,12 @@ Nothing on the site changes until that is known. The same check applies to every
 ## Pay bases other than salary and hourly (Phase 2, 9th November 2026)
 
 The "typical pay" line compares **salary and hourly pay only**. It stays quiet for a daily rate, a daily minimum guarantee and a percentage of production, because Job Bank has no daily or percentage figure and turning a daily rate into a year would overstate a part time optometrist. Kestrel's own posted pay statistics skip those jobs too, and "Recommended for you" never drops a job because a daily or percentage pay cannot be compared with a candidate's minimum (`yearlyPay` in `lib/job-pay.ts`). Optometrist wages stay off the public pay table.
+
+## Check of 6th December 2026 (after the AI assistant visibility run)
+
+The pay table is built from the 2026 Job Bank file (revised 18th November 2026), and the Resources page and the pay summary page say so. For Alberta opticians it shows $25.00 (first quartile), $28.00 (median) and $33.00 (third quartile). The note above, written against the 2025 file, said the top figure was $39.40, and that no longer applies.
+
+Seven AI assistants were asked about optician pay in Alberta. Three (Grok, Gemini, Muse) quoted the 2026 Job Bank page: $25.00 low, $28.00 median, $40.87 high. Four (ChatGPT, Claude, Perplexity, Copilot) quoted the 2025 page: $17.36, $28.00, $39.40. The median is $28.00 in both and in Kestrel's table. Kestrel's low matches the 2026 page, and its top ($33.00) differs from Job Bank's $40.87 because Kestrel labels its range "the middle half of pay" and Job Bank's "high" is a different measure.
+
+Open for Steve: add 1 line under the pay table on the Resources page saying that Job Bank's own page may show a wider low and high than the middle half shown here. Not built.
+
