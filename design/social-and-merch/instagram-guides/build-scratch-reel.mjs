@@ -3,7 +3,7 @@
 // time scratching for the pay?", then on "I know I can treat you better" the ticket flips to a Kestrel job card with the pay printed
 // (an Example: patient care coordinator in Ontario, $20 to $24 an hour, around Job Bank's $21.03 median for patient care and reception).
 // Song: Treat You Better (Shawn Mendes, Canadian), Steve's recording: 83 beats a minute, B(n) = 0.123 + n x 0.7227 s; "I know I can treat
-// you better" B(1) and B(26), "Tell me why are we wasting time" B(18). Not Rockstar (Photograph is already Nickelback). Side margins
+// you better" B(1) and B(26), "Tell me why are we wasting time" B(18); the logo comes in 3 beats after the flip, B(29). Not Rockstar (Photograph is already Nickelback). Side margins
 // follow the tall phone crop rule. The kestrel call is added at the logo by ../audio/add-kestrel-call.mjs.
 // Run from the repo root: node design/social-and-merch/instagram-guides/build-scratch-reel.mjs
 // 1080 x 1920, 30 frames a second, 27 seconds. Needs ffmpeg. The cover is its own simple design.
@@ -22,7 +22,7 @@ const font = (f) => pathToFileURL(join(ROOT, "node_modules/@fontsource", f)).hre
 const brand = (f) => pathToFileURL(join(ROOT, "public/brand", f)).href;
 const C = { navy: "#1B2B4B", chestnut: "#A4502C", deep: "#8C4024", cream: "#F7F1E6", paper: "#FBF8F2", line: "#E3D9C8", buff: "#D8B48A", slate: "#5A6672", mist: "#DCE3E6" };
 const FPS = 30;
-const SECONDS = 27;
+const SECONDS = 25;
 const BEAT = 0.7227, B = (n) => 0.123 + n * BEAT;
 const TX = 120, TY = 540, TW = 740, TH = 900;
 const PANELS = [
@@ -30,7 +30,7 @@ const PANELS = [
   { t: "Pay: DOE", at: B(7), dur: 0.7 },
   { t: "Depends on the candidate", at: B(11), dur: 1.3 },
 ].map((p, i) => ({ ...p, x: TX + 40, y: TY + 190 + i * 230, w: TW - 80, h: 190 }));
-const T = { title: 0.1, nowin: B(14), waste: B(18), flip: B(26), end: B(32) };
+const T = { title: 0.1, nowin: B(14), waste: B(18), flip: B(26), end: B(29) };
 export const LOGO_AT = T.end;
 const zig = (p) => { const pts = []; const rows = 4; for (let r = 0; r <= rows; r++) { const y = p.y + 20 + (r * (p.h - 40)) / rows; pts.push(r % 2 ? [p.x + p.w - 30, y] : [p.x + 30, y]); } return "M" + pts.map((q) => q.join(" ")).join(" L"); };
 
@@ -71,9 +71,9 @@ body{margin:0}p{margin:0}
   <p style="font-family:Poppins;font-weight:600;font-size:30px;letter-spacing:.12em;color:${C.chestnut};margin-top:10px">KESTREL EYE CARE JOBS</p>
   <p style="font-family:'DM Serif Display';font-size:74px;line-height:1.05;color:${C.navy};margin-top:24px">Patient care coordinator</p>
   <p style="font-family:Poppins;font-weight:600;font-size:34px;color:${C.slate};margin-top:26px">Full time &middot; Ontario</p>
-  <p style="font-family:'DM Serif Display';font-size:76px;color:${C.chestnut};margin-top:40px;white-space:nowrap">$20 to $24 an hour</p>
-  <p style="font-family:'DM Serif Display';font-size:46px;color:${C.navy};margin-top:40px">&check; Existing vacancy: Yes</p>
-  <p style="font-family:'DM Serif Display';font-size:46px;color:${C.navy};margin-top:16px">&check; The pay, printed on the job</p>
+  <p id="bpay" style="font-family:'DM Serif Display';font-size:76px;color:${C.chestnut};margin-top:40px;white-space:nowrap;transform-origin:left center">$20 to $24 an hour</p>
+  <p id="bt0" style="font-family:'DM Serif Display';font-size:46px;color:${C.navy};margin-top:40px">&check; Existing vacancy: Yes</p>
+  <p id="bt1" style="font-family:'DM Serif Display';font-size:46px;color:${C.navy};margin-top:16px">&check; The pay, printed on the job</p>
  </div>
 </div></div>
 <svg class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920">
@@ -134,6 +134,9 @@ window.render = (t) => {
   el("nowin").setAttribute("transform", "translate(" + (TX + TW / 2) + " " + (TY + 520) + ") rotate(-12) scale(" + (nw <= 0 ? 2 : 2 - out(nw)) + ")");
   const fl = io(span(t, T.flip, T.flip + 0.7));
   el("spin").style.transform = "rotateY(" + 180 * fl + "deg)";
+  // The card's pay and ticks arrive one by one on the beat after the flip, so it keeps moving.
+  const pv = span(t, T.flip + BEAT, T.flip + BEAT + 0.3); el("bpay").style.opacity = clamp(pv * 2); el("bpay").style.transform = "scale(" + (pv <= 0 ? 0.6 : 0.6 + 0.4 * back(pv)) + ")";
+  [0, 1].forEach((i) => { const v = out(span(t, T.flip + BEAT * (1.7 + i * 0.6), T.flip + BEAT * (1.7 + i * 0.6) + 0.3)); el("bt" + i).style.opacity = v; el("bt" + i).style.transform = "translateX(" + -30 * (1 - v) + "px)"; });
   for (let i = 0; i < 40; i++) { const cf = el("cf" + i), k = span(t, T.flip + 0.4 + (i % 5) * 0.05, T.flip + 3.0);
     const x = TX + 40 + ((i * 97) % (TW - 80)), y = TY - 80 + 1100 * k + 40 * Math.sin(i + t * 5);
     cf.setAttribute("x", x); cf.setAttribute("y", y); cf.setAttribute("transform", "rotate(" + (i * 41 + t * 200) + " " + (x + 8) + " " + (y + 5) + ")"); cf.setAttribute("opacity", k > 0 && k < 1 ? 1 - k * 0.6 : 0); }
