@@ -10,7 +10,7 @@ import { renameSync } from "node:fs";
 // Only Reels built from 29th November 2026 onward: Steve added the call by
 // hand to every Reel made before then, so those files stay silent here.
 export const LOGO = {
-  "ironic-reel": 29.26, "buble-reel": 26.84, "photograph-reel": 23.2, "heart-of-gold-reel": 28.6, "snowman-reel": 27.11, "working-man-reel": 24.4, "taxi-reel": 12.8, "heart-go-on-reel": 30.6, "like-a-bird-reel": 13.6, "200-chart-reel": 23.92, "bingo-reel": 18.0, "drop-reel": 15.79, "cornhole-reel": 16.96, "scratch-reel": 21.08, "slots-reel": 21.44,
+  "ironic-reel": 29.26, "buble-reel": 26.84, "photograph-reel": 23.2, "heart-of-gold-reel": 28.6, "snowman-reel": 27.11, "working-man-reel": 24.4, "taxi-reel": 12.8, "heart-go-on-reel": 30.6, "like-a-bird-reel": 13.6, "200-chart-reel": 23.92, "bingo-reel": 18.0, "drop-reel": 15.79, "cornhole-reel": 16.96, "scratch-reel": 21.08, "slots-reel": 21.44, "claw-reel": 20.67,
 };
 
 const DIR = "instagram-guides";
