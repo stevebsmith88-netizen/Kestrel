@@ -18,6 +18,7 @@ The files live in `design/social-and-merch/instagram-guides/` (each Reel has a `
 ## Rules for every Reel
 
 - **Instagram safe area** (Steve, 29th November 2026): nothing that matters in the top 250 pixels, the bottom 440 (caption and buttons) or the right 180 (like, comment, share). A branch or a shape can come in from an edge, but anything people need to see stays inside. Claude checks stills against this outline.
+- **Side crop on tall phones** (Steve, 6th December 2026: Reels lose a little at the edges once uploaded): the files are exactly 1080 by 1920 (9:16), but phones taller than 9:16 (most iPhones) show a Reel filled to the screen height, which trims roughly 50 pixels off each side. So keep words and anything that matters at least 120 pixels from the left edge (and 180 from the right, for the buttons).
 - **Covers are designed**, not a frame from the video, and kept simple (Steve: busy covers do not work). Keep them inside the 4:5 grid crop.
 - **Every claim must be true of Kestrel today** (check `CLAUDE.md`). Example job cards are marked "Example". No real clinic or person is named without a written yes.
 - **Vary the setting** (Steve, 30th November 2026): the branch is overused. Use Steve's skyline artwork (`public/skyline.png`, as is), a landmark drawn in brand tones (Queen's Park for Rush, `queens-park.mjs`), the tree, the heart, or a new perch.
@@ -74,6 +75,23 @@ Stories built: 6 Story polls, Small Business Saturday (3), Maple Monday (2).
 ## 200 followers (Steve, 6th December 2026)
 
 Eye chart Reel (`build-200-chart-reel.mjs`), seen through a phoropter (6th December 2026: the viewer is the patient; it pulls back at the end to the kestrel optometrist in a white coat): the big E on the top line flips to 200, the chart spells THANK YOU FOR FOLLOWING KESTREL, a phoropter asks "Better 1... or 2?", and the bottom line reads "Pre launch is open". Timed to Steve's recording of I Can See Clearly Now (Johnny Nash, 122.5 beats a minute); post the day the account passes 200. Never make 20/200 vision itself the joke.
+
+## Game Reels (Steve, 6th December 2026: "I've got time to create today")
+
+One at a time, each storyboarded properly before building. Order agreed: bingo first, then the peg drop, then cornhole, then the rest.
+
+| Game | The idea | For |
+| --- | --- | --- |
+| Job hunt bingo | A bingo card of job hunt pains stamped one by one; "How many did you get? Comment your score." | Candidates |
+| Peg drop board | A chip bounces down the pegs into a role slot; the slot opens to a role card with the pay shown. A series. Never called by a game show's name on screen. | Candidates |
+| Cornhole | Vague ad lines miss the board; pay shown, existing vacancy and AI screening answers go in. "3 for 3." | Both |
+| Scratch card | "Scratch to reveal the pay"; on Kestrel, no scratching required. | Candidates |
+| Slot machine | Role, province, pay reels; jackpot: every job shows its pay. A series by province, Job Bank figures labelled. | Both |
+| Claw machine | Vague ads slip from the claw; the job card with the pay is the win. | Candidates |
+| Whack-a-mole | The kestrel whacks job ad clichés. | Clinics |
+| Spin the wheel | Lands on a role: what it does and its typical pay. | Candidates |
+
+Generic games only: no recreation of a named game's look, name or characters.
 
 ## Next up
 
