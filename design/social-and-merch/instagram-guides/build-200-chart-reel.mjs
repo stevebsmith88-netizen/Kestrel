@@ -99,11 +99,11 @@ body{margin:0}p{margin:0}
 <p id="e2" style="font-family:Poppins;font-weight:600;font-size:40px;line-height:1.45;color:${C.chestnut};margin-top:40px">Pre launch is open: link in bio</p>
 </div>
 <div id="cov">
-<div class="abs" style="left:${L.x - L.r}px;top:${L.y - L.r}px;width:${2 * L.r}px;height:${2 * L.r}px;border-radius:50%;overflow:hidden;background:${C.paper};box-shadow:0 0 0 40px ${C.body}">
+<div class="abs" style="left:${540 - L.r}px;top:${L.y - L.r + 70}px;width:${2 * L.r}px;height:${2 * L.r}px;border-radius:50%;overflow:hidden;background:${C.paper};box-shadow:0 0 0 40px ${C.body}">
   <p style="position:absolute;left:0;right:0;top:170px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:250px;line-height:1;color:${C.chestnut}">200</p>
   <p style="position:absolute;left:0;right:0;top:470px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:.18em;font-size:96px;color:${C.navy}">THANK</p>
   <p style="position:absolute;left:0;right:0;top:590px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:.18em;font-size:80px;color:${C.navy}">YOU</p></div>
-<p class="abs" style="left:90px;right:180px;top:290px;font-family:'DM Serif Display';font-size:84px;line-height:1.04;color:${C.cream}">Can you read <span style="color:${C.buff}">the top line?</span></p>
+<p class="abs" style="left:90px;right:90px;top:290px;text-align:center;font-family:'DM Serif Display';font-size:84px;line-height:1.04;color:${C.cream}">Can you read <span style="color:${C.buff}">the top line?</span></p>
 </div>
 </div>
 <script>
@@ -181,6 +181,7 @@ await tab.goto(pathToFileURL(file).href);
 await tab.evaluate(() => document.fonts.ready);
 await tab.waitForTimeout(300);
 const frame = tab.locator("#f");
+if (process.env.COVER_ONLY) { await tab.evaluate(() => window.cover()); await frame.screenshot({ path: join(OUT, "200-chart-reel-cover.jpg"), type: "jpeg", quality: 92 }); await browser.close(); process.exit(0); }
 if (process.env.STILLS) {
   for (const t of [1.6, 3.2, 4.7, 5.7, 6.7, 7.7, 8.7, 19.0, 23.0]) {
     await tab.evaluate((x) => window.render(x), t);
