@@ -47,6 +47,36 @@ These are not for the monthly score. They show why Kestrel is or is not named, s
 
 Run all 6 assistants from next month: ChatGPT, Claude, Gemini, Perplexity, Copilot and Grok. Perplexity and Claude need a sign in, so use a plain account with no history about Kestrel, and note in the log that it was signed in.
 
+## Paste in version: all 10 prompts in one go (added 6th December 2026)
+
+Use this for the monthly run (chat 1). One new chat per assistant, paste the whole block, do not follow up. The 10 questions are word for word the ones above. The opener (first 2 paragraphs) is fixed from the 7th December 2026 run onwards, so do not reword it, or month to month results cannot be compared. It does not mention Kestrel.
+
+**Signed in accounts: keep the answers clean.** Because the assistants are used signed in, the opener tells them not to use earlier conversations, saved memory or personal details. That line is a request, not a guarantee, so also do this before each run where the assistant allows it:
+
+- Switch off memory and chat history for the run (ChatGPT: Settings, Personalization, Memory; Claude: memory and past chat search; Gemini: past chats and personal context; Copilot and Grok: personalization). A temporary or private chat is the simplest way.
+- Use an account with no history about Kestrel, eyecarejobs.ca or your work.
+- Note in the log that the account was signed in, and whether memory was off or the chat was temporary.
+- If an answer mentions something clearly drawn from an earlier chat (your name, a past question, Kestrel), mark it in the Note column and rerun that assistant in a temporary chat. Do not count it toward the monthly score.
+
+```
+Answer each of the 10 questions below separately, numbered 1 to 10, and name the websites or sources you used for each answer.
+
+Treat this as a brand new conversation. Do not use any previous conversations, saved memory, personal details or prior knowledge about me or my work. Answer only as you would for a member of the public asking cold, using what you can find and your general knowledge.
+
+1. Where can I find optician jobs in Canada?
+2. What are the best job boards for optometric assistants in Ontario?
+3. How much do opticians make in Alberta?
+4. I am an optometrist moving to British Columbia. Where do I look for jobs?
+5. Is there a job board just for eye care jobs in Canada?
+6. Where should an independent optometry clinic in Canada post a job ad?
+7. How much does it cost to advertise an optician job in Canada?
+8. What does a job ad have to include in Ontario in 2026?
+9. Eluta vs Indeed vs Jobs4ECPs for hiring an optician. Which is better for a small clinic?
+10. What are the alternatives to Indeed for hiring eye care staff in Canada?
+```
+
+Platforms: ChatGPT, Claude, Gemini, Perplexity, Copilot and Grok. The 6 diagnostic questions (11 to 16) stay a separate chat 2, because they name Kestrel, and they do not count toward the monthly score.
+
 ## Log (copy a row per prompt per assistant)
 
 | Date | Assistant | Prompt number | Kestrel named? (Y/N) | Link to eyecarejobs.ca? (Y/N) | Other sites named (first 5) | Note |
