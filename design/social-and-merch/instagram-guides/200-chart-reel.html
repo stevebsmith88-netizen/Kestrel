@@ -2,30 +2,21 @@
 @font-face{font-family:'DM Serif Display';src:url(file:///home/user/Kestrel/node_modules/@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2)}
 @font-face{font-family:Poppins;font-weight:600;src:url(file:///home/user/Kestrel/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
 body{margin:0}p{margin:0}
-#f{width:1080px;height:1920px;position:relative;overflow:hidden;background:radial-gradient(circle at 440px 900px, #1B2B4B 0%, #121D33 70%)}
+#f{width:1080px;height:1920px;position:relative;overflow:hidden;background:#1B2B4B}
 .abs{position:absolute}
-.head{left:80px;right:420px;top:290px;font-family:'DM Serif Display';font-size:64px;line-height:1.08;color:#F7F1E6;opacity:0}
-#chart{left:120px;top:480px;width:640px;height:990px;background:#FBF8F2;border:14px solid #2A3A57;border-radius:10px;box-sizing:border-box;box-shadow:0 0 120px rgba(251,248,242,.25);opacity:0}
-.row{position:absolute;left:0;right:0;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;color:#C9CED6;letter-spacing:.18em;transform:translateY(-50%)}
-#big{position:absolute;left:0;right:0;top:330px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;color:#1B2B4B;font-size:230px;line-height:1;opacity:0}
-#lens1,#lens2{position:absolute;width:300px;height:300px;border-radius:50%;overflow:hidden;background:#FBF8F2;box-shadow:inset 0 0 0 16px #2A3A57}
-.lt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:48px;line-height:1.05;color:#1B2B4B}
-#end{position:absolute;inset:0;background:#F7F1E6;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 80px}
-#cov{position:absolute;inset:0;display:none;background:radial-gradient(circle at 440px 900px, #1B2B4B 0%, #121D33 70%)}
+.head{left:80px;right:180px;top:280px;font-family:'DM Serif Display';font-size:68px;line-height:1.06;color:#F7F1E6;opacity:0;z-index:5}
+#end{position:absolute;inset:0;background:#F7F1E6;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 80px;z-index:9}
+#cov{position:absolute;inset:0;display:none;background:#1B2B4B;z-index:10}
 </style></head><body><div id="f">
-<p class="abs head" id="h1">Can you read the top line?</p>
-<p class="abs head" id="h2">200 of you. <span style="color:#D8B48A">Thank you.</span></p>
-<p class="abs head" id="h3">Better 1&hellip; or 2?</p>
-<p class="abs head" id="h4">2. <span style="color:#D8B48A">Definitely 2.</span></p>
-<p class="abs head" id="h5" style="font-size:56px">The bottom line: <span style="color:#D8B48A">launch is weeks away.</span></p>
-<div class="abs" id="chart">
-  <div id="bigwrap" style="position:absolute;left:0;right:0;top:40px;height:250px;perspective:900px"><div id="big" style="top:0"><span id="bigE">E</span><span id="big200" style="display:none;color:#A4502C">200</span></div></div>
-  <p class="row" id="r0" style="top:360px;font-size:104px">THANK</p><p class="row" id="r1" style="top:490px;font-size:88px">YOU</p><p class="row" id="r2" style="top:605px;font-size:72px">FOR</p><p class="row" id="r3" style="top:705px;font-size:56px">FOLLOWING</p><p class="row" id="r4" style="top:790px;font-size:44px">KESTREL</p>
-  <p class="row" id="rb" style="top:890px;font-size:30px">PRE LAUNCH IS OPEN</p>
-  <div id="line" style="position:absolute;left:40px;right:40px;height:4px;background:#A4502C;opacity:0"></div>
-</div>
-<svg class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920"><circle id="laser" r="14" fill="#A4502C" opacity="0"/><circle id="laser2" r="30" fill="#A4502C" opacity="0"/>
-<g id="perch"><g id="pb">
+<!-- The room, seen once the view pulls back: the chart on the far wall, the phoropter in front, the kestrel optometrist beside it. -->
+<div class="abs" id="room" style="inset:0;background:radial-gradient(circle at 450px 700px, #1B2B4B 0%, #0F1829 75%);opacity:0">
+  <svg class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920"><g transform="translate(430 1260) scale(0.95)"><g><path d="M-330 -120 Q-330 -190 -250 -190 L250 -190 Q330 -190 330 -120 L330 110 Q330 170 250 170 L-250 170 Q-330 170 -330 110 Z" fill="#2A3A57"/>
+  <rect x="-40" y="-260" width="80" height="80" rx="14" fill="#2A3A57"/><rect x="-14" y="-420" width="28" height="170" fill="#22304A"/>
+  <circle cx="-160" cy="-10" r="120" fill="#22304A"/><circle cx="-160" cy="-10" r="78" fill="#DCE3E6" opacity=".9"/><circle cx="-160" cy="-10" r="78" fill="none" stroke="#5A6672" stroke-width="6"/>
+  <line x1="-64" y1="-10" x2="-50" y2="-10" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="-67.27112067624944" y1="14.846628329841991" x2="-53.748159108202486" y2="18.470094961277283" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="-76.86156123669389" y1="37.99999999999999" x2="-64.73720558371174" y2="44.99999999999999" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="-92.11774900609143" y1="57.882250993908556" x2="-82.21825406947977" y2="67.78174593052022" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="-111.99999999999999" y1="73.13843876330611" x2="-104.99999999999999" y2="85.26279441628824" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="-135.153371670158" y1="82.72887932375056" x2="-131.52990503872272" y2="96.25184089179751" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="-160" y1="86" x2="-160" y2="100" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="-184.846628329842" y1="82.72887932375056" x2="-188.47009496127728" y2="96.25184089179751" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="-207.99999999999997" y1="73.13843876330611" x2="-214.99999999999997" y2="85.26279441628826" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="-227.88225099390854" y1="57.88225099390857" x2="-237.78174593052023" y2="67.78174593052023" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="-243.1384387633061" y1="37.99999999999999" x2="-255.26279441628827" y2="44.99999999999999" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="-252.72887932375056" y1="14.84662832984202" x2="-266.2518408917975" y2="18.47009496127731" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="-256" y1="-9.999999999999988" x2="-270" y2="-9.999999999999986" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="-252.72887932375056" y1="-34.846628329841955" x2="-266.25184089179754" y2="-38.47009496127724" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="-243.1384387633061" y1="-58.000000000000014" x2="-255.26279441628824" y2="-65.00000000000001" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="-227.88225099390857" y1="-77.88225099390856" x2="-237.78174593052023" y2="-87.78174593052022" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="-208.00000000000006" y1="-93.1384387633061" x2="-215.00000000000006" y2="-105.26279441628823" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="-184.846628329842" y1="-102.72887932375056" x2="-188.47009496127725" y2="-116.25184089179751" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="-160.00000000000003" y1="-106" x2="-160.00000000000003" y2="-120" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="-135.15337167015798" y1="-102.72887932375055" x2="-131.5299050387227" y2="-116.2518408917975" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="-111.99999999999999" y1="-93.13843876330611" x2="-104.99999999999999" y2="-105.26279441628824" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="-92.11774900609146" y1="-77.88225099390857" x2="-82.2182540694798" y2="-87.78174593052024" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="-76.86156123669392" y1="-58.00000000000004" x2="-64.73720558371178" y2="-65.00000000000006" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="-67.27112067624944" y1="-34.846628329841984" x2="-53.748159108202486" y2="-38.470094961277276" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><circle cx="160" cy="-10" r="120" fill="#22304A"/><circle cx="160" cy="-10" r="78" fill="#DCE3E6" opacity=".9"/><circle cx="160" cy="-10" r="78" fill="none" stroke="#5A6672" stroke-width="6"/>
+  <line x1="256" y1="-10" x2="270" y2="-10" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="252.72887932375056" y1="14.846628329841991" x2="266.25184089179754" y2="18.470094961277283" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="243.1384387633061" y1="37.99999999999999" x2="255.26279441628827" y2="44.99999999999999" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="227.88225099390857" y1="57.882250993908556" x2="237.78174593052023" y2="67.78174593052022" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="208" y1="73.13843876330611" x2="215" y2="85.26279441628824" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="184.846628329842" y1="82.72887932375056" x2="188.47009496127728" y2="96.25184089179751" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="160" y1="86" x2="160" y2="100" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="135.153371670158" y1="82.72887932375056" x2="131.52990503872272" y2="96.25184089179751" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="112.00000000000003" y1="73.13843876330611" x2="105.00000000000003" y2="85.26279441628826" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="92.11774900609144" y1="57.88225099390857" x2="82.21825406947978" y2="67.78174593052023" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="76.86156123669389" y1="37.99999999999999" x2="64.73720558371174" y2="44.99999999999999" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="67.27112067624945" y1="14.84662832984202" x2="53.7481591082025" y2="18.47009496127731" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="64" y1="-9.999999999999988" x2="50" y2="-9.999999999999986" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="67.27112067624944" y1="-34.846628329841955" x2="53.74815910820247" y2="-38.47009496127724" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="76.86156123669389" y1="-58.000000000000014" x2="64.73720558371176" y2="-65.00000000000001" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="92.11774900609143" y1="-77.88225099390856" x2="82.21825406947976" y2="-87.78174593052022" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="111.99999999999996" y1="-93.1384387633061" x2="104.99999999999994" y2="-105.26279441628823" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="135.153371670158" y1="-102.72887932375056" x2="131.52990503872275" y2="-116.25184089179751" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="159.99999999999997" y1="-106" x2="159.99999999999997" y2="-120" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="184.84662832984202" y1="-102.72887932375055" x2="188.4700949612773" y2="-116.2518408917975" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="208" y1="-93.13843876330611" x2="215" y2="-105.26279441628824" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="227.88225099390854" y1="-77.88225099390857" x2="237.7817459305202" y2="-87.78174593052024" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="243.13843876330608" y1="-58.00000000000004" x2="255.26279441628822" y2="-65.00000000000006" stroke="#DCE3E6" stroke-width="3" opacity=".6"/><line x1="252.72887932375056" y1="-34.846628329841984" x2="266.25184089179754" y2="-38.470094961277276" stroke="#DCE3E6" stroke-width="3" opacity=".6"/>
+  <circle cx="0" cy="-120" r="30" fill="#22304A"/><circle cx="0" cy="110" r="26" fill="#22304A"/></g></g>
+  <g id="opt" transform="translate(790 1330) scale(1.15)"><g id="opb">
   <path d="M-22 -64 L-44 34 Q-28 46 -10 40 L 8 -56 Z" fill="#A4502C"/>
   <path d="M-42 22 Q-27 32 -12 28 L-10 40 Q-28 46 -44 34 Z" fill="#1B2B4B"/>
   <ellipse cx="0" cy="-104" rx="46" ry="74" fill="#FBF8F2" transform="rotate(-12 0 -104)"/>
@@ -41,86 +32,103 @@ body{margin:0}p{margin:0}
   <path d="M-2 -184 l-4 24 h8 l4 -23 Z" fill="#1B2B4B"/>
   <path d="M46 -194 C 68 -194, 72 -178, 64 -168 C 60 -176, 54 -178, 48 -178 Z" fill="#1B2B4B"/>
   <circle cx="28" cy="-192" r="9.1" fill="#D8B48A"/><circle cx="28" cy="-192" r="7" fill="#1B2B4B"/><circle cx="30.45" cy="-194.45" r="2.1" fill="#F7F1E6"/>
-</g><path d="M46 -194 C 68 -194, 72 -178, 64 -168 C 60 -176, 54 -178, 48 -178 Z" fill="#9FB0C6" stroke="#F7F1E6" stroke-width="2"/>
-  <ellipse cx="49" cy="-187" rx="7" ry="8" fill="#D8B48A"/></g></svg>
-<div class="abs" id="phor" style="left:100px;top:860px;width:680px;height:420px;opacity:0">
-  <div style="position:absolute;left:0;right:0;top:130px;height:120px;background:#2A3A57;border-radius:44px"></div>
-  <div id="lens1" style="left:20px;top:40px"><div class="lt" id="l1t" style="filter:blur(9px)">200<br>followers</div></div>
-  <div id="lens2" style="left:360px;top:40px"><div class="lt" id="l2t">200<br>followers</div></div>
-  <p id="n1" style="position:absolute;left:150px;top:352px;font-family:Poppins;font-weight:600;font-size:44px;color:#1B2B4B">1</p>
-  <p id="n2" style="position:absolute;left:490px;top:352px;font-family:Poppins;font-weight:600;font-size:44px;color:#1B2B4B">2</p>
+</g><path d="M-44 -150 Q0 -170 44 -150 L50 -30 Q0 -16 -50 -30 Z" fill="#FBF8F2" stroke="#C9CED6" stroke-width="3"/>
+  <path d="M-22 -156 L0 -96 L22 -156" fill="none" stroke="#C9CED6" stroke-width="4"/>
+  <rect x="14" y="-92" width="22" height="26" rx="3" fill="none" stroke="#C9CED6" stroke-width="3"/><rect x="20" y="-104" width="5" height="22" rx="2" fill="#A4502C"/><path d="M46 -194 C 68 -194, 72 -178, 64 -168 C 60 -176, 54 -178, 48 -178 Z" fill="#9FB0C6" stroke="#F7F1E6" stroke-width="2"/>
+  <ellipse cx="49" cy="-187" rx="7" ry="8" fill="#D8B48A"/></g>
+  <circle id="dot" r="9" fill="#A4502C"/><circle id="dot2" r="22" fill="#A4502C" opacity=".25"/></svg>
 </div>
+<!-- The world inside the lens: the chart, moved and scaled so the line being read sits in the middle of the lens. -->
+<div class="abs" id="world" style="left:0;top:0;width:1080px;height:1920px;transform-origin:0 0"><div id="c" style="position:absolute;left:0;top:0;width:640px;height:990px;background:#FBF8F2;border:14px solid #2A3A57;border-radius:10px;box-sizing:border-box;transform-origin:0 0">
+  <div id="ctop" style="position:absolute;left:0;right:0;top:30px;height:260px;perspective:900px"><div id="cbig" style="text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:230px;line-height:260px;color:#1B2B4B"><span id="cE">E</span><span id="c200" style="display:none;color:#A4502C">200</span></div></div>
+  <p id="cr0" style="position:absolute;left:0;right:0;top:360px;transform:translateY(-50%);margin:0;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:.18em;font-size:104px;color:#C9CED6">THANK</p><p id="cr1" style="position:absolute;left:0;right:0;top:490px;transform:translateY(-50%);margin:0;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:.18em;font-size:88px;color:#C9CED6">YOU</p><p id="cr2" style="position:absolute;left:0;right:0;top:605px;transform:translateY(-50%);margin:0;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:.18em;font-size:72px;color:#C9CED6">FOR</p><p id="cr3" style="position:absolute;left:0;right:0;top:705px;transform:translateY(-50%);margin:0;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:.18em;font-size:56px;color:#C9CED6">FOLLOWING</p><p id="cr4" style="position:absolute;left:0;right:0;top:790px;transform:translateY(-50%);margin:0;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:.18em;font-size:44px;color:#C9CED6">KESTREL</p>
+  <p id="crb" style="position:absolute;left:0;right:0;top:890px;transform:translateY(-50%);margin:0;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:.18em;font-size:30px;color:#C9CED6">PRE LAUNCH IS OPEN</p></div></div>
+<!-- The phoropter's lens: dark all round, a round window, a rim with dial marks and a reading. -->
+<svg class="abs" id="lensmask" style="left:0;top:0" width="1080" height="1920">
+  <defs><mask id="hole"><rect width="1080" height="1920" fill="white"/><circle id="holec" cx="450" cy="880" r="400" fill="black"/></mask>
+  <radialGradient id="vig" cx="450" cy="880" r="400" gradientUnits="userSpaceOnUse"><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs>
+  <rect width="1080" height="1920" fill="#0F1829" mask="url(#hole)"/>
+  <circle id="vigc" cx="450" cy="880" r="400" fill="url(#vig)"/>
+  <circle id="rim" cx="450" cy="880" r="418" fill="none" stroke="#2A3A57" stroke-width="40"/>
+  <g id="dial"><line x1="856" y1="880" x2="880" y2="880" stroke="#DCE3E6" stroke-width="4" opacity=".7"/><line x1="854.4550474252487" y1="915.3852315555492" x2="868.4017731985332" y2="916.6054119540164" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="849.8319477229564" y1="950.5011601327737" x2="863.6192562651274" y2="952.9322346201108" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="842.1658854733618" y1="985.0805323116234" x2="855.6888470414087" y2="988.7039989430587" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="831.5152040390788" y1="1018.8601781902215" x2="844.6709007300815" y2="1023.6484601967809" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="817.96096153688" y1="1051.583014266724" x2="830.649270555393" y2="1057.4996699310936" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="801.6063139364821" y1="1083" x2="822.3909236273087" y2="1095" stroke="#DCE3E6" stroke-width="4" opacity=".7"/><line x1="782.5757299813306" y1="1112.8720331585246" x2="794.0438586013765" y2="1120.9021032674393" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="761.014043906305" y1="1140.971769532735" x2="771.7386661099708" y2="1149.9707960683465" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="737.0853531617383" y1="1167.0853531617383" x2="746.98484809835" y2="1176.9848480983499" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="710.9717695327349" y1="1191.014043906305" x2="719.9707960683465" y2="1201.7386661099708" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="682.8720331585247" y1="1212.5757299813306" x2="690.9021032674393" y2="1224.0438586013765" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="653" y1="1231.6063139364821" x2="665" y2="1252.3909236273087" stroke="#DCE3E6" stroke-width="4" opacity=".7"/><line x1="621.5830142667239" y1="1247.96096153688" x2="627.4996699310938" y2="1260.6492705553928" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="588.8601781902215" y1="1261.5152040390788" x2="593.6484601967809" y2="1274.6709007300815" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="555.0805323116234" y1="1272.1658854733619" x2="558.7039989430587" y2="1285.6888470414087" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="520.5011601327737" y1="1279.8319477229566" x2="522.9322346201108" y2="1293.6192562651274" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="485.3852315555492" y1="1284.4550474252487" x2="486.6054119540164" y2="1298.4017731985332" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="450" y1="1286" x2="450" y2="1310" stroke="#DCE3E6" stroke-width="4" opacity=".7"/><line x1="414.61476844445076" y1="1284.4550474252487" x2="413.39458804598354" y2="1298.4017731985332" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="379.4988398672263" y1="1279.8319477229566" x2="377.06776537988924" y2="1293.6192562651274" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="344.9194676883765" y1="1272.1658854733619" x2="341.29600105694124" y2="1285.6888470414087" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="311.1398218097785" y1="1261.5152040390788" x2="306.3515398032191" y2="1274.6709007300815" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="278.4169857332761" y1="1247.96096153688" x2="272.5003300689063" y2="1260.649270555393" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="247.00000000000009" y1="1231.6063139364821" x2="235.00000000000009" y2="1252.3909236273087" stroke="#DCE3E6" stroke-width="4" opacity=".7"/><line x1="217.1279668414754" y1="1212.5757299813308" x2="209.09789673256074" y2="1224.0438586013765" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="189.02823046726502" y1="1191.014043906305" x2="180.02920393165346" y2="1201.7386661099708" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="162.91464683826172" y1="1167.0853531617383" x2="153.01515190165009" y2="1176.98484809835" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="138.985956093695" y1="1140.971769532735" x2="128.26133389002928" y2="1149.9707960683465" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="117.4242700186694" y1="1112.8720331585248" x2="105.95614139862352" y2="1120.9021032674395" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="98.39368606351786" y1="1083" x2="77.60907637269133" y2="1095" stroke="#DCE3E6" stroke-width="4" opacity=".7"/><line x1="82.03903846312011" y1="1051.583014266724" x2="69.35072944460705" y2="1057.4996699310939" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="68.48479596092125" y1="1018.8601781902216" x2="55.329099269918515" y2="1023.6484601967809" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="57.8341145266383" y1="985.0805323116235" x2="44.31115295859138" y2="988.7039989430589" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="50.16805227704356" y1="950.5011601327737" x2="36.380743734872624" y2="952.9322346201108" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="45.544952574751335" y1="915.3852315555494" x2="31.598226801466865" y2="916.6054119540166" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="44" y1="880" x2="20" y2="880" stroke="#DCE3E6" stroke-width="4" opacity=".7"/><line x1="45.544952574751335" y1="844.6147684444509" x2="31.598226801466865" y2="843.3945880459837" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="50.16805227704356" y1="809.4988398672263" x2="36.380743734872624" y2="807.0677653798892" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="57.834114526638245" y1="774.9194676883767" x2="44.311152958591265" y2="771.2960010569415" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="68.48479596092119" y1="741.1398218097786" x2="55.32909926991846" y2="736.3515398032191" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="82.03903846312011" y1="708.4169857332761" x2="69.350729444607" y2="702.5003300689064" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="98.39368606351792" y1="677" x2="77.60907637269139" y2="665" stroke="#DCE3E6" stroke-width="4" opacity=".7"/><line x1="117.42427001866923" y1="647.1279668414754" x2="105.95614139862334" y2="639.0978967325607" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="138.98595609369488" y1="619.0282304672651" x2="128.26133389002916" y2="610.0292039316535" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="162.91464683826166" y1="592.9146468382617" x2="153.01515190164997" y2="583.0151519016501" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="189.02823046726496" y1="568.985956093695" x2="180.0292039316534" y2="558.2613338900293" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="217.12796684147517" y1="547.4242700186694" x2="209.0978967325605" y2="535.9561413986235" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="246.99999999999983" y1="528.393686063518" x2="234.9999999999998" y2="507.60907637269145" stroke="#DCE3E6" stroke-width="4" opacity=".7"/><line x1="278.41698573327585" y1="512.0390384631203" x2="272.500330068906" y2="499.3507294446071" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="311.13982180977825" y1="498.48479596092125" x2="306.3515398032189" y2="485.3290992699186" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="344.91946768837664" y1="487.83411452663825" x2="341.29600105694135" y2="474.3111529585913" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="379.49883986722625" y1="480.16805227704356" x2="377.06776537988924" y2="466.3807437348726" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="414.61476844445076" y1="475.54495257475133" x2="413.39458804598354" y2="461.59822680146686" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="449.99999999999994" y1="474" x2="449.99999999999994" y2="450" stroke="#DCE3E6" stroke-width="4" opacity=".7"/><line x1="485.3852315555491" y1="475.54495257475133" x2="486.6054119540163" y2="461.59822680146686" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="520.5011601327735" y1="480.1680522770435" x2="522.9322346201106" y2="466.38074373487257" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="555.0805323116235" y1="487.8341145266383" x2="558.7039989430589" y2="474.3111529585914" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="588.8601781902213" y1="498.48479596092113" x2="593.6484601967807" y2="485.3290992699184" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="621.583014266724" y1="512.0390384631202" x2="627.4996699310939" y2="499.35072944460705" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="653" y1="528.3936860635179" x2="665" y2="507.6090763726914" stroke="#DCE3E6" stroke-width="4" opacity=".7"/><line x1="682.8720331585247" y1="547.4242700186694" x2="690.9021032674393" y2="535.9561413986235" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="710.9717695327349" y1="568.9859560936949" x2="719.9707960683465" y2="558.2613338900292" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="737.0853531617382" y1="592.9146468382617" x2="746.9848480983499" y2="583.0151519016499" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="761.014043906305" y1="619.0282304672648" x2="771.7386661099706" y2="610.0292039316535" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="782.5757299813306" y1="647.1279668414751" x2="794.0438586013765" y2="639.0978967325605" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="801.6063139364819" y1="676.9999999999998" x2="822.3909236273084" y2="664.9999999999998" stroke="#DCE3E6" stroke-width="4" opacity=".7"/><line x1="817.9609615368797" y1="708.4169857332759" x2="830.6492705553928" y2="702.500330068906" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="831.5152040390788" y1="741.1398218097786" x2="844.6709007300815" y2="736.3515398032192" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="842.1658854733618" y1="774.9194676883766" x2="855.6888470414087" y2="771.2960010569413" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="849.8319477229563" y1="809.4988398672259" x2="863.6192562651273" y2="807.0677653798889" stroke="#DCE3E6" stroke-width="2" opacity=".7"/><line x1="854.4550474252487" y1="844.6147684444508" x2="868.4017731985332" y2="843.3945880459835" stroke="#DCE3E6" stroke-width="2" opacity=".7"/></g>
+  <rect x="360" y="1332" width="180" height="62" rx="10" fill="#2A3A57"/>
+  <text id="read" x="450" y="1376" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="38" fill="#D8B48A">+0.25</text>
+  <text id="which" x="90" y="570" font-family="Poppins" font-weight="600" font-size="90" fill="#A4502C" opacity="0">1</text>
+</svg>
+<p class="abs head" id="h1">Can you read the top line?</p>
+<p class="abs head" id="h2">200 of you. <span style="color:#D8B48A">Thank you.</span></p>
+<p class="abs head" id="h3">Better 1&hellip; or 2?</p>
+<p class="abs head" id="h4">2. <span style="color:#D8B48A">Definitely 2.</span></p>
+<p class="abs head" id="h5" style="font-size:60px">The bottom line: <span style="color:#D8B48A">launch is weeks away.</span></p>
 <div id="end">
 <img src="file:///home/user/Kestrel/public/brand/kestrel-lockup-full.svg" alt="" style="width:820px;display:block">
 <p id="e1" style="font-family:'DM Serif Display';font-size:60px;color:#1B2B4B;margin-top:80px">Thank you for 200.</p>
 <p id="e2" style="font-family:Poppins;font-weight:600;font-size:40px;line-height:1.45;color:#A4502C;margin-top:40px">Pre launch is open: link in bio</p>
 </div>
 <div id="cov">
-<div class="abs" style="left:120px;top:480px;width:640px;height:990px;background:#FBF8F2;border:14px solid #2A3A57;border-radius:10px;box-sizing:border-box;box-shadow:0 0 120px rgba(251,248,242,.25)">
-  <p style="position:absolute;left:0;right:0;top:60px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:230px;line-height:1;color:#A4502C">200</p>
-  <p class="row" style="top:360px;font-size:104px;color:#1B2B4B">THANK</p><p class="row" style="top:490px;font-size:88px;color:#1B2B4B">YOU</p><p class="row" style="top:605px;font-size:72px;color:#1B2B4B">FOR</p><p class="row" style="top:705px;font-size:56px;color:#1B2B4B">FOLLOWING</p><p class="row" style="top:790px;font-size:44px;color:#1B2B4B">KESTREL</p></div>
-<p class="abs" style="left:90px;right:420px;top:290px;font-family:'DM Serif Display';font-size:84px;line-height:1.04;color:#F7F1E6">Thank you <span style="color:#D8B48A">for 200.</span></p>
-<svg class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920"><g transform="translate(690 486) scale(0.9)"><g id="cpb">
-  <path d="M-22 -64 L-44 34 Q-28 46 -10 40 L 8 -56 Z" fill="#A4502C"/>
-  <path d="M-42 22 Q-27 32 -12 28 L-10 40 Q-28 46 -44 34 Z" fill="#1B2B4B"/>
-  <ellipse cx="0" cy="-104" rx="46" ry="74" fill="#FBF8F2" transform="rotate(-12 0 -104)"/>
-  <ellipse cx="8" cy="-120" rx="5" ry="7" fill="#1B2B4B" opacity=".8"/><ellipse cx="20" cy="-96" rx="5" ry="7" fill="#1B2B4B" opacity=".8"/><ellipse cx="2" cy="-80" rx="5" ry="7" fill="#1B2B4B" opacity=".8"/><ellipse cx="16" cy="-64" rx="5" ry="7" fill="#1B2B4B" opacity=".8"/>
-  <path d="M-34 -160 C -60 -110, -56 -50, -26 -4 C -10 -50, -6 -112, -14 -164 Z" fill="#A4502C"/>
-  <path d="M-30 -150 C -52 -108, -48 -56, -24 -16 C -12 -56, -10 -110, -16 -152 Z" fill="#7F93AE"/>
-  <path d="M-6 -36 v36 M12 -38 v38" stroke="#D8B48A" stroke-width="7" stroke-linecap="round"/>
-  
-  <circle cx="16" cy="-186" r="36" fill="#FBF8F2"/>
-  <path d="M-18 -188 C -14 -230, 42 -234, 52 -192 C 30 -208, 0 -208, -18 -188 Z" fill="#7F93AE"/>
-  <ellipse cx="14" cy="-216" rx="13" ry="7" fill="#A4502C"/>
-  <path d="M22 -178 l-4 26 h9 l4 -25 Z" fill="#1B2B4B"/>
-  <path d="M-2 -184 l-4 24 h8 l4 -23 Z" fill="#1B2B4B"/>
-  <path d="M46 -194 C 68 -194, 72 -178, 64 -168 C 60 -176, 54 -178, 48 -178 Z" fill="#1B2B4B"/>
-  <circle cx="28" cy="-192" r="9.1" fill="#D8B48A"/><circle cx="28" cy="-192" r="7" fill="#1B2B4B"/><circle cx="30.45" cy="-194.45" r="2.1" fill="#F7F1E6"/>
-</g><path d="M46 -194 C 68 -194, 72 -178, 64 -168 C 60 -176, 54 -178, 48 -178 Z" fill="#9FB0C6" stroke="#F7F1E6" stroke-width="2"/>
-  <ellipse cx="49" cy="-187" rx="7" ry="8" fill="#D8B48A"/></g></svg>
+<div class="abs" style="left:50px;top:480px;width:800px;height:800px;border-radius:50%;overflow:hidden;background:#FBF8F2;box-shadow:0 0 0 40px #2A3A57">
+  <p style="position:absolute;left:0;right:0;top:170px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:250px;line-height:1;color:#A4502C">200</p>
+  <p style="position:absolute;left:0;right:0;top:470px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:.18em;font-size:96px;color:#1B2B4B">THANK</p>
+  <p style="position:absolute;left:0;right:0;top:590px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:.18em;font-size:80px;color:#1B2B4B">YOU</p></div>
+<p class="abs" style="left:90px;right:180px;top:290px;font-family:'DM Serif Display';font-size:84px;line-height:1.04;color:#F7F1E6">Can you read <span style="color:#D8B48A">the top line?</span></p>
 </div>
 </div>
 <script>
-const T = {"on":0.9008,"ask":1.0008000000000001,"e":1.3906,"laser":1.6406,"flip":2.3702,"rows":4.3294,"step":0.9796,"phor":9.7172,"better":10.206999999999999,"lens1":12.1662,"lens2":15.105,"clear":18.0438,"two":18.533600000000003,"away":20.9826,"bottom":21.4724,"end":23.921400000000002,"pre":27.839800000000004}, CH = {"x":120,"y":480,"w":640,"h":990}, ROWS = [["THANK",104,840],["YOU",88,970],["FOR",72,1085],["FOLLOWING",56,1185],["KESTREL",44,1270]], BOTTOM = ["PRE LAUNCH IS OPEN",30,1370];
+const T = {"open":0.9008,"ask":1.1008,"flip":2.3702,"rows":4.3294,"step":0.9796,"better":10.206999999999999,"one":11.1866,"two":14.1254,"clear":18.0438,"def":18.533600000000003,"back":20.9826,"bottom":21.962200000000003,"end":23.921400000000002,"pre":27.839800000000004}, L = {"x":450,"y":880,"r":400}, ROWS = [["THANK",104,360],["YOU",88,490],["FOR",72,605],["FOLLOWING",56,705],["KESTREL",44,790]], TOP = {"y":160,"size":230}, BOTTOM = ["PRE LAUNCH IS OPEN",30,890], READ = ["+0.25","+0.50","+0.75","+1.00","+1.25","+1.50","+1.75","+1.75","+2.00"];
+const CHW = 640, CHH = 990;
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const span = (t, a, b) => clamp((t - a) / (b - a));
 const out = (x) => 1 - Math.pow(1 - x, 3);
 const io = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 const back = (x) => { const c = 1.8; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const lerp = (a, b, k) => a + (b - a) * k;
 const el = (id) => document.getElementById(id);
 window.render = (t) => {
   const fade = (id, a, gone) => { const v = out(span(t, a, a + 0.35)); el(id).style.opacity = v * (1 - span(t, gone - 0.25, gone)); el(id).style.transform = "translateY(" + 18 * (1 - v) + "px)"; };
-  fade("h1", T.ask, T.flip); fade("h2", T.flip, T.phor); fade("h3", T.better, T.two); fade("h4", T.two, T.away + 0.3); fade("h5", T.bottom + 0.2, T.end);
-  // The chart flickers on like a projector.
-  const fl = t < T.on ? 0 : t < T.on + 0.4 ? (Math.sin(t * 90) > 0 ? 1 : 0.3) : 1;
-  el("chart").style.opacity = fl;
-  const ev = span(t, T.e, T.e + 0.35); el("big").style.opacity = clamp(ev * 2); el("big").style.transform = "scale(" + (ev <= 0 ? 0.6 : 0.6 + 0.4 * back(ev)) + ")";
-  // The E flips to 200.
-  const fp = span(t, T.flip, T.flip + 0.5), ang = 180 * io(fp);
-  el("bigwrap").firstElementChild.style.transform = "rotateY(" + (ang > 90 ? ang - 180 : ang) + "deg)";
-  el("bigE").style.display = ang > 90 ? "none" : "inline"; el("big200").style.display = ang > 90 ? "inline" : "none";
-  // The laser dot circles the E, then underlines each line as it lights up.
-  const lz = span(t, T.laser, T.flip), lx = 440 + 150 * Math.cos(lz * 2 * Math.PI * 1.2), ly = CH.y + 165 + 110 * Math.sin(lz * 2 * Math.PI * 1.2);
-  let dx = lx, dy = ly, dOn = t >= T.laser && t < T.flip + 0.2;
-  ROWS.forEach((r, i) => { const a = T.rows + i * T.step, v = span(t, a, a + 0.25), e = el("r" + i);
-    e.style.color = v > 0 ? "#1B2B4B" : "#C9CED6"; e.style.transform = "translateY(-50%) scale(" + (1 + 0.12 * Math.sin(Math.PI * v)) + ")";
-    if (t >= a && t < a + T.step) { dOn = true; dx = 440 - 260 + 520 * span(t, a, a + 0.5); dy = r[2] + r[1] * 0.62; } });
-  const bv = span(t, T.bottom, T.bottom + 0.3); el("rb").style.color = bv > 0 ? "#A4502C" : "#C9CED6"; el("rb").style.transform = "translateY(-50%) scale(" + (1 + 0.25 * Math.sin(Math.PI * bv)) + ")";
-  if (t >= T.bottom && t < T.bottom + 1.0) { dOn = true; dx = 440 - 180 + 360 * span(t, T.bottom, T.bottom + 0.9); dy = BOTTOM[2] + 26; }
-  el("laser").setAttribute("cx", dx); el("laser").setAttribute("cy", dy); el("laser2").setAttribute("cx", dx); el("laser2").setAttribute("cy", dy);
-  el("laser").setAttribute("opacity", dOn ? 1 : 0); el("laser2").setAttribute("opacity", dOn ? 0.25 : 0);
-  // The phoropter swings down over the chart: lens 1 blurry, lens 2 clear.
-  const pin = io(span(t, T.phor, T.phor + 0.6)), pout = io(span(t, T.away, T.away + 0.5));
-  el("phor").style.opacity = pin * (1 - pout); el("phor").style.transform = "translateY(" + (-500 * (1 - pin) - 600 * pout) + "px) rotate(" + (-8 * (1 - pin)) + "deg)";
-  const s1 = span(t, T.lens1, T.lens1 + 0.3), s2 = span(t, T.lens2, T.lens2 + 0.3);
-  el("lens1").style.boxShadow = "inset 0 0 0 16px #2A3A57" + (s1 > 0 && t < T.lens2 ? ", 0 0 0 10px #D8B48A" : "");
-  el("lens2").style.boxShadow = "inset 0 0 0 16px #2A3A57" + (s2 > 0 ? ", 0 0 0 10px #D8B48A" : "");
-  el("l2t").style.filter = "blur(" + (9 * (1 - out(span(t, T.clear, T.clear + 0.5)))) + "px)";
-  // The kestrel on the chart's frame: peers at the E, nods along the lines, a hop on "2".
-  const peer = 12 * Math.sin(Math.PI * span(t, T.e, T.e + 1.2)), hop = 26 * Math.sin(Math.PI * span(t, T.two, T.two + 0.35)) + 20 * Math.sin(Math.PI * span(t, T.flip, T.flip + 0.35));
-  let nod = 0; ROWS.forEach((r, i) => { nod += 6 * Math.sin(Math.PI * span(t, T.rows + i * T.step, T.rows + i * T.step + 0.3)); });
-  el("perch").setAttribute("transform", "translate(690 " + (CH.y + 6 - hop) + ") scale(0.9) rotate(" + (peer + nod) + " 0 -100)");
-  el("perch").style.opacity = fl;
+  fade("h1", T.ask, T.flip); fade("h2", T.flip, T.better); fade("h3", T.better, T.def); fade("h4", T.def, T.back); fade("h5", T.bottom, T.end);
+  // Where the lens looks: the top line, then each line as it is read, then the top again for 1 or 2.
+  const rowAt = (i) => T.rows + i * T.step;
+  let fy = TOP.y + 70, prev = TOP.y + 70, k = 1;
+  for (let i = 0; i < ROWS.length; i++) { const a = rowAt(i) - 0.35; if (t >= a) { prev = fy; fy = ROWS[i][2]; k = io(span(t, a, a + 0.35)); } }
+  if (t >= T.better - 0.4) { prev = ROWS[ROWS.length - 1][2]; fy = TOP.y + 120; k = io(span(t, T.better - 0.4, T.better)); }
+  const focusY = lerp(prev, fy, k);
+  // Blur: soft until the first click, a little soft as the lens moves to each line, then 1 soft, 2 softer, 2 clear.
+  let blur = t < T.flip ? 14 : 0;
+  if (t >= T.flip && t < T.flip + 0.2) blur = 14 * (1 - span(t, T.flip, T.flip + 0.15));
+  for (let i = 0; i < ROWS.length; i++) { const a = rowAt(i); if (t >= a - 0.35 && t < a) blur = 6; if (t >= a && t < a + 0.12) blur = 6 * (1 - span(t, a, a + 0.12)); }
+  if (t >= T.one && t < T.two) blur = 3; if (t >= T.two && t < T.clear) blur = 7; if (t >= T.clear) blur = 7 * (1 - out(span(t, T.clear, T.clear + 0.5)));
+  // The world: inside the lens the chart is big and centred on the line being read; on the pull back it shrinks onto the far wall.
+  const pb = io(span(t, T.back, T.back + 1.2));
+  const sIn = 1.45, sOut = 0.5, s = lerp(sIn, sOut, pb);
+  const cx = lerp(L.x, 430, pb), cy = lerp(L.y, 720, pb), fyy = lerp(focusY, CHH / 2, pb);
+  el("world").style.transform = "translate(" + (cx - (CHW / 2) * s) + "px," + (cy - fyy * s) + "px) scale(" + s + ")";
+  el("world").style.filter = "blur(" + blur * (1 - pb) + "px)";
+  // The top line: E, then 200 on "I can see clearly now".
+  const fp = span(t, T.flip, T.flip + 0.45), ang = 180 * io(fp);
+  el("cbig").style.transform = "rotateY(" + (ang > 90 ? ang - 180 : ang) + "deg)";
+  el("cE").style.display = ang > 90 ? "none" : "inline"; el("c200").style.display = ang > 90 ? "inline" : "none";
+  ROWS.forEach((r, i) => { el("cr" + i).style.color = t >= rowAt(i) ? "#1B2B4B" : "#C9CED6"; });
+  el("crb").style.color = t >= T.bottom ? "#A4502C" : "#C9CED6";
+  // The lens: opens like an iris, its dial clicks round with each change, then it opens wide and fades on the pull back.
+  const op = out(span(t, T.open - 0.3, T.open + 0.4));
+  const r = L.r * op + 1600 * pb;
+  el("holec").setAttribute("r", r); el("vigc").setAttribute("r", r); el("rim").setAttribute("r", r + 18);
+  el("lensmask").style.opacity = 1 - span(t, T.back + 0.3, T.back + 1.0);
+  const clicks = [T.flip, ...ROWS.map((_, i) => rowAt(i)), T.two, T.clear];
+  let n = 0; clicks.forEach((c) => { if (t >= c) n++; });
+  let turn = 0; clicks.forEach((c) => { turn += 15 * out(span(t, c, c + 0.15)); });
+  el("dial").setAttribute("transform", "rotate(" + turn + " " + L.x + " " + L.y + ")");
+  el("read").textContent = READ[Math.min(n, READ.length - 1)];
+  const w1 = t >= T.one && t < T.two, w2 = t >= T.two && t < T.back;
+  el("which").textContent = w2 ? "2" : "1"; el("which").setAttribute("opacity", w1 || w2 ? 1 : 0);
+  // The room and the kestrel optometrist, pointing a light at the bottom line.
+  el("room").style.opacity = span(t, T.back + 0.2, T.back + 0.9);
+  const nod = 6 * Math.sin(Math.PI * span(t, T.bottom, T.bottom + 0.4));
+  el("opt").setAttribute("transform", "translate(790 1330) scale(1.15) rotate(" + (-nod) + " 0 -100)");
+  const dotOn = t >= T.bottom - 0.3 && t < T.end;
+  const dx = 430 - 140 + 280 * span(t, T.bottom, T.bottom + 1.2), dy = 720 + (BOTTOM[2] - CHH / 2) * sOut + 4;
+  el("dot").setAttribute("cx", dx); el("dot").setAttribute("cy", dy); el("dot2").setAttribute("cx", dx); el("dot2").setAttribute("cy", dy);
+  el("dot").setAttribute("opacity", dotOn ? 1 : 0); el("dot2").setAttribute("opacity", dotOn ? 0.25 : 0);
   el("end").style.opacity = span(t, T.end, T.end + 0.4);
   const show = (id, a) => { const v = out(span(t, a, a + 0.45)); el(id).style.opacity = v; el(id).style.transform = "translateY(" + 18 * (1 - v) + "px)"; };
   show("e1", T.end + 0.5); show("e2", T.pre);

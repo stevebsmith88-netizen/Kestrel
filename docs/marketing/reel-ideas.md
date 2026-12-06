@@ -73,7 +73,7 @@ Stories built: 6 Story polls, Small Business Saturday (3), Maple Monday (2).
 
 ## 200 followers (Steve, 6th December 2026)
 
-Eye chart Reel (`build-200-chart-reel.mjs`): the big E on the top line flips to 200, the chart spells THANK YOU FOR FOLLOWING KESTREL, a phoropter asks "Better 1... or 2?", and the bottom line reads "Pre launch is open". Built to a placeholder beat; retime to Steve's recording of I Can See Clearly Now, then post the day the account passes 200. Never make 20/200 vision itself the joke.
+Eye chart Reel (`build-200-chart-reel.mjs`), seen through a phoropter (6th December 2026: the viewer is the patient; it pulls back at the end to the kestrel optometrist in a white coat): the big E on the top line flips to 200, the chart spells THANK YOU FOR FOLLOWING KESTREL, a phoropter asks "Better 1... or 2?", and the bottom line reads "Pre launch is open". Timed to Steve's recording of I Can See Clearly Now (Johnny Nash, 122.5 beats a minute); post the day the account passes 200. Never make 20/200 vision itself the joke.
 
 ## Next up
 

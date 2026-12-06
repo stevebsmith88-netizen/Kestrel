@@ -1,10 +1,13 @@
-// "200 followers" Reel (Steve, 6th December 2026): an eye chart in a dim exam room. The big E on the top line (the line everyone can
-// read) flips to 200, the chart spells THANK YOU FOR FOLLOWING KESTREL line by line, a phoropter asks "Better 1... or 2?" (lens 1 blurry,
-// lens 2 clear), and the bottom line reads "Pre launch is open". Nothing about 20/200 vision itself. Song: I Can See Clearly Now
-// (Johnny Nash), Steve's recording, timed below. The kestrel perches on the
-// chart's frame (a new perch). The kestrel call is added at the logo by ../audio/add-kestrel-call.mjs.
+// "200 followers" Reel (Steve, 6th December 2026), seen from the exam chair: the screen is the view through a phoropter at an eye chart.
+// It starts blurry; each click of the lens sharpens it (the big E on the top line flips to 200, then THANK YOU FOR FOLLOWING KESTREL);
+// "Better 1... or 2?" flips the lenses; then the view pulls back to show the phoropter and the kestrel optometrist in a white coat
+// (a dress up of our illustration, like the Christmas hat; no stethoscope), pointing at the bottom line, "Pre launch is open". The dial
+// on the rim ends on +2.00, a quiet nod to 200. Nothing about 20/200 vision itself.
+// Song: I Can See Clearly Now (Johnny Nash), Steve's recording: 122.5 beats a minute, B(n) = 0.411 + n x 0.4898 s. "I can see clearly
+// now" B(4), "I can see all obstacles" B(20), "Gone are the dark clouds that had me blind" B(36), "It's gonna be a bright" B(48),
+// "sunshiny day" B(56). The kestrel call is added at the logo by ../audio/add-kestrel-call.mjs.
 // Run from the repo root: node design/social-and-merch/instagram-guides/build-200-chart-reel.mjs
-// 1080 x 1920, 30 frames a second. Needs ffmpeg. The cover is its own simple design.
+// 1080 x 1920, 30 frames a second, 30.5 seconds. Needs ffmpeg. The cover is its own simple design.
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright"); // the copy already installed on the machine
 import { spawn } from "node:child_process";
@@ -18,108 +21,137 @@ const ROOT = resolve(".");
 const OUT = join(ROOT, "design/social-and-merch/instagram-guides");
 const font = (f) => pathToFileURL(join(ROOT, "node_modules/@fontsource", f)).href;
 const brand = (f) => pathToFileURL(join(ROOT, "public/brand", f)).href;
-const C = { navy: "#1B2B4B", dark: "#121D33", chestnut: "#A4502C", cream: "#F7F1E6", paper: "#FBF8F2", buff: "#D8B48A", slate: "#5A6672", mist: "#DCE3E6" };
+const C = { navy: "#1B2B4B", dark: "#0F1829", body: "#2A3A57", chestnut: "#A4502C", cream: "#F7F1E6", paper: "#FBF8F2", buff: "#D8B48A", slate: "#5A6672", mist: "#DCE3E6" };
 const FPS = 30;
 const SECONDS = 30.5;
-// Timed to Steve's recording (6th December 2026): 122.5 beats a minute, B(n) = 0.411 + n x 0.4898 s. "I can see clearly now" B(4)
-// (the E flips to 200), "I can see all obstacles" B(20) (the phoropter), "Gone are the dark clouds that had me blind" B(36) (lens 2
-// clears), "It's gonna be a bright" B(48) (the logo), "sunshiny day" B(56) (Pre launch is open).
 const BEAT = 0.4898, B = (n) => 0.411 + n * BEAT;
-const T = { on: B(1), ask: B(1) + 0.1, e: B(2), laser: B(2) + 0.25, flip: B(4), rows: B(8), step: 2 * BEAT, phor: B(19), better: B(20), lens1: B(24), lens2: B(30), clear: B(36), two: B(37), away: B(42), bottom: B(43), end: B(48), pre: B(56) };
+const T = { open: B(1), ask: B(1) + 0.2, flip: B(4), rows: B(8), step: 2 * BEAT, better: B(20), one: B(22), two: B(28), clear: B(36), def: B(37), back: B(42), bottom: B(44), end: B(48), pre: B(56) };
 export const LOGO_AT = T.end;
-const CH = { x: 120, y: 480, w: 640, h: 990 }; // the chart panel
-const ROWS = [["THANK", 104, 840], ["YOU", 88, 970], ["FOR", 72, 1085], ["FOLLOWING", 56, 1185], ["KESTREL", 44, 1270]];
-const BOTTOM = ["PRE LAUNCH IS OPEN", 30, 1370];
+// The chart, drawn at full size (its own coordinates): the top line, 5 lines of words, and the bottom line.
+const CHW = 640, CHH = 990;
+const TOP = { y: 160, size: 230 };
+const ROWS = [["THANK", 104, 360], ["YOU", 88, 490], ["FOR", 72, 605], ["FOLLOWING", 56, 705], ["KESTREL", 44, 790]];
+const BOTTOM = ["PRE LAUNCH IS OPEN", 30, 890];
+const L = { x: 450, y: 880, r: 400 }; // the lens window on screen
+const READ = ["+0.25", "+0.50", "+0.75", "+1.00", "+1.25", "+1.50", "+1.75", "+1.75", "+2.00"];
+// The kestrel in a white coat with lapels and a pen in the pocket, over the illustration's body.
+const COAT = `<path d="M-44 -150 Q0 -170 44 -150 L50 -30 Q0 -16 -50 -30 Z" fill="${C.paper}" stroke="#C9CED6" stroke-width="3"/>
+  <path d="M-22 -156 L0 -96 L22 -156" fill="none" stroke="#C9CED6" stroke-width="4"/>
+  <rect x="14" y="-92" width="22" height="26" rx="3" fill="none" stroke="#C9CED6" stroke-width="3"/><rect x="20" y="-104" width="5" height="22" rx="2" fill="${C.chestnut}"/>`;
+const chart = (id) => `<div id="${id}" style="position:absolute;left:0;top:0;width:${CHW}px;height:${CHH}px;background:${C.paper};border:14px solid ${C.body};border-radius:10px;box-sizing:border-box;transform-origin:0 0">
+  <div id="${id}top" style="position:absolute;left:0;right:0;top:${TOP.y - 130}px;height:260px;perspective:900px"><div id="${id}big" style="text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:${TOP.size}px;line-height:260px;color:${C.navy}"><span id="${id}E">E</span><span id="${id}200" style="display:none;color:${C.chestnut}">200</span></div></div>
+  ${ROWS.map((r, i) => `<p id="${id}r${i}" style="position:absolute;left:0;right:0;top:${r[2]}px;transform:translateY(-50%);margin:0;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:.18em;font-size:${r[1]}px;color:#C9CED6">${r[0]}</p>`).join("")}
+  <p id="${id}rb" style="position:absolute;left:0;right:0;top:${BOTTOM[2]}px;transform:translateY(-50%);margin:0;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:.18em;font-size:${BOTTOM[1]}px;color:#C9CED6">${BOTTOM[0]}</p></div>`;
+const PHOROPTER = `<g><path d="M-330 -120 Q-330 -190 -250 -190 L250 -190 Q330 -190 330 -120 L330 110 Q330 170 250 170 L-250 170 Q-330 170 -330 110 Z" fill="${C.body}"/>
+  <rect x="-40" y="-260" width="80" height="80" rx="14" fill="${C.body}"/><rect x="-14" y="-420" width="28" height="170" fill="#22304A"/>
+  ${[-160, 160].map((x) => `<circle cx="${x}" cy="-10" r="120" fill="#22304A"/><circle cx="${x}" cy="-10" r="78" fill="${C.mist}" opacity=".9"/><circle cx="${x}" cy="-10" r="78" fill="none" stroke="${C.slate}" stroke-width="6"/>
+  ${Array.from({ length: 24 }, (_, i) => { const a = i * 15 * Math.PI / 180; return `<line x1="${x + Math.cos(a) * 96}" y1="${-10 + Math.sin(a) * 96}" x2="${x + Math.cos(a) * 110}" y2="${-10 + Math.sin(a) * 110}" stroke="${C.mist}" stroke-width="3" opacity=".6"/>`; }).join("")}`).join("")}
+  <circle cx="0" cy="-120" r="30" fill="#22304A"/><circle cx="0" cy="110" r="26" fill="#22304A"/></g>`;
 
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>200 followers</title><style>
 @font-face{font-family:'DM Serif Display';src:url(${font("dm-serif-display/files/dm-serif-display-latin-400-normal.woff2")})}
 @font-face{font-family:Poppins;font-weight:600;src:url(${font("poppins/files/poppins-latin-600-normal.woff2")})}
 body{margin:0}p{margin:0}
-#f{width:1080px;height:1920px;position:relative;overflow:hidden;background:radial-gradient(circle at 440px 900px, ${C.navy} 0%, ${C.dark} 70%)}
+#f{width:1080px;height:1920px;position:relative;overflow:hidden;background:${C.navy}}
 .abs{position:absolute}
-.head{left:80px;right:420px;top:290px;font-family:'DM Serif Display';font-size:64px;line-height:1.08;color:${C.cream};opacity:0}
-#chart{left:${CH.x}px;top:${CH.y}px;width:${CH.w}px;height:${CH.h}px;background:${C.paper};border:14px solid #2A3A57;border-radius:10px;box-sizing:border-box;box-shadow:0 0 120px rgba(251,248,242,.25);opacity:0}
-.row{position:absolute;left:0;right:0;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;color:#C9CED6;letter-spacing:.18em;transform:translateY(-50%)}
-#big{position:absolute;left:0;right:0;top:${330 - CH.y + CH.y}px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;color:${C.navy};font-size:230px;line-height:1;opacity:0}
-#lens1,#lens2{position:absolute;width:300px;height:300px;border-radius:50%;overflow:hidden;background:${C.paper};box-shadow:inset 0 0 0 16px #2A3A57}
-.lt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:48px;line-height:1.05;color:${C.navy}}
-#end{position:absolute;inset:0;background:${C.cream};opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 80px}
-#cov{position:absolute;inset:0;display:none;background:radial-gradient(circle at 440px 900px, ${C.navy} 0%, ${C.dark} 70%)}
+.head{left:80px;right:180px;top:280px;font-family:'DM Serif Display';font-size:68px;line-height:1.06;color:${C.cream};opacity:0;z-index:5}
+#end{position:absolute;inset:0;background:${C.cream};opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 80px;z-index:9}
+#cov{position:absolute;inset:0;display:none;background:${C.navy};z-index:10}
 </style></head><body><div id="f">
+<!-- The room, seen once the view pulls back: the chart on the far wall, the phoropter in front, the kestrel optometrist beside it. -->
+<div class="abs" id="room" style="inset:0;background:radial-gradient(circle at 450px 700px, ${C.navy} 0%, ${C.dark} 75%);opacity:0">
+  <svg class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920"><g transform="translate(430 1260) scale(0.95)">${PHOROPTER}</g>
+  <g id="opt" transform="translate(790 1330) scale(1.15)">${PERCH.replace('id="perch"', 'id="opb"')}${COAT}${BEAK(16, -186)}</g>
+  <circle id="dot" r="9" fill="${C.chestnut}"/><circle id="dot2" r="22" fill="${C.chestnut}" opacity=".25"/></svg>
+</div>
+<!-- The world inside the lens: the chart, moved and scaled so the line being read sits in the middle of the lens. -->
+<div class="abs" id="world" style="left:0;top:0;width:1080px;height:1920px;transform-origin:0 0">${chart("c")}</div>
+<!-- The phoropter's lens: dark all round, a round window, a rim with dial marks and a reading. -->
+<svg class="abs" id="lensmask" style="left:0;top:0" width="1080" height="1920">
+  <defs><mask id="hole"><rect width="1080" height="1920" fill="white"/><circle id="holec" cx="${L.x}" cy="${L.y}" r="${L.r}" fill="black"/></mask>
+  <radialGradient id="vig" cx="${L.x}" cy="${L.y}" r="${L.r}" gradientUnits="userSpaceOnUse"><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs>
+  <rect width="1080" height="1920" fill="${C.dark}" mask="url(#hole)"/>
+  <circle id="vigc" cx="${L.x}" cy="${L.y}" r="${L.r}" fill="url(#vig)"/>
+  <circle id="rim" cx="${L.x}" cy="${L.y}" r="${L.r + 18}" fill="none" stroke="${C.body}" stroke-width="40"/>
+  <g id="dial">${Array.from({ length: 72 }, (_, i) => { const a = i * 5 * Math.PI / 180, r1 = L.r + 6, r2 = L.r + (i % 6 ? 20 : 30); return `<line x1="${L.x + Math.cos(a) * r1}" y1="${L.y + Math.sin(a) * r1}" x2="${L.x + Math.cos(a) * r2}" y2="${L.y + Math.sin(a) * r2}" stroke="${C.mist}" stroke-width="${i % 6 ? 2 : 4}" opacity=".7"/>`; }).join("")}</g>
+  <rect x="${L.x - 90}" y="${L.y + L.r + 52}" width="180" height="62" rx="10" fill="${C.body}"/>
+  <text id="read" x="${L.x}" y="${L.y + L.r + 96}" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="38" fill="${C.buff}">+0.25</text>
+  <text id="which" x="${L.x - L.r + 40}" y="${L.y - L.r + 90}" font-family="Poppins" font-weight="600" font-size="90" fill="${C.chestnut}" opacity="0">1</text>
+</svg>
 <p class="abs head" id="h1">Can you read the top line?</p>
 <p class="abs head" id="h2">200 of you. <span style="color:${C.buff}">Thank you.</span></p>
 <p class="abs head" id="h3">Better 1&hellip; or 2?</p>
 <p class="abs head" id="h4">2. <span style="color:${C.buff}">Definitely 2.</span></p>
-<p class="abs head" id="h5" style="font-size:56px">The bottom line: <span style="color:${C.buff}">launch is weeks away.</span></p>
-<div class="abs" id="chart">
-  <div id="bigwrap" style="position:absolute;left:0;right:0;top:40px;height:250px;perspective:900px"><div id="big" style="top:0"><span id="bigE">E</span><span id="big200" style="display:none;color:${C.chestnut}">200</span></div></div>
-  ${ROWS.map((r, i) => `<p class="row" id="r${i}" style="top:${r[2] - CH.y}px;font-size:${r[1]}px">${r[0]}</p>`).join("")}
-  <p class="row" id="rb" style="top:${BOTTOM[2] - CH.y}px;font-size:${BOTTOM[1]}px">${BOTTOM[0]}</p>
-  <div id="line" style="position:absolute;left:40px;right:40px;height:4px;background:${C.chestnut};opacity:0"></div>
-</div>
-<svg class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920"><circle id="laser" r="14" fill="${C.chestnut}" opacity="0"/><circle id="laser2" r="30" fill="${C.chestnut}" opacity="0"/>
-<g id="perch">${PERCH.replace('id="perch"', 'id="pb"')}${BEAK(16, -186)}</g></svg>
-<div class="abs" id="phor" style="left:100px;top:860px;width:680px;height:420px;opacity:0">
-  <div style="position:absolute;left:0;right:0;top:130px;height:120px;background:#2A3A57;border-radius:44px"></div>
-  <div id="lens1" style="left:20px;top:40px"><div class="lt" id="l1t" style="filter:blur(9px)">200<br>followers</div></div>
-  <div id="lens2" style="left:360px;top:40px"><div class="lt" id="l2t">200<br>followers</div></div>
-  <p id="n1" style="position:absolute;left:150px;top:352px;font-family:Poppins;font-weight:600;font-size:44px;color:${C.navy}">1</p>
-  <p id="n2" style="position:absolute;left:490px;top:352px;font-family:Poppins;font-weight:600;font-size:44px;color:${C.navy}">2</p>
-</div>
+<p class="abs head" id="h5" style="font-size:60px">The bottom line: <span style="color:${C.buff}">launch is weeks away.</span></p>
 <div id="end">
 <img src="${brand("kestrel-lockup-full.svg")}" alt="" style="width:820px;display:block">
 <p id="e1" style="font-family:'DM Serif Display';font-size:60px;color:${C.navy};margin-top:80px">Thank you for 200.</p>
 <p id="e2" style="font-family:Poppins;font-weight:600;font-size:40px;line-height:1.45;color:${C.chestnut};margin-top:40px">Pre launch is open: link in bio</p>
 </div>
 <div id="cov">
-<div class="abs" style="left:${CH.x}px;top:${CH.y}px;width:${CH.w}px;height:${CH.h}px;background:${C.paper};border:14px solid #2A3A57;border-radius:10px;box-sizing:border-box;box-shadow:0 0 120px rgba(251,248,242,.25)">
-  <p style="position:absolute;left:0;right:0;top:60px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:230px;line-height:1;color:${C.chestnut}">200</p>
-  ${ROWS.map((r) => `<p class="row" style="top:${r[2] - CH.y}px;font-size:${r[1]}px;color:${C.navy}">${r[0]}</p>`).join("")}</div>
-<p class="abs" style="left:90px;right:420px;top:290px;font-family:'DM Serif Display';font-size:84px;line-height:1.04;color:${C.cream}">Thank you <span style="color:${C.buff}">for 200.</span></p>
-<svg class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920"><g transform="translate(690 ${CH.y + 6}) scale(0.9)">${PERCH.replace('id="perch"', 'id="cpb"')}${BEAK(16, -186)}</g></svg>
+<div class="abs" style="left:${L.x - L.r}px;top:${L.y - L.r}px;width:${2 * L.r}px;height:${2 * L.r}px;border-radius:50%;overflow:hidden;background:${C.paper};box-shadow:0 0 0 40px ${C.body}">
+  <p style="position:absolute;left:0;right:0;top:170px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:250px;line-height:1;color:${C.chestnut}">200</p>
+  <p style="position:absolute;left:0;right:0;top:470px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:.18em;font-size:96px;color:${C.navy}">THANK</p>
+  <p style="position:absolute;left:0;right:0;top:590px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:.18em;font-size:80px;color:${C.navy}">YOU</p></div>
+<p class="abs" style="left:90px;right:180px;top:290px;font-family:'DM Serif Display';font-size:84px;line-height:1.04;color:${C.cream}">Can you read <span style="color:${C.buff}">the top line?</span></p>
 </div>
 </div>
 <script>
-const T = ${JSON.stringify(T)}, CH = ${JSON.stringify(CH)}, ROWS = ${JSON.stringify(ROWS)}, BOTTOM = ${JSON.stringify(BOTTOM)};
+const T = ${JSON.stringify(T)}, L = ${JSON.stringify(L)}, ROWS = ${JSON.stringify(ROWS)}, TOP = ${JSON.stringify(TOP)}, BOTTOM = ${JSON.stringify(BOTTOM)}, READ = ${JSON.stringify(READ)};
+const CHW = ${CHW}, CHH = ${CHH};
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const span = (t, a, b) => clamp((t - a) / (b - a));
 const out = (x) => 1 - Math.pow(1 - x, 3);
 const io = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 const back = (x) => { const c = 1.8; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const lerp = (a, b, k) => a + (b - a) * k;
 const el = (id) => document.getElementById(id);
 window.render = (t) => {
   const fade = (id, a, gone) => { const v = out(span(t, a, a + 0.35)); el(id).style.opacity = v * (1 - span(t, gone - 0.25, gone)); el(id).style.transform = "translateY(" + 18 * (1 - v) + "px)"; };
-  fade("h1", T.ask, T.flip); fade("h2", T.flip, T.phor); fade("h3", T.better, T.two); fade("h4", T.two, T.away + 0.3); fade("h5", T.bottom + 0.2, T.end);
-  // The chart flickers on like a projector.
-  const fl = t < T.on ? 0 : t < T.on + 0.4 ? (Math.sin(t * 90) > 0 ? 1 : 0.3) : 1;
-  el("chart").style.opacity = fl;
-  const ev = span(t, T.e, T.e + 0.35); el("big").style.opacity = clamp(ev * 2); el("big").style.transform = "scale(" + (ev <= 0 ? 0.6 : 0.6 + 0.4 * back(ev)) + ")";
-  // The E flips to 200.
-  const fp = span(t, T.flip, T.flip + 0.5), ang = 180 * io(fp);
-  el("bigwrap").firstElementChild.style.transform = "rotateY(" + (ang > 90 ? ang - 180 : ang) + "deg)";
-  el("bigE").style.display = ang > 90 ? "none" : "inline"; el("big200").style.display = ang > 90 ? "inline" : "none";
-  // The laser dot circles the E, then underlines each line as it lights up.
-  const lz = span(t, T.laser, T.flip), lx = 440 + 150 * Math.cos(lz * 2 * Math.PI * 1.2), ly = CH.y + 165 + 110 * Math.sin(lz * 2 * Math.PI * 1.2);
-  let dx = lx, dy = ly, dOn = t >= T.laser && t < T.flip + 0.2;
-  ROWS.forEach((r, i) => { const a = T.rows + i * T.step, v = span(t, a, a + 0.25), e = el("r" + i);
-    e.style.color = v > 0 ? "${C.navy}" : "#C9CED6"; e.style.transform = "translateY(-50%) scale(" + (1 + 0.12 * Math.sin(Math.PI * v)) + ")";
-    if (t >= a && t < a + T.step) { dOn = true; dx = 440 - 260 + 520 * span(t, a, a + 0.5); dy = r[2] + r[1] * 0.62; } });
-  const bv = span(t, T.bottom, T.bottom + 0.3); el("rb").style.color = bv > 0 ? "${C.chestnut}" : "#C9CED6"; el("rb").style.transform = "translateY(-50%) scale(" + (1 + 0.25 * Math.sin(Math.PI * bv)) + ")";
-  if (t >= T.bottom && t < T.bottom + 1.0) { dOn = true; dx = 440 - 180 + 360 * span(t, T.bottom, T.bottom + 0.9); dy = BOTTOM[2] + 26; }
-  el("laser").setAttribute("cx", dx); el("laser").setAttribute("cy", dy); el("laser2").setAttribute("cx", dx); el("laser2").setAttribute("cy", dy);
-  el("laser").setAttribute("opacity", dOn ? 1 : 0); el("laser2").setAttribute("opacity", dOn ? 0.25 : 0);
-  // The phoropter swings down over the chart: lens 1 blurry, lens 2 clear.
-  const pin = io(span(t, T.phor, T.phor + 0.6)), pout = io(span(t, T.away, T.away + 0.5));
-  el("phor").style.opacity = pin * (1 - pout); el("phor").style.transform = "translateY(" + (-500 * (1 - pin) - 600 * pout) + "px) rotate(" + (-8 * (1 - pin)) + "deg)";
-  const s1 = span(t, T.lens1, T.lens1 + 0.3), s2 = span(t, T.lens2, T.lens2 + 0.3);
-  el("lens1").style.boxShadow = "inset 0 0 0 16px #2A3A57" + (s1 > 0 && t < T.lens2 ? ", 0 0 0 10px ${C.buff}" : "");
-  el("lens2").style.boxShadow = "inset 0 0 0 16px #2A3A57" + (s2 > 0 ? ", 0 0 0 10px ${C.buff}" : "");
-  el("l2t").style.filter = "blur(" + (9 * (1 - out(span(t, T.clear, T.clear + 0.5)))) + "px)";
-  // The kestrel on the chart's frame: peers at the E, nods along the lines, a hop on "2".
-  const peer = 12 * Math.sin(Math.PI * span(t, T.e, T.e + 1.2)), hop = 26 * Math.sin(Math.PI * span(t, T.two, T.two + 0.35)) + 20 * Math.sin(Math.PI * span(t, T.flip, T.flip + 0.35));
-  let nod = 0; ROWS.forEach((r, i) => { nod += 6 * Math.sin(Math.PI * span(t, T.rows + i * T.step, T.rows + i * T.step + 0.3)); });
-  el("perch").setAttribute("transform", "translate(690 " + (CH.y + 6 - hop) + ") scale(0.9) rotate(" + (peer + nod) + " 0 -100)");
-  el("perch").style.opacity = fl;
+  fade("h1", T.ask, T.flip); fade("h2", T.flip, T.better); fade("h3", T.better, T.def); fade("h4", T.def, T.back); fade("h5", T.bottom, T.end);
+  // Where the lens looks: the top line, then each line as it is read, then the top again for 1 or 2.
+  const rowAt = (i) => T.rows + i * T.step;
+  let fy = TOP.y + 70, prev = TOP.y + 70, k = 1;
+  for (let i = 0; i < ROWS.length; i++) { const a = rowAt(i) - 0.35; if (t >= a) { prev = fy; fy = ROWS[i][2]; k = io(span(t, a, a + 0.35)); } }
+  if (t >= T.better - 0.4) { prev = ROWS[ROWS.length - 1][2]; fy = TOP.y + 120; k = io(span(t, T.better - 0.4, T.better)); }
+  const focusY = lerp(prev, fy, k);
+  // Blur: soft until the first click, a little soft as the lens moves to each line, then 1 soft, 2 softer, 2 clear.
+  let blur = t < T.flip ? 14 : 0;
+  if (t >= T.flip && t < T.flip + 0.2) blur = 14 * (1 - span(t, T.flip, T.flip + 0.15));
+  for (let i = 0; i < ROWS.length; i++) { const a = rowAt(i); if (t >= a - 0.35 && t < a) blur = 6; if (t >= a && t < a + 0.12) blur = 6 * (1 - span(t, a, a + 0.12)); }
+  if (t >= T.one && t < T.two) blur = 3; if (t >= T.two && t < T.clear) blur = 7; if (t >= T.clear) blur = 7 * (1 - out(span(t, T.clear, T.clear + 0.5)));
+  // The world: inside the lens the chart is big and centred on the line being read; on the pull back it shrinks onto the far wall.
+  const pb = io(span(t, T.back, T.back + 1.2));
+  const sIn = 1.45, sOut = 0.5, s = lerp(sIn, sOut, pb);
+  const cx = lerp(L.x, 430, pb), cy = lerp(L.y, 720, pb), fyy = lerp(focusY, CHH / 2, pb);
+  el("world").style.transform = "translate(" + (cx - (CHW / 2) * s) + "px," + (cy - fyy * s) + "px) scale(" + s + ")";
+  el("world").style.filter = "blur(" + blur * (1 - pb) + "px)";
+  // The top line: E, then 200 on "I can see clearly now".
+  const fp = span(t, T.flip, T.flip + 0.45), ang = 180 * io(fp);
+  el("cbig").style.transform = "rotateY(" + (ang > 90 ? ang - 180 : ang) + "deg)";
+  el("cE").style.display = ang > 90 ? "none" : "inline"; el("c200").style.display = ang > 90 ? "inline" : "none";
+  ROWS.forEach((r, i) => { el("cr" + i).style.color = t >= rowAt(i) ? "${C.navy}" : "#C9CED6"; });
+  el("crb").style.color = t >= T.bottom ? "${C.chestnut}" : "#C9CED6";
+  // The lens: opens like an iris, its dial clicks round with each change, then it opens wide and fades on the pull back.
+  const op = out(span(t, T.open - 0.3, T.open + 0.4));
+  const r = L.r * op + 1600 * pb;
+  el("holec").setAttribute("r", r); el("vigc").setAttribute("r", r); el("rim").setAttribute("r", r + 18);
+  el("lensmask").style.opacity = 1 - span(t, T.back + 0.3, T.back + 1.0);
+  const clicks = [T.flip, ...ROWS.map((_, i) => rowAt(i)), T.two, T.clear];
+  let n = 0; clicks.forEach((c) => { if (t >= c) n++; });
+  let turn = 0; clicks.forEach((c) => { turn += 15 * out(span(t, c, c + 0.15)); });
+  el("dial").setAttribute("transform", "rotate(" + turn + " " + L.x + " " + L.y + ")");
+  el("read").textContent = READ[Math.min(n, READ.length - 1)];
+  const w1 = t >= T.one && t < T.two, w2 = t >= T.two && t < T.back;
+  el("which").textContent = w2 ? "2" : "1"; el("which").setAttribute("opacity", w1 || w2 ? 1 : 0);
+  // The room and the kestrel optometrist, pointing a light at the bottom line.
+  el("room").style.opacity = span(t, T.back + 0.2, T.back + 0.9);
+  const nod = 6 * Math.sin(Math.PI * span(t, T.bottom, T.bottom + 0.4));
+  el("opt").setAttribute("transform", "translate(790 1330) scale(1.15) rotate(" + (-nod) + " 0 -100)");
+  const dotOn = t >= T.bottom - 0.3 && t < T.end;
+  const dx = 430 - 140 + 280 * span(t, T.bottom, T.bottom + 1.2), dy = 720 + (BOTTOM[2] - CHH / 2) * sOut + 4;
+  el("dot").setAttribute("cx", dx); el("dot").setAttribute("cy", dy); el("dot2").setAttribute("cx", dx); el("dot2").setAttribute("cy", dy);
+  el("dot").setAttribute("opacity", dotOn ? 1 : 0); el("dot2").setAttribute("opacity", dotOn ? 0.25 : 0);
   el("end").style.opacity = span(t, T.end, T.end + 0.4);
   const show = (id, a) => { const v = out(span(t, a, a + 0.45)); el(id).style.opacity = v; el(id).style.transform = "translateY(" + 18 * (1 - v) + "px)"; };
   show("e1", T.end + 0.5); show("e2", T.pre);
@@ -136,12 +168,12 @@ await tab.evaluate(() => document.fonts.ready);
 await tab.waitForTimeout(300);
 const frame = tab.locator("#f");
 if (process.env.STILLS) {
-  for (const t of [2.0, 3.0, 8.5, 13.0, 16.0, 18.8, 22.5, 28.5]) {
+  for (const t of [1.6, 3.2, 5.2, 7.6, 11.5, 16.0, 19.0, 21.6, 23.0]) {
     await tab.evaluate((x) => window.render(x), t);
-    await frame.screenshot({ path: join(process.env.STILLS, `ch-${String(t).replace(".", "-")}.jpg`), type: "jpeg", quality: 80 });
+    await frame.screenshot({ path: join(process.env.STILLS, `pv-${String(t).replace(".", "-")}.jpg`), type: "jpeg", quality: 80 });
   }
   await tab.evaluate(() => window.cover());
-  await frame.screenshot({ path: join(process.env.STILLS, `ch-z-cover.jpg`), type: "jpeg", quality: 80 });
+  await frame.screenshot({ path: join(process.env.STILLS, `pv-z-cover.jpg`), type: "jpeg", quality: 80 });
   if (process.env.STILLS_ONLY) { await browser.close(); process.exit(0); }
   await tab.goto(pathToFileURL(file).href); await tab.evaluate(() => document.fonts.ready);
 }
