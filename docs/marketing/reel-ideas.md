@@ -82,8 +82,8 @@ One at a time, each storyboarded properly before building. Order agreed: bingo f
 
 | Game | The idea | For |
 | --- | --- | --- |
-| Job hunt bingo | A bingo card of job hunt pains stamped one by one; "How many did you get? Comment your score." | Candidates |
-| Peg drop board | A chip bounces down the pegs into a role slot; the slot opens to a role card with the pay shown. A series. Never called by a game show's name on screen. | Candidates |
+| Job hunt bingo | Built 6th December 2026 (`build-bingo-reel.mjs`), timed to 1234 (Feist). | Candidates |
+| Peg drop board | Built 6th December 2026 (`build-drop-reel.mjs`, episode 1: Optician, British Columbia, Job Bank median $29.00 an hour). The kestrel flies in and drops the chip from its beak. Song: Blinding Lights, intro, 171 beats a minute (retime the start to Steve's recording). A series: later episodes land on other roles. | Candidates |
 | Cornhole | Vague ad lines miss the board; pay shown, existing vacancy and AI screening answers go in. "3 for 3." | Both |
 | Scratch card | "Scratch to reveal the pay"; on Kestrel, no scratching required. | Candidates |
 | Slot machine | Role, province, pay reels; jackpot: every job shows its pay. A series by province, Job Bank figures labelled. | Both |
