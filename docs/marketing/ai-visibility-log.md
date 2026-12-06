@@ -78,3 +78,38 @@ Chat 1: Kestrel named in 6 of 60 answers (baseline was 0 of 21). Chat 2 (which n
 ### Next run
 
 First Monday of December 2026 (7th). Repeat chat 1 on all 6 assistants and compare with this table. Run chat 2 question 12 on Copilot after the Bing check. Run question 14 for BC and Alberta.
+
+## 6th December 2026 run (7 assistants, chat 1 only, the new paste in version with the "brand new conversation" line)
+
+Raw rows are in `ai-visibility-log.csv` (70 rows dated 2026-12-06). This is the first run with the opener that tells each assistant to ignore earlier chats, memory and personal details (see `ai-visibility-baseline.md`), so a change from 20th November may partly come from the wording. Memory settings were not recorded for each assistant, so every row is marked signed in. Muse is Meta's assistant and is new this month, so this run has 7 assistants, not 6.
+
+### Result (Kestrel named, out of 10)
+
+| Assistant | 20th November | 6th December |
+| --- | --- | --- |
+| ChatGPT | 0 | 0 |
+| Claude | 0 | 0 |
+| Perplexity | 0 | 0 |
+| Copilot | 0 | 0 |
+| Grok | 2 (5, 10) | 0 |
+| Gemini | 4 (1, 5, 7, 10) | 4 (5, 6, 7, 10) |
+| Muse (Meta) | not run | 5 (5, 6, 7, 9, 10) |
+
+6 of 60 on 20th November, **9 of 70 on 6th December** (8 of 60 without Muse). Muse's question 9 answer does not name Kestrel in the text, only in its sources line ("Kestrel price comparison"), and is counted as named.
+
+### What we found
+
+1. **Everything said about Kestrel was accurate.** Gemini and Muse gave the $59 to $99 range, the $199 Clinic Pass for up to 5 live posts, the free launch period, pay on every job, no agencies and a person reading every post. Muse quoted the home page line word for word. Nothing needs correcting.
+2. **Muse cited the demo site** (`demo.eyecarejobs.ca` price comparison, question 7). The demo's robots.txt blocks all crawling, but no noindex tag was found, and an assistant can still cite an address it already knows. To fix: keep the demo out of search results for good (Steve to decide, then a small change).
+3. **The compare page is being read,** and assistants repeat the date on it ("prices checked 6 November 2026"). Keep it and `docs/competitor-pricing.md` fresh.
+4. **Two Job Bank pay sets are in circulation.** ChatGPT, Claude, Perplexity and Copilot quote the 2025 release ($17.36, $28.00, $39.40, updated 19th November 2025). Grok, Gemini and Muse quote the 2026 release ($25.00, $28.00, $40.87, Calgary $30.67). To check: that the Kestrel pay table and pay summary show the 2026 figures with the date.
+5. **Jobs4ECPs is named first or near first in nearly every answer** (it is the board to displace on questions 5, 6, 9 and 10). Copilot is the exception: it treats the CAO board and BC's Optomart as the eye care boards and names Jobs4ECPs only as a side mention.
+6. **Copilot could not find any prices** (question 7: "could not verify current pricing") and gave no sources for Jobs4ECPs or Eluta in question 9. Bing's index is thinnest on pricing. Bing's own job feed (Jobrapido) appears in its sources, which is where live Kestrel jobs could show up.
+7. **Third party comparison sites shape the answers:** Betterteam (Claude, Grok), Eye Care Collective and BES Search (Gemini), talentlyft (Perplexity), OJobs (Gemini, Muse). Targets for `docs/marketing/backlinks-plan.md`. Requests wait for Gate A.
+8. **Ontario rules (question 8) are right everywhere:** exempt under 25 employees, $50,000 range limit, 45 day follow up, 3 year records. ChatGPT says showing pay is still good practice, which matches Kestrel's wording.
+9. **Claude** relied on Betterteam for Jobs4ECPs pricing and says it could not open the Jobs4ECPs page. It is the only assistant to rank Indeed first for question 9.
+10. **Nothing looked drawn from earlier chats or memory** in any answer.
+
+### Next run
+
+First Monday of January 2027 (4th). Repeat chat 1 on all 7 assistants with the same opener. Still to do from 20th November: Bing URL inspection, then question 12 on Copilot, and question 14 for BC and Alberta. Suggested chat 3 questions (not yet added to the baseline doc) are waiting for Steve's yes.
