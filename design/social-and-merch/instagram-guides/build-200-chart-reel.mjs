@@ -1,7 +1,7 @@
 // "200 followers" Reel (Steve, 6th December 2026): an eye chart in a dim exam room. The big E on the top line (the line everyone can
 // read) flips to 200, the chart spells THANK YOU FOR FOLLOWING KESTREL line by line, a phoropter asks "Better 1... or 2?" (lens 1 blurry,
-// lens 2 clear), and the bottom line reads "Pre launch is open". Nothing about 20/200 vision itself. Song to come: I Can See Clearly Now
-// (Steve to record); until then the times below are a placeholder beat, to be retimed to his recording. The kestrel perches on the
+// lens 2 clear), and the bottom line reads "Pre launch is open". Nothing about 20/200 vision itself. Song: I Can See Clearly Now
+// (Johnny Nash), Steve's recording, timed below. The kestrel perches on the
 // chart's frame (a new perch). The kestrel call is added at the logo by ../audio/add-kestrel-call.mjs.
 // Run from the repo root: node design/social-and-merch/instagram-guides/build-200-chart-reel.mjs
 // 1080 x 1920, 30 frames a second. Needs ffmpeg. The cover is its own simple design.
@@ -20,8 +20,12 @@ const font = (f) => pathToFileURL(join(ROOT, "node_modules/@fontsource", f)).hre
 const brand = (f) => pathToFileURL(join(ROOT, "public/brand", f)).href;
 const C = { navy: "#1B2B4B", dark: "#121D33", chestnut: "#A4502C", cream: "#F7F1E6", paper: "#FBF8F2", buff: "#D8B48A", slate: "#5A6672", mist: "#DCE3E6" };
 const FPS = 30;
-const SECONDS = 19.5;
-const T = { on: 0.6, ask: 1.0, e: 1.5, laser: 3.0, flip: 3.8, rows: 5.4, phor: 9.0, better: 9.6, lens1: 10.2, lens2: 11.4, two: 11.6, away: 12.8, bottom: 13.2, end: 16.0 };
+const SECONDS = 30.5;
+// Timed to Steve's recording (6th December 2026): 122.5 beats a minute, B(n) = 0.411 + n x 0.4898 s. "I can see clearly now" B(4)
+// (the E flips to 200), "I can see all obstacles" B(20) (the phoropter), "Gone are the dark clouds that had me blind" B(36) (lens 2
+// clears), "It's gonna be a bright" B(48) (the logo), "sunshiny day" B(56) (Pre launch is open).
+const BEAT = 0.4898, B = (n) => 0.411 + n * BEAT;
+const T = { on: B(1), ask: B(1) + 0.1, e: B(2), laser: B(2) + 0.25, flip: B(4), rows: B(8), step: 2 * BEAT, phor: B(19), better: B(20), lens1: B(24), lens2: B(30), clear: B(36), two: B(37), away: B(42), bottom: B(43), end: B(48), pre: B(56) };
 export const LOGO_AT = T.end;
 const CH = { x: 120, y: 480, w: 640, h: 990 }; // the chart panel
 const ROWS = [["THANK", 104, 840], ["YOU", 88, 970], ["FOR", 72, 1085], ["FOLLOWING", 56, 1185], ["KESTREL", 44, 1270]];
@@ -97,9 +101,9 @@ window.render = (t) => {
   // The laser dot circles the E, then underlines each line as it lights up.
   const lz = span(t, T.laser, T.flip), lx = 440 + 150 * Math.cos(lz * 2 * Math.PI * 1.2), ly = CH.y + 165 + 110 * Math.sin(lz * 2 * Math.PI * 1.2);
   let dx = lx, dy = ly, dOn = t >= T.laser && t < T.flip + 0.2;
-  ROWS.forEach((r, i) => { const a = T.rows + i * 0.55, v = span(t, a, a + 0.25), e = el("r" + i);
+  ROWS.forEach((r, i) => { const a = T.rows + i * T.step, v = span(t, a, a + 0.25), e = el("r" + i);
     e.style.color = v > 0 ? "${C.navy}" : "#C9CED6"; e.style.transform = "translateY(-50%) scale(" + (1 + 0.12 * Math.sin(Math.PI * v)) + ")";
-    if (t >= a && t < a + 0.55) { dOn = true; dx = 440 - 260 + 520 * span(t, a, a + 0.5); dy = r[2] + r[1] * 0.62; } });
+    if (t >= a && t < a + T.step) { dOn = true; dx = 440 - 260 + 520 * span(t, a, a + 0.5); dy = r[2] + r[1] * 0.62; } });
   const bv = span(t, T.bottom, T.bottom + 0.3); el("rb").style.color = bv > 0 ? "${C.chestnut}" : "#C9CED6"; el("rb").style.transform = "translateY(-50%) scale(" + (1 + 0.25 * Math.sin(Math.PI * bv)) + ")";
   if (t >= T.bottom && t < T.bottom + 1.0) { dOn = true; dx = 440 - 180 + 360 * span(t, T.bottom, T.bottom + 0.9); dy = BOTTOM[2] + 26; }
   el("laser").setAttribute("cx", dx); el("laser").setAttribute("cy", dy); el("laser2").setAttribute("cx", dx); el("laser2").setAttribute("cy", dy);
@@ -110,15 +114,15 @@ window.render = (t) => {
   const s1 = span(t, T.lens1, T.lens1 + 0.3), s2 = span(t, T.lens2, T.lens2 + 0.3);
   el("lens1").style.boxShadow = "inset 0 0 0 16px #2A3A57" + (s1 > 0 && t < T.lens2 ? ", 0 0 0 10px ${C.buff}" : "");
   el("lens2").style.boxShadow = "inset 0 0 0 16px #2A3A57" + (s2 > 0 ? ", 0 0 0 10px ${C.buff}" : "");
-  el("l2t").style.filter = "blur(" + (9 * (1 - out(s2))) + "px)";
+  el("l2t").style.filter = "blur(" + (9 * (1 - out(span(t, T.clear, T.clear + 0.5)))) + "px)";
   // The kestrel on the chart's frame: peers at the E, nods along the lines, a hop on "2".
   const peer = 12 * Math.sin(Math.PI * span(t, T.e, T.e + 1.2)), hop = 26 * Math.sin(Math.PI * span(t, T.two, T.two + 0.35)) + 20 * Math.sin(Math.PI * span(t, T.flip, T.flip + 0.35));
-  let nod = 0; ROWS.forEach((r, i) => { nod += 6 * Math.sin(Math.PI * span(t, T.rows + i * 0.55, T.rows + i * 0.55 + 0.3)); });
+  let nod = 0; ROWS.forEach((r, i) => { nod += 6 * Math.sin(Math.PI * span(t, T.rows + i * T.step, T.rows + i * T.step + 0.3)); });
   el("perch").setAttribute("transform", "translate(690 " + (CH.y + 6 - hop) + ") scale(0.9) rotate(" + (peer + nod) + " 0 -100)");
   el("perch").style.opacity = fl;
   el("end").style.opacity = span(t, T.end, T.end + 0.4);
   const show = (id, a) => { const v = out(span(t, a, a + 0.45)); el(id).style.opacity = v; el(id).style.transform = "translateY(" + 18 * (1 - v) + "px)"; };
-  show("e1", T.end + 0.5); show("e2", T.end + 1.1);
+  show("e1", T.end + 0.5); show("e2", T.pre);
 };
 window.cover = () => { window.render(0); el("cov").style.display = "block"; };
 </script></body></html>`;
@@ -132,7 +136,7 @@ await tab.evaluate(() => document.fonts.ready);
 await tab.waitForTimeout(300);
 const frame = tab.locator("#f");
 if (process.env.STILLS) {
-  for (const t of [2.2, 3.4, 4.6, 8.4, 10.5, 12.0, 14.2, 17.5]) {
+  for (const t of [2.0, 3.0, 8.5, 13.0, 16.0, 18.8, 22.5, 28.5]) {
     await tab.evaluate((x) => window.render(x), t);
     await frame.screenshot({ path: join(process.env.STILLS, `ch-${String(t).replace(".", "-")}.jpg`), type: "jpeg", quality: 80 });
   }
