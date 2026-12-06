@@ -13,6 +13,7 @@ import { otherChannels, CHECKS } from "./other-channels.mjs";
 import { DRY, MOVES } from "./batch-2026-11-28.mjs";
 import { HOLIDAYS, HOLIDAY_MOVES } from "./batch-2026-11-28-holidays.mjs";
 import { CLASSICS, CLASSIC_MOVES, GRID, POSTED, REEL_TIMES, ON_GRID } from "./batch-2026-11-29-classics.mjs";
+import { GAMES, GAME_MOVES, AFTER_LAUNCH, AFTER_TEXT } from "./batch-2026-12-06-games.mjs";
 
 const ROOT = resolve(".");
 const OUT = join(ROOT, "docs/marketing/kestrel-social-calendar.ics");
@@ -195,7 +196,7 @@ events.push(...BATCH.map((e) => ({ ...e, batch: "2026-11-22" })));
 events.push(...WEEKEND.map((e) => ({ ...e, batch: "2026-11-21-weekend" })));
 events.push(...FOCUS.map((e) => ({ ...e, batch: "2026-11-22-focus" })));
 // LinkedIn, Facebook and Reddit (22nd November 2026), and the monthly numbers check.
-events.push(...DRY, ...HOLIDAYS.map((e) => ({ ...e, batch: "holidays" })), ...CLASSICS.map((e) => ({ ...e, batch: "classics" })));
+events.push(...DRY, ...HOLIDAYS.map((e) => ({ ...e, batch: "holidays" })), ...CLASSICS.map((e) => ({ ...e, batch: "classics" })), ...GAMES);
 events.push(...otherChannels(readDoc("docs/marketing/reddit-and-linkedin-calendar.md"), readDoc("docs/marketing/reddit-seed-posts.md")), ...CHECKS);
 // The launch posts stay where they are, but are marked until Steve confirms the date.
 for (const e of events) if (e.date === "2027-01-25") e.title += " (launch date to confirm)";
@@ -222,6 +223,8 @@ for (const st of ig.filter((e) => isStory(e) && !e.fixed)) {
 }
 // Moves Steve asked for after the spacing (28th November 2026), then a check that no day has 2 Reels or posts.
 for (const e of ig) for (const [t, d] of Object.entries({ ...MOVES, ...HOLIDAY_MOVES, ...CLASSIC_MOVES })) if (e.title.startsWith(t)) { if (HOLIDAY_MOVES[t]) e.batch = "holidays"; if (CLASSIC_MOVES[t]) e.batch = "classics"; e.date = d; }
+// The December and January plan of 6th December 2026 (batch-2026-12-06-games.mjs) comes last, so it wins.
+for (const e of ig) for (const [t, d] of Object.entries(GAME_MOVES)) if (e.title.startsWith(t)) { e.date = d; if (AFTER_LAUNCH.some((k) => e.title.startsWith(k)) && !e.title.endsWith(AFTER_TEXT)) { e.title += AFTER_TEXT; e.notes = ["After launch: post it in the first week clinics can post. Check every claim is true today.", ...(e.notes ?? [])]; } }
 // Already posted (POSTED): taken out after the spacing, so nothing else shifts.
 for (const list of [events, ig]) for (let i = list.length - 1; i >= 0; i--) if (POSTED.some((t) => list[i].title.startsWith(t))) list.splice(i, 1);
 // No Reels on LinkedIn or Reddit (Steve, 30th November 2026): those channels point to the blog posts, so share notes come out.
@@ -232,7 +235,7 @@ for (const e of ig) { const g = GRID[(e.title.match(/^Post \d+/) || [])[0]]; if 
 // the grid posts not yet scheduled in Meta go at 9:30 am; the chosen Reels are shown on the profile grid as well.
 for (const e of ig) {
   if (/^Reel/.test(e.title)) {
-    const day = new Date(e.date + "T12:00:00Z").getUTCDay(), named = Object.entries(REEL_TIMES).find(([k]) => e.title.startsWith(k));
+    const day = new Date(e.date + "T12:00:00Z").getUTCDay(), named = e.floating ? [0, e.time] : Object.entries(REEL_TIMES).find(([k]) => e.title.startsWith(k));
     e.time = named ? named[1] : day === 0 || day === 6 ? "1200" : "2000";
     if (ON_GRID.some((k) => e.title.startsWith(k))) { e.type = "Reel. Show in profile grid: ON (the cover is made for the grid)"; e.batch = "classics"; }
     e.batch = e.batch ?? "classics";
@@ -241,7 +244,7 @@ for (const e of ig) {
 // Launch day has the Takes flight Reel; the launch photo (post 25) moves to the next day so there is 1 post a day.
 for (const e of events) if (/^Post 25/.test(e.title)) { e.date = addDays(e.date, 1); e.notes = (e.notes ?? []).map((n) => n.replace(/^Launch day\./, "The day after launch.")); }
 const perDay = {};
-for (const e of ig.filter((x) => !isStory(x) && !GRID[(x.title.match(/^Post \d+/) || [])[0]])) { if (perDay[e.date]) throw new Error(`2 Instagram posts on ${e.date}: ${perDay[e.date]} and ${e.title}`); perDay[e.date] = e.title; }
+for (const e of ig.filter((x) => !isStory(x) && !x.floating && !GRID[(x.title.match(/^Post \d+/) || [])[0]])) { if (perDay[e.date]) throw new Error(`2 Instagram posts on ${e.date}: ${perDay[e.date]} and ${e.title}`); perDay[e.date] = e.title; }
 // Notes and captions that named a time or day that no longer fits.
 for (const e of ig) {
   e.notes = (e.notes ?? []).filter((n) => !/^1 pm|Sunday evening|same evening as the Better/.test(n))

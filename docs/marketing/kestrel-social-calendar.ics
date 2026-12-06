@@ -23,430 +23,8 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:kestrel-social-20261130-post-14-ai-chatbots-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
-DTSTART;TZID=America/Toronto:20261130T103000
-DTEND;TZID=America/Toronto:20261130T106000
-SUMMARY:Instagram + Facebook: Post 14: AI chatbots
-LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
- da
-DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
-  tag: Canada\nType: Feed post (single image)\nFile: 14 2026-11-30 AI chat
- bots.png (folder Kestrel-Instagram-1-to-40)\n- Already scheduled in Meta 
- Business Suite: nothing to do unless it needs changing.\n- Facebook: befo
- re sharing\, turn on Share to Facebook so it also goes to the kestreleye2
- 6 Page. Nothing else to post there.\n\nCAPTION (copy and paste):\nMore pe
- ople are asking ChatGPT\, Gemini and Copilot where to find a job. So we a
- sked them about eye care jobs in Canada.\n\nSome answers were helpful. So
- me mixed up provinces\, and some pointed to boards where old ads linger l
- ong after the job has gone. None of them can tell you if a job is still o
- pen today\, or what it really pays.\n\nOn the Kestrel Eye Care Jobs blog:
-  what the chatbots got right\, what they got wrong\, and how to use AI we
- ll in your own job search. Link in bio.\n\nHave you asked a chatbot for j
- ob advice? Tell us how it went.\n\n#EyeCareJobs #EyeCareCanada #EyeCareCa
- reers #Optometry #Opticians\n\nALT TEXT (Advanced settings\, Accessibilit
- y):\nKestrel blog: Asking AI where to find an eye care job? What the chat
- bots got right\, what they got wrong\, and how to use them well.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Post now: Instagram + Facebook\, Post 14: AI chatbots
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:kestrel-social-20261130-story-maple-monday-2-stories-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
-DTSTART;TZID=America/Toronto:20261130T120000
-DTEND;TZID=America/Toronto:20261130T123000
-SUMMARY:Instagram + Facebook: Story: Maple Monday (2 Stories)
-LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
- da
-DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
-  tag: Canada\nType: 2 Stories\nFile: design/social-and-merch/instagram-gu
- ides/story-maple-1-made-for-canada.png and design/social-and-merch/instag
- ram-guides/story-maple-2-poll.png\n- Stories can share a day with the 7 p
- m Reel.\n- Facebook: tap Share to Facebook story (or set it to share auto
- matically once).\n\nCAPTION (copy and paste):\nStory 1: add #MapleMonday 
- #ShopCanadian and a link sticker to eyecarejobs.ca.\nStory 2: add a poll 
- sticker: "Yes" / "Trying to".
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Post now: Instagram + Facebook\, Story: Maple Monday (2 Storie
- s)
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:kestrel-social-20261201-monthly-numbers-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
-DTSTART;TZID=America/Toronto:20261201T090000
-DTEND;TZID=America/Toronto:20261201T093000
-SUMMARY:Check: Monthly numbers
-LOCATION:Instagram\, LinkedIn\, Facebook\, Reddit and Kestrel Admin
-DESCRIPTION:Where: Instagram\, LinkedIn\, Facebook\, Reddit and Kestrel Ad
- min\nType: Reminder\, not a post\n\nCHECKLIST:\nWrite down\, beside the S
- earch Console numbers:\nFollowers on Instagram\, LinkedIn and Facebook.\n
- Members on r/EyeCareJobsCanada\, and which posts got replies.\nInstagram:
-  the 3 Reels with the most views and the most shares\, and which got prof
- ile visits.\nSign ups by source (Admin\, Waitlist shows the source\; Sear
- ch Console shows the rest).\n1 thing to do more of next month\, and 1 to 
- stop.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Kestrel: Monthly numbers
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:kestrel-social-20261201-reel-3-questions-to-ask-in-an-optician-intervi
- ew-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
-DTSTART;TZID=America/Toronto:20261201T200000
-DTEND;TZID=America/Toronto:20261201T203000
-SUMMARY:Instagram + Facebook: Reel: 3 questions to ask in an optician inte
- rview
-LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
- da
-DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
-  tag: Canada\nType: Reel. Show in profile grid: OFF\nFile: design/social-
- and-merch/instagram-guides/questions-reel.mp4 · cover design/social-and-
- merch/instagram-guides/questions-reel-cover.jpg (Edit cover\, Add from ca
- mera roll)\n- The guide went live on 27th November\, so the link in bio p
- oints to it.\n- Facebook: before sharing\, turn on Share to Facebook so i
- t also goes to the kestreleye26 Page. Nothing else to post there.\n\nCAPT
- ION (copy and paste):\nGot an optician interview coming up? Ask these 3 q
- uestions.\n\n1. What does a normal week look like\, including evenings\, 
- Saturdays and holiday cover?\n2. If there's commission or a bonus\, how e
- xactly is it worked out\, and what does a typical month look like?\n3. Wh
- y is the position open? A new role\, a retirement and a replacement for s
- omeone who left are very different stories.\n\nOn Kestrel Eye Care Jobs\,
-  you won't need to ask about the pay range: every job shows it. The full 
- guide\, with more questions and what to watch for\, is in the link in bio
- .\n\n#Opticians #EyeCareCareers #EyeCareJobs #OpticianLife #CanadaJobs\n\
- nALT TEXT (Advanced settings\, Accessibility):\nA short animation. Text r
- eads: Got an optician interview coming up? Ask these 3 questions. 3 navy 
- cards flip over to show why each matters: What does a normal week look li
- ke? Including evenings\, Saturdays and holiday cover. If there's commissi
- on or a bonus\, how is it worked out? And what does a typical month look 
- like? Why is the position open? A new role\, a retirement and a replaceme
- nt for someone who left are very different stories. Then: On Kestrel\, yo
- u won't need to ask about the pay range. Ends with the Kestrel Eye Care J
- obs logo.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Post now: Instagram + Facebook\, Reel: 3 questions to ask in a
- n optician interview
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:kestrel-social-20261202-reel-ironic-hiring-ironies-for-clinics-v2@eyec
- arejobs.ca
-DTSTAMP:20261130T123509Z
-DTSTART;TZID=America/Toronto:20261202T200000
-DTEND;TZID=America/Toronto:20261202T203000
-SUMMARY:Instagram + Facebook: Reel: Ironic (hiring ironies\, for clinics)
-LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
- da
-DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
-  tag: Canada\nType: Reel. Show in profile grid: OFF\nFile: design/social-
- and-merch/instagram-guides/ironic-reel.mp4 · cover design/social-and-mer
- ch/instagram-guides/ironic-reel-cover.jpg (Edit cover\, Add from camera r
- oll)\n- Music: Ironic (Alanis Morissette). Drag the start to "a little to
- o ironic"\, about 6 seconds before the chorus kicks in.\n- Keep the Reel'
- s original audio on: the kestrel call plays as the logo comes in. Balance
-  it against the song in Instagram's audio settings if needed.\n- Facebook
- : before sharing\, turn on Share to Facebook so it also goes to the kestr
- eleye26 Page. Nothing else to post there.\n\nCAPTION (copy and paste):\nI
- sn't it ironic? We spend all day helping patients see clearly\, then writ
- e job ads nobody can make sense of.\n\nIf you've hired in eye care\, you'
- ve probably seen at least 1 of these. We have too. They're habits\, not a
- nyone's fault\, and they're easy to fix.\n\nThe fix we built in: every jo
- b on Kestrel Eye Care Jobs shows its pay. Candidates know what a role pay
- s before they apply\, and clinics hear from people who've already decided
-  the job fits.\n\nWhich irony have you seen the most? Tell us in the comm
- ents 👇\n\nKestrel Eye Care Jobs is the Canada-wide eye care job board\
- , opening early 2027. Pre launch is open: link in bio.\n\n#OptometryJobs 
- #EyeCareJobs #OptometryPractice #EyeCareCanada #Opticians\n\nALT TEXT (Ad
- vanced settings\, Accessibility):\nAn animated Kestrel Eye Care Jobs Reel
- . A kestrel sits on a branch while cards list 5 hiring ironies\, each sta
- mped "Ironic.": a job ad that isn't clear\, 5 years' experience for an en
- try level role\, the best candidate finding the job by accident\, 200 res
- umes to find 1 local person\, and leaving the pay off the ad. It ends on 
- "Every job on Kestrel shows its pay." and the Kestrel logo.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Post now: Instagram + Facebook\, Reel: Ironic (hiring ironies\
- , for clinics)
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:kestrel-social-20261202-l6-how-optometrists-are-paid-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
-DTSTART;TZID=America/Toronto:20261202T080000
-DTEND;TZID=America/Toronto:20261202T083000
-SUMMARY:LinkedIn: L6. How optometrists are paid
-LOCATION:LinkedIn: Kestrel Eye Care Jobs company page (post as the page\, 
- not your profile)
-DESCRIPTION:Where: LinkedIn: Kestrel Eye Care Jobs company page (post as t
- he page\, not your profile)\nType: Company page post\, text with the link
-  (LinkedIn shows a link preview)\n- Check the blog link opens before post
- ing.\n- Reply to comments within 2 business days\, as the Kestrel team.\n
- \nPOST (copy and paste):\nAsk 3 associate optometrists how they are paid 
- and you may get 3 different answers: a salary\, a day rate\, or a percent
- age of what they bring in\, sometimes with a guaranteed minimum.\n\nThe d
- etail that matters is what the percentage is a share of. A higher percent
- age of a smaller base can pay less than a lower percentage of a larger on
- e.\n\nOur guide explains each model and what to ask before you compare of
- fers. How are you paid?\n\nhttps://eyecarejobs.ca/blog/optometrist-pay-ca
- nada?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-optometri
- st-pay\n\n#Optometry #EyeCare
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Post now: LinkedIn\, L6. How optometrists are paid
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:kestrel-social-20261203-post-15-optometrist-pay-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
-DTSTART;TZID=America/Toronto:20261203T093000
-DTEND;TZID=America/Toronto:20261203T096000
-SUMMARY:Instagram + Facebook: Post 15: Optometrist pay
-LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
- da
-DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
-  tag: Canada\nType: Feed post (single image)\nFile: 15 2026-12-03 Optomet
- rist pay.png (folder Kestrel-Instagram-1-to-40)\n- Already scheduled in M
- eta Business Suite: nothing to do unless it needs changing.\n- Facebook: 
- before sharing\, turn on Share to Facebook so it also goes to the kestrel
- eye26 Page. Nothing else to post there.\n\nCAPTION (copy and paste):\nSal
- ary\, day rate or a percentage of what you bill? Optometrist offers in Ca
- nada come in different shapes\, which makes them hard to compare.\n\nOur 
- new guide explains each one\, turns a percentage into dollars\, and lists
-  the questions to ask before you sign.\n\nFull guide: link in bio.\n\n#Op
- tometrist #Optometry #OptometryStudent #EyeCareJobs #CanadaJobs\n\nALT TE
- XT (Advanced settings\, Accessibility):\nKestrel guide: Salary\, day rate
-  or a percentage? How optometrist pay is built\, and how to compare offer
- s that are built differently.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Post now: Instagram + Facebook\, Post 15: Optometrist pay
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:kestrel-social-20261203-reel-job-ad-makeover-for-clinics-v2@eyecarejob
- s.ca
-DTSTAMP:20261130T123509Z
-DTSTART;TZID=America/Toronto:20261203T200000
-DTEND;TZID=America/Toronto:20261203T203000
-SUMMARY:Instagram + Facebook: Reel: Job ad makeover (for clinics)
-LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
- da
-DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
-  tag: Canada\nType: Reel. Show in profile grid: OFF\nFile: design/social-
- and-merch/instagram-guides/makeover-reel.mp4 · cover design/social-and-m
- erch/instagram-guides/makeover-reel-cover.jpg (Edit cover\, Add from came
- ra roll)\n- Facebook: before sharing\, turn on Share to Facebook so it al
- so goes to the kestreleye26 Page. Nothing else to post there.\n\nCAPTION 
- (copy and paste):\n"Competitive pay. Fast paced. Must be a team player." 
- Sound familiar?\n\nHere's the same optician ad\, rewritten the way candid
- ates want to read it: the actual pay range\, the real week\, who they'll 
- work with\, and 2 straight answers. Is it an existing vacancy? Do you use
-  AI to screen applicants?\n\nClear ads get better applicants. On Kestrel 
- Eye Care Jobs\, the form asks for all of this\, the pay guide shows how y
- our range compares with what's typical in your province\, and the ad buil
- der drafts the listing for you.\n\nPre launch is open. Set up your clinic
- : link in bio.\n\n#EyeCareJobs #OptometryJobs #OptometryPractice #Optomet
- ry #PracticeManagement\n\nALT TEXT (Advanced settings\, Accessibility):\n
- A short animation for clinics. Text reads: Your job ad\, before and after
- . A plain ad says Optician wanted\, Competitive pay\, Fast paced busy cli
- nic\, Must be a team player. A chestnut feather scribbles out each line a
- nd the rewrite appears: Optician\, Alberta\, Full time. $27 to $33 an hou
- r\, plus an eyewear allowance\, in line with what's typical in Alberta. 4
-  days a week\, Tuesday to Friday\, about 25 patients a day. You'll work a
- longside 2 opticians and an optometrist. Existing vacancy: Yes. Uses AI t
- o screen candidates: No. Then: Clear ads get better applicants. Ends with
-  the Kestrel Eye Care Jobs logo.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Post now: Instagram + Facebook\, Reel: Job ad makeover (for cl
- inics)
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:kestrel-social-20261204-reel-eye-care-hiring-rewritten-v2@eyecarejobs.
- ca
-DTSTAMP:20261130T123509Z
-DTSTART;TZID=America/Toronto:20261204T200000
-DTEND;TZID=America/Toronto:20261204T203000
-SUMMARY:Instagram + Facebook: Reel: Eye care hiring\, rewritten
-LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
- da
-DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
-  tag: Canada\nType: Reel. Show in profile grid: OFF\nFile: design/social-
- and-merch/instagram-guides/rules-reel.mp4 · cover design/social-and-merc
- h/instagram-guides/rules-reel-cover.jpg (Edit cover\, Add from camera rol
- l)\n- Music: steady and confident\, building with each line (search inspi
- ring or anthem).\n- Later: reuse each of the 5 lines as its own single im
- age post or Story.\n- Facebook: before sharing\, turn on Share to Faceboo
- k so it also goes to the kestreleye26 Page. Nothing else to post there.\n
- \nCAPTION (copy and paste):\nEye care hiring has worked the same way for 
- years. We're changing it.\n\n"Salary: competitive" becomes the actual pay
-  range\, on every post.\n"Is this job even real?" Every post says if it's
-  an existing vacancy.\n"Is a bot reading my application?" Every post says
-  if AI screens candidates.\nNo agencies: jobs come from the clinics thems
- elves.\nAnd a person reads every post before it goes live.\n\nSee how we 
- compare with other places to advertise eye care jobs: eyecarejobs.ca/comp
- are\n\nPre launch is open. Create your account: link in bio.\n\n#EyeCareJ
- obs #OptometryJobs #Optometry #Opticians #CanadaJobs\n\nALT TEXT (Advance
- d settings\, Accessibility):\nA short animation on cream. Text reads: Eye
-  care hiring has worked the same way for years. We're changing it. Then 5
-  old phrases are struck through\, 1 at a time\, by a chestnut feather\, e
- ach with a new line beneath. Salary: competitive becomes The actual pay r
- ange\, on every post. Is this job even real? becomes Every post says if i
- t's an existing vacancy. Is a bot reading my application? becomes Every p
- ost says if AI screens candidates. Recruiters reposting clinic jobs becom
- es No agencies. Jobs come from the clinics. Posts go live unchecked becom
- es A person reads every post first. Ends with the Kestrel Eye Care Jobs l
- ogo\, See how we compare: eyecarejobs.ca/compare\, and Pre launch is open
- . Create your account: link in bio.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Post now: Instagram + Facebook\, Reel: Eye care hiring\, rewri
- tten
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:kestrel-social-20261204-r7-how-are-optometrists-paid-in-canada-salary-
- day-rate-or-pe-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
-DTSTART;TZID=America/Toronto:20261204T080000
-DTEND;TZID=America/Toronto:20261204T083000
-SUMMARY:Reddit: R7. How are optometrists paid in Canada? Salary\, day rate
-  or percentage
-LOCATION:Reddit: r/EyeCareJobsCanada (post as the Kestrel account)
-DESCRIPTION:Where: Reddit: r/EyeCareJobsCanada (post as the Kestrel accoun
- t)\nType: Text post\, flair Pay talk\n- Reddit has its own scheduler\, so
-  you can set this up in advance for 8 am.\n- Reply to every comment withi
- n a day. Never ask for upvotes.\n- Check the blog link opens before posti
- ng.\n\nPOST (copy and paste):\nTITLE:\nHow are optometrists paid in Canad
- a? Salary\, day rate or percentage\n\nBODY:\nAsk 3 associate optometrists
-  how they are paid and you may get 3 different answers. The common shapes
-  are:\n\n- A salary\, a fixed amount a year\, usually with set hours and 
- often benefits.\n- A day rate\, a fixed amount for each day worked\, comm
- on for part time and locum work.\n- A percentage of what you bring in\, w
- here the detail that matters is what it is a share of: production\, colle
- ctions\, billings or exam fees.\n- A guaranteed minimum with a percentage
- : you are paid the minimum\, or the percentage when that comes to more.\n
- \nA higher percentage of a smaller base can pay less than a lower percent
- age of a larger one\, so the offers are hard to compare. Our guide explai
- ns how each works and what to ask: [Optometrist pay in Canada](https://ey
- ecarejobs.ca/blog/optometrist-pay-canada?utm_source=reddit&utm_medium=soc
- ial&utm_campaign=2026-11-reddit-community)\n\nHow are you paid\, and what
-  do you wish you had asked before you signed? Share as much or as little 
- as you like\, and no clinic names please.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Post now: Reddit\, R7. How are optometrists paid in Canada? Sa
- lary\, day rate or percentage
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:kestrel-social-20261205-reel-heart-of-gold-coast-to-coast-v2@eyecarejo
- bs.ca
-DTSTAMP:20261130T123509Z
-DTSTART;TZID=America/Toronto:20261205T120000
-DTEND;TZID=America/Toronto:20261205T123000
-SUMMARY:Instagram + Facebook: Reel: Heart of gold (coast to coast)
-LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
- da
-DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
-  tag: Canada\nType: Reel. Show in profile grid: ON (the cover is made for
-  the grid)\nFile: design/social-and-merch/instagram-guides/heart-of-gold-
- reel.mp4 · cover design/social-and-merch/instagram-guides/heart-of-gold-
- reel-cover.jpg (Edit cover\, Add from camera roll)\n- Music: Heart of Gol
- d (Neil Young)\, starting where your screen recording starts ("I've been 
- to Hollywood").\n- Keep the Reel's original audio on: the kestrel call pl
- ays as the logo comes in. Balance it against the song in Instagram's audi
- o settings if needed.\n- Facebook: before sharing\, turn on Share to Face
- book so it also goes to the kestreleye26 Page. Nothing else to post there
- .\n\nCAPTION (copy and paste):\nLooking for a clinic with a heart of gold
- ? 💛\n\nFrom Victoria to Halifax\, good people are looking for good cli
- nics\, and good clinics are looking for good people.\n\nOn Kestrel Eye Ca
- re Jobs\, every job shows its pay up front\, every clinic has its own pag
- e to look around\, and you can follow the clinics you'd love to work for.
- \n\nClinics: the people with hearts of gold are looking for you too.\n\nF
- ind each other on Kestrel. Pre launch is open: link in bio.\n\n#EyeCareJo
- bs #EyeCareCanada #Optometry #Opticians #CanadaJobs\n\nALT TEXT (Advanced
-  settings\, Accessibility):\nA short animation on cream. Text reads: Look
- ing for a clinic with a heart of gold? Searching coast to coast. A styliz
- ed kestrel flies across a dotted route as map pins drop at Victoria\, Cal
- gary\, Winnipeg\, Toronto and Halifax. A heart draws itself and fills wit
- h gold\, and the kestrel lands on it. Text reads: A heart of gold\, on Ke
- strel: The pay\, up front. The clinic's own page to look around. Follow t
- he clinics you'd love to work for. Then: Clinics\, the people with hearts
-  of gold are looking for you too. Find each other on Kestrel. Ends with t
- he Kestrel Eye Care Jobs logo\, Good people\, good clinics\, and Pre laun
- ch is open: link in bio.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Post now: Instagram + Facebook\, Reel: Heart of gold (coast to
-  coast)
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:kestrel-social-20261206-reel-4-ways-into-eye-care-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
-DTSTART;TZID=America/Toronto:20261206T120000
-DTEND;TZID=America/Toronto:20261206T123000
-SUMMARY:Instagram + Facebook: Reel: 4 ways into eye care
-LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
- da
-DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
-  tag: Canada\nType: Reel. Show in profile grid: OFF\nFile: design/social-
- and-merch/instagram-guides/ways-in-reel.mp4 · cover design/social-and-me
- rch/instagram-guides/ways-in-reel-cover.jpg (Edit cover\, Add from camera
-  roll)\n- Music: warm and hopeful\, light acoustic or piano.\n- Facebook:
-  before sharing\, turn on Share to Facebook so it also goes to the kestre
- leye26 Page. Nothing else to post there.\n\nCAPTION (copy and paste):\nWa
- nt to work in optics\, but not sure where to start?\n\nHere are 4 ways in
- :\nFront desk and patient care. Many clinics train you on the job.\nOptom
- etric assistant. Pre testing and helping with eye exams\, often trained i
- n the clinic.\nOptician. Fitting glasses and contact lenses\, with a coll
- ege programme and a licence in most provinces.\nOptical lab technician. M
- aking the lenses\, often trained in the lab.\n\nCreate your Kestrel accou
- nt\, pick the role you're interested in and your province\, and we'll ema
- il you when jobs that fit are posted. Every job shows its pay. Our guides
-  on getting started are in the link in bio too.\n\nPre launch is open. Cr
- eate your account: link in bio.\n\n#OpticianLife #OptometricAssistant #Ey
- eCareCareers #EyeCareJobs #CanadaJobs\n\nALT TEXT (Advanced settings\, Ac
- cessibility):\nA short animation on cream. Text reads: Want to work in op
- tics? Not sure where to start? Then: 4 ways into eye care. A dotted chest
- nut path runs down past 4 stops\, each with an icon: Front desk and patie
- nt care\, many clinics train you on the job. Optometric assistant\, pre t
- esting and helping with eye exams\, often trained in the clinic. Optician
- \, fitting glasses and contact lenses\, a college programme and a licence
-  in most provinces. Optical lab technician\, making the lenses\, often tr
- ained in the lab. Then: Find your way in. Create your account\, pick the 
- role you're interested in and your province\, and we'll email you when jo
- bs that fit are posted. Ends with the Kestrel Eye Care Jobs logo and Pre 
- launch is open. Create your account: link in bio.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Post now: Instagram + Facebook\, Reel: 4 ways into eye care
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:kestrel-social-20261207-post-16-pay-summary-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261207T092200
 DTEND;TZID=America/Toronto:20261207T095200
 SUMMARY:Instagram + Facebook: Post 16: Pay summary
@@ -477,7 +55,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261207-reel-myth-or-fact-eye-care-careers-edition-v2@
  eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261207T200000
 DTEND;TZID=America/Toronto:20261207T203000
 SUMMARY:Instagram + Facebook: Reel: Myth or fact? Eye care careers edition
@@ -516,7 +94,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261208-reel-it-s-beginning-to-look-a-lot-like-launch-
  v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261208T200000
 DTEND;TZID=America/Toronto:20261208T203000
 SUMMARY:Instagram + Facebook: Reel: It's beginning to look a lot like laun
@@ -558,9 +136,50 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:kestrel-social-20261208-reel-200-followers-eye-chart-v2@eyecarejobs.ca
+DTSTAMP:20261206T235834Z
+DTSTART;TZID=America/Toronto:20261208T120000
+DTEND;TZID=America/Toronto:20261208T123000
+SUMMARY:Instagram + Facebook: Reel: 200 followers (eye chart)
+LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
+ da
+DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
+  tag: Canada\nType: Reel. Show in profile grid: ON (the cover is made for
+  the grid)\nFile: design/social-and-merch/instagram-guides/200-chart-reel
+ .mp4 · cover design/social-and-merch/instagram-guides/200-chart-reel-cov
+ er.jpg (Edit cover\, Add from camera roll)\n- MOVE THIS to the day you re
+ ach 200 followers\, and post it at 12 pm beside that day's evening Reel.\
+ n- Music: I Can See Clearly Now (Johnny Nash)\, starting where your recor
+ ding starts.\n- Keep the Reel's original audio on: the kestrel call plays
+  as the logo comes in. Balance it against the song in Instagram's audio s
+ ettings if needed.\n- Facebook: before sharing\, turn on Share to Faceboo
+ k so it also goes to the kestreleye26 Page. Nothing else to post there.\n
+ \nCAPTION (copy and paste):\nCan you read the top line? 👓\n\n200 of yo
+ u. Thank you for following Kestrel Eye Care Jobs while we get ready to op
+ en.\n\nEvery optometrist\, optician and assistant knows this moment: bett
+ er 1… or 2? We're going with 2\, and with you.\n\nThe bottom line: laun
+ ch is weeks away. Pre launch is open now\, so link in bio to set up your 
+ account before the first jobs go live.\n\nTag someone in eye care who'd a
+ ce this chart 👇\n\n#EyeCareJobs #EyeCareCanada #Optometry #Opticians #
+ OptometricAssistant\n\nALT TEXT (Advanced settings\, Accessibility):\nAn 
+ animation seen through a phoropter lens at an eye chart. It starts blurry
+ \, and with each click of the dial the chart gets sharper: the big E on t
+ he top line becomes 200\, then the lines read THANK YOU FOR FOLLOWING KES
+ TREL. The lenses flip\, "Better 1… or 2?"\, and lens 2 snaps clear on 2
+ . The view pulls back to show the phoropter and a stylized kestrel in a w
+ hite lab coat\, pointing a light at the bottom line\, "Pre launch is open
+ ". Ends with the Kestrel Eye Care Jobs logo and Thank you for 200.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: Instagram + Facebook\, Reel: 200 followers (eye char
+ t)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:kestrel-social-20261209-reel-look-at-this-job-ad-photograph-v2@eyecare
  jobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261209T200000
 DTEND;TZID=America/Toronto:20261209T203000
 SUMMARY:Instagram + Facebook: Reel: Look at this job ad (Photograph)
@@ -604,7 +223,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261209-l8-becoming-an-optician-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261209T080000
 DTEND;TZID=America/Toronto:20261209T083000
 SUMMARY:LinkedIn: L8. Becoming an optician
@@ -631,7 +250,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261210-post-17-becoming-an-optician-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261210T103000
 DTEND;TZID=America/Toronto:20261210T106000
 SUMMARY:Instagram + Facebook: Post 17: Becoming an optician
@@ -658,9 +277,44 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:kestrel-social-20261210-reel-job-ad-slots-slot-machine-v2@eyecarejobs.
+ ca
+DTSTAMP:20261206T235834Z
+DTSTART;TZID=America/Toronto:20261210T200000
+DTEND;TZID=America/Toronto:20261210T203000
+SUMMARY:Instagram + Facebook: Reel: Job ad slots (slot machine)
+LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
+ da
+DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
+  tag: Canada\nType: Reel. Show in profile grid: OFF\nFile: design/social-
+ and-merch/instagram-guides/slots-reel.mp4 · cover design/social-and-merc
+ h/instagram-guides/slots-reel-cover.jpg (Edit cover\, Add from camera rol
+ l)\n- Music: If I Had $1\,000\,000 (Barenaked Ladies)\, starting where yo
+ ur recording starts.\n- Keep the Reel's original audio on: the kestrel ca
+ ll plays as the logo comes in. Balance it against the song in Instagram's
+  audio settings if needed.\n- Facebook: before sharing\, turn on Share to
+  Facebook so it also goes to the kestreleye26 Page. Nothing else to post 
+ there.\n\nCAPTION (copy and paste):\nIf I had a million dollars... I'd st
+ ill want to know what a job pays. 🎰\n\n"Competitive." "DOE." 2 spins\,
+  no pay. On Kestrel Eye Care Jobs\, every job shows its pay\, so you know
+  what you'd make before you apply.\n\nThe jackpot here: optometric assist
+ ants in Saskatchewan earn a median of $24.00 an hour (Job Bank).\n\nPre l
+ aunch is open. Link in bio. 🇨🇦\n\n#EyeCareJobs #OptometricAssistant
+  #EyeCareCanada #Optometry #CanadaJobs\n\nALT TEXT (Advanced settings\, A
+ ccessibility):\nA slot machine with Role\, Province and Pay reels. 2 spin
+ s land on job ads with no pay listed. The third lands on optometric assis
+ tant\, Saskatchewan\, $24.00 an hour\, and pays out a jackpot.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: Instagram + Facebook\, Reel: Job ad slots (slot mach
+ ine)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:kestrel-social-20261211-reel-the-12-days-of-christmas-10-reasons-v2@ey
  ecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261211T200000
 DTEND;TZID=America/Toronto:20261211T203000
 SUMMARY:Instagram + Facebook: Reel: The 12 days of Christmas (10 reasons)
@@ -702,7 +356,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261211-r8-becoming-an-optician-in-canada-what-is-the-
  same-everywher-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261211T080000
 DTEND;TZID=America/Toronto:20261211T083000
 SUMMARY:Reddit: R8. Becoming an optician in Canada: what is the same every
@@ -738,7 +392,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261212-reel-working-man-a-day-in-eye-care-v2@eyecarej
  obs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261212T120000
 DTEND;TZID=America/Toronto:20261212T123000
 SUMMARY:Instagram + Facebook: Reel: Working man (a day in eye care)
@@ -784,49 +438,44 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:kestrel-social-20261213-reel-pre-testing-explained-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+UID:kestrel-social-20261213-reel-job-hunt-bingo-v2@eyecarejobs.ca
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261213T120000
 DTEND;TZID=America/Toronto:20261213T123000
-SUMMARY:Instagram + Facebook: Reel: Pre testing\, explained
+SUMMARY:Instagram + Facebook: Reel: Job hunt bingo
 LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
  da
 DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
   tag: Canada\nType: Reel. Show in profile grid: OFF\nFile: design/social-
- and-merch/instagram-guides/pretesting-reel.mp4 · cover design/social-and
- -merch/instagram-guides/pretesting-reel-cover.jpg (Edit cover\, Add from 
- camera roll)\n- Facebook: before sharing\, turn on Share to Facebook so i
- t also goes to the kestreleye26 Page. Nothing else to post there.\n\nCAPT
- ION (copy and paste):\nEver wondered what happens before you see the opto
- metrist?\n\nChecking your details: your reason for the visit\, your healt
- h and any medication\, so the optometrist has the full picture.\nThe mach
- ine you look into: an autorefractor\, an automatic reading of how your ey
- es focus\, a starting point for your prescription.\nThe puff of air: non 
- contact tonometry\, measuring the pressure inside your eye as part of che
- cking for glaucoma. (Sorry about the puff.)\nPhotos of the back of your e
- ye: retinal imaging\, so the optometrist can see your retina and any chan
- ges over time.\nAnd some clinics also offer an OCT scan\, a detailed scan
-  of the layers at the back of your eye.\n\nDepending on the clinic\, the 
- tests and their order vary. This is often the optometric assistant's job\
- , with many clinics training you on the job.\n\nCurious about working in 
- eye care? Pre launch is open. Create your account: link in bio.\n\n#Optom
- etricAssistant #EyeExam #Optometry #EyeCareCareers #EyeCareJobs\n\nALT TE
- XT (Advanced settings\, Accessibility):\nA short animation with line draw
- ings. Text reads: Ever wondered what happens before you see the optometri
- st? Pre testing\, explained. 1\, checking your details. 2\, the machine y
- ou look into. 3\, the puff of air\, sorry about the puff. 4\, photos of t
- he back of your eye. 5\, some clinics also offer an OCT scan. Then: This 
- is often the optometric assistant's job. Many clinics train you on the jo
- b.
+ and-merch/instagram-guides/bingo-reel.mp4 · cover design/social-and-merc
+ h/instagram-guides/bingo-reel-cover.jpg (Edit cover\, Add from camera rol
+ l)\n- Music: 1234 (Feist)\, starting where your clip starts.\n- Keep the 
+ Reel's original audio on: the kestrel call plays as the logo comes in. Ba
+ lance it against the song in Instagram's audio settings if needed.\n- Fac
+ ebook: before sharing\, turn on Share to Facebook so it also goes to the 
+ kestreleye26 Page. Nothing else to post there.\n\nCAPTION (copy and paste
+ ):\nJob hunt bingo 🎯 How many have you had?\n\nNo pay listed. "Competi
+ tive salary." Applied\, then silence. 5 years for an entry level role. A 
+ working interview you weren't paid for.\n\nComment your score below 👇 
+ (No judgement. We've all been there.)\n\nNow try Kestrel bingo: on Kestre
+ l Eye Care Jobs\, every job shows its pay\, says whether it's an existing
+  vacancy\, and you can track every application in 1 place.\n\nPre launch 
+ is open: link in bio.\n\n#EyeCareJobs #EyeCareCanada #Opticians #Optometr
+ icAssistant #Optometry\n\nALT TEXT (Advanced settings\, Accessibility):\n
+ A job hunt bingo card. Stamps land on squares like no pay listed\, interv
+ iew then nothing\, unpaid working interview\, applied then silence and Ca
+ nadian experience\, until a row reads BINGO\, unfortunately. The card fli
+ ps to Kestrel bingo: pay on every job\, existing vacancy answered\, track
+  every application. Ends with the Kestrel Eye Care Jobs logo.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Post now: Instagram + Facebook\, Reel: Pre testing\, explained
+DESCRIPTION:Post now: Instagram + Facebook\, Reel: Job hunt bingo
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261214-post-18-who-does-what-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261214T090500
 DTEND;TZID=America/Toronto:20261214T093500
 SUMMARY:Instagram + Facebook: Post 18: Who does what
@@ -859,7 +508,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261214-story-poll-would-you-apply-if-the-pay-wasn-t-s
  hown-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261214T120000
 DTEND;TZID=America/Toronto:20261214T123000
 SUMMARY:Instagram + Facebook: Story poll: Would you apply if the pay wasn'
@@ -882,7 +531,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261214-reel-just-finished-optometry-school-new-ods-v2
  @eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261214T200000
 DTEND;TZID=America/Toronto:20261214T203000
 SUMMARY:Instagram + Facebook: Reel: Just finished optometry school? (new O
@@ -925,7 +574,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261215-reel-big-yellow-taxi-keeping-good-people-v2@ey
  ecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261215T200000
 DTEND;TZID=America/Toronto:20261215T203000
 SUMMARY:Instagram + Facebook: Reel: Big yellow taxi (keeping good people)
@@ -971,7 +620,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261216-reel-it-s-the-most-wonderful-time-sign-up-v2@e
  yecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261216T200000
 DTEND;TZID=America/Toronto:20261216T203000
 SUMMARY:Instagram + Facebook: Reel: It's the most wonderful time (sign up)
@@ -1011,7 +660,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261216-l10-assistant-courses-and-certification-v2@eye
  carejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261216T080000
 DTEND;TZID=America/Toronto:20261216T083000
 SUMMARY:LinkedIn: L10. Assistant courses and certification
@@ -1039,7 +688,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261217-post-19-assistant-certification-v2@eyecarejobs
  .ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261217T093000
 DTEND;TZID=America/Toronto:20261217T096000
 SUMMARY:Instagram + Facebook: Post 19: Assistant certification
@@ -1067,7 +716,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261217-reel-follow-the-feather-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261217T200000
 DTEND;TZID=America/Toronto:20261217T203000
 SUMMARY:Instagram + Facebook: Reel: Follow the feather
@@ -1101,7 +750,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261218-reel-my-heart-will-go-on-near-or-far-v2@eyecar
  ejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261218T200000
 DTEND;TZID=America/Toronto:20261218T203000
 SUMMARY:Instagram + Facebook: Reel: My heart will go on (near or far)
@@ -1143,7 +792,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261218-r9-optometric-assistants-how-did-you-learn-the
  -job-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261218T080000
 DTEND;TZID=America/Toronto:20261218T083000
 SUMMARY:Reddit: R9. Optometric assistants: how did you learn the job?
@@ -1174,7 +823,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261219-story-poll-clinic-owners-where-do-your-best-hi
  res-come-from-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261219T120000
 DTEND;TZID=America/Toronto:20261219T123000
 SUMMARY:Instagram + Facebook: Story poll: Clinic owners\, where do your be
@@ -1197,7 +846,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261219-reel-last-christmas-for-candidates-v2@eyecarej
  obs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261219T120000
 DTEND;TZID=America/Toronto:20261219T123000
 SUMMARY:Instagram + Facebook: Reel: Last Christmas (for candidates)
@@ -1237,7 +886,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261220-post-20-photo-opening-soon-pre-launch-is-open-
  v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261220T100000
 DTEND;TZID=America/Toronto:20261220T103000
 SUMMARY:Instagram + Facebook: Post 20: Photo: Opening soon\, pre launch is
@@ -1267,7 +916,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261220-story-poll-round-or-square-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261220T120000
 DTEND;TZID=America/Toronto:20261220T123000
 SUMMARY:Instagram + Facebook: Story poll: Round or square?
@@ -1285,9 +934,43 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:kestrel-social-20261220-reel-job-hunt-claw-machine-v2@eyecarejobs.ca
+DTSTAMP:20261206T235834Z
+DTSTART;TZID=America/Toronto:20261220T120000
+DTEND;TZID=America/Toronto:20261220T123000
+SUMMARY:Instagram + Facebook: Reel: Job hunt claw machine
+LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
+ da
+DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
+  tag: Canada\nType: Reel. Show in profile grid: OFF\nFile: design/social-
+ and-merch/instagram-guides/claw-reel.mp4 · cover design/social-and-merch
+ /instagram-guides/claw-reel-cover.jpg (Edit cover\, Add from camera roll)
+ \n- Music: Hold On (Justin Bieber)\, starting where your recording starts
+ .\n- Keep the Reel's original audio on: the kestrel call plays as the log
+ o comes in. Balance it against the song in Instagram's audio settings if 
+ needed.\n- Facebook: before sharing\, turn on Share to Facebook so it als
+ o goes to the kestreleye26 Page. Nothing else to post there.\n\nCAPTION (
+ copy and paste):\nSome job ads just won't hold on. 🕹️\n\n"Competitiv
+ e pay." "DOE." Grab them and there's nothing to grip. On Kestrel Eye Care
+  Jobs\, every job shows its pay\, so you have a number to hold on to befo
+ re you apply.\n\nThe prize here: practice managers in Newfoundland and La
+ brador earn a median of $40.00 an hour (Job Bank).\n\nPre launch is open.
+  Link in bio. 🇨🇦\n\n#EyeCareJobs #PracticeManager #EyeCareCanada #O
+ ptometry #CanadaJobs\n\nALT TEXT (Advanced settings\, Accessibility):\nA 
+ claw machine full of job ads. 2 vague ads\, "Competitive pay" and "DOE"\,
+  slip from the claw. The Kestrel card is held and drops into the prize ch
+ ute: practice manager\, Newfoundland and Labrador\, $40.00 an hour. The k
+ estrel flies off with it.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: Instagram + Facebook\, Reel: Job hunt claw machine
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:kestrel-social-20261221-reel-started-from-the-bottom-career-ladder-v2@
  eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261221T200000
 DTEND;TZID=America/Toronto:20261221T203000
 SUMMARY:Instagram + Facebook: Reel: Started from the bottom (career ladder
@@ -1325,7 +1008,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261222-reel-your-job-our-job-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261222T200000
 DTEND;TZID=America/Toronto:20261222T203000
 SUMMARY:Instagram + Facebook: Reel: Your job / Our job
@@ -1364,7 +1047,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261223-reel-all-i-want-for-christmas-is-a-job-in-eye-
  care-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261223T200000
 DTEND;TZID=America/Toronto:20261223T203000
 SUMMARY:Instagram + Facebook: Reel: All I want for Christmas is a job in e
@@ -1402,7 +1085,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261223-l12-independent-or-corporate-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261223T080000
 DTEND;TZID=America/Toronto:20261223T083000
 SUMMARY:LinkedIn: L12. Independent or corporate
@@ -1430,7 +1113,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261224-reel-snowed-under-holiday-thank-you-v2@eyecare
  jobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261224T110000
 DTEND;TZID=America/Toronto:20261224T113000
 SUMMARY:Instagram + Facebook: Reel: Snowed under? (holiday thank you)
@@ -1476,9 +1159,82 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:kestrel-social-20261226-reel-spin-the-wheel-optician-nova-scotia-v2@ey
+ ecarejobs.ca
+DTSTAMP:20261206T235834Z
+DTSTART;TZID=America/Toronto:20261226T120000
+DTEND;TZID=America/Toronto:20261226T123000
+SUMMARY:Instagram + Facebook: Reel: Spin the wheel (optician\, Nova Scotia
+ )
+LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
+ da
+DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
+  tag: Canada\nType: Reel. Show in profile grid: OFF\nFile: design/social-
+ and-merch/instagram-guides/wheel-reel.mp4 · cover design/social-and-merc
+ h/instagram-guides/wheel-reel-cover.jpg (Edit cover\, Add from camera rol
+ l)\n- Music: If You Could Read My Mind (Gordon Lightfoot)\, starting wher
+ e your recording starts.\n- Keep the Reel's original audio on: the wheel 
+ ticks\, the ding as it lands and the kestrel call are in the Reel's own s
+ ound.\n- Facebook: before sharing\, turn on Share to Facebook so it also 
+ goes to the kestreleye26 Page. Nothing else to post there.\n\nCAPTION (co
+ py and paste):\nIf you could read a job ad's mind... 🎡\n\nYou shouldn'
+ t have to. On Kestrel Eye Care Jobs\, every job shows its pay.\n\nToday's
+  spin: Optician. You'd help patients choose frames\, fit and adjust glass
+ es and contact lenses\, and explain their lens options. In Nova Scotia\, 
+ opticians earn a median of $30.00 an hour (Job Bank).\n\nPre launch is op
+ en. Link in bio. 🇨🇦\n\n#EyeCareJobs #Optician #EyeCareCanada #Optom
+ etry #NovaScotia\n\nALT TEXT (Advanced settings\, Accessibility):\nA priz
+ e wheel of eye care roles\, with the kestrel standing on the pointer. The
+  wheel spins and lands on Optician\, and a card shows what an optician do
+ es and the typical pay in Nova Scotia\, $30.00 an hour.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: Instagram + Facebook\, Reel: Spin the wheel (opticia
+ n\, Nova Scotia)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kestrel-social-20261227-reel-scratch-to-reveal-the-pay-v2@eyecarejobs.
+ ca
+DTSTAMP:20261206T235834Z
+DTSTART;TZID=America/Toronto:20261227T120000
+DTEND;TZID=America/Toronto:20261227T123000
+SUMMARY:Instagram + Facebook: Reel: Scratch to reveal the pay
+LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
+ da
+DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
+  tag: Canada\nType: Reel. Show in profile grid: OFF\nFile: design/social-
+ and-merch/instagram-guides/scratch-reel.mp4 · cover design/social-and-me
+ rch/instagram-guides/scratch-reel-cover.jpg (Edit cover\, Add from camera
+  roll)\n- Music: Treat You Better (Shawn Mendes)\, starting where your re
+ cording starts.\n- Keep the Reel's original audio on: the kestrel call pl
+ ays as the logo comes in. Balance it against the song in Instagram's audi
+ o settings if needed.\n- Facebook: before sharing\, turn on Share to Face
+ book so it also goes to the kestreleye26 Page. Nothing else to post there
+ .\n\nCAPTION (copy and paste):\nScratch to reveal the pay? 🪙\n\n"Compe
+ titive salary." Try again.\n"Pay: DOE." Try again.\n"Depends on the candi
+ date." No win.\n\nOn Kestrel Eye Care Jobs\, every job shows its pay\, pr
+ inted right on the job. No scratching required.\n\nWhat's the vaguest pay
+  line you've ever seen? 👇\n\nPre launch is open: link in bio.\n\n#EyeC
+ areJobs #EyeCareCanada #OptometricAssistant #Opticians #OntarioJobs\n\nAL
+ T TEXT (Advanced settings\, Accessibility):\nA Rockstar wanted scratch ti
+ cket. A coin scratches 3 panels: Competitive salary\, Pay: DOE\, Depends 
+ on the candidate\, then a No win stamp. The ticket flips to a Kestrel job
+  card: Example\, patient care coordinator\, full time\, Ontario\, $20 to 
+ $24 an hour\, existing vacancy yes. Ends with the Kestrel Eye Care Jobs l
+ ogo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: Instagram + Facebook\, Reel: Scratch to reveal the p
+ ay
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:kestrel-social-20261228-reel-licence-fees-hours-of-work-by-province-v2
  @eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261228T200000
 DTEND;TZID=America/Toronto:20261228T203000
 SUMMARY:Instagram + Facebook: Reel: Licence fees: hours of work\, by provi
@@ -1524,7 +1280,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261229-post-21-questions-to-ask-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261229T093000
 DTEND;TZID=America/Toronto:20261229T096000
 SUMMARY:Instagram + Facebook: Post 21: Questions to ask
@@ -1550,9 +1306,50 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:kestrel-social-20261229-reel-pre-testing-explained-v2@eyecarejobs.ca
+DTSTAMP:20261206T235834Z
+DTSTART;TZID=America/Toronto:20261229T200000
+DTEND;TZID=America/Toronto:20261229T203000
+SUMMARY:Instagram + Facebook: Reel: Pre testing\, explained
+LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
+ da
+DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
+  tag: Canada\nType: Reel. Show in profile grid: OFF\nFile: design/social-
+ and-merch/instagram-guides/pretesting-reel.mp4 · cover design/social-and
+ -merch/instagram-guides/pretesting-reel-cover.jpg (Edit cover\, Add from 
+ camera roll)\n- Facebook: before sharing\, turn on Share to Facebook so i
+ t also goes to the kestreleye26 Page. Nothing else to post there.\n\nCAPT
+ ION (copy and paste):\nEver wondered what happens before you see the opto
+ metrist?\n\nChecking your details: your reason for the visit\, your healt
+ h and any medication\, so the optometrist has the full picture.\nThe mach
+ ine you look into: an autorefractor\, an automatic reading of how your ey
+ es focus\, a starting point for your prescription.\nThe puff of air: non 
+ contact tonometry\, measuring the pressure inside your eye as part of che
+ cking for glaucoma. (Sorry about the puff.)\nPhotos of the back of your e
+ ye: retinal imaging\, so the optometrist can see your retina and any chan
+ ges over time.\nAnd some clinics also offer an OCT scan\, a detailed scan
+  of the layers at the back of your eye.\n\nDepending on the clinic\, the 
+ tests and their order vary. This is often the optometric assistant's job\
+ , with many clinics training you on the job.\n\nCurious about working in 
+ eye care? Pre launch is open. Create your account: link in bio.\n\n#Optom
+ etricAssistant #EyeExam #Optometry #EyeCareCareers #EyeCareJobs\n\nALT TE
+ XT (Advanced settings\, Accessibility):\nA short animation with line draw
+ ings. Text reads: Ever wondered what happens before you see the optometri
+ st? Pre testing\, explained. 1\, checking your details. 2\, the machine y
+ ou look into. 3\, the puff of air\, sorry about the puff. 4\, photos of t
+ he back of your eye. 5\, some clinics also offer an OCT scan. Then: This 
+ is often the optometric assistant's job. Many clinics train you on the jo
+ b.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: Instagram + Facebook\, Reel: Pre testing\, explained
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:kestrel-social-20261229-story-poll-the-puff-or-the-drops-v2@eyecarejob
  s.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261229T120000
 DTEND;TZID=America/Toronto:20261229T123000
 SUMMARY:Instagram + Facebook: Story poll: The puff or the drops?
@@ -1571,8 +1368,47 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:kestrel-social-20261230-reel-guess-the-pay-front-desk-british-columbia
+ -v2@eyecarejobs.ca
+DTSTAMP:20261206T235834Z
+DTSTART;TZID=America/Toronto:20261230T220000
+DTEND;TZID=America/Toronto:20261230T223000
+SUMMARY:Instagram + Facebook: Reel: Guess the pay\, front desk\, British C
+ olumbia
+LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
+ da
+DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
+  tag: Canada\nType: Reel. Show in profile grid: OFF\nFile: design/social-
+ and-merch/instagram-guides/guess-the-pay-2.mp4 · cover design/social-and
+ -merch/instagram-guides/guess-the-pay-2-cover.jpg (Edit cover\, Add from 
+ camera roll)\n- Facebook: before sharing\, turn on Share to Facebook so i
+ t also goes to the kestreleye26 Page. Nothing else to post there.\n\nCAPT
+ ION (copy and paste):\nGuess the pay: front desk and patient care\, Briti
+ sh Columbia.\n\nA\, B or C? Comment your guess before you watch to the en
+ d.\n\nThe typical (median) pay for receptionists in British Columbia\, th
+ e closest Job Bank group to front desk and patient care\, is $24.62 an ho
+ ur\, and half earn between $21.00 and $28.00.\n\nOn Kestrel Eye Care Jobs
+ \, you'll never have to guess: every job shows its pay. Pre launch is ope
+ n. Create your account: link in bio.\n\nSource: Job Bank wages\, Employme
+ nt and Social Development Canada (Labour Force Survey 2024 to 2025). Cont
+ ains information licensed under the Open Government Licence – Canada.\n
+ \n#EyeCareJobs #PatientCare #BCJobs #OptometryJobs #Optometry\n\nALT TEXT
+  (Advanced settings\, Accessibility):\nA short quiz animation. Text reads
+ : Guess the pay. Front desk and patient care\, British Columbia. A\, $25 
+ an hour. B\, $19 an hour. C\, $31 an hour. After a 5 second countdown\, A
+  is revealed: typical (median) pay $24.62 an hour. Half of receptionists 
+ in British Columbia earn between $21.00 and $28.00 an hour. Then: On Kest
+ rel\, you'll never have to guess. Every job shows its pay.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: Instagram + Facebook\, Reel: Guess the pay\, front d
+ esk\, British Columbia
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:kestrel-social-20261230-l13-moving-to-canada-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261230T080000
 DTEND;TZID=America/Toronto:20261230T083000
 SUMMARY:LinkedIn: L13. Moving to Canada
@@ -1600,7 +1436,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261231-reel-new-year-new-job-in-eye-care-v2@eyecarejo
  bs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20261231T140000
 DTEND;TZID=America/Toronto:20261231T143000
 SUMMARY:Instagram + Facebook: Reel: New year\, new job in eye care
@@ -1638,7 +1474,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270101-reel-new-year-spread-your-wings-i-m-like-a-bir
  d-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20270101T110000
 DTEND;TZID=America/Toronto:20270101T113000
 SUMMARY:Instagram + Facebook: Reel: New year\, spread your wings (I'm like
@@ -1681,109 +1517,11 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:kestrel-social-20270104-monthly-numbers-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
-DTSTART;TZID=America/Toronto:20270104T090000
-DTEND;TZID=America/Toronto:20270104T093000
-SUMMARY:Check: Monthly numbers
-LOCATION:Instagram\, LinkedIn\, Facebook\, Reddit and Kestrel Admin
-DESCRIPTION:Where: Instagram\, LinkedIn\, Facebook\, Reddit and Kestrel Ad
- min\nType: Reminder\, not a post\n\nCHECKLIST:\nWrite down\, beside the S
- earch Console numbers:\nFollowers on Instagram\, LinkedIn and Facebook.\n
- Members on r/EyeCareJobsCanada\, and which posts got replies.\nInstagram:
-  the 3 Reels with the most views and the most shares\, and which got prof
- ile visits.\nSign ups by source (Admin\, Waitlist shows the source\; Sear
- ch Console shows the rest).\n1 thing to do more of next month\, and 1 to 
- stop.\nAlso: is the launch date confirmed? If so\, the launch posts (Take
- s flight\, the countdown Stories\, Post 25) can go in.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Kestrel: Monthly numbers
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:kestrel-social-20270104-post-22-things-heard-your-turn-v2@eyecarejobs.
- ca
-DTSTAMP:20261130T123509Z
-DTSTART;TZID=America/Toronto:20270104T093000
-DTEND;TZID=America/Toronto:20270104T096000
-SUMMARY:Instagram + Facebook: Post 22: Things heard: Your turn
-LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
- da
-DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
-  tag: Canada\nType: Feed post (single image)\nFile: 22 2027-01-04 Things 
- heard Your turn.png (folder Kestrel-Instagram-1-to-40)\n- Facebook: befor
- e sharing\, turn on Share to Facebook so it also goes to the kestreleye26
-  Page. Nothing else to post there.\n\nCAPTION (copy and paste):\nYour tur
- n. Answers in the comments\, and the best ones may become a future post.\
- n\n#optometry #optician #eyecare #eyecarecanada #optometricassistant\n\nA
- LT TEXT (Advanced settings\, Accessibility):\nThings heard in clinic\, yo
- ur turn: Finish the sentence. The thing I say most in clinic is\, followe
- d by a blank line. Underneath: Tell us in the comments.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Post now: Instagram + Facebook\, Post 22: Things heard: Your t
- urn
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:kestrel-social-20270105-story-poll-glasses-or-contacts-v2@eyecarejobs.
- ca
-DTSTAMP:20261130T123509Z
-DTSTART;TZID=America/Toronto:20270105T120000
-DTEND;TZID=America/Toronto:20270105T123000
-SUMMARY:Instagram + Facebook: Story poll: Glasses or contacts?
-LOCATION:Instagram @kestreleye26\, shared to Facebook
-DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\nType: Sto
- ry with a poll sticker (add the sticker in the app\, in the empty space b
- elow the drawing)\nFile: design/social-and-merch/instagram-guides/story-p
- oll-6-glasses-or-contacts.png\n- Facebook: tap Share to Facebook story (o
- r set it to share automatically once).\n\nCAPTION (copy and paste):\nPoll
-  options: Glasses / Contacts
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Post now: Instagram + Facebook\, Story poll: Glasses or contac
- ts?
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:kestrel-social-20270106-l14-from-the-clinic-to-the-road-supplier-roles
- -v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
-DTSTART;TZID=America/Toronto:20270106T080000
-DTEND;TZID=America/Toronto:20270106T083000
-SUMMARY:LinkedIn: L14. From the clinic to the road (supplier roles)
-LOCATION:LinkedIn: Kestrel Eye Care Jobs company page (post as the page\, 
- not your profile)
-DESCRIPTION:Where: LinkedIn: Kestrel Eye Care Jobs company page (post as t
- he page\, not your profile)\nType: Company page post\, text with the link
-  (LinkedIn shows a link preview)\n- Check the blog link opens before post
- ing.\n- Reply to comments within 2 business days\, as the Kestrel team.\n
- \nPOST (copy and paste):\nEvery week a rep walks into your clinic with a 
- sample case. Many of them started exactly where you are.\n\nLens labs\, f
- rame companies and contact lens makers hire people who know clinics\, bec
- ause knowing why a remake hurts at 4 on a Saturday is hard to teach. What
-  changes is the day: a territory\, pay that is often a base plus a share 
- of sales\, and much more time on your own.\n\nOur guide to making the mov
- e well:\n\nhttps://eyecarejobs.ca/blog/clinic-to-lens-rep-supplier-role?u
- tm_source=linkedin&utm_medium=social&utm_campaign=2027-01-supplier-role\n
- \n#EyeCare #Careers
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Post now: LinkedIn\, L14. From the clinic to the road (supplie
- r roles)
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:kestrel-social-20270107-reel-guess-the-pay-optician-ontario-v2@eyecare
+UID:kestrel-social-20270103-reel-guess-the-pay-optician-ontario-v2@eyecare
  jobs.ca
-DTSTAMP:20261130T123509Z
-DTSTART;TZID=America/Toronto:20270107T200000
-DTEND;TZID=America/Toronto:20270107T203000
+DTSTAMP:20261206T235834Z
+DTSTART;TZID=America/Toronto:20270103T120000
+DTEND;TZID=America/Toronto:20270103T123000
 SUMMARY:Instagram + Facebook: Reel: Guess the pay\, optician\, Ontario
 LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
  da
@@ -1817,286 +1555,145 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:kestrel-social-20270108-r10-what-would-make-2027-a-better-year-for-wor
- king-or-hiring-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
-DTSTART;TZID=America/Toronto:20270108T080000
-DTEND;TZID=America/Toronto:20270108T083000
-SUMMARY:Reddit: R10. What would make 2027 a better year for working or hir
- ing in eye care?
-LOCATION:Reddit: r/EyeCareJobsCanada (post as the Kestrel account)
-DESCRIPTION:Where: Reddit: r/EyeCareJobsCanada (post as the Kestrel accoun
- t)\nType: Text post\, flair Discussion\n- Reddit has its own scheduler\, 
- so you can set this up in advance for 8 am.\n- Reply to every comment wit
- hin a day. Never ask for upvotes.\n- Check the blog link opens before pos
- ting.\n\nPOST (copy and paste):\nTITLE:\nWhat would make 2027 a better ye
- ar for working or hiring in eye care?\n\nBODY:\nAs the new year starts\, 
- a simple question. If you could change one thing about how eye care jobs 
- are advertised\, hired for or worked in Canada\, what would it be?\n\nPay
-  shown up front? Clearer hours? Better training? A faster reply after you
-  apply? Something else entirely?\n\nWhatever you say helps us decide what
-  to write about this year. Thank you for being here early. You can find o
- ur guides and the job board at [eyecarejobs.ca](https://eyecarejobs.ca/?u
- tm_source=reddit&utm_medium=social&utm_campaign=2026-11-reddit-community)
- .
+UID:kestrel-social-20270104-monthly-numbers-v2@eyecarejobs.ca
+DTSTAMP:20261206T235834Z
+DTSTART;TZID=America/Toronto:20270104T090000
+DTEND;TZID=America/Toronto:20270104T093000
+SUMMARY:Check: Monthly numbers
+LOCATION:Instagram\, LinkedIn\, Facebook\, Reddit and Kestrel Admin
+DESCRIPTION:Where: Instagram\, LinkedIn\, Facebook\, Reddit and Kestrel Ad
+ min\nType: Reminder\, not a post\n\nCHECKLIST:\nWrite down\, beside the S
+ earch Console numbers:\nFollowers on Instagram\, LinkedIn and Facebook.\n
+ Members on r/EyeCareJobsCanada\, and which posts got replies.\nInstagram:
+  the 3 Reels with the most views and the most shares\, and which got prof
+ ile visits.\nSign ups by source (Admin\, Waitlist shows the source\; Sear
+ ch Console shows the rest).\n1 thing to do more of next month\, and 1 to 
+ stop.\nAlso: is the launch date confirmed? If so\, the launch posts (Take
+ s flight\, the countdown Stories\, Post 25) can go in.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Post now: Reddit\, R10. What would make 2027 a better year for
-  working or hiring in eye care?
+DESCRIPTION:Kestrel: Monthly numbers
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:kestrel-social-20270109-reel-guess-the-pay-front-desk-british-columbia
- -v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
-DTSTART;TZID=America/Toronto:20270109T220000
-DTEND;TZID=America/Toronto:20270109T223000
-SUMMARY:Instagram + Facebook: Reel: Guess the pay\, front desk\, British C
- olumbia
-LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
- da
-DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
-  tag: Canada\nType: Reel. Show in profile grid: OFF\nFile: design/social-
- and-merch/instagram-guides/guess-the-pay-2.mp4 · cover design/social-and
- -merch/instagram-guides/guess-the-pay-2-cover.jpg (Edit cover\, Add from 
- camera roll)\n- Facebook: before sharing\, turn on Share to Facebook so i
- t also goes to the kestreleye26 Page. Nothing else to post there.\n\nCAPT
- ION (copy and paste):\nGuess the pay: front desk and patient care\, Briti
- sh Columbia.\n\nA\, B or C? Comment your guess before you watch to the en
- d.\n\nThe typical (median) pay for receptionists in British Columbia\, th
- e closest Job Bank group to front desk and patient care\, is $24.62 an ho
- ur\, and half earn between $21.00 and $28.00.\n\nOn Kestrel Eye Care Jobs
- \, you'll never have to guess: every job shows its pay. Pre launch is ope
- n. Create your account: link in bio.\n\nSource: Job Bank wages\, Employme
- nt and Social Development Canada (Labour Force Survey 2024 to 2025). Cont
- ains information licensed under the Open Government Licence – Canada.\n
- \n#EyeCareJobs #PatientCare #BCJobs #OptometryJobs #Optometry\n\nALT TEXT
-  (Advanced settings\, Accessibility):\nA short quiz animation. Text reads
- : Guess the pay. Front desk and patient care\, British Columbia. A\, $25 
- an hour. B\, $19 an hour. C\, $31 an hour. After a 5 second countdown\, A
-  is revealed: typical (median) pay $24.62 an hour. Half of receptionists 
- in British Columbia earn between $21.00 and $28.00 an hour. Then: On Kest
- rel\, you'll never have to guess. Every job shows its pay.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Post now: Instagram + Facebook\, Reel: Guess the pay\, front d
- esk\, British Columbia
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:kestrel-social-20270111-post-23-supplier-role-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
-DTSTART;TZID=America/Toronto:20270111T093000
-DTEND;TZID=America/Toronto:20270111T096000
-SUMMARY:Instagram + Facebook: Post 23: Supplier role
-LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
- da
-DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
-  tag: Canada\nType: Feed post (single image)\nFile: 23 2027-01-11 Supplie
- r role.png (folder Kestrel-Instagram-1-to-40)\n- Facebook: before sharing
- \, turn on Share to Facebook so it also goes to the kestreleye26 Page. No
- thing else to post there.\n\nCAPTION (copy and paste):\nEvery week a rep 
- walks into the clinic with a sample case. Ever wondered whether you could
-  do the job?\n\nOur guide covers what carries over from the clinic\, what
-  changes on the road\, and how to make the move.\n\nFull guide: link in b
- io.\n\n#EyeCareJobs #Opticians #OpticalIndustry #EyeCareCareers #EyeCareC
- anada\n\nALT TEXT (Advanced settings\, Accessibility):\nKestrel guide: Fr
- om the clinic to the road. What changes when you move into a lens rep\, t
- rainer or supplier role.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Post now: Instagram + Facebook\, Post 23: Supplier role
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:kestrel-social-20270112-reel-job-ad-phrases-translated-v2@eyecarejobs.
+UID:kestrel-social-20270104-post-22-things-heard-your-turn-v2@eyecarejobs.
  ca
-DTSTAMP:20261130T123509Z
-DTSTART;TZID=America/Toronto:20270112T200000
-DTEND;TZID=America/Toronto:20270112T203000
-SUMMARY:Instagram + Facebook: Reel: Job ad phrases\, translated
+DTSTAMP:20261206T235834Z
+DTSTART;TZID=America/Toronto:20270104T093000
+DTEND;TZID=America/Toronto:20270104T096000
+SUMMARY:Instagram + Facebook: Post 22: Things heard: Your turn
 LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
  da
 DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
-  tag: Canada\nType: Reel. Show in profile grid: OFF\nFile: design/social-
- and-merch/instagram-guides/phrases-reel.mp4 · cover design/social-and-me
- rch/instagram-guides/phrases-reel-cover.jpg (Edit cover\, Add from camera
-  roll)\n- Facebook: before sharing\, turn on Share to Facebook so it also
-  goes to the kestreleye26 Page. Nothing else to post there.\n\nCAPTION (c
- opy and paste):\nJob ads have their own language. Here's the translation.
- \n\n"Competitive salary": we'd rather not say yet. Ask for the pay range.
- \n"Fast paced environment": it's busy. Ask how many patients a day.\n"We'
- re like a family": lovely\, but hours matter too. Ask about evenings and 
- Saturdays.\n"Wear many hats": you might do a bit of everything. Ask what 
- a typical day looks like.\n"Must be flexible": the schedule may change. A
- sk how far ahead it's set.\n\nOn Kestrel Eye Care Jobs\, you won't need t
- o ask the first one: every job shows its pay. Which phrase have you seen 
- most?\n\nPre launch is open. Create your account: link in bio.\n\n#EyeCar
- eJobs #Opticians #OptometricAssistant #CanadaJobs #EyeCareCanada\n\nALT T
- EXT (Advanced settings\, Accessibility):\nA short animation. Text reads: 
- Job ads have their own language. Here's the translation. 5 phrases are ci
- rcled by a chestnut feather\, each with a translation and a question to a
- sk: Competitive salary\, we'd rather not say yet. Fast paced environment\
- , it's busy. We're like a family\, lovely but hours matter too. Wear many
-  hats\, you might do a bit of everything. Must be flexible\, the schedule
-  may change. Ends with: On Kestrel\, you won't need to ask the first one.
-  Every job shows its pay.
+  tag: Canada\nType: Feed post (single image)\nFile: 22 2027-01-04 Things 
+ heard Your turn.png (folder Kestrel-Instagram-1-to-40)\n- Facebook: befor
+ e sharing\, turn on Share to Facebook so it also goes to the kestreleye26
+  Page. Nothing else to post there.\n\nCAPTION (copy and paste):\nYour tur
+ n. Answers in the comments\, and the best ones may become a future post.\
+ n\n#optometry #optician #eyecare #eyecarecanada #optometricassistant\n\nA
+ LT TEXT (Advanced settings\, Accessibility):\nThings heard in clinic\, yo
+ ur turn: Finish the sentence. The thing I say most in clinic is\, followe
+ d by a blank line. Underneath: Tell us in the comments.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Post now: Instagram + Facebook\, Reel: Job ad phrases\, transl
- ated
+DESCRIPTION:Post now: Instagram + Facebook\, Post 22: Things heard: Your t
+ urn
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:kestrel-social-20270113-reel-your-job-ad-and-the-law-for-clinics-v2@ey
- ecarejobs.ca
-DTSTAMP:20261130T123509Z
-DTSTART;TZID=America/Toronto:20270113T200000
-DTEND;TZID=America/Toronto:20270113T203000
-SUMMARY:Instagram + Facebook: Reel: Your job ad and the law (for clinics)
-LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
- da
-DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
-  tag: Canada\nType: Reel. Show in profile grid: OFF\nFile: design/social-
- and-merch/instagram-guides/law-reel.mp4 · cover design/social-and-merch/
- instagram-guides/law-reel-cover.jpg (Edit cover\, Add from camera roll)\n
- - Facebook: before sharing\, turn on Share to Facebook so it also goes to
-  the kestreleye26 Page. Nothing else to post there.\n\nCAPTION (copy and 
- paste):\nHiring in Ontario or BC? Your job ad has rules.\n\nOntario\, for
-  employers with 25 or more employees\, since 1st January 2026: show the p
- ay range (no more than $50\,000 wide)\, say whether it's an existing vaca
- ncy\, say whether you use AI to screen applicants\, and don't ask for "Ca
- nadian experience".\n\nBritish Columbia\, all employers: show the pay ran
- ge in every public job posting.\n\nOn Kestrel Eye Care Jobs\, every post 
- covers all of this\, whatever the size of your clinic. Save this for your
-  next hire.\n\nPre launch is open. Set up your clinic: link in bio.\n\nA 
- plain summary\, not legal advice.\n\n#OptometryJobs #OptometryPractice #O
- ptometry #OntarioJobs #EyeCareCanada\n\nALT TEXT (Advanced settings\, Acc
- essibility):\nA short checklist animation for clinics. Text reads: What y
- our job ad needs. Ontario\, employers with 25 or more employees\, since 1
- st January 2026: the pay range\, no more than $50\,000 wide\; whether it'
- s an existing vacancy\; whether AI is used to screen applicants\; no Cana
- dian experience requirement. British Columbia\, all employers: the pay ra
- nge in every public job posting. Then: On Kestrel\, every post covers all
-  of this\, whatever the size of your clinic. A plain summary\, not legal 
- advice.
+UID:kestrel-social-20270105-story-poll-glasses-or-contacts-v2@eyecarejobs.
+ ca
+DTSTAMP:20261206T235834Z
+DTSTART;TZID=America/Toronto:20270105T120000
+DTEND;TZID=America/Toronto:20270105T123000
+SUMMARY:Instagram + Facebook: Story poll: Glasses or contacts?
+LOCATION:Instagram @kestreleye26\, shared to Facebook
+DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\nType: Sto
+ ry with a poll sticker (add the sticker in the app\, in the empty space b
+ elow the drawing)\nFile: design/social-and-merch/instagram-guides/story-p
+ oll-6-glasses-or-contacts.png\n- Facebook: tap Share to Facebook story (o
+ r set it to share automatically once).\n\nCAPTION (copy and paste):\nPoll
+  options: Glasses / Contacts
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Post now: Instagram + Facebook\, Reel: Your job ad and the law
-  (for clinics)
+DESCRIPTION:Post now: Instagram + Facebook\, Story poll: Glasses or contac
+ ts?
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:kestrel-social-20270113-l15-who-works-in-eye-care-the-census-v2@eyecar
+UID:kestrel-social-20270105-reel-job-ad-whack-a-mole-for-clinics-v2@eyecar
  ejobs.ca
-DTSTAMP:20261130T123509Z
-DTSTART;TZID=America/Toronto:20270113T080000
-DTEND;TZID=America/Toronto:20270113T083000
-SUMMARY:LinkedIn: L15. Who works in eye care (the census)
+DTSTAMP:20261206T235834Z
+DTSTART;TZID=America/Toronto:20270105T200000
+DTEND;TZID=America/Toronto:20270105T203000
+SUMMARY:Instagram + Facebook: Reel: Job ad whack-a-mole (for clinics)
+LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
+ da
+DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
+  tag: Canada\nType: Reel. Show in profile grid: OFF\nFile: design/social-
+ and-merch/instagram-guides/whack-reel.mp4 · cover design/social-and-merc
+ h/instagram-guides/whack-reel-cover.jpg (Edit cover\, Add from camera rol
+ l)\n- Music: Bad Day (Daniel Powter)\, starting where your recording star
+ ts.\n- Keep the Reel's original audio on: the kestrel call plays as the l
+ ogo comes in. Balance it against the song in Instagram's audio settings i
+ f needed.\n- Facebook: before sharing\, turn on Share to Facebook so it a
+ lso goes to the kestreleye26 Page. Nothing else to post there.\n\nCAPTION
+  (copy and paste):\nHad a bad day reading job ads? 🔨\n\n"Rockstar." "F
+ ast paced." "Wear many hats." "DOE." Candidates have seen them all. What 
+ they look for first is the pay.\n\nKestrel Eye Care Jobs asks every post 
+ for its pay range\, so your ad says what candidates want to know\, and yo
+ u can skip the clichés.\n\nClinics: pre launch is open. Link in bio. 
+ 🇨🇦\n\n#Optometry #EyeCareJobs #OptometryPractice #EyeCareCanada #Op
+ ticalIndustry\n\nALT TEXT (Advanced settings\, Accessibility):\nA whack-a
+ -mole game where the kestrel dives on signs with job ad clichés such as 
+ "Rockstar wanted" and "DOE". Then a sign rises with an example patient ca
+ re coordinator job at $21 to $24 an hour\, 4 days a week\, and the kestre
+ l leaves it standing.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: Instagram + Facebook\, Reel: Job ad whack-a-mole (fo
+ r clinics)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kestrel-social-20270106-l14-from-the-clinic-to-the-road-supplier-roles
+ -v2@eyecarejobs.ca
+DTSTAMP:20261206T235834Z
+DTSTART;TZID=America/Toronto:20270106T080000
+DTEND;TZID=America/Toronto:20270106T083000
+SUMMARY:LinkedIn: L14. From the clinic to the road (supplier roles)
 LOCATION:LinkedIn: Kestrel Eye Care Jobs company page (post as the page\, 
  not your profile)
 DESCRIPTION:Where: LinkedIn: Kestrel Eye Care Jobs company page (post as t
  he page\, not your profile)\nType: Company page post\, text with the link
   (LinkedIn shows a link preview)\n- Check the blog link opens before post
  ing.\n- Reply to comments within 2 business days\, as the Kestrel team.\n
- \nPOST (copy and paste):\nAmong optometrists in Canada aged 65 and over\,
-  about 1 in 7 is a woman. Among those aged 25 to 34\, it is more than 2 i
- n 3.\n\nThe 2021 census counted 6\,765 optometrists\, 59% of them women\,
-  and 9\,775 opticians\, 70% of them women. As the older group retires\, t
- he people running clinics will look different\, which raises practical qu
- estions about leave\, part time hours and the path to partner.\n\nThe num
- bers by age and province:\n\nhttps://eyecarejobs.ca/blog/who-works-in-eye
- -care-canada?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-c
- ensus\n\n#EyeCare #Optometry
+ \nPOST (copy and paste):\nEvery week a rep walks into your clinic with a 
+ sample case. Many of them started exactly where you are.\n\nLens labs\, f
+ rame companies and contact lens makers hire people who know clinics\, bec
+ ause knowing why a remake hurts at 4 on a Saturday is hard to teach. What
+  changes is the day: a territory\, pay that is often a base plus a share 
+ of sales\, and much more time on your own.\n\nOur guide to making the mov
+ e well:\n\nhttps://eyecarejobs.ca/blog/clinic-to-lens-rep-supplier-role?u
+ tm_source=linkedin&utm_medium=social&utm_campaign=2027-01-supplier-role\n
+ \n#EyeCare #Careers
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Post now: LinkedIn\, L15. Who works in eye care (the census)
+DESCRIPTION:Post now: LinkedIn\, L14. From the clinic to the road (supplie
+ r roles)
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:kestrel-social-20270114-reel-guess-the-pay-optician-nova-scotia-v2@eye
- carejobs.ca
-DTSTAMP:20261130T123509Z
-DTSTART;TZID=America/Toronto:20270114T180000
-DTEND;TZID=America/Toronto:20270114T183000
-SUMMARY:Instagram + Facebook: Reel: Guess the pay\, optician\, Nova Scotia
-LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
- da
-DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
-  tag: Canada\nType: Reel. Show in profile grid: OFF\nFile: design/social-
- and-merch/instagram-guides/guess-the-pay-3.mp4 · cover design/social-and
- -merch/instagram-guides/guess-the-pay-3-cover.jpg (Edit cover\, Add from 
- camera roll)\n- Facebook: before sharing\, turn on Share to Facebook so i
- t also goes to the kestreleye26 Page. Nothing else to post there.\n\nCAPT
- ION (copy and paste):\nGuess the pay: optician\, Nova Scotia.\n\nA\, B or
-  C? Comment your guess before you watch to the end.\n\nThe typical (media
- n) pay for an optician in Nova Scotia is $30.00 an hour\, and half earn b
- etween $25.00 and $40.00\, one of the widest spreads in Canada.\n\nOn Kes
- trel Eye Care Jobs\, you'll never have to guess: every job shows its pay.
-  Pre launch is open. Create your account: link in bio.\n\nSource: Job Ban
- k wages\, Employment and Social Development Canada (Labour Force Survey 2
- 024 to 2025). Contains information licensed under the Open Government Lic
- ence – Canada.\n\n#Opticians #OpticianPay #EyeCareJobs #NovaScotiaJobs 
- #OptometryJobs\n\nALT TEXT (Advanced settings\, Accessibility):\nA short 
- quiz animation. Text reads: Guess the pay. Optician\, Nova Scotia. A\, $2
- 2 an hour. B\, $26 an hour. C\, $30 an hour. After a 5 second countdown\,
-  C is revealed: typical (median) pay $30.00 an hour. Half of opticians in
-  Nova Scotia earn between $25.00 and $40.00 an hour. Then: On Kestrel\, y
- ou'll never have to guess. Every job shows its pay.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Post now: Instagram + Facebook\, Reel: Guess the pay\, opticia
- n\, Nova Scotia
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:kestrel-social-20270115-r11-most-optometrists-in-canada-under-35-are-w
- omen-and-most--v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
-DTSTART;TZID=America/Toronto:20270115T080000
-DTEND;TZID=America/Toronto:20270115T083000
-SUMMARY:Reddit: R11. Most optometrists in Canada under 35 are women\, and 
- most over 65 are men. Does that match your clinic?
-LOCATION:Reddit: r/EyeCareJobsCanada (post as the Kestrel account)
-DESCRIPTION:Where: Reddit: r/EyeCareJobsCanada (post as the Kestrel accoun
- t)\nType: Text post\, flair Discussion\n- Reddit has its own scheduler\, 
- so you can set this up in advance for 8 am.\n- Reply to every comment wit
- hin a day. Never ask for upvotes.\n- Check the blog link opens before pos
- ting.\n\nPOST (copy and paste):\nTITLE:\nMost optometrists in Canada unde
- r 35 are women\, and most over 65 are men. Does that match your clinic?\n
- \nBODY:\nThe 2021 census counted 6\,765 optometrists in Canada\, 59% of t
- hem women\, and 9\,775 opticians\, 70% of them women. The change between 
- generations is the striking part. Among optometrists aged 65 and over\, a
- bout 1 in 7 is a woman. Among those aged 25 to 34\, it is more than 2 in 
- 3. Opticians show the same pattern\, and it varies a lot by province: clo
- se to 9 in 10 opticians in Saskatchewan and Manitoba are women\, and abou
- t 6 in 10 in Ontario.\n\nWe put the numbers by age and province\, and wha
- t they might mean for clinics\, here: [Who works in eye care in Canada? W
- hat the census shows](https://eyecarejobs.ca/blog/who-works-in-eye-care-c
- anada?utm_source=reddit&utm_medium=social&utm_campaign=2027-01-reddit-com
- munity)\n\nDoes this match your team? And if you own or manage a clinic\,
-  has it changed how you think about part time hours\, leave or the path t
- o partner?
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Post now: Reddit\, R11. Most optometrists in Canada under 35 a
- re women\, and most over 65 are men. Does that match your clinic?
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:kestrel-social-20270116-reel-guess-the-pay-practice-manager-ontario-v2
+UID:kestrel-social-20270108-reel-guess-the-pay-practice-manager-ontario-v2
  @eyecarejobs.ca
-DTSTAMP:20261130T123509Z
-DTSTART;TZID=America/Toronto:20270116T120000
-DTEND;TZID=America/Toronto:20270116T123000
+DTSTAMP:20261206T235834Z
+DTSTART;TZID=America/Toronto:20270108T200000
+DTEND;TZID=America/Toronto:20270108T203000
 SUMMARY:Instagram + Facebook: Reel: Guess the pay\, practice manager\, Ont
  ario
 LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
@@ -2134,9 +1731,205 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:kestrel-social-20270108-r10-what-would-make-2027-a-better-year-for-wor
+ king-or-hiring-v2@eyecarejobs.ca
+DTSTAMP:20261206T235834Z
+DTSTART;TZID=America/Toronto:20270108T080000
+DTEND;TZID=America/Toronto:20270108T083000
+SUMMARY:Reddit: R10. What would make 2027 a better year for working or hir
+ ing in eye care?
+LOCATION:Reddit: r/EyeCareJobsCanada (post as the Kestrel account)
+DESCRIPTION:Where: Reddit: r/EyeCareJobsCanada (post as the Kestrel accoun
+ t)\nType: Text post\, flair Discussion\n- Reddit has its own scheduler\, 
+ so you can set this up in advance for 8 am.\n- Reply to every comment wit
+ hin a day. Never ask for upvotes.\n- Check the blog link opens before pos
+ ting.\n\nPOST (copy and paste):\nTITLE:\nWhat would make 2027 a better ye
+ ar for working or hiring in eye care?\n\nBODY:\nAs the new year starts\, 
+ a simple question. If you could change one thing about how eye care jobs 
+ are advertised\, hired for or worked in Canada\, what would it be?\n\nPay
+  shown up front? Clearer hours? Better training? A faster reply after you
+  apply? Something else entirely?\n\nWhatever you say helps us decide what
+  to write about this year. Thank you for being here early. You can find o
+ ur guides and the job board at [eyecarejobs.ca](https://eyecarejobs.ca/?u
+ tm_source=reddit&utm_medium=social&utm_campaign=2026-11-reddit-community)
+ .
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: Reddit\, R10. What would make 2027 a better year for
+  working or hiring in eye care?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kestrel-social-20270110-reel-guess-the-pay-optician-nova-scotia-v2@eye
+ carejobs.ca
+DTSTAMP:20261206T235834Z
+DTSTART;TZID=America/Toronto:20270110T180000
+DTEND;TZID=America/Toronto:20270110T183000
+SUMMARY:Instagram + Facebook: Reel: Guess the pay\, optician\, Nova Scotia
+LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
+ da
+DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
+  tag: Canada\nType: Reel. Show in profile grid: OFF\nFile: design/social-
+ and-merch/instagram-guides/guess-the-pay-3.mp4 · cover design/social-and
+ -merch/instagram-guides/guess-the-pay-3-cover.jpg (Edit cover\, Add from 
+ camera roll)\n- Facebook: before sharing\, turn on Share to Facebook so i
+ t also goes to the kestreleye26 Page. Nothing else to post there.\n\nCAPT
+ ION (copy and paste):\nGuess the pay: optician\, Nova Scotia.\n\nA\, B or
+  C? Comment your guess before you watch to the end.\n\nThe typical (media
+ n) pay for an optician in Nova Scotia is $30.00 an hour\, and half earn b
+ etween $25.00 and $40.00\, one of the widest spreads in Canada.\n\nOn Kes
+ trel Eye Care Jobs\, you'll never have to guess: every job shows its pay.
+  Pre launch is open. Create your account: link in bio.\n\nSource: Job Ban
+ k wages\, Employment and Social Development Canada (Labour Force Survey 2
+ 024 to 2025). Contains information licensed under the Open Government Lic
+ ence – Canada.\n\n#Opticians #OpticianPay #EyeCareJobs #NovaScotiaJobs 
+ #OptometryJobs\n\nALT TEXT (Advanced settings\, Accessibility):\nA short 
+ quiz animation. Text reads: Guess the pay. Optician\, Nova Scotia. A\, $2
+ 2 an hour. B\, $26 an hour. C\, $30 an hour. After a 5 second countdown\,
+  C is revealed: typical (median) pay $30.00 an hour. Half of opticians in
+  Nova Scotia earn between $25.00 and $40.00 an hour. Then: On Kestrel\, y
+ ou'll never have to guess. Every job shows its pay.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: Instagram + Facebook\, Reel: Guess the pay\, opticia
+ n\, Nova Scotia
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kestrel-social-20270111-post-23-supplier-role-v2@eyecarejobs.ca
+DTSTAMP:20261206T235834Z
+DTSTART;TZID=America/Toronto:20270111T093000
+DTEND;TZID=America/Toronto:20270111T096000
+SUMMARY:Instagram + Facebook: Post 23: Supplier role
+LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
+ da
+DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
+  tag: Canada\nType: Feed post (single image)\nFile: 23 2027-01-11 Supplie
+ r role.png (folder Kestrel-Instagram-1-to-40)\n- Facebook: before sharing
+ \, turn on Share to Facebook so it also goes to the kestreleye26 Page. No
+ thing else to post there.\n\nCAPTION (copy and paste):\nEvery week a rep 
+ walks into the clinic with a sample case. Ever wondered whether you could
+  do the job?\n\nOur guide covers what carries over from the clinic\, what
+  changes on the road\, and how to make the move.\n\nFull guide: link in b
+ io.\n\n#EyeCareJobs #Opticians #OpticalIndustry #EyeCareCareers #EyeCareC
+ anada\n\nALT TEXT (Advanced settings\, Accessibility):\nKestrel guide: Fr
+ om the clinic to the road. What changes when you move into a lens rep\, t
+ rainer or supplier role.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: Instagram + Facebook\, Post 23: Supplier role
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kestrel-social-20270112-reel-job-ad-phrases-translated-v2@eyecarejobs.
+ ca
+DTSTAMP:20261206T235834Z
+DTSTART;TZID=America/Toronto:20270112T200000
+DTEND;TZID=America/Toronto:20270112T203000
+SUMMARY:Instagram + Facebook: Reel: Job ad phrases\, translated
+LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
+ da
+DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
+  tag: Canada\nType: Reel. Show in profile grid: OFF\nFile: design/social-
+ and-merch/instagram-guides/phrases-reel.mp4 · cover design/social-and-me
+ rch/instagram-guides/phrases-reel-cover.jpg (Edit cover\, Add from camera
+  roll)\n- Facebook: before sharing\, turn on Share to Facebook so it also
+  goes to the kestreleye26 Page. Nothing else to post there.\n\nCAPTION (c
+ opy and paste):\nJob ads have their own language. Here's the translation.
+ \n\n"Competitive salary": we'd rather not say yet. Ask for the pay range.
+ \n"Fast paced environment": it's busy. Ask how many patients a day.\n"We'
+ re like a family": lovely\, but hours matter too. Ask about evenings and 
+ Saturdays.\n"Wear many hats": you might do a bit of everything. Ask what 
+ a typical day looks like.\n"Must be flexible": the schedule may change. A
+ sk how far ahead it's set.\n\nOn Kestrel Eye Care Jobs\, you won't need t
+ o ask the first one: every job shows its pay. Which phrase have you seen 
+ most?\n\nPre launch is open. Create your account: link in bio.\n\n#EyeCar
+ eJobs #Opticians #OptometricAssistant #CanadaJobs #EyeCareCanada\n\nALT T
+ EXT (Advanced settings\, Accessibility):\nA short animation. Text reads: 
+ Job ads have their own language. Here's the translation. 5 phrases are ci
+ rcled by a chestnut feather\, each with a translation and a question to a
+ sk: Competitive salary\, we'd rather not say yet. Fast paced environment\
+ , it's busy. We're like a family\, lovely but hours matter too. Wear many
+  hats\, you might do a bit of everything. Must be flexible\, the schedule
+  may change. Ends with: On Kestrel\, you won't need to ask the first one.
+  Every job shows its pay.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: Instagram + Facebook\, Reel: Job ad phrases\, transl
+ ated
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kestrel-social-20270113-l15-who-works-in-eye-care-the-census-v2@eyecar
+ ejobs.ca
+DTSTAMP:20261206T235834Z
+DTSTART;TZID=America/Toronto:20270113T080000
+DTEND;TZID=America/Toronto:20270113T083000
+SUMMARY:LinkedIn: L15. Who works in eye care (the census)
+LOCATION:LinkedIn: Kestrel Eye Care Jobs company page (post as the page\, 
+ not your profile)
+DESCRIPTION:Where: LinkedIn: Kestrel Eye Care Jobs company page (post as t
+ he page\, not your profile)\nType: Company page post\, text with the link
+  (LinkedIn shows a link preview)\n- Check the blog link opens before post
+ ing.\n- Reply to comments within 2 business days\, as the Kestrel team.\n
+ \nPOST (copy and paste):\nAmong optometrists in Canada aged 65 and over\,
+  about 1 in 7 is a woman. Among those aged 25 to 34\, it is more than 2 i
+ n 3.\n\nThe 2021 census counted 6\,765 optometrists\, 59% of them women\,
+  and 9\,775 opticians\, 70% of them women. As the older group retires\, t
+ he people running clinics will look different\, which raises practical qu
+ estions about leave\, part time hours and the path to partner.\n\nThe num
+ bers by age and province:\n\nhttps://eyecarejobs.ca/blog/who-works-in-eye
+ -care-canada?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-c
+ ensus\n\n#EyeCare #Optometry
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: LinkedIn\, L15. Who works in eye care (the census)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kestrel-social-20270115-r11-most-optometrists-in-canada-under-35-are-w
+ omen-and-most--v2@eyecarejobs.ca
+DTSTAMP:20261206T235834Z
+DTSTART;TZID=America/Toronto:20270115T080000
+DTEND;TZID=America/Toronto:20270115T083000
+SUMMARY:Reddit: R11. Most optometrists in Canada under 35 are women\, and 
+ most over 65 are men. Does that match your clinic?
+LOCATION:Reddit: r/EyeCareJobsCanada (post as the Kestrel account)
+DESCRIPTION:Where: Reddit: r/EyeCareJobsCanada (post as the Kestrel accoun
+ t)\nType: Text post\, flair Discussion\n- Reddit has its own scheduler\, 
+ so you can set this up in advance for 8 am.\n- Reply to every comment wit
+ hin a day. Never ask for upvotes.\n- Check the blog link opens before pos
+ ting.\n\nPOST (copy and paste):\nTITLE:\nMost optometrists in Canada unde
+ r 35 are women\, and most over 65 are men. Does that match your clinic?\n
+ \nBODY:\nThe 2021 census counted 6\,765 optometrists in Canada\, 59% of t
+ hem women\, and 9\,775 opticians\, 70% of them women. The change between 
+ generations is the striking part. Among optometrists aged 65 and over\, a
+ bout 1 in 7 is a woman. Among those aged 25 to 34\, it is more than 2 in 
+ 3. Opticians show the same pattern\, and it varies a lot by province: clo
+ se to 9 in 10 opticians in Saskatchewan and Manitoba are women\, and abou
+ t 6 in 10 in Ontario.\n\nWe put the numbers by age and province\, and wha
+ t they might mean for clinics\, here: [Who works in eye care in Canada? W
+ hat the census shows](https://eyecarejobs.ca/blog/who-works-in-eye-care-c
+ anada?utm_source=reddit&utm_medium=social&utm_campaign=2027-01-reddit-com
+ munity)\n\nDoes this match your team? And if you own or manage a clinic\,
+  has it changed how you think about part time hours\, leave or the path t
+ o partner?
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: Reddit\, R11. Most optometrists in Canada under 35 a
+ re women\, and most over 65 are men. Does that match your clinic?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:kestrel-social-20270118-post-24-who-works-in-eye-care-v2@eyecarejobs.c
  a
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20270118T093000
 DTEND;TZID=America/Toronto:20270118T096000
 SUMMARY:Instagram + Facebook: Post 24: Who works in eye care
@@ -2164,7 +1957,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270120-l16-how-to-become-an-optometrist-v2@eyecarejob
  s.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20270120T080000
 DTEND;TZID=America/Toronto:20270120T083000
 SUMMARY:LinkedIn: L16. How to become an optometrist
@@ -2192,7 +1985,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270121-find-us-post-extra-cream-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20270121T093000
 DTEND;TZID=America/Toronto:20270121T096000
 SUMMARY:Instagram + Facebook: Find us post (extra\, Cream)
@@ -2226,7 +2019,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270122-r12-becoming-an-optometrist-in-canada-the-degr
  ee-the-board-e-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20270122T080000
 DTEND;TZID=America/Toronto:20270122T083000
 SUMMARY:Reddit: R12. Becoming an optometrist in Canada: the degree\, the b
@@ -2263,7 +2056,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270125-reel-takes-flight-we-re-open-launch-date-to-co
  nfirm-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20270125T200000
 DTEND;TZID=America/Toronto:20270125T203000
 SUMMARY:Instagram + Facebook: Reel: Takes flight (we're open) (launch date
@@ -2305,7 +2098,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270126-post-25-photo-every-job-shows-its-pay-launch-d
  ate-to-confirm-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20270126T093000
 DTEND;TZID=America/Toronto:20270126T096000
 SUMMARY:Instagram + Facebook: Post 25: Photo: Every job shows its pay (lau
@@ -2336,7 +2129,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270127-l17-what-an-empty-optician-chair-costs-v2@eyec
  arejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20270127T080000
 DTEND;TZID=America/Toronto:20270127T083000
 SUMMARY:LinkedIn: L17. What an empty optician chair costs
@@ -2363,9 +2156,51 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:kestrel-social-20270128-reel-your-job-ad-and-the-law-for-clinics-after
+ -launch-date-t-v2@eyecarejobs.ca
+DTSTAMP:20261206T235834Z
+DTSTART;TZID=America/Toronto:20270128T200000
+DTEND;TZID=America/Toronto:20270128T203000
+SUMMARY:Instagram + Facebook: Reel: Your job ad and the law (for clinics) 
+ (after launch\, date to confirm)
+LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
+ da
+DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
+  tag: Canada\nType: Reel. Show in profile grid: OFF\nFile: design/social-
+ and-merch/instagram-guides/law-reel.mp4 · cover design/social-and-merch/
+ instagram-guides/law-reel-cover.jpg (Edit cover\, Add from camera roll)\n
+ - After launch: post it in the first week clinics can post. Check every c
+ laim is true today.\n- Facebook: before sharing\, turn on Share to Facebo
+ ok so it also goes to the kestreleye26 Page. Nothing else to post there.\
+ n\nCAPTION (copy and paste):\nHiring in Ontario or BC? Your job ad has ru
+ les.\n\nOntario\, for employers with 25 or more employees\, since 1st Jan
+ uary 2026: show the pay range (no more than $50\,000 wide)\, say whether 
+ it's an existing vacancy\, say whether you use AI to screen applicants\, 
+ and don't ask for "Canadian experience".\n\nBritish Columbia\, all employ
+ ers: show the pay range in every public job posting.\n\nOn Kestrel Eye Ca
+ re Jobs\, every post covers all of this\, whatever the size of your clini
+ c. Save this for your next hire.\n\nPre launch is open. Set up your clini
+ c: link in bio.\n\nA plain summary\, not legal advice.\n\n#OptometryJobs 
+ #OptometryPractice #Optometry #OntarioJobs #EyeCareCanada\n\nALT TEXT (Ad
+ vanced settings\, Accessibility):\nA short checklist animation for clinic
+ s. Text reads: What your job ad needs. Ontario\, employers with 25 or mor
+ e employees\, since 1st January 2026: the pay range\, no more than $50\,0
+ 00 wide\; whether it's an existing vacancy\; whether AI is used to screen
+  applicants\; no Canadian experience requirement. British Columbia\, all 
+ employers: the pay range in every public job posting. Then: On Kestrel\, 
+ every post covers all of this\, whatever the size of your clinic. A plain
+  summary\, not legal advice.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: Instagram + Facebook\, Reel: Your job ad and the law
+  (for clinics) (after launch\, date to confirm)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:kestrel-social-20270129-r13-clinic-owners-and-managers-what-does-a-mon
  th-without-an--v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20270129T080000
 DTEND;TZID=America/Toronto:20270129T083000
 SUMMARY:Reddit: R13. Clinic owners and managers: what does a month without
@@ -2398,9 +2233,86 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:kestrel-social-20270131-reel-job-ad-cornhole-for-clinics-after-launch-
+ date-to-confir-v2@eyecarejobs.ca
+DTSTAMP:20261206T235834Z
+DTSTART;TZID=America/Toronto:20270131T120000
+DTEND;TZID=America/Toronto:20270131T123000
+SUMMARY:Instagram + Facebook: Reel: Job ad cornhole (for clinics) (after l
+ aunch\, date to confirm)
+LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
+ da
+DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
+  tag: Canada\nType: Reel. Show in profile grid: OFF\nFile: design/social-
+ and-merch/instagram-guides/cornhole-reel.mp4 · cover design/social-and-m
+ erch/instagram-guides/cornhole-reel-cover.jpg (Edit cover\, Add from came
+ ra roll)\n- After launch: post it in the first week clinics can post. Che
+ ck every claim is true today.\n- Music: Takin' Care of Business (Bachman-
+ Turner Overdrive)\, starting where your recording starts.\n- Keep the Ree
+ l's original audio on: the kestrel call plays as the logo comes in. Balan
+ ce it against the song in Instagram's audio settings if needed.\n- Facebo
+ ok: before sharing\, turn on Share to Facebook so it also goes to the kes
+ treleye26 Page. Nothing else to post there.\n\nCAPTION (copy and paste):\
+ nJob ad cornhole 🎯\n\n"Rockstar wanted." Miss.\n"We're like a family."
+  Miss.\n"Must be flexible." Miss.\n\nEvery job on Kestrel Eye Care Jobs h
+ as to show its pay\, say whether it's an existing vacancy\, and say wheth
+ er AI screens the applicants. 3 for 3\, every time.\n\nWhat's the worst l
+ ine you've seen in a job ad? 👇\n\nPost your first job: link in bio.\n\
+ n#EyeCareJobs #EyeCareCanada #OptometryPractice #Opticians #Optometry\n\n
+ ALT TEXT (Advanced settings\, Accessibility):\nA cornhole game in a clini
+ c break room. Bags labelled Rockstar wanted\, We're like a family and Mus
+ t be flexible miss the board. 3 bags labelled Pay shown\, Existing vacanc
+ y: Yes and AI screening: No go straight in: 3 for 3. Ends with the Kestre
+ l Eye Care Jobs logo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: Instagram + Facebook\, Reel: Job ad cornhole (for cl
+ inics) (after launch\, date to confirm)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kestrel-social-20270203-reel-where-will-you-land-episode-1-peg-drop-af
+ ter-launch-dat-v2@eyecarejobs.ca
+DTSTAMP:20261206T235834Z
+DTSTART;TZID=America/Toronto:20270203T200000
+DTEND;TZID=America/Toronto:20270203T203000
+SUMMARY:Instagram + Facebook: Reel: Where will you land? Episode 1 (peg dr
+ op) (after launch\, date to confirm)
+LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
+ da
+DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
+  tag: Canada\nType: Reel. Show in profile grid: OFF\nFile: design/social-
+ and-merch/instagram-guides/drop-reel.mp4 · cover design/social-and-merch
+ /instagram-guides/drop-reel-cover.jpg (Edit cover\, Add from camera roll)
+ \n- After launch: the first of a series\, later episodes landing on real 
+ live jobs.\n- Before posting: send the Blinding Lights intro recording so
+  the drop can be retimed to it.\n- Music: Blinding Lights (The Weeknd)\, 
+ the intro.\n- Keep the Reel's original audio on: the kestrel call plays a
+ s the logo comes in. Balance it against the song in Instagram's audio set
+ tings if needed.\n- Facebook: before sharing\, turn on Share to Facebook 
+ so it also goes to the kestreleye26 Page. Nothing else to post there.\n\n
+ CAPTION (copy and paste):\nWhere will you land in eye care? 👁️\n\nEp
+ isode 1: Optician\, British Columbia. Typical pay: $29.00 an hour (Job Ba
+ nk median).\n\nWherever you land\, on Kestrel Eye Care Jobs every job sho
+ ws its pay\, so you'll always know before you apply.\n\nWhich role should
+  we drop next? Tell us below 👇\n\nFind your next role: link in bio.\n\
+ n#EyeCareJobs #EyeCareCanada #Opticians #BCJobs #Optometry\n\nALT TEXT (A
+ dvanced settings\, Accessibility):\nA peg drop board. A stylized kestrel 
+ flies in and drops a chip\, which bounces down the pegs into the Optician
+  slot. A card reads: You landed on Optician. Typical pay in British Colum
+ bia: $29.00 an hour. Ends with the Kestrel Eye Care Jobs logo.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: Instagram + Facebook\, Reel: Where will you land? Ep
+ isode 1 (peg drop) (after launch\, date to confirm)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:kestrel-social-20270208-post-26-becoming-an-optometrist-v2@eyecarejobs
  .ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20270208T093000
 DTEND;TZID=America/Toronto:20270208T096000
 SUMMARY:Instagram + Facebook: Post 26: Becoming an optometrist
@@ -2427,7 +2339,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270222-post-27-things-heard-no-3-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20270222T093000
 DTEND;TZID=America/Toronto:20270222T096000
 SUMMARY:Instagram + Facebook: Post 27: Things heard No. 3
@@ -2451,7 +2363,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270308-post-28-empty-chair-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20270308T093000
 DTEND;TZID=America/Toronto:20270308T096000
 SUMMARY:Instagram + Facebook: Post 28: Empty chair
@@ -2479,7 +2391,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270322-post-29-attract-the-right-people-v2@eyecarejob
  s.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20270322T093000
 DTEND;TZID=America/Toronto:20270322T096000
 SUMMARY:Instagram + Facebook: Post 29: Attract the right people
@@ -2508,7 +2420,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270405-post-30-resume-tips-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20270405T093000
 DTEND;TZID=America/Toronto:20270405T096000
 SUMMARY:Instagram + Facebook: Post 30: Resume tips
@@ -2540,7 +2452,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270419-post-31-eye-care-jobs-on-the-road-v2@eyecarejo
  bs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20270419T093000
 DTEND;TZID=America/Toronto:20270419T096000
 SUMMARY:Instagram + Facebook: Post 31: Eye care jobs on the road
@@ -2569,7 +2481,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270503-post-32-hire-for-attitude-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20270503T093000
 DTEND;TZID=America/Toronto:20270503T096000
 SUMMARY:Instagram + Facebook: Post 32: Hire for attitude
@@ -2597,7 +2509,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270517-post-33-phone-screenings-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20270517T093000
 DTEND;TZID=America/Toronto:20270517T096000
 SUMMARY:Instagram + Facebook: Post 33: Phone screenings
@@ -2625,7 +2537,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270531-post-34-stand-out-in-an-interview-v2@eyecarejo
  bs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20270531T093000
 DTEND;TZID=America/Toronto:20270531T096000
 SUMMARY:Instagram + Facebook: Post 34: Stand out in an interview
@@ -2653,7 +2565,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270614-post-35-ask-for-a-raise-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20270614T093000
 DTEND;TZID=America/Toronto:20270614T096000
 SUMMARY:Instagram + Facebook: Post 35: Ask for a raise
@@ -2681,7 +2593,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270628-post-36-optical-lab-technician-v2@eyecarejobs.
  ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20270628T093000
 DTEND;TZID=America/Toronto:20270628T096000
 SUMMARY:Instagram + Facebook: Post 36: Optical lab technician
@@ -2709,7 +2621,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270712-post-37-why-people-leave-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20270712T093000
 DTEND;TZID=America/Toronto:20270712T096000
 SUMMARY:Instagram + Facebook: Post 37: Why people leave
@@ -2736,7 +2648,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270726-post-38-first-30-days-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20270726T093000
 DTEND;TZID=America/Toronto:20270726T096000
 SUMMARY:Instagram + Facebook: Post 38: First 30 days
@@ -2763,7 +2675,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270809-post-39-reference-checks-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20270809T093000
 DTEND;TZID=America/Toronto:20270809T096000
 SUMMARY:Instagram + Facebook: Post 39: Reference checks
@@ -2789,7 +2701,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270823-post-40-seasonal-staff-v2@eyecarejobs.ca
-DTSTAMP:20261130T123509Z
+DTSTAMP:20261206T235834Z
 DTSTART;TZID=America/Toronto:20270823T093000
 DTEND;TZID=America/Toronto:20270823T096000
 SUMMARY:Instagram + Facebook: Post 40: Seasonal staff
