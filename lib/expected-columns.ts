@@ -61,6 +61,20 @@ export async function mustHavesColumnReady(): Promise<boolean> {
   return mustIsReady;
 }
 
+// The featured until date (migration 0072), held back the same way. Until the SQL is run nothing is featured and the admin button says so.
+let featuredIsReady = false;
+let featuredCheckedAt = 0;
+
+export async function featuredColumnReady(): Promise<boolean> {
+  if (featuredIsReady || Date.now() - featuredCheckedAt < 5 * 60 * 1000) return featuredIsReady;
+  featuredCheckedAt = Date.now();
+  const admin = supabaseAdmin();
+  if (!admin) return false;
+  const { error } = await admin.from("jobs").select("featured_until").limit(1);
+  featuredIsReady = !error;
+  return featuredIsReady;
+}
+
 // The sort date (migration 0061) is held back the same way. Until the SQL is run, Newest keeps sorting on posted_at.
 let sortIsReady = false;
 let sortCheckedAt = 0;
@@ -85,7 +99,9 @@ export async function newestColumn(): Promise<"sort_at" | "posted_at"> {
 // worked out by the database and cannot be saved.
 export async function withPublic(columns: string): Promise<string> {
   const base = await withExpected(columns);
-  const withSort = (await sortColumnReady()) ? `${base}, sort_at` : base;
+  let withSort = (await sortColumnReady()) ? `${base}, sort_at` : base;
+  // The featured until date (migration 0072) rides along too, for the Featured label and the order. Never written from here.
+  if (await featuredColumnReady()) withSort = `${withSort}, featured_until`;
   // A clinic's logo (migration 0067) rides along in the embedded clinic once the database has it.
   return withLogoEmbed(withSort);
 }

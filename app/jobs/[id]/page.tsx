@@ -1,3 +1,4 @@
+import { isFeatured } from "@/lib/featured";
 import type { Metadata } from "next";
 import { licenceRequiredFor } from "@/lib/licence";
 import ClinicLogo from "@/components/ClinicLogo";
@@ -71,6 +72,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
             {job.headline && <p className="headline">{job.headline}</p>}
             <p className="meta"><ClinicLogo clinic={clinic} size={36} />{clinicPage ? <Link href={clinicPage}>{clinic?.clinic_name}</Link> : clinic?.clinic_name} · {job.city}, {job.province}</p>
             <p className="chips">
+              {isFeatured(job) && <span className="chip featured">Featured</span>}
               <span className="chip">{employmentLabel(job.employment_type)}</span>
               {(job.openings ?? 1) > 1 && <span className="chip">Hiring {job.openings}</span>}
               {payChips(job).map((c) => <span className="chip paychip" key={c}>{c}</span>)}

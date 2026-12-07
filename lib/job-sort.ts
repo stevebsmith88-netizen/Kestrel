@@ -4,6 +4,7 @@
 // it can be tested on its own (lib/job-sort.test.ts).
 
 import { distanceKm, findPlace, type Place } from "./places.ts";
+import { pinFeatured } from "./featured.ts";
 import { newestDate } from "./renewed.ts";
 
 export const SORTS = ["best", "new", "near"] as const;
@@ -20,7 +21,7 @@ export function sortChoice(asked: Sort | null, opts: { forMe: boolean; hasPlace:
   return { options, sort: asked && options.includes(asked) ? asked : fallback };
 }
 
-type Orderable = { posted_at: string; sort_at?: string | null; city: string; province: string; work_arrangement?: string | null };
+type Orderable = { featured_until?: string | null; posted_at: string; sort_at?: string | null; city: string; province: string; work_arrangement?: string | null };
 
 // Kilometres from the place to the job. A field based job is not tied to one town, and an unknown town cannot be measured, so both go last.
 export function kmFrom(ref: Place, job: Orderable): number {
@@ -41,5 +42,6 @@ export function orderJobs<T extends Orderable>(jobs: readonly T[], sort: "new" |
       return da < db ? -1 : 1;
     });
   }
-  return list.sort(newest);
+  // Newest puts featured jobs first (migration 0072); Closest is a distance, so it is left alone.
+  return pinFeatured(list.sort(newest));
 }

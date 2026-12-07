@@ -342,6 +342,11 @@ textarea{resize:vertical;line-height:1.5}
 @media (max-width:520px){.sf-main{flex-direction:column}.sf-filters,.sf-place{grid-template-columns:1fr}}
 .resultcount{font-weight:600;margin:0 0 12px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0;padding:0}
+.chip.featured,.badge.featured{background:var(--cream);border-color:var(--chestnut-d);color:var(--chestnut-d);font-weight:700}
+.badge.featured{border:1px solid var(--chestnut-d)}
+.adminboost{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.adminboost h3{margin:0 0 4px;font-size:1rem}
+.adminboost-form{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin:8px 0}
 .chip{display:inline-block;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:3px 12px;font-size:0.875rem;color:var(--navy-2)}
 .paychip{background:#E3F1EA;border-color:#BFDCCD;color:#1F6B4F;font-weight:600}
 .seedlabel{display:inline-block;margin:10px 0 0;font-size:0.875rem;font-weight:600;color:var(--slate);border:1px dashed #B7BEC5;border-radius:8px;padding:4px 10px}

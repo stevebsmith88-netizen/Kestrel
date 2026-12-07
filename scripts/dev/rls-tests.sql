@@ -657,3 +657,11 @@ select t.try('0071', 'Ann cannot switch her own alerts off or on directly (only 
 select t.try('0071', 'Bo cannot change Ann''s switch', 'bo', 'write', $$update public.profiles set alerts_unsubscribed_at = now() where id = '{ann}'$$, 'refused');
 select t.try('0071', 'the website can set and clear it', 'server', 'write', $$update public.profiles set alerts_unsubscribed_at = now() where id = '{ann}'$$, '1 rows');
 select t.try('0071', 'alerts are on unless someone turned them off', 'server', 'value', $$select (alerts_unsubscribed_at is null)::text from public.profiles where id = '{bo}'$$, 'true');
+
+-- ---------------------------------------------------------------- 0072: featured jobs (written only by the website)
+select t.try('0072', 'a visitor can read when a job stops being featured', 'visitor', 'count', 'select featured_until from public.jobs', 'not refused');
+select t.try('0072', 'a clinic cannot feature its own job', 'clinic_c', 'write', $$update public.jobs set featured_until = now() + interval '30 days' where id = '{job_c_live}'$$, 'refused');
+select t.try('0072', 'a clinic cannot add a job that is already featured', 'clinic_c', 'write', $$insert into public.jobs (employer_id, title, featured_until) values ('{employer_c}', 'Optician', now() + interval '30 days')$$, 'refused');
+select t.try('0072', 'a candidate cannot feature a job', 'ann', 'write', $$update public.jobs set featured_until = now() + interval '30 days' where id = '{job_c_live}'$$, 'refused');
+select t.try('0072', 'the website can feature a job', 'server', 'write', $$update public.jobs set featured_until = now() + interval '7 days' where id = '{job_c_live}'$$, '1 rows');
+select t.try('0072', 'the website can end the feature', 'server', 'write', $$update public.jobs set featured_until = null where id = '{job_c_live}'$$, '1 rows');

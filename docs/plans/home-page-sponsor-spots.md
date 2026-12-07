@@ -42,7 +42,7 @@ Then plan: price per spot per month, number of spots, how a spot is booked and a
 - Whether spots are sold by role audience (for example optician suppliers).
 - Whether the same spot also appears in the newsletter or blog. That would need its own consent and label.
 
-## Featured boost (admin button now, paid add on later)
+## Featured boost (admin button built 7th December 2026, paid add on later)
 
 Steve wants to be able to go into the admin and press a button to boost any ad to featured, for a variety of reasons (seeding the board, making good after a bad experience, testing the layout, helping a hard to fill role). Later the same feature becomes a paid upgrade.
 
@@ -50,7 +50,11 @@ Steve wants to be able to go into the admin and press a button to boost any ad t
 - Needs a featured flag and end date on the job (SQL on both databases, read so the site works before the SQL is run, with access tests), a place in search results and on the home page, a "Featured" label, and an admin action saved in `admin_actions` with a reason.
 - Never changes what a job says, and never hides other jobs. Same label on a free boost and a paid one.
 - The paid version reuses the same flag: a flat price for 30 days, on any single post or pass. Price to be set from real behaviour, after the free launch.
-- **Open decision for Steve:** build the admin button before the 18th December 2026 freeze as a small item, or after launch. Not on the build list until he chooses.
+- **Decided and built (Steve, 7th December 2026): the admin button is built now, before the freeze.** Migration 0072 adds `jobs.featured_until`. Read through `featuredColumnReady` in `lib/expected-columns.ts`, so the site works before the SQL is run (nothing is featured and the button is hidden until it is).
+- **How it works:** Admin, Jobs, open a live job, Feature this job (`components/AdminBoost.tsx`, `lib/admin-boost-actions.ts`). Choose 7, 14 or 30 days and say why (at least 5 characters). The boost ends by itself on its date, never outlasts the job, and can be changed or ended early. At most 5 jobs are featured at once (`MAX_FEATURED` in `lib/featured.ts`). Each boost is saved in `admin_actions` and in the job's notes. The clinic is not messaged.
+- **Where it shows:** a "Featured" label on the job card, the job page and the Admin, Jobs row. Featured jobs are pinned above page 1 of Newest (Find jobs, the province and role pages and the home page list), and left out of the ordinary list so no job repeats. The Best match and Closest sorts are the person's own choice and are not changed. The Google job data does not change.
+- **Only the website can write it.** A clinic cannot set it on its own job (access tests for 0072 in `scripts/dev/rls-tests.sql`).
+- **Still to do before a paid version:** the price and a purchase flow (Stripe), a line in the terms that Kestrel may feature any job at its discretion (goes to the paralegal), and a short help centre line if clinics ask about the label.
 
 ## Fees: what was discussed (no change decided)
 
