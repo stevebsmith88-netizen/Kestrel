@@ -6,6 +6,10 @@ Noted 7th December 2026, from Steve's browsing of SaaS communities, where someon
 
 A small number of paid spots on the Kestrel Eye Care Jobs home page for suppliers and other eye care businesses. It sits with the sponsored directory listings and premium supplier pages already parked in `docs/marketing/directory-plan.md` and `docs/plans/clinic-and-supplier-pages.md`.
 
+## Name (Steve and Claude, 7th December 2026)
+
+Heading: "Supporting suppliers" (or "Our supporters"), with a small "Sponsored" tag on every tile. "Supporters" alone can sound like donors and softens that it is paid, and Canadian advertising rules expect paid placement to be clearly disclosed. "Partners" is avoided because it implies an endorsement or relationship, which matters while the Eye Recommend separation is open.
+
 ## Rules to keep when it is built
 
 - Every spot is labelled "Sponsored", in plain words, where people see it.
@@ -37,3 +41,17 @@ Then plan: price per spot per month, number of spots, how a spot is booked and a
 - Price and length of a spot.
 - Whether spots are sold by role audience (for example optician suppliers).
 - Whether the same spot also appears in the newsletter or blog. That would need its own consent and label.
+
+## Featured boost (admin button now, paid add on later)
+
+Steve wants to be able to go into the admin and press a button to boost any ad to featured, for a variety of reasons (seeding the board, making good after a bad experience, testing the layout, helping a hard to fill role). Later the same feature becomes a paid upgrade.
+
+- Featured ads are not built yet (CLAUDE.md lists featured listings as later; passes already include a featured clinic profile).
+- Needs a featured flag and end date on the job (SQL on both databases, read so the site works before the SQL is run, with access tests), a place in search results and on the home page, a "Featured" label, and an admin action saved in `admin_actions` with a reason.
+- Never changes what a job says, and never hides other jobs. Same label on a free boost and a paid one.
+- The paid version reuses the same flag: a flat price for 30 days, on any single post or pass. Price to be set from real behaviour, after the free launch.
+- **Open decision for Steve:** build the admin button before the 18th December 2026 freeze as a small item, or after launch. Not on the build list until he chooses.
+
+## Fees: what was discussed (no change decided)
+
+The ladder stays as it is in CLAUDE.md (pay as you go at $59, $79 and $99; Clinic pass $199 a month and Clinic pass Plus $349 a month, each for up to 5 live posts; yearly option during the founding period). A credits system was considered and not chosen for now: a pass with live post slots does the same job more simply, avoids unused balances, expiry rules and unearned revenue bookkeeping, and fits how clinics hire in bursts. Revisit with real posting data after the free launch, as with pricing for extra openings.
