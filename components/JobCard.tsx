@@ -2,6 +2,7 @@ import Link from "next/link";
 import { jobPath } from "@/lib/job-url";
 import ClinicLogo from "@/components/ClinicLogo";
 import { employmentLabel, longDate, practiceLabel } from "@/lib/jobs";
+import { isFeatured } from "@/lib/featured";
 import { payChips } from "@/lib/job-pay";
 import { postedLines } from "@/lib/renewed";
 import { tagLine, tagsFromRow } from "@/lib/job-tags";
@@ -21,6 +22,7 @@ export default function JobCard({ job: j, applied = false, saved }: { job: JobSu
           <ClinicLogo clinic={j.employers} size={28} />{j.employers?.clinic_name} · {j.city}, {j.province}
         </p>
         <p className="chips">
+          {isFeatured(j) && <span className="chip featured">Featured</span>}
           <span className="chip">{employmentLabel(j.employment_type)}</span>
           {(j.openings ?? 1) > 1 && <span className="chip">Hiring {j.openings}</span>}
           {payChips(j).map((c) => <span className="chip paychip" key={c}>{c}</span>)}

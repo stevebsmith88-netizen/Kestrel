@@ -3,7 +3,8 @@ import { clampPage, pageOrLast } from "./paging.ts";
 import { jobIdFromParam } from "./job-url.ts";
 import "server-only";
 import { supabasePublic } from "@/lib/supabase/public";
-import { newestColumn, withPublic } from "@/lib/expected-columns";
+import { featuredColumnReady, newestColumn, withPublic } from "@/lib/expected-columns";
+import { MAX_FEATURED, ordinaryRange, pinFeatured } from "@/lib/featured";
 import { cleanEmploymentTypes, PRACTICE_TYPES, PROVINCES, ROLE_CATEGORIES } from "@/lib/jobs";
 import { cleanTagFilters, type TagFilters } from "@/lib/job-tags";
 import type { PayFields } from "@/lib/job-pay";
@@ -33,6 +34,8 @@ export type JobSummary = PayFields & {
   posted_at: string;
   // Set once the database has migration 0061: when the job was last renewed or first posted, whichever is later.
   sort_at?: string | null;
+  // Set once the database has migration 0072: a job is featured while this date is in the future (lib/featured.ts).
+  featured_until?: string | null;
   is_seeded: boolean;
   work_arrangement: string;
   employers: { clinic_name: string; practice_type: string; claimed: boolean; logo_path?: string | null } | null;
@@ -104,16 +107,27 @@ export async function searchJobs(filters: JobFilters, opts: { everything?: boole
       }
       return { jobs: (data ?? []) as unknown as JobSummary[], total: count ?? 0 };
     }
+    // Featured jobs (migration 0072) are shown first on page 1, above the ordinary list, and are left out of it so no job is repeated. They
+    // follow the same filters, and at most MAX_FEATURED jobs can be featured at once (lib/featured.ts).
+    let pinned: JobSummary[] = [];
+    if (await featuredColumnReady()) {
+      const { data: top } = await build(summaryColumns).gt("featured_until", nowIso).limit(MAX_FEATURED);
+      pinned = (top ?? []) as unknown as JobSummary[];
+    }
+    const without = pinned.length ? `(${pinned.map((j) => j.id).join(",")})` : null;
+    const ordinary = (columns: string, head = false) => (without ? build(columns, head).not("id", "in", without) : build(columns, head));
     // A page past the end (for example ?page=400) shows the last page instead of a count with no jobs (lib/paging.ts).
     const result = await pageOrLast<JobSummary>(
       page,
       PAGE_SIZE,
       async (p) => {
-        const { data, count, error } = await build(summaryColumns).range((p - 1) * PAGE_SIZE, p * PAGE_SIZE - 1);
+        const { from, to } = ordinaryRange(p, PAGE_SIZE, pinned.length);
+        const { data, count, error } = await ordinary(summaryColumns).range(from, to);
         if (error && error.code !== "PGRST103") console.error("Job search failed:", error.code, error.message);
-        return { rows: (data ?? []) as unknown as JobSummary[], count: count ?? null, error: Boolean(error) };
+        const rows = (data ?? []) as unknown as JobSummary[];
+        return { rows: p === 1 ? [...pinned, ...rows] : rows, count: count === null ? null : count + pinned.length, error: Boolean(error) };
       },
-      async () => (await build("id", true)).count ?? 0,
+      async () => ((await ordinary("id", true)).count ?? 0) + pinned.length,
     );
     return { jobs: result.rows, total: result.total, page: result.page };
   }
@@ -125,7 +139,9 @@ export async function searchJobs(filters: JobFilters, opts: { everything?: boole
     return { jobs: [], total: 0, place };
   }
   const near = nearbyKeys(place, filters.radius ?? 25);
-  const all = ((data ?? []) as unknown as JobSummary[]).filter((j) => j.work_arrangement === "field" || near.has(placeKey(j.city, j.province)));
+  // Featured jobs go first when the list is the Newest order (lib/featured.ts); the Closest and Best match orders are the person's own choice.
+  const nearby = ((data ?? []) as unknown as JobSummary[]).filter((j) => j.work_arrangement === "field" || near.has(placeKey(j.city, j.province)));
+  const all = opts.everything ? nearby : pinFeatured(nearby);
   const at = clampPage(page, all.length, PAGE_SIZE);
   return { jobs: opts.everything ? all : all.slice((at - 1) * PAGE_SIZE, at * PAGE_SIZE), total: all.length, page: at, place };
 }

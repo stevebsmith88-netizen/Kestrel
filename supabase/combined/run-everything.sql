@@ -1,4 +1,4 @@
--- KESTREL: everything the database needs, in order (migrations 0001 to 0071), plus a check at the end.
+-- KESTREL: everything the database needs, in order (migrations 0001 to 0072), plus a check at the end.
 -- Safe to run more than once. Paste ALL of it into the Supabase SQL editor and press Run.
 
 -- ======================================================================
@@ -3813,6 +3813,24 @@ update public.pay_history set source_key = 'legacy' where source_key not like 'k
 -- ======================================================================
 -- 0071_alert_email_choice.sql
 -- ======================================================================
+-- 0072_featured_jobs.sql
+-- ======================================================================
+-- 0072: featured jobs, the admin boost (Steve, 7th December 2026). Safe to run twice.
+--
+-- `featured_until` is the date a job stops being featured. A job is featured while that date is in the future, so a boost ends by itself and
+-- nothing has to clean it up. Featured jobs are shown first on Newest and carry a "Featured" label. Visitors can read it (the label and the
+-- order are public). Nobody can write it from a sign in, not even the clinic that owns the job: only the website's server sets it, from the
+-- admin Jobs page, with a reason saved in the admin record. A paid boost later reuses the same column.
+
+alter table public.jobs add column if not exists featured_until timestamptz;
+create index if not exists jobs_featured_idx on public.jobs (featured_until) where featured_until is not null;
+
+grant select (featured_until) on public.jobs to anon;
+grant select (featured_until) on public.jobs to authenticated;
+revoke insert (featured_until) on public.jobs from authenticated;
+revoke update (featured_until) on public.jobs from authenticated;
+
+-- ======================================================================
 -- 0071: job alert emails get their own switch, apart from news (Steve, 29th November 2026, outside review finding TR-03). Safe to run twice.
 --
 -- Until now one Unsubscribe stopped everything, alerts included, so turning off the news box also stopped the alerts a person had set up. Now
@@ -3953,6 +3971,7 @@ from (
     ('table: app_secrets holds the pay history salt, for the database functions only, and pay history no longer uses the old guessable fingerprint (0070)', to_regclass('public.app_secrets') is not null and not has_table_privilege('anon', 'public.app_secrets', 'SELECT') and not has_table_privilege('authenticated', 'public.app_secrets', 'SELECT') and exists (select 1 from public.app_secrets where name = 'pay_history_salt' and char_length(value) >= 32) and not exists (select 1 from public.pay_history where source_key not like 'k:%' and source_key <> 'legacy')),
     ('column: job alert emails have their own switch, apart from news, written only by the website (0071)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'profiles' and column_name = 'alerts_unsubscribed_at') and not has_column_privilege('anon', 'public.profiles', 'alerts_unsubscribed_at', 'SELECT') and not has_column_privilege('authenticated', 'public.profiles', 'alerts_unsubscribed_at', 'UPDATE')),
     ('everyone who unsubscribed before keeps their job alerts off (should be 0 problems, 0071)', not exists (select 1 from public.profiles p where p.unsubscribed_at is not null and p.alerts_unsubscribed_at is null)),
+    ('column: when a job stops being featured, readable by visitors, written only by the website (0072)', exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'jobs' and column_name = 'featured_until') and has_column_privilege('anon', 'public.jobs', 'featured_until', 'SELECT') and not has_column_privilege('authenticated', 'public.jobs', 'featured_until', 'UPDATE') and not has_column_privilege('authenticated', 'public.jobs', 'featured_until', 'INSERT')),
     ('people without a profile (should be 0 problems)', not exists (select 1 from auth.users u where not exists (select 1 from public.profiles p where p.id = u.id)))
 ) as checks(thing, present)
 order by 2, 1;
