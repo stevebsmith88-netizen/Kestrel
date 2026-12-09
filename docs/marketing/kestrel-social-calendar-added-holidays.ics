@@ -25,9 +25,9 @@ END:VTIMEZONE
 BEGIN:VEVENT
 UID:kestrel-social-20261211-reel-the-12-days-of-christmas-10-reasons-v2@ey
  ecarejobs.ca
-DTSTAMP:20261206T235834Z
-DTSTART;TZID=America/Toronto:20261211T200000
-DTEND;TZID=America/Toronto:20261211T203000
+DTSTAMP:20261209T220151Z
+DTSTART;TZID=America/Toronto:20261211T163000
+DTEND;TZID=America/Toronto:20261211T166000
 SUMMARY:Instagram + Facebook: Reel: The 12 days of Christmas (10 reasons)
 LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
  da
@@ -67,9 +67,9 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261216-reel-it-s-the-most-wonderful-time-sign-up-v2@e
  yecarejobs.ca
-DTSTAMP:20261206T235834Z
-DTSTART;TZID=America/Toronto:20261216T200000
-DTEND;TZID=America/Toronto:20261216T203000
+DTSTAMP:20261209T220151Z
+DTSTART;TZID=America/Toronto:20261216T190000
+DTEND;TZID=America/Toronto:20261216T193000
 SUMMARY:Instagram + Facebook: Reel: It's the most wonderful time (sign up)
 LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
  da
@@ -107,7 +107,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261219-reel-last-christmas-for-candidates-v2@eyecarej
  obs.ca
-DTSTAMP:20261206T235834Z
+DTSTAMP:20261209T220151Z
 DTSTART;TZID=America/Toronto:20261219T120000
 DTEND;TZID=America/Toronto:20261219T123000
 SUMMARY:Instagram + Facebook: Reel: Last Christmas (for candidates)
@@ -146,9 +146,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261222-reel-your-job-our-job-v2@eyecarejobs.ca
-DTSTAMP:20261206T235834Z
-DTSTART;TZID=America/Toronto:20261222T200000
-DTEND;TZID=America/Toronto:20261222T203000
+DTSTAMP:20261209T220151Z
+DTSTART;TZID=America/Toronto:20261222T190000
+DTEND;TZID=America/Toronto:20261222T193000
 SUMMARY:Instagram + Facebook: Reel: Your job / Our job
 LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
  da
@@ -185,9 +185,9 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261223-reel-all-i-want-for-christmas-is-a-job-in-eye-
  care-v2@eyecarejobs.ca
-DTSTAMP:20261206T235834Z
-DTSTART;TZID=America/Toronto:20261223T200000
-DTEND;TZID=America/Toronto:20261223T203000
+DTSTAMP:20261209T220151Z
+DTSTART;TZID=America/Toronto:20261223T190000
+DTEND;TZID=America/Toronto:20261223T193000
 SUMMARY:Instagram + Facebook: Reel: All I want for Christmas is a job in e
  ye care
 LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
@@ -224,9 +224,9 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261228-reel-licence-fees-hours-of-work-by-province-v2
  @eyecarejobs.ca
-DTSTAMP:20261206T235834Z
-DTSTART;TZID=America/Toronto:20261228T200000
-DTEND;TZID=America/Toronto:20261228T203000
+DTSTAMP:20261209T220151Z
+DTSTART;TZID=America/Toronto:20261228T190000
+DTEND;TZID=America/Toronto:20261228T193000
 SUMMARY:Instagram + Facebook: Reel: Licence fees: hours of work\, by provi
  nce
 LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
@@ -271,7 +271,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261230-reel-guess-the-pay-front-desk-british-columbia
  -v2@eyecarejobs.ca
-DTSTAMP:20261206T235834Z
+DTSTAMP:20261209T220151Z
 DTSTART;TZID=America/Toronto:20261230T220000
 DTEND;TZID=America/Toronto:20261230T223000
 SUMMARY:Instagram + Facebook: Reel: Guess the pay\, front desk\, British C
@@ -310,7 +310,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261231-reel-new-year-new-job-in-eye-care-v2@eyecarejo
  bs.ca
-DTSTAMP:20261206T235834Z
+DTSTAMP:20261209T220151Z
 DTSTART;TZID=America/Toronto:20261231T140000
 DTEND;TZID=America/Toronto:20261231T143000
 SUMMARY:Instagram + Facebook: Reel: New year\, new job in eye care
@@ -348,9 +348,9 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270108-reel-guess-the-pay-practice-manager-ontario-v2
  @eyecarejobs.ca
-DTSTAMP:20261206T235834Z
-DTSTART;TZID=America/Toronto:20270108T200000
-DTEND;TZID=America/Toronto:20270108T203000
+DTSTAMP:20261209T220151Z
+DTSTART;TZID=America/Toronto:20270108T163000
+DTEND;TZID=America/Toronto:20270108T166000
 SUMMARY:Instagram + Facebook: Reel: Guess the pay\, practice manager\, Ont
  ario
 LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
@@ -390,7 +390,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270110-reel-guess-the-pay-optician-nova-scotia-v2@eye
  carejobs.ca
-DTSTAMP:20261206T235834Z
+DTSTAMP:20261209T220151Z
 DTSTART;TZID=America/Toronto:20270110T180000
 DTEND;TZID=America/Toronto:20270110T183000
 SUMMARY:Instagram + Facebook: Reel: Guess the pay\, optician\, Nova Scotia

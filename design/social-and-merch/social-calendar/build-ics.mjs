@@ -14,6 +14,7 @@ import { DRY, MOVES } from "./batch-2026-11-28.mjs";
 import { HOLIDAYS, HOLIDAY_MOVES } from "./batch-2026-11-28-holidays.mjs";
 import { CLASSICS, CLASSIC_MOVES, GRID, POSTED, REEL_TIMES, ON_GRID } from "./batch-2026-11-29-classics.mjs";
 import { GAMES, GAME_MOVES, AFTER_LAUNCH, AFTER_TEXT } from "./batch-2026-12-06-games.mjs";
+import { applyCoreTimes } from "./batch-2026-12-09-core-times.mjs";
 
 const ROOT = resolve(".");
 const OUT = join(ROOT, "docs/marketing/kestrel-social-calendar.ics");
@@ -243,6 +244,10 @@ for (const e of ig) {
 }
 // Launch day has the Takes flight Reel; the launch photo (post 25) moves to the next day so there is 1 post a day.
 for (const e of events) if (/^Post 25/.test(e.title)) { e.date = addDays(e.date, 1); e.notes = (e.notes ?? []).map((n) => n.replace(/^Launch day\./, "The day after launch.")); }
+// Core times (Steve, 9th December 2026): Reels and grid posts in the hours followers are most active, LinkedIn Friday morning,
+// Reddit Saturday morning (batch-2026-12-09-core-times.mjs).
+applyCoreTimes(events, { isStory, named: (e) => Object.keys(REEL_TIMES).some((k) => e.title.startsWith(k)),
+  scheduled: (e) => { const g = GRID[(e.title.match(/^Post \d+/) || [])[0]]; return g && g[2] ? g[1] : null; } });
 const perDay = {};
 for (const e of ig.filter((x) => !isStory(x) && !x.floating && !GRID[(x.title.match(/^Post \d+/) || [])[0]])) { if (perDay[e.date]) throw new Error(`2 Instagram posts on ${e.date}: ${perDay[e.date]} and ${e.title}`); perDay[e.date] = e.title; }
 // Notes and captions that named a time or day that no longer fits.
