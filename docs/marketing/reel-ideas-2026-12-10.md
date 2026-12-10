@@ -118,3 +118,7 @@ A single dot in the middle of the screen, "Stare at the dot", and a countdown so
 
 - **Stacking blocks (Steve: "a Tetris one").** Kept generic: no Tetris name, music or block shapes. Word blocks of different lengths fall into a clinic's week (Monday to Saturday), for example "Pre testing", "Frame fitting", "Lunch, actually taken", "Saturday off". Bad blocks ("Unpaid overtime", "DOE") won't fit and break apart. The finished week reads like a real job ad: role, hours and pay.
 - **One in a million (shooting stars).** A night sky over Kestrel's skyline artwork (used as it is). Shooting stars streak across, each one a job ad cliché ("Competitive pay", "Rockstar wanted", "Fast paced"), and each burns out. Then a slower, brighter comet carries a real job card (Example: role, place, Job Bank median pay, hours). The kestrel takes off from a rooftop and catches it. Line: "Looking for your 1 in a million? It shouldn't take a wish." Song still to choose (Canadian, not used before).
+
+## Built, 10th December 2026
+
+- **Stare at the dot** (option A): built with `design/social-and-merch/instagram-guides/build-dot-reel.mjs` (19.5 seconds, its own sound track: ticks, a pop, a whoosh and the call, so it is not in `add-kestrel-call.mjs`). Song: Strobe (deadmau5), chosen by Steve and saved in his drafts, at about 20% under the original audio. In the calendar on Thursday 7th January 2027 at 12:30 pm (`batch-2026-12-10-dot.mjs`). Options B (afterimage) and D (20 second break) are still to build, as parts 2 and 3.

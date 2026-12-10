@@ -23,53 +23,8 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:kestrel-social-20261209-reel-look-at-this-job-ad-photograph-v2@eyecare
- jobs.ca
-DTSTAMP:20261209T220151Z
-DTSTART;TZID=America/Toronto:20261209T200000
-DTEND;TZID=America/Toronto:20261209T203000
-SUMMARY:Instagram + Facebook: Reel: Look at this job ad (Photograph)
-LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
- da
-DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
-  tag: Canada\nType: Reel. Show in profile grid: OFF\nFile: design/social-
- and-merch/instagram-guides/photograph-reel.mp4 · cover design/social-and
- -merch/instagram-guides/photograph-reel-cover.jpg (Edit cover\, Add from 
- camera roll)\n- Music: Photograph (Nickelback)\, starting where your scre
- en recording starts.\n- Keep the Reel's original audio on: the kestrel ca
- ll plays as the logo comes in. Balance it against the song in Instagram's
-  audio settings if needed.\n- Facebook: before sharing\, turn on Share to
-  Facebook so it also goes to the kestreleye26 Page. Nothing else to post 
- there.\n\nCAPTION (copy and paste):\nLook at this job ad. Every time we r
- ead one\, we have questions. 📸\n\n"Competitive salary." So what does i
- t pay?\n"Fast paced environment." Translation: short staffed.\n"5+ years 
- required" for an entry level role?\n\nNow look at this one. Every job on 
- Kestrel Eye Care Jobs shows its pay\, says whether it's an existing vacan
- cy\, and says whether AI is used to screen candidates.\n\nJob ads worth a
-  second look. Pre launch is open: link in bio.\n\nWhat's the most confusi
- ng line you've seen in a job ad? Tell us below 👇\n\n#OptometricAssista
- nt #EyeCareJobs #OptometryJobs #EyeCareCanada #Optometry\n\nALT TEXT (Adv
- anced settings\, Accessibility):\nA short animation on cream. Text reads:
-  Look at this job ad. An example ad for an optometric assistant is taped 
- up like an old photo: Fast paced environment\, Competitive salary\, 5+ ye
- ars required\, Entry level position\, Send your resume. Lines are circled
-  one by one while sticky notes appear beside a stylized kestrel: So what 
- does it pay? Translation: short staffed. 5 years\, for entry level? Text 
- reads: Now look at this one. A second example ad for an optometric assist
- ant\, full time\, shows $20 to $24 an hour\, Existing vacancy: Yes\, and 
- Uses AI to screen candidates: No. Text reads: Every job on Kestrel shows 
- its pay. Ends with the Kestrel Eye Care Jobs logo\, Job ads worth a secon
- d look\, and Pre launch is open: link in bio.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Post now: Instagram + Facebook\, Reel: Look at this job ad (Ph
- otograph)
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:kestrel-social-20261210-post-17-becoming-an-optician-v2@eyecarejobs.ca
-DTSTAMP:20261209T220151Z
+DTSTAMP:20261210T032740Z
 DTSTART;TZID=America/Toronto:20261210T190000
 DTEND;TZID=America/Toronto:20261210T193000
 SUMMARY:Instagram + Facebook: Post 17: Becoming an optician
@@ -98,7 +53,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261212-reel-working-man-a-day-in-eye-care-v2@eyecarej
  obs.ca
-DTSTAMP:20261209T220151Z
+DTSTAMP:20261210T032740Z
 DTSTART;TZID=America/Toronto:20261212T120000
 DTEND;TZID=America/Toronto:20261212T123000
 SUMMARY:Instagram + Facebook: Reel: Working man (a day in eye care)
@@ -145,7 +100,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261214-post-18-who-does-what-v2@eyecarejobs.ca
-DTSTAMP:20261209T220151Z
+DTSTAMP:20261210T032740Z
 DTSTART;TZID=America/Toronto:20261214T123000
 DTEND;TZID=America/Toronto:20261214T126000
 SUMMARY:Instagram + Facebook: Post 18: Who does what
@@ -178,7 +133,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261215-reel-big-yellow-taxi-keeping-good-people-v2@ey
  ecarejobs.ca
-DTSTAMP:20261209T220151Z
+DTSTAMP:20261210T032740Z
 DTSTART;TZID=America/Toronto:20261215T190000
 DTEND;TZID=America/Toronto:20261215T193000
 SUMMARY:Instagram + Facebook: Reel: Big yellow taxi (keeping good people)
@@ -224,7 +179,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261217-post-19-assistant-certification-v2@eyecarejobs
  .ca
-DTSTAMP:20261209T220151Z
+DTSTAMP:20261210T032740Z
 DTSTART;TZID=America/Toronto:20261217T190000
 DTEND;TZID=America/Toronto:20261217T193000
 SUMMARY:Instagram + Facebook: Post 19: Assistant certification
@@ -253,7 +208,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261218-reel-my-heart-will-go-on-near-or-far-v2@eyecar
  ejobs.ca
-DTSTAMP:20261209T220151Z
+DTSTAMP:20261210T032740Z
 DTSTART;TZID=America/Toronto:20261218T163000
 DTEND;TZID=America/Toronto:20261218T166000
 SUMMARY:Instagram + Facebook: Reel: My heart will go on (near or far)
@@ -295,7 +250,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261220-post-20-photo-opening-soon-pre-launch-is-open-
  v2@eyecarejobs.ca
-DTSTAMP:20261209T220151Z
+DTSTAMP:20261210T032740Z
 DTSTART;TZID=America/Toronto:20261220T160000
 DTEND;TZID=America/Toronto:20261220T163000
 SUMMARY:Instagram + Facebook: Post 20: Photo: Opening soon\, pre launch is
@@ -326,7 +281,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261221-reel-started-from-the-bottom-career-ladder-v2@
  eyecarejobs.ca
-DTSTAMP:20261209T220151Z
+DTSTAMP:20261210T032740Z
 DTSTART;TZID=America/Toronto:20261221T190000
 DTEND;TZID=America/Toronto:20261221T193000
 SUMMARY:Instagram + Facebook: Reel: Started from the bottom (career ladder
@@ -365,7 +320,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261224-reel-snowed-under-holiday-thank-you-v2@eyecare
  jobs.ca
-DTSTAMP:20261209T220151Z
+DTSTAMP:20261210T032740Z
 DTSTART;TZID=America/Toronto:20261224T110000
 DTEND;TZID=America/Toronto:20261224T113000
 SUMMARY:Instagram + Facebook: Reel: Snowed under? (holiday thank you)
@@ -412,7 +367,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261229-post-21-questions-to-ask-v2@eyecarejobs.ca
-DTSTAMP:20261209T220151Z
+DTSTAMP:20261210T032740Z
 DTSTART;TZID=America/Toronto:20261229T123000
 DTEND;TZID=America/Toronto:20261229T126000
 SUMMARY:Instagram + Facebook: Post 21: Questions to ask
@@ -440,7 +395,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270101-reel-new-year-spread-your-wings-i-m-like-a-bir
  d-v2@eyecarejobs.ca
-DTSTAMP:20261209T220151Z
+DTSTAMP:20261210T032740Z
 DTSTART;TZID=America/Toronto:20270101T110000
 DTEND;TZID=America/Toronto:20270101T113000
 SUMMARY:Instagram + Facebook: Reel: New year\, spread your wings (I'm like
@@ -485,7 +440,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270112-reel-job-ad-phrases-translated-v2@eyecarejobs.
  ca
-DTSTAMP:20261209T220151Z
+DTSTAMP:20261210T032740Z
 DTSTART;TZID=America/Toronto:20270112T190000
 DTEND;TZID=America/Toronto:20270112T193000
 SUMMARY:Instagram + Facebook: Reel: Job ad phrases\, translated
@@ -525,7 +480,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270125-reel-takes-flight-we-re-open-launch-date-to-co
  nfirm-v2@eyecarejobs.ca
-DTSTAMP:20261209T220151Z
+DTSTAMP:20261210T032740Z
 DTSTART;TZID=America/Toronto:20270125T190000
 DTEND;TZID=America/Toronto:20270125T193000
 SUMMARY:Instagram + Facebook: Reel: Takes flight (we're open) (launch date
@@ -567,7 +522,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270128-reel-your-job-ad-and-the-law-for-clinics-after
  -launch-date-t-v2@eyecarejobs.ca
-DTSTAMP:20261209T220151Z
+DTSTAMP:20261210T032740Z
 DTSTART;TZID=America/Toronto:20270128T123000
 DTEND;TZID=America/Toronto:20270128T126000
 SUMMARY:Instagram + Facebook: Reel: Your job ad and the law (for clinics) 

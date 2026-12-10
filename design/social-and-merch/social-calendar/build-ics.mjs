@@ -15,6 +15,7 @@ import { HOLIDAYS, HOLIDAY_MOVES } from "./batch-2026-11-28-holidays.mjs";
 import { CLASSICS, CLASSIC_MOVES, GRID, POSTED, REEL_TIMES, ON_GRID } from "./batch-2026-11-29-classics.mjs";
 import { GAMES, GAME_MOVES, AFTER_LAUNCH, AFTER_TEXT } from "./batch-2026-12-06-games.mjs";
 import { applyCoreTimes } from "./batch-2026-12-09-core-times.mjs";
+import { DOT } from "./batch-2026-12-10-dot.mjs";
 
 const ROOT = resolve(".");
 const OUT = join(ROOT, "docs/marketing/kestrel-social-calendar.ics");
@@ -197,7 +198,7 @@ events.push(...BATCH.map((e) => ({ ...e, batch: "2026-11-22" })));
 events.push(...WEEKEND.map((e) => ({ ...e, batch: "2026-11-21-weekend" })));
 events.push(...FOCUS.map((e) => ({ ...e, batch: "2026-11-22-focus" })));
 // LinkedIn, Facebook and Reddit (22nd November 2026), and the monthly numbers check.
-events.push(...DRY, ...HOLIDAYS.map((e) => ({ ...e, batch: "holidays" })), ...CLASSICS.map((e) => ({ ...e, batch: "classics" })), ...GAMES);
+events.push(...DRY, ...HOLIDAYS.map((e) => ({ ...e, batch: "holidays" })), ...CLASSICS.map((e) => ({ ...e, batch: "classics" })), ...GAMES, ...DOT);
 events.push(...otherChannels(readDoc("docs/marketing/reddit-and-linkedin-calendar.md"), readDoc("docs/marketing/reddit-seed-posts.md")), ...CHECKS);
 // The launch posts stay where they are, but are marked until Steve confirms the date.
 for (const e of events) if (e.date === "2027-01-25") e.title += " (launch date to confirm)";
