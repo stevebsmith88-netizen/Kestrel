@@ -102,6 +102,9 @@ Agreed with Steve after drafting the first pitch (`docs/marketing/partner-enquir
 | 2 | Optical Prism | An article. Draft: `docs/marketing/optical-prism-pitch-2026-12.md` |
 | 2b | Canadian New ODs (newods.ca), a community for new optometrists, not a magazine, so it can run alongside Optical Prism | A line on their job resources page, then an article for members. Draft: `docs/marketing/new-ods-pitch-2026-12.md` |
 | 3 | Optometry and opticianry schools (Waterloo, the college programs) | A link on career pages for graduates |
+| 3a | University of Manitoba Career Services optician and optometrist pages | A listing in their job boards section. Draft: `docs/marketing/outreach-oac-umanitoba-optiboard-2026-12.md` |
+| 3b | Opticians Association of Canada, Robert Dalton (Executive Director) | A 15 minute conversation, then a link or member mention if useful. Draft in the same file |
+| 3c | OptiBoard, Canadian Discussion Forum | Community participation under the Reddit playbook, no pitch. Notes in the same file |
 | 4 | Provincial optometry and optician associations | A link on resources pages or a member newsletter mention |
 
 Checks before each pitch: is the publication on the do not pitch list in `docs/marketing/vuepoint-reply-2026-12.md`, is the section sponsored by a supplier or buying group (if so, pitch the editor and leave the section out), and does the publication run its own job ads (Optik does). The province by province pay rules check behind the pitch is `docs/marketing/pay-posting-rules-by-province-2026-12.md`.
