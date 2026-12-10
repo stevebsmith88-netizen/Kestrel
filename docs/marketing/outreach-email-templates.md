@@ -1,6 +1,6 @@
 # Outreach email templates (10th December 2026, short version)
 
-Steve, 10th December 2026: short, to the point, and easy to read for everyone, including autistic and ADHD readers. Nobody wants an essay.
+Steve, 10th December 2026: short, to the point, and easy to read for everyone, including autistic and ADHD readers. Nobody wants an essay. Friendly and in the brand voice (`brand-voice.md`): a warm, plain spoken colleague who knows clinics, "I" for Steve, "we" for Kestrel, contractions, a little dry humour where it fits.
 
 ## Rules for every email
 
@@ -8,13 +8,13 @@ Steve, 10th December 2026: short, to the point, and easy to read for everyone, i
 - 1 ask, written as a plain question.
 - No "I hope this finds you well", no build up, no long paragraphs.
 - Plain words. Say exactly what you want.
-- An easy way out: "No worries if not."
+- A friendly way out: "No worries if it's not a fit. Thanks for reading either way."
 - Emails end with the CASL footer below; contact forms do not need it.
 - All wait for Gate A, the disclosure conversation.
 
 **Why the name Kestrel (draft line, Steve to confirm his own reason before use):**
 
-> It's named after the kestrel, a bird known for its sharp eyes.
+> We named it after the kestrel, a bird with famously sharp eyes. It seemed fitting for eye care.
 
 Facts behind it: the kestrel is known for very sharp eyesight, hovers in place while it looks, and the American kestrel lives across Canada. If Steve chose the name for another reason, use his reason instead; never invent a story.
 
@@ -29,14 +29,14 @@ Facts behind it: the kestrel is known for very sharp eyesight, hovers in place w
 
 ## 1. Listing request (schools, resource pages, student clubs)
 
-**Subject:** A job board for your [eye care / optometry / opticianry] students
+**Subject:** A job board for your [optometry / opticianry] students
 
 > Hi [name],
 >
-> Your [page name] lists job boards for [students].
-> I run Kestrel Eye Care Jobs, a Canadian job board just for eye care. Every job shows its pay. It's named after the kestrel, a bird known for its sharp eyes.
-> Could you add us? Here's a line you can paste: Kestrel Eye Care Jobs (eyecarejobs.ca): a Canada wide job board for eye care, where every job shows its pay.
-> No worries if not.
+> I spotted your [page name], which points [students] to job boards. I'm Steve, founder of Kestrel Eye Care Jobs, a Canadian job board just for eye care, where every job shows its pay.
+> We named it after the kestrel, a bird with famously sharp eyes. It seemed fitting for eye care.
+> Would you be open to adding us? Here's a line you're welcome to paste: Kestrel Eye Care Jobs (eyecarejobs.ca): a Canada wide job board for eye care, where every job shows its pay.
+> No worries if it's not a fit. Thanks for reading either way.
 
 ## 2. Conversation request (association leaders, respected voices)
 
@@ -44,10 +44,10 @@ Facts behind it: the kestrel is known for very sharp eyesight, hovers in place w
 
 > Hi [name],
 >
-> [If introduced: [Name] suggested I contact you.]
-> I run Kestrel Eye Care Jobs, a Canadian job board just for eye care, launching early 2027. Every job shows its pay.
-> Could I have 15 minutes to hear what [members] say about hiring?
-> No worries if not.
+> [If introduced: [Name] suggested we talk.] I'm Steve, founder of Kestrel Eye Care Jobs, a Canadian job board just for eye care. Every job shows its pay, and agencies can't post.
+> You hear more about hiring [opticians] than almost anyone, and I'd love to learn from that before we launch in early 2027.
+> Could I borrow 15 minutes sometime in the next few weeks?
+> No worries if it's not a good time. Thanks for reading either way.
 
 ## 3. Article pitch (publications)
 
@@ -55,11 +55,11 @@ Facts behind it: the kestrel is known for very sharp eyesight, hovers in place w
 
 > Hi [name],
 >
-> I run Kestrel Eye Care Jobs, a Canadian job board just for eye care. Every job shows its pay.
-> [If they run job ads: I know you run your own classifieds. I'm not asking you to promote us.]
-> I'd like to write a short article for your readers on [topic]. No promotion, just an author note at the end.
-> Interested?
-> No worries if not.
+> I'm Steve, founder of Kestrel Eye Care Jobs, a Canadian job board just for eye care, where every job shows its pay.
+> [If they run job ads: I know you run your own classifieds, so I'll be upfront: I'm not asking you to promote us.]
+> I'd like to write a short, practical piece for your readers on [topic]. No sales pitch, just a short author note at the end.
+> Would that be of interest?
+> No worries if it's not a fit. Thanks for reading either way.
 
 ## 4. Newcomer and bridging programs
 
@@ -67,10 +67,10 @@ Facts behind it: the kestrel is known for very sharp eyesight, hovers in place w
 
 > Hi [name],
 >
-> You help internationally trained [optometrists / opticians] find work here.
-> I run Kestrel Eye Care Jobs, a Canadian job board just for eye care. Every job shows its pay, and no job can ask for "Canadian experience".
-> Could you add us to your resources?
-> No worries if not.
+> You help internationally trained [optometrists / opticians] find their feet here. I'm Steve, founder of Kestrel Eye Care Jobs, a Canadian job board just for eye care.
+> Every job shows its pay, and no job can ask for "Canadian experience". People can also say on their profile that they're planning a move to Canada.
+> Would a link on your resources page help the people you work with?
+> No worries if it's not a fit. Thanks for reading either way.
 
 ## 5. Supplier or manufacturer
 
@@ -80,38 +80,39 @@ Public contacts only, never anyone known through Eye Recommend.
 
 > Hi [name],
 >
-> Your practice resources help independents run well. Hiring is a big part of that.
-> I run Kestrel Eye Care Jobs, a Canadian job board just for eye care. We publish typical pay by province at eyecarejobs.ca/resources.
-> Would a link be useful for your practices?
-> No worries if not.
+> Your practice resources help independents run well, and hiring is one of the trickier parts. I'm Steve, founder of Kestrel Eye Care Jobs, a Canadian job board just for eye care.
+> We publish typical pay for eye care roles by province at eyecarejobs.ca/resources, free to use.
+> Would a link be useful for the practices you support?
+> No worries if it's not a fit. Thanks for reading either way.
 
 ## 6. Media story (at launch)
 
-**Subject:** [Number] provinces now require pay in job ads
+**Subject:** More provinces now require pay in job ads. Eye care shows why
 
 > Hi [name],
 >
-> More provinces now require pay in job ads. Eye care shows why it matters: small clinics compete with national chains for the same staff.
-> I run Kestrel Eye Care Jobs, a Canadian job board just for eye care, where every job has shown its pay from day 1.
-> Happy to share figures by province. Useful?
+> More provinces now require pay in job ads, and eye care is a good example of why it matters: a 3 person independent clinic competes with national chains for the same opticians.
+> I'm Steve, founder of Kestrel Eye Care Jobs, a Canadian job board just for eye care, where every job has shown its pay from day 1.
+> Happy to share what we're seeing, with figures by province. Would that help a story?
+> Thanks for reading either way.
 
-Confirm the province count on each government site first (`pay-posting-rules-by-province-2026-12.md`).
+Confirm the provinces on each government site first (`pay-posting-rules-by-province-2026-12.md`).
 
 ## 7. Follow up (once, after 2 weeks)
 
 **Subject:** Re: [original subject]
 
-> Hi [name], bringing this back up in case it was missed. No need to reply if it isn't a fit.
+> Hi [name], just bringing this back up in case it got buried. No need to reply if it's not a fit. Thanks!
 
 ## 8. Thank you after a yes
 
-> Hi [name], thank you, that's really kind. If our pay figures are ever useful, just ask.
+> Hi [name], thank you, that's really kind of you. If our pay figures are ever useful for your [students / members], just ask.
 
 ## 9. Launch note (only to people who said yes)
 
 **Subject:** Kestrel Eye Care Jobs is live
 
-> Hi [name], we're live at eyecarejobs.ca. Thanks again for [what they did].
+> Hi [name], a quick one to say we're now live at eyecarejobs.ca. Thanks again for [what they did]. It made a real difference getting started.
 
 ## 10. When they say they're a competitor
 
