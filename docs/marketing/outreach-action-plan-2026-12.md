@@ -76,6 +76,22 @@ By the end of February: decide which spring events to go to (below).
 
 **Before going to any event as Kestrel:** buying groups, Eye Recommend included, often exhibit at these shows. If Steve could be there for Eye Recommend, agree with them how Kestrel is handled before he goes. Start as a visitor (meet people, listen); a booth or sponsorship is a spending decision for after launch, with real numbers.
 
+## More opportunities (added 10th December 2026)
+
+| Opportunity | Why | When |
+| --- | --- | --- |
+| Canadian student clubs at US optometry schools, and the Canadian Association of Optometry Students (CAOS) | Many Canadian optometrists train in the US and come home to work. Clubs for Canadian students are a better target than the US schools themselves, which have no reason to list a Canada only board. CAOS runs classifieds, so treat it like a publisher with job ads | January, with the schools |
+| Waterloo optometry student and alumni groups | Students and recent graduates, the people choosing a first job | January |
+| Newcomer and bridging programs for internationally trained optometrists and opticians | Kestrel refuses "Canadian experience" requirements and has a moving to Canada tick | February |
+| Provincial career profiles (for example alis OCCinfo in Alberta, WorkBC) | Occupation pages often list resources; low odds but strong links | February |
+| Suppliers' practice resources pages | Suppliers publish help for independents, and post rep jobs themselves. Public contacts only, none known through Eye Recommend | After launch |
+| Canadian business and HR press (pay transparency story) | Pay rules are spreading, and Kestrel has shown pay from day 1. A data story earns links from news sites | At launch |
+| A public page on pay posting rules by province | Turn the December research into a page people link to. Needs each rule confirmed on the government site first; a content page or blog post | January |
+
+US schools themselves: Bing shows no US school linking to Jobs4ECPs or jobs-optometry.com, so there is no sign they list Canadian boards. Try the Canadian student clubs first; approach a US school's career office only if a club suggests it.
+
+Email templates for every kind of contact: `outreach-email-templates.md`.
+
 ## Podcasts and other ideas
 - Revenue RX (an optical retail podcast that has interviewed Robert Dalton): a guest spot on hiring and pay, after launch.
 - Optical Prism and other publications: launch news once Kestrel is live, only where they do not run competing classifieds.
