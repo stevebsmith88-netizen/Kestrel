@@ -126,3 +126,5 @@ Sites to compare (niche eye care first):
 What to look for in each export: school career and student pages, association resources pages, "where to find a job" lists, directories, forum threads and news mentions. Each linking page that also suits Kestrel goes in the tracker in `outreach-action-plan-2026-12.md`. Skip anything that looks paid, spammy or like a link exchange.
 
 Anchor text: note how other sites describe each board (brand name, "eye care jobs", "optometry jobs"). Kestrel asks for its full name, "Kestrel Eye Care Jobs", as the link text, never just "Eye Care Jobs" (brand rule, 26th November 2026).
+
+Bing allows 2 sites at a time. Steve chose jobs4ecps.ca and jobs-optometry on 10th December 2026 (Claude could not identify jobs-optometry in a search; Steve to confirm it is Canadian). Once their links are exported, swap in opto.ca, then ojobs.ca.
