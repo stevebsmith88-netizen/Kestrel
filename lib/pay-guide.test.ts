@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { JOB_BANK_WAGES } from "./pay-benchmark-data.ts";
-import { LEFT_OUT_PROVINCES, LEFT_OUT_ROLES, payGuide, payGuideProvinces, payGuideRow } from "./pay-guide.ts";
+import { LEFT_OUT_PROVINCES, LEFT_OUT_ROLES, payGuide, payGuideDateLine, payGuideProvinces, payGuideRow } from "./pay-guide.ts";
 
 test("the pay table lists the provinces that have Job Bank figures, and Ontario is one of them", () => {
   const provinces = payGuideProvinces();
@@ -52,4 +52,11 @@ test("a role without a published quartile says so, and a closest match is flagge
 test("the wording never says national average", () => {
   const text = JSON.stringify(payGuide());
   assert.ok(!/national average/i.test(text));
+});
+
+test("the date line names the publication year and the survey years of the rows shown", () => {
+  const line = payGuideDateLine();
+  assert.match(line, /^These are Job Bank's \d{4} figures, published in [A-Z][a-z]+ \d{4} and based on Statistics Canada surveys from \d{4} to \d{4}\.$/);
+  assert.ok(!line.includes("Census"), "the optometrist Census figure is not in the public table");
+  assert.ok(!/\d{4}-\d{4}/.test(line), "years read 2024 to 2025, never 2024-2025");
 });
