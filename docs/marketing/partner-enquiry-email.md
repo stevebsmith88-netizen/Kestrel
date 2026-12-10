@@ -52,3 +52,36 @@ Tagged link format: `?utm_source=[their-site]&utm_medium=referral&utm_campaign=p
 - An article for them: Claude drafts in the brand voice (`docs/marketing/brand-voice.md`), with the full name Kestrel Eye Care Jobs at least once and pay changes as percentages.
 - An article from them on the Kestrel blog: it goes through the same review as any post, with their link as a normal author credit.
 - Anything involving money (affiliate or sponsored): Steve decides, and the link is marked sponsored.
+
+## Tailored version: Eye Care Business Canada, "Independent Sightlines" (10th December 2026)
+
+Steve's chosen first recipient: https://www.eyecarebusiness.ca/independent-sightlines/ . The page could not be opened from the cloud session, so the details below come from a web search and **Steve should check them on the page before sending**.
+
+- **Who publishes it:** Eye Care Business Canada is reported as owned and run by VuePoint IDS Inc., which also publishes Optik (optiknow.ca), the Clinical & Refractive Optometry Journal and NextGEN Canada. It is a separate company from the US magazine Eyecare Business (Conexiant), so do not use the US editor's address.
+- **Contact:** use the editor named on the Canadian site, or the VuePoint IDS contact page. Find the column's author on the page itself.
+- **Gate A applies.** This is a trade publication (tier 2 in the backlinks plan), and its readers are the clinics Kestrel will later approach, so it waits for the disclosure conversation. Steve's name is likely familiar to this publisher through his work, which is one more reason to have that conversation first.
+- **Competitor note:** Optik runs its own classified ads. Expect them to weigh Kestrel as a possible competitor, so lead with something useful to their readers, not with the job board.
+- **Best angle for independents:** Ontario's job posting rules for small clinics (the under 25 employee exemption and why showing pay still helps), and typical pay by province for opticians and assistants. An article that helps an independent owner hire well fits a column for independents.
+
+**Subject:** An article idea for Independent Sightlines
+
+> Hello [first name],
+>
+> I've been reading Independent Sightlines, and [1 honest sentence about a specific piece, by title].
+>
+> I'm the founder of Kestrel Eye Care Jobs (eyecarejobs.ca), a Canada wide job board for eye care where every job shows its pay. Building it has meant reading closely what Ontario's 2026 job posting rules ask of clinics, and pulling together typical pay for eye care roles by province from Job Bank.
+>
+> I think independent owners would find a short, practical piece useful: what the Ontario rules mean for a small clinic (most independents with fewer than 25 staff are exempt), and why posting pay anyway tends to bring better applicants. I'd be glad to write it for your readers, with no promotion in the body, or to share the figures with you if you'd rather write about it yourselves. If a link to the pay table or the rules guide would help your readers, you're welcome to use them: [tagged link].
+>
+> If it isn't a fit, no problem at all, and I'd value any thoughts on what your readers are asking about hiring.
+>
+> Thanks for your time,
+>
+> [Name]
+> Founder, Kestrel Eye Care Jobs
+> eyecarejobs.ca
+>
+> 6013 Yonge Street, 3rd Floor, North York, Ontario M2M 3W2
+> If you'd rather not hear from us again, reply "no thanks" and we won't write again.
+
+Tagged link: `?utm_source=eyecarebusiness&utm_medium=referral&utm_campaign=independent-sightlines`
