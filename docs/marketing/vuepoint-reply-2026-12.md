@@ -14,7 +14,7 @@ Steve sent the article pitch (`docs/marketing/partner-enquiry-email.md`) through
 1. **No article for now.** They see Kestrel as a competitor, as the backlinks plan expected. Move to target 2 (Optical Prism) after Gate A, 1 pitch at a time.
 2. **Competitor intelligence:** a free classifieds board from a known trade publisher starts in January 2027, around Kestrel's free launch. Add it to `docs/competitor-pricing.md` once it is live and public (only what they publish themselves). If `/compare` ever names them, check their price on the day.
 3. **Kestrel's answer to "free" is not price.** It is what a classified ad does not do: pay on every job, search by role and province, job alerts, applying and tracking on Kestrel, Google job listings, the clinic's own page, and the fake job reporting Ontario requires of job boards. The pricing ladder stays as decided; revisit with real data after the free launch, as already planned.
-4. **Keep the door open.** A publisher can still cover Kestrel's launch as news, or sell it advertising. Neither needs them to like job boards.
+4. **Keep the door open.** A publisher can still cover Kestrel's launch as news. Advertising with them was left out of the reply (Steve, 10th December 2026): it would pay a direct competitor, they may refuse a rival's ads, and it is a spending decision for after launch.
 
 ## Reply (draft, sent from Steve's eyecarejobs.ca address)
 
@@ -26,7 +26,7 @@ Tightened 10th December 2026 at Steve's request so it does not repeat the pitch 
 >
 > It's a fair question. Clinics tend to use more than one place to find people, and Kestrel covers the whole hire after the post goes up: job alerts for candidates, applications tracked in one place, and an applicant board for clinics. I don't think we need to be at odds.
 >
-> I understand the article isn't a fit. If it's ever useful, I'd be glad to share our launch news, or to talk about advertising with you.
+> I understand the article isn't a fit. If it's ever useful, I'd be glad to share our launch news with you.
 >
 > Best of luck with the free classifieds in January.
 >
