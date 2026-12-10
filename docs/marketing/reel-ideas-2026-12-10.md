@@ -103,3 +103,13 @@ A single dot in the middle of the screen, "Stare at the dot", and a countdown so
 - **B. The afterimage (a real optical effect).** The dot sits on a kestrel drawn in opposite colours. Stare for 15 seconds with a countdown, then the screen turns plain white and most people see the kestrel in its real colours for a moment. Line: "That's your eyes adapting. Opticians and optometrists can tell you why. Want to work with people who know this stuff?" Longer, but people watch to the end to see the effect. Test it on several phones first.
 - **C. Did anything change?** Stare at the dot while a job ad sits around it. During the countdown, parts change slowly ("Competitive pay" becomes "$24 to $27 an hour", "Rockstar wanted" becomes "Optometric assistant"). At the end: "Did you notice what changed?", then a replay of the changes. Good for comments and replays.
 - **D. A 20 second break.** Doctors of Optometry Canada recommend the 20-20-20 rule for screen time (every 20 minutes, look at something 20 feet away for 20 seconds; check the source before using it). The dot counts down 20 seconds with "Look away from your screen", then the kestrel pops up: "Been scrolling job sites for 20 minutes? Your eyes needed that." It gives eye care advice and makes the point.
+
+## Steve's picks, 10th December 2026
+
+- Say it out loud: option A, 1 card per Reel as a weekly series.
+- Snap: yes, song to be chosen later.
+- Games, yes: higher or lower, spot the difference (loved), pull a block, unscramble (with no words used in Say it out loud), memory flip, would you rather, 2 truths and a lie (ok).
+- New, Steve: **How many kestrels can you see?** Steve's own take on the walking duck video that goes on and on: kestrels keep arriving one after another, far longer than anyone expects.
+- Stare at the dot: A and B both liked, and D is great, so it can become a short series.
+- Other Reels: all good suggestions, kept for later.
+- Build order proposed by Claude: (1) Stare at the dot A, (2) Say it out loud No. 1, (3) Higher or lower No. 1, (4) Spot the difference (Reel and carousel), (5) Snap once the song is chosen, then the rest. December is full, so these go into January and after launch.
