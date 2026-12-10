@@ -1,0 +1,20 @@
+# Security plan (10th December 2026): GitHub opens a pull request when a package
+# Kestrel uses has a known security problem, and once a week for routine updates.
+# Nothing merges by itself: Steve approves each one, as with every other change.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: America/Toronto
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

@@ -1,0 +1,31 @@
+name: Security
+
+# Security plan (10th December 2026). Runs on every pull request, and every Monday
+# morning even when nothing has changed, because new problems are found in old
+# packages all the time. A failure here emails the repository owner.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 11 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  packages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      # Fails on a known high or critical problem in any package the live site runs.
+      - run: npm audit --omit=dev --audit-level=high
+      # Checks the whole repository for anything shaped like a real key.
+      - run: node --test lib/no-secrets.test.ts
