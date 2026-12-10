@@ -135,3 +135,11 @@ Bing allows 2 sites at a time. Steve chose jobs4ecps.ca and jobs-optometry on 10
 - **jobs4ecps.ca: only 5 referring domains.** optiboard.com (31 links), newods.ca (2), umanitoba.ca (2), startup.jobs (1), senecapolytechnic.ca (1). Anchor text is mostly the bare address (www.jobs4ecps.ca), then "Jobs4ECPs" and "Jobs for Eye Care Professionals". 4 of the 5 are already on Kestrel's list (OptiBoard, Canadian New ODs, University of Manitoba, Seneca), which confirms the plan. A handful of good links would put Kestrel level with them.
 - **jobs-optometry.com: 4 referring domains,** almost all from opto.com (about 1,000 links, which looks like a link on every page; opto.com is OSI Group's site) and jobs-optician.com (90), with French anchors ("Jobs optométrie", "Voir nos offres"). It appears to be a Quebec board tied to OSI's own network, so its links cannot be copied and it is not a model for Kestrel. Swap it out for opto.ca next.
 - Next step: open the detailed report for jobs4ecps.ca only, to see the exact pages (which OptiBoard threads, which University of Manitoba, Seneca and New ODs pages), and send them to Claude.
+
+### Detailed report (10th December 2026)
+
+The detailed report shows the same 9 domains, so nothing new. "Download all" may add the exact linking pages; if it does, send the file to Claude. The descriptive Jobs4ECPs anchors ("Jobs for Eye Care Professionals (Jobs4ecps)") are the resource lists (schools, New ODs), which use a name and a short description.
+
+**Kestrel's standard listing line,** to paste into every listing request so the link text carries the full name:
+
+> Kestrel Eye Care Jobs (eyecarejobs.ca): a Canada wide job board for eye care, where every job shows its pay.
