@@ -40,6 +40,17 @@ export function payGuideRow(w: JobBankWage): PayGuideRow {
   };
 }
 
+// One sentence under the pay heading saying how old the figures are, built from the data file so it stays true after each yearly
+// refresh. Job Bank's file is named for the year it is published, but the surveys behind it are about a year older, which readers
+// asked about (Steve, 10th December 2026). Only the surveys behind the rows the table shows are named.
+export function payGuideDateLine(wages: readonly JobBankWage[] = JOB_BANK_WAGES, revised: string = JOB_BANK_SOURCE.revised): string {
+  const [year, month] = revised.split("-").map(Number);
+  const published = `${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][month - 1]} ${year}`;
+  const periods = [...new Set(shown(wages).map((w) => w.period.replace("-", " to ")))].sort();
+  const list = periods.length > 1 ? `${periods.slice(0, -1).join(", ")} and ${periods[periods.length - 1]}` : periods[0];
+  return `These are Job Bank's ${year} figures, published in ${published} and based on Statistics Canada surveys from ${list}.`;
+}
+
 // Provinces that have at least one figure, in alphabetical order.
 export function payGuideProvinces(wages: readonly JobBankWage[] = JOB_BANK_WAGES): string[] {
   return [...new Set(shown(wages).map((w) => w.province))].sort((a, b) => a.localeCompare(b, "en-CA"));
