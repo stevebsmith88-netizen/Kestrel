@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestrel outreach tracker</title>
+<meta name="claude:search" content="An outreach tracker for a job board: a list of organisations to contact, each with a status, dates and notes. Each row can check Gmail for the latest email with that contact and draft a new email from an editable template. Works like a small CRM or contact pipeline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm working tool for a founder, plain and kind, one thing at a time.
+   IDEA: a clinic appointment book: each contact is a booking line with a status and a next date.
+   PICTURE: the list itself, with due follow ups standing out in chestnut.
+   COLOUR and TYPE: Kestrel brand navy, chestnut and paper; DM Serif Display titles, Source Sans 3 text.
+   LAYOUT: title and counts, filter chips, the list; a row opens in place to edit, check Gmail and draft. */
+:root{color-scheme:light dark;
+--bg:light-dark(#FBF8F2,#121a2b);--card:light-dark(#ffffff,#1b2740);--ink:light-dark(#1B2B4B,#eef1f5);
+--muted:light-dark(#5A6672,#a9b3bf);--line:light-dark(#E3D9C8,#2e3b55);--accent:light-dark(#A4502C,#e08a62);
+--accent-ink:#fff;--soft:light-dark(#F7F1E6,#22304c);--good:light-dark(#2f6b46,#7fcf9c);--bad:light-dark(#9b2c2c,#f19a9a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:24px;margin-bottom:12px}
+.sub{color:var(--muted);margin:6px 0 18px}
+.tabs,.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn[aria-pressed=true]{border-color:var(--ink);font-weight:700}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn:disabled{opacity:.55;cursor:default}
+.counts{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 18px}
+.counts b{font-size:28px;font-family:"DM Serif Display",Georgia,serif;font-weight:400;display:block;line-height:1}
+.counts span{color:var(--muted);font-size:14px}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:0 0 16px;font-size:15px}
+.list{display:grid;gap:8px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:8px}
+.row>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:4px 12px;align-items:center;width:100%;padding:12px 14px;cursor:pointer;min-height:56px}
+.row>button:focus-visible{outline:3px solid var(--accent);border-radius:8px}
+.num{color:var(--muted);font-variant-numeric:tabular-nums}
+.org{font-weight:700}.who{color:var(--muted);font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.pill.due{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.pill.yes{color:var(--good)}.pill.no,.pill.closed{color:var(--muted)}
+.open{border-top:1px solid var(--line);padding:14px;display:grid;gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px 14px}
+label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+input,select,textarea{min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:16px;width:100%}
+textarea{min-height:200px;line-height:1.5;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.mail{display:grid;gap:8px}
+.thread{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg)}
+.thread .s{font-weight:600}.thread .d{color:var(--muted);font-size:14px}
+.status{font-size:15px;color:var(--muted)}.status.err{color:var(--bad)}
+.tpl{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:10px;margin-bottom:10px}
+.hidden{display:none}
+@media(max-width:600px){.row>button{grid-template-columns:1.8em minmax(0,1fr)}.meta{grid-column:2;justify-content:flex-start}}
+@media(prefers-reduced-motion:no-preference){.open{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(-4px)}}}
+</style>
+</head>
+<body>
+<main class="band">
+  <h1>Outreach tracker</h1>
+  <p class="sub">Kestrel Eye Care Jobs. Who to contact, in order, and where each one stands.</p>
+  <div class="tabs" role="tablist">
+    <button class="btn" id="tabList" aria-pressed="true">Contacts</button>
+    <button class="btn" id="tabTpl" aria-pressed="false">Email templates</button>
+    <button class="btn" id="addBtn">Add a contact</button>
+  </div>
+  <p class="note" id="gate">Every new contact waits for the disclosure conversation. Drafts are only ever saved to Gmail as drafts: nothing is sent from this page. Check the draft is in your eyecarejobs.ca Gmail before sending.</p>
+  <p class="status" id="load">Loading your tracker…</p>
+  <section id="viewList">
+    <div class="counts" id="counts"></div>
+    <div class="chips" id="chips"></div>
+    <div class="list" id="list"></div>
+  </section>
+  <section id="viewTpl" class="hidden">
+    <h2>Email templates</h2>
+    <p class="sub">Write {first_name}, {organisation} and {detail} where the contact's details should go, and {signature} for the sign off. Changes are saved when you press Save.</p>
+    <div id="tpls"></div>
+  </section>
+</main>
+<script>
+{
+const STATUSES=["To research","Ready","Sent","Waiting","Yes","No","Closed"];
+const $=id=>document.getElementById(id);
+function h(tag,props={},...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(props)){if(k==="class")e.className=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(v!==undefined&&v!==null)e.setAttribute(k,v)}for(const c of kids.flat()){if(c==null)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
+function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function addDays(s,n){const[y,m,d]=s.split("-").map(Number);const t=new Date(y,m-1,d+n);return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")}
+function nice(s){if(!s)return"";const[y,m,d]=s.split("-").map(Number);if(!y)return s;return new Date(y,m-1,d).toLocaleDateString("en-CA",{day:"numeric",month:"short"})}
+let db=null,mcp=null,contacts=[],templates=[],openId=null,filter="All",view="list";
+const mailCache={},drafts={};
+
+function fill(t,c){const sig=(templates.find(x=>x.id==="signature")||{}).body||"";return(t||"").replaceAll("{first_name}",c.firstName||c.contact||"there").replaceAll("{organisation}",c.org||"").replaceAll("{detail}",c.detail||"").replaceAll("{signature}",sig)}
+function isDue(c){return c.followUp&&c.followUp<=today()&&["Sent","Waiting"].includes(c.status)}
+
+function renderCounts(){const box=$("counts");box.replaceChildren();const due=contacts.filter(isDue).length;
+ const items=[["Ready",contacts.filter(c=>c.status==="Ready").length],["Waiting for a reply",contacts.filter(c=>["Sent","Waiting"].includes(c.status)).length],["Follow ups due",due],["Said yes",contacts.filter(c=>c.status==="Yes").length]];
+ for(const[l,n]of items)box.append(h("div",{},h("b",{},n),h("span",{},l)))}
+function renderChips(){const box=$("chips");box.replaceChildren();for(const f of["All","Due",...STATUSES]){box.append(h("button",{class:"btn","aria-pressed":String(filter===f),onclick:()=>{filter=f;render()}},f))}}
+function shown(){let l=[...contacts].sort((a,b)=>(a.order??99)-(b.order??99));if(filter==="Due")return l.filter(isDue);if(filter!=="All")return l.filter(c=>c.status===filter);return l}
+
+function render(){renderCounts();renderChips();const box=$("list");box.replaceChildren();const l=shown();
+ if(!l.length)box.append(h("p",{class:"status"},contacts.length?"Nothing here for this filter.":"No contacts yet. Press Add a contact to start."));
+ for(const c of l){const due=isDue(c);
+  const meta=h("div",{class:"meta"},h("span",{class:"pill "+(c.status==="Yes"?"yes":c.status==="No"?"no":c.status==="Closed"?"closed":"")},c.status||"To research"),
+   c.followUp&&["Sent","Waiting"].includes(c.status)?h("span",{class:"pill"+(due?" due":"")},(due?"Follow up due ":"Follow up ")+nice(c.followUp)):null,
+   c.when?h("span",{class:"pill"},c.when):null);
+  const head=h("button",{"aria-expanded":String(openId===c.id),onclick:()=>{openId=openId===c.id?null:c.id;render()}},
+   h("span",{class:"num"},c.order??""),h("span",{},h("div",{class:"org"},c.org||"Untitled"),h("div",{class:"who"},[c.contact,c.ask].filter(Boolean).join(" · "))),meta);
+  const row=h("div",{class:"row"},head);if(openId===c.id)row.append(detail(c));box.append(row)}
+ $("viewList").classList.toggle("hidden",view!=="list");$("viewTpl").classList.toggle("hidden",view!=="tpl");
+ $("tabList").setAttribute("aria-pressed",String(view==="list"));$("tabTpl").setAttribute("aria-pressed",String(view==="tpl"))}
+
+function field(label,key,c,type="text"){const inp=type==="select"?h("select",{},...STATUSES.map(s=>h("option",{value:s},s))):type==="tplsel"?h("select",{},h("option",{value:""},"None"),...templates.filter(t=>t.id!=="signature").map(t=>h("option",{value:t.id},t.name))):type==="area"?h("textarea",{style:"min-height:90px"}):h("input",{type});
+ inp.value=c[key]||"";inp.dataset.k=key;return h("label",{},label,inp)}
+
+function detail(c){const wrap=h("div",{class:"open"});
+ const form=h("div",{class:"grid"},field("Organisation","org",c),field("Contact name","contact",c),field("First name for emails","firstName",c),field("Email address","email",c,"email"),
+  field("Kind","kind",c),field("What we ask for","ask",c),field("Detail for the email (page name or topic)","detail",c),field("Template","template",c,"tplsel"),
+  field("Status","status",c,"select"),field("When","when",c),field("Sent on","sent",c,"date"),field("Follow up on","followUp",c,"date"),field("Order","order",c,"number"));
+ const notes=field("Notes and outcome","notes",c,"area");
+ const msg=h("p",{class:"status"});
+ const save=async()=>{const o={...c};for(const el of wrap.querySelectorAll("[data-k]")){o[el.dataset.k]=el.dataset.k==="order"?(el.value===""?null:Number(el.value)):el.value}await put(o,msg)};
+ const sentToday=async()=>{const o={...c,status:"Waiting",sent:today(),followUp:addDays(today(),14)};await put(o,msg)};
+ const del=h("button",{class:"btn",onclick:async(e)=>{if(e.currentTarget.dataset.sure){try{await db.doc("contacts/"+c.id).delete();openId=null}catch(err){msg.textContent="Could not delete: "+(err.message||err)}}else{e.currentTarget.dataset.sure="1";e.currentTarget.textContent="Press again to delete"}}},"Delete");
+ wrap.append(form,notes,h("div",{class:"actions"},h("button",{class:"btn primary",onclick:save},"Save changes"),h("button",{class:"btn",onclick:sentToday},"Mark as sent today"),del),msg,mailBox(c),draftBox(c));
+ return wrap}
+
+async function put(o,msg){if(!db){msg.textContent="Saving needs the tracker to be signed in.";return}try{msg.textContent="Saving…";await db.doc("contacts/"+o.id).set(o);msg.textContent="Saved."}catch(err){msg.className="status err";msg.textContent="Could not save: "+(err.message||err)}}
+
+function gmailQuery(c){return c.email?`from:${c.email} OR to:${c.email}`:`"${(c.org||"").replace(/"/g,"")}"`}
+function mailBox(c){const box=h("div",{class:"mail"},h("h2",{},"Latest in Gmail"));const out=h("div",{class:"mail"});const st=h("p",{class:"status"});
+ const show=()=>{out.replaceChildren();const r=mailCache[c.id];if(!r)return;if(!r.length){out.append(h("p",{class:"status"},"No emails found for "+gmailQuery(c)+"."));return}
+  for(const t of r){const m=(t.messages&&t.messages[t.messages.length-1])||{};const subj=t.subject||m.subject||"(no subject)";const url=t.viewUrl||m.viewUrl||"";
+   const card=h("div",{class:"thread"},h("div",{class:"s"},subj),h("div",{class:"d"},[m.sender||t.sender||"",m.date||t.date||""].filter(Boolean).join(" · ")),h("div",{},t.snippet||m.snippet||""));
+   if(/^https:\/\//.test(url))card.append(h("a",{href:url,target:"_blank",rel:"noopener"},"Open in Gmail"));out.append(card)}};
+ const btn=h("button",{class:"btn",onclick:async()=>{if(!mcp){st.className="status err";st.textContent="Gmail isn't connected for this page. Open it in Claude while signed in, and allow Gmail when asked.";return}
+  btn.disabled=true;st.className="status";st.textContent="Checking Gmail…";
+  try{const res=await mcp.callTool("Gmail","search_threads",{query:gmailQuery(c),pageSize:3,view:"THREAD_VIEW_SUMMARY"});const p=res&&res.payload||{};mailCache[c.id]=Array.isArray(p.threads)?p.threads:[];st.textContent="Checked just now.";show()}
+  catch(err){st.className="status err";st.textContent="Couldn't check Gmail: "+(err.message||err.code||err)}finally{btn.disabled=false}}},"Check Gmail");
+ box.append(h("p",{class:"status"},c.email?"Looks for emails to or from "+c.email+".":"Add an email address for an exact match. Until then it searches for the organisation's name."),h("div",{class:"actions"},btn),st,out);show();return box}
+
+function draftBox(c){const box=h("div",{class:"mail"},h("h2",{},"Draft an email"));const t=templates.find(x=>x.id===c.template);
+ if(!t){box.append(h("p",{class:"status"},"Choose a template above and save, then a draft can be filled in here."));return box}
+ const d=drafts[c.id]||(drafts[c.id]={subject:fill(t.subject,c),body:fill(t.body,c)});
+ const subj=h("input",{type:"text"});subj.value=d.subject;subj.addEventListener("input",()=>d.subject=subj.value);
+ const body=h("textarea",{});body.value=d.body;body.addEventListener("input",()=>d.body=body.value);
+ const st=h("p",{class:"status"});
+ const reset=h("button",{class:"btn",onclick:()=>{delete drafts[c.id];render()}},"Refill from template");
+ const go=h("button",{class:"btn primary",onclick:async()=>{if(!c.email){st.className="status err";st.textContent="Add an email address and save first.";return}
+  if(!mcp){st.className="status err";st.textContent="Gmail isn't connected for this page.";return}
+  go.disabled=true;st.className="status";st.textContent="Saving the draft in Gmail…";
+  try{const res=await mcp.callTool("Gmail","create_draft",{to:[c.email],subject:d.subject,body:d.body});const p=res&&res.payload||{};st.replaceChildren("Draft saved in Gmail. Read it there before you send. ");
+   if(/^https:\/\//.test(p.viewUrl||""))st.append(h("a",{href:p.viewUrl,target:"_blank",rel:"noopener"},"Open the draft"))}
+  catch(err){st.className="status err";st.textContent="Couldn't save the draft: "+(err.message||err.code||err)}finally{go.disabled=false}}},"Create draft in Gmail");
+ box.append(h("p",{class:"status"},"Filled from “"+t.name+"”. Edit it here, or change the template for everyone."),h("label",{},"Subject",subj),h("label",{},"Email",body),h("div",{class:"actions"},go,reset),st);return box}
+
+function renderTpls(){const box=$("tpls");box.replaceChildren();const l=[...templates].sort((a,b)=>(a.order??99)-(b.order??99));
+ if(!l.length)box.append(h("p",{class:"status"},"No templates saved yet."));
+ for(const t of l){const name=h("input",{type:"text"});name.value=t.name||"";const subj=h("input",{type:"text"});subj.value=t.subject||"";const body=h("textarea",{});body.value=t.body||"";const st=h("p",{class:"status"});
+  const save=h("button",{class:"btn primary",onclick:async()=>{if(!db)return;try{await db.doc("templates/"+t.id).set({...t,name:name.value,subject:subj.value,body:body.value});st.textContent="Saved."}catch(err){st.className="status err";st.textContent="Could not save: "+(err.message||err)}}},"Save");
+  box.append(h("div",{class:"tpl"},h("label",{},"Name",name),t.id==="signature"?null:h("label",{},"Subject",subj),h("label",{},t.id==="signature"?"Sign off":"Email",body),h("div",{class:"actions"},save),st))}}
+
+$("tabList").addEventListener("click",()=>{view="list";render()});
+$("tabTpl").addEventListener("click",()=>{view="tpl";renderTpls();render()});
+$("addBtn").addEventListener("click",async()=>{if(!db)return;const id="c"+Date.now();const max=Math.max(0,...contacts.map(c=>Number(c.order)||0));
+ try{await db.doc("contacts/"+id).set({id,order:max+1,org:"New contact",status:"To research"});openId=id;filter="All";view="list"}catch(err){$("load").textContent="Could not add: "+(err.message||err)}});
+render();
+
+(async()=>{const timer=setTimeout(()=>{$("load").textContent="Still loading. If this stays, open the page in Claude while signed in."},10000);
+ try{db=await claude.use("db")}catch(e){db=null}
+ if(!db){clearTimeout(timer);$("load").textContent="Sign in to Claude to see and save your tracker.";return}
+ db.collection("contacts").onSnapshot(s=>{clearTimeout(timer);$("load").textContent="";contacts=s.docs.map(d=>({...d.data(),id:d.data().id||d.id}));render()},err=>{clearTimeout(timer);$("load").textContent="Couldn't load contacts: "+(err.message||err)});
+ db.collection("templates").onSnapshot(s=>{templates=s.docs.map(d=>({...d.data(),id:d.data().id||d.id}));if(view==="tpl")renderTpls();render()},()=>{});
+ try{mcp=await claude.use("mcp")}catch(e){mcp=null}
+})();
+}
+</script>
+</body>
+</html>
