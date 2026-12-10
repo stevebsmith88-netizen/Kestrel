@@ -1,5 +1,17 @@
 # Eye Care Business Canada: their reply and ours (December 2026)
 
+## Do not pitch VuePoint again (Steve, 10th December 2026)
+
+Steve has sent the reply below, and the conversation is closed on a friendly note. **Do not send any outreach, pitch, article idea or link request to VuePoint IDS Inc. or any of its titles**, unless Steve says so himself:
+
+- Eye Care Business Canada (eyecarebusiness.ca)
+- Optik (optiknow.ca)
+- NextGEN Canada
+- Clinical & Refractive Optometry Journal
+- OptikConEd.com
+
+These are the titles found in a web search on 10th December 2026. If another title turns out to be VuePoint's, add it here. If David or VuePoint gets in touch first, Steve answers.
+
 Steve sent the article pitch (`docs/marketing/partner-enquiry-email.md`) through the eyecarebusiness.ca contact form. David at VuePoint IDS replied on or before 10th December 2026.
 
 ## What David said (summary)
@@ -16,7 +28,7 @@ Steve sent the article pitch (`docs/marketing/partner-enquiry-email.md`) through
 3. **Kestrel's answer to "free" is not price.** It is what a classified ad does not do: pay on every job, search by role and province, job alerts, applying and tracking on Kestrel, Google job listings, the clinic's own page, and the fake job reporting Ontario requires of job boards. The pricing ladder stays as decided; revisit with real data after the free launch, as already planned.
 4. **Keep the door open.** Launch news was also left out of the reply (Steve, 10th December 2026): asking a competitor to cover Kestrel reads oddly. Advertising with them was left out of the reply (Steve, 10th December 2026): it would pay a direct competitor, they may refuse a rival's ads, and it is a spending decision for after launch.
 
-## Reply (draft, sent from Steve's eyecarejobs.ca address)
+## Reply (sent by Steve on 10th December 2026)
 
 Tightened 10th December 2026 at Steve's request so it does not repeat the pitch (pay on every job, the workforce aim, the early 2027 launch were all in the first message).
 

@@ -98,9 +98,9 @@ Agreed with Steve after drafting the first pitch (`docs/marketing/partner-enquir
 
 | Order | Where | Ask |
 | --- | --- | --- |
-| 1 | VuePoint IDS: Eye Care Business Canada, Optik, NextGEN Canada | An article, the editor choosing the title (Independent Sightlines or NextGEN Canada named as possible homes) |
+| 1 | ~~VuePoint IDS: Eye Care Business Canada, Optik, NextGEN Canada~~ **Closed 10th December 2026: they run their own job classifieds and declined. Do not pitch any VuePoint title again (`docs/marketing/vuepoint-reply-2026-12.md`).** | None |
 | 2 | Optical Prism | An article |
 | 3 | Optometry and opticianry schools (Waterloo, the college programs) | A link on career pages for graduates |
 | 4 | Provincial optometry and optician associations | A link on resources pages or a member newsletter mention |
 
-Checks before each pitch: is the section sponsored by a supplier or buying group (if so, pitch the editor and leave the section out), and does the publication run its own job ads (Optik does). The province by province pay rules check behind the pitch is `docs/marketing/pay-posting-rules-by-province-2026-12.md`.
+Checks before each pitch: is the publication on the do not pitch list in `docs/marketing/vuepoint-reply-2026-12.md`, is the section sponsored by a supplier or buying group (if so, pitch the editor and leave the section out), and does the publication run its own job ads (Optik does). The province by province pay rules check behind the pitch is `docs/marketing/pay-posting-rules-by-province-2026-12.md`.
