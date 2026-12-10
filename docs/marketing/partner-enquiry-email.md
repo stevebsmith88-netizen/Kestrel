@@ -25,9 +25,7 @@ A short, one to one email to a single organisation, asking what kind of working 
 
 > Hello [first name],
 >
-> I'm the founder of Kestrel Eye Care Jobs (eyecarejobs.ca), a Canada wide job board for eye care where every job shows its pay. I've been reading [specific page or article of theirs], and [1 honest sentence on why it caught your eye].
->
-> I'm writing to ask, not to sell. Our readers overlap: [their audience] and the opticians, optometrists and clinic teams who use Kestrel. I'd like to know whether any of these would interest you:
+> I'm the founder of Kestrel Eye Care Jobs (eyecarejobs.ca), a Canada wide job board for eye care where every job shows its pay. I'm writing to ask, not to sell. Our readers overlap: [their audience] and the opticians, optometrists and clinic teams who use Kestrel. I'd like to know whether any of these would interest you:
 >
 > - linking to something of ours your readers might find useful, such as our typical pay by province for eye care roles, or our plain guide to Ontario's job posting rules ([tagged link]);
 > - an article each, written for the other's readers, on a topic you choose;
@@ -67,11 +65,9 @@ Steve's chosen first recipient: https://www.eyecarebusiness.ca/independent-sight
 
 > Hello [first name],
 >
-> I've been reading Independent Sightlines, and [1 honest sentence about a specific piece, by title].
->
 > I'm the founder of Kestrel Eye Care Jobs (eyecarejobs.ca), a Canada wide job board for eye care where every job shows its pay. Building it has meant reading closely what Ontario's 2026 job posting rules ask of clinics, and pulling together typical pay for eye care roles by province from Job Bank.
 >
-> I think independent owners would find a short, practical piece useful: what the Ontario rules mean for a small clinic (most independents with fewer than 25 staff are exempt), and why posting pay anyway tends to bring better applicants. I'd be glad to write it for your readers, with no promotion in the body, or to share the figures with you if you'd rather write about it yourselves. If a link to the pay table or the rules guide would help your readers, you're welcome to use them: [tagged link].
+> I'd like to offer Independent Sightlines a short, practical piece for independent owners: what the Ontario rules mean for a small clinic (most independents with fewer than 25 staff are exempt), and why posting pay anyway tends to bring better applicants. I'd be glad to write it for your readers, with no promotion in the body, or to share the figures with you if you'd rather write about it yourselves. If a link to the pay table or the rules guide would help your readers, you're welcome to use them: [tagged link].
 >
 > If it isn't a fit, no problem at all, and I'd value any thoughts on what your readers are asking about hiring.
 >
