@@ -7,7 +7,7 @@ Target 2 in `docs/marketing/backlinks-plan.md`, after VuePoint declined (`docs/m
 - Published 10 times a year by Quince Communications. Publisher and Editor in Chief: Suzanne Lacorte. Associate Publisher: Nick Samson.
 - Each issue credits outside contributors (opticians and optometrists), so contributed articles look normal for them.
 - It has a copy editor and translator, so some content is in French. Kestrel is in English only for now and takes no Quebec jobs; if asked, say French is planned.
-- No job board or classifieds were found in the search. **Steve checks the site before sending**; if they run job ads, tell Claude first, since that changes the pitch (the VuePoint lesson).
+- **They run their own classifieds** (Steve, 10th December 2026). The pitch says so up front, describes Kestrel as an applicant tracking system for eye care, and offers the article as help for anyone writing a job ad, their own classifieds customers included. Expect the same answer VuePoint gave; if it comes, reply in the same friendly way and add them to a do not pitch list.
 - Readers lean towards opticians and optical retail, so the pitch leads with opticians and optical teams.
 
 ## Pitch (email to Suzanne Lacorte, or the site's contact form)
@@ -16,9 +16,9 @@ Target 2 in `docs/marketing/backlinks-plan.md`, after VuePoint declined (`docs/m
 
 > Hello Suzanne,
 >
-> I'm the founder of Kestrel Eye Care Jobs (eyecarejobs.ca), a Canada wide job board for eye care where every job shows its pay. It's built in Canada, for Canadian eye care, to help people who want to work in eye care find the clinics that need them. We're officially launching in early 2027.
+> I'm the founder of Kestrel Eye Care Jobs (eyecarejobs.ca), launching in early 2027. It's built in Canada, for Canadian eye care, and works as an applicant tracking system for the profession: every job shows its pay, and clinics and candidates manage the whole hire in one place, from the post through to the interview.
 >
-> I'd like to offer Optical Prism a practical article on hiring opticians and optical staff across Canada: typical pay by province from Job Bank, where the pay posting rules stand now that a growing number of provinces ask for pay in job ads, and what candidates look at before they apply. Other angles I could write instead: how pay for opticians moved from 2025 to 2026, or how practices can bring new people into opticianry. I'd write it for your readers, with no promotion in the body, or share the figures if you'd rather a writer of yours took it on.
+> I know Optical Prism runs its own classifieds, so I'll be upfront about that. I'm not asking you to promote Kestrel. I'd like to offer your readers a practical article on hiring opticians and optical staff across Canada: typical pay by province from Job Bank, where the pay posting rules stand now that a growing number of provinces ask for pay in job ads, and what candidates look at before they apply. It would help anyone writing a job ad, wherever they post it, your classifieds included. Other angles I could write instead: how pay for opticians moved from 2025 to 2026, or how practices can bring new people into opticianry. I'd write it with no promotion in the body, or share the figures if you'd rather a writer of yours took it on.
 >
 > Our pay table by province is at eyecarejobs.ca/resources if it's useful.
 >
