@@ -5,6 +5,7 @@
 // No. 1: "Calm Pet It Tip Ay", Competitive pay. "Now say the pay range out loud. Every job on Kestrel Eye Care Jobs shows it."
 // Sound: this build makes the Reel's own track (a tap as each word lands, a soft tick each second, the reveal ding, the kestrel call
 // at the logo), the same in every episode so the series sounds like itself. So it is NOT in ../audio/add-kestrel-call.mjs.
+// Covers (Steve, 10th December 2026): the same for every episode, only the number changes, so the series is easy to spot. COVER_ONLY=1 remakes just the cover.
 // Run from the repo root: EP=1 node design/social-and-merch/instagram-guides/build-say-it-reel.mjs
 // 1080 x 1920, 30 frames a second, 16.5 seconds. Needs ffmpeg. The cover is its own simple design.
 import { createRequire } from "node:module";
@@ -88,10 +89,10 @@ body{margin:0}p{margin:0}
 <p id="e2" style="font-family:Poppins;font-weight:600;font-size:40px;line-height:1.45;color:${C.chestnut};margin-top:40px">Pre launch is open: link in bio</p>
 </div>
 <div id="cov">
-<p class="abs top" style="top:430px;font-family:Poppins;font-weight:600;font-size:30px;letter-spacing:.16em;color:${C.chestnut}">${EP.label.toUpperCase()}</p>
+<p class="abs top" style="top:430px;font-family:Poppins;font-weight:600;font-size:30px;letter-spacing:.16em;color:${C.chestnut}">A KESTREL GAME</p>
 <p class="abs top" style="top:490px;font-family:'DM Serif Display';font-size:120px;line-height:1.02;color:${C.navy}">Say it<br>out loud.</p>
-<div class="abs" style="left:190px;top:820px;width:640px;box-sizing:border-box;padding:50px 20px;background:${C.paper};border:8px solid ${C.chestnut};border-radius:26px;transform:rotate(-3deg)">
-${EP.lines.map((l) => `<p class="ln" style="font-size:96px">${l.join(" ")}</p>`).join("")}</div>
+<div class="abs" style="left:290px;top:820px;width:500px;height:330px;box-sizing:border-box;background:${C.paper};border:8px solid ${C.chestnut};border-radius:26px;transform:rotate(-3deg);display:flex;align-items:center;justify-content:center">
+<p style="font-family:'DM Serif Display';font-size:190px;line-height:1;color:${C.chestnut}">No.&nbsp;${N}</p></div>
 </div>
 </div>
 <script>
@@ -149,6 +150,13 @@ if (process.env.STILLS) {
   await tab.evaluate(() => window.cover());
   await frame.screenshot({ path: join(process.env.STILLS, `si-z-cover.jpg`), type: "jpeg", quality: 80 });
   if (process.env.STILLS_ONLY) { await browser.close(); process.exit(0); }
+}
+if (process.env.COVER_ONLY) {
+  await tab.evaluate(() => window.cover());
+  await frame.screenshot({ path: join(OUT, `${NAME}-cover.jpg`), type: "jpeg", quality: 92 });
+  await browser.close(); process.exit(0);
+}
+{
   await tab.goto(pathToFileURL(file).href); await tab.evaluate(() => document.fonts.ready);
 }
 const mp4 = join(OUT, `${NAME}.mp4`), silent = join(OUT, `${NAME}.silent.mp4`);
