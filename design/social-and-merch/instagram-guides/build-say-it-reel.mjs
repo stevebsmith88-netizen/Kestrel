@@ -1,7 +1,8 @@
 // "Say it out loud" Reel series (Steve, 10th December 2026, docs/marketing/reel-ideas-2026-12-10.md): a card of nonsense words that
 // turn into a hiring phrase when said out loud, an 8 second countdown, then the reveal and what Kestrel does about it. Our own idea,
 // not a named game's name or card look. Each episode is 1 entry in EPISODES; build one with EP=1 (the default).
-// No. 1: "Calm Pet It Tiv Pay", Competitive pay. "Now say the pay range out loud. Every job on Kestrel Eye Care Jobs shows it."
+// Rule (Steve, 10th December 2026): no word of the answer may appear on the card, so "Pay" is never on a pay card.
+// No. 1: "Calm Pet It Tip Ay", Competitive pay. "Now say the pay range out loud. Every job on Kestrel Eye Care Jobs shows it."
 // Sound: this build makes the Reel's own track (a tap as each word lands, a soft tick each second, the reveal ding, the kestrel call
 // at the logo), the same in every episode so the series sounds like itself. So it is NOT in ../audio/add-kestrel-call.mjs.
 // Run from the repo root: EP=1 node design/social-and-merch/instagram-guides/build-say-it-reel.mjs
@@ -15,7 +16,7 @@ import { pathToFileURL } from "node:url";
 import { PERCH } from "./kestrel-bird-side.mjs";
 
 const EPISODES = {
-  1: { label: "No. 1 · Job ads", lines: [["Calm", "Pet"], ["It", "Tiv"], ["Pay"]], answer: "Competitive pay",
+  1: { label: "No. 1 · Job ads", lines: [["Calm", "Pet"], ["It", "Tip"], ["Ay"]], answer: "Competitive pay",
     line1: "Now say the pay range<br>out loud.", line2: "Every job on Kestrel Eye Care Jobs shows it." },
 };
 const N = process.env.EP ?? "1", EP = EPISODES[N];

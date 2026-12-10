@@ -26,19 +26,19 @@ My pick: A as the series, with a D carousel every few weeks.
 | | Oft Ahh Mall Low Gist | Ophthalmologist |
 | In the clinic | Bye Fo Cools | Bifocals |
 | | Pro Grass Sieve Lends | Progressive lens |
-| | Pupil Airy Diss Dance | Pupillary distance |
+| | Pew Pill Airy Diss Dance | Pupillary distance |
 | Eyes | A Stick Mat Is Him | Astigmatism |
 | | Cat Ah Racked | Cataract |
 | | Glow Comma | Glaucoma |
 | | My Owe Pee Ah | Myopia |
-| Job ad clichés | Calm Pet It Tiv Pay | Competitive pay |
-| | Fast Paste Hen Viral Mint | Fast paced environment |
+| Job ad clichés | Calm Pet It Tip Ay | Competitive pay |
+| | Vast Paste Hen Viral Mint | Fast paced environment |
 | | Wee Are Ally Kafam Lee | We're like a family |
 | Canada | Sass Catch Chew One | Saskatchewan |
-| | Knew Fun Land | Newfoundland |
-| | Win A Peg | Winnipeg |
+| | Gnu Fun Lend | Newfoundland |
+| | Win Hip Egg | Winnipeg |
 | | Hal If Ax | Halifax |
-| Finale | Kess Troll I Care Jobs | Kestrel Eye Care Jobs |
+| Finale | Kess Trolley Kerr Jaw Bz | Kestrel Eye Care Jobs |
 
 The job ad clichés episode can end on our point: "Competitive pay. Now say the pay range out loud." The Canada episode should have the province's Job Bank pay for 1 role on the reveal card. Music: a quiet game show style bed, then the kestrel call at the logo.
 
@@ -122,3 +122,7 @@ A single dot in the middle of the screen, "Stare at the dot", and a countdown so
 ## Built, 10th December 2026
 
 - **Stare at the dot** (option A): built with `design/social-and-merch/instagram-guides/build-dot-reel.mjs` (19.5 seconds, its own sound track: ticks, a pop, a whoosh and the call, so it is not in `add-kestrel-call.mjs`). Song: Strobe (deadmau5), chosen by Steve and saved in his drafts, at about 20% under the original audio. In the calendar on Thursday 7th January 2027 at 12:30 pm (`batch-2026-12-10-dot.mjs`). Options B (afterimage) and D (20 second break) are still to build, as parts 2 and 3.
+
+## Rule for Say it out loud (Steve, 10th December 2026)
+
+No word of the answer may appear on the card ("Pay" was on the first Competitive pay card). No. 1 is now "Calm Pet It Tip Ay". The table above has been checked against this rule. When recruitment phrases are added (for example cover letter, job interview, reference check), check each card against it too.
