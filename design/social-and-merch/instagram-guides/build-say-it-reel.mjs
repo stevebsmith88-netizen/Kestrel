@@ -18,6 +18,17 @@ import { PERCH } from "./kestrel-bird-side.mjs";
 const EPISODES = {
   1: { label: "No. 1 · Job ads", lines: [["Calm", "Pet"], ["It", "Tip"], ["Ay"]], answer: "Competitive pay",
     line1: "Now say the pay range<br>out loud.", line2: "Every job on Kestrel Eye Care Jobs shows it." },
+  // Built 10th December 2026, all hiring phrases (Steve: the series should be about recruitment and fit).
+  2: { label: "No. 2 · Job hunting", lines: [["Jab", "In"], ["Tur", "Vue"]], answer: "Job interview",
+    line1: "Kestrel sends the time,<br>the place and a calendar link.", line2: "So you turn up ready." },
+  3: { label: "No. 3 · Job ads", lines: [["Rok", "Stur"], ["Wan", "Ted"]], answer: "Rockstar wanted",
+    line1: "Wanted: a real job title.", line2: "On Kestrel, the title is the role." },
+  4: { label: "No. 4 · Job ads", lines: [["Egg", "Sis"], ["Ting", "Vay"], ["Can", "See"]], answer: "Existing vacancy",
+    line1: "Is the job real?<br>Every post says.", line2: "Every job on Kestrel answers it." },
+  5: { label: "No. 5 · Job hunting", lines: [["Cove", "Err"], ["Let", "Her"]], answer: "Cover letter",
+    line1: "Kestrel helps you draft<br>one for each job.", line2: "Then you make it sound like you." },
+  6: { label: "No. 6 · Job ads", lines: [["Vast", "Paste"], ["Hen", "Viral"], ["Mint"]], answer: "Fast paced environment",
+    line1: "Fine. But how many<br>patients a day?", line2: "It's a fair question to ask at the interview." },
 };
 const N = process.env.EP ?? "1", EP = EPISODES[N];
 if (!EP) throw new Error(`No episode ${N}`);
