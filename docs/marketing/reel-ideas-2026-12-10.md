@@ -1,0 +1,96 @@
+# Reel ideas, 10th December 2026
+
+Brainstorm with Steve, 10th December 2026. Nothing here is built or approved yet. When something is picked, add it to `reel-ideas.md` and storyboard it properly first. The usual rules apply: generic games only (no named game's name, look or characters), true claims only, "Example" on any example card, Job Bank "typical" or "median" for pay, at most 5 eye care, optical or Canada hashtags, and Canadian artists not used before.
+
+## 1. Say it out loud (a phrase you have to say out loud before it makes sense)
+
+The same idea as the party game Steve mentioned, made our own: a Kestrel cream card with nonsense words in navy serif type that turn into an eye care phrase when you say them out loud. We do not use that game's name or card look. Working title: **Say it out loud**.
+
+**Holding time.** Each card stays on screen for 8 seconds, with the kestrel tapping a foot beside a feather countdown ring, then the answer drops in under it for 2 seconds. A "Pause and say it out loud" line sits at the top the whole time, because a Reel loops and people can pause.
+
+**Options:**
+
+- **A. 1 card per Reel, as a weekly series (recommended).** About 12 seconds: card, countdown, reveal, logo. It is short enough to loop, and the series gives people a reason to come back ("Say it out loud, No. 4"). The caption asks "Got it before the reveal?", so the comments get easy answers.
+- **B. 3 cards per Reel, easy to hard.** About 30 seconds. More to play, but people may scroll away before the hard one.
+- **C. No reveal in the Reel.** The card stays up for 12 seconds and the answer is pinned in the comments. Best for comments (our weakest number), but some people will be annoyed. Use it once in a while.
+- **D. A carousel post.** 5 cards, then the answers on the last slide. People set their own pace, and it gives the grid a game too.
+
+My pick: A as the series, with a D carousel every few weeks.
+
+**Episodes by theme:**
+
+| Theme | Card (say it out loud) | Answer |
+| --- | --- | --- |
+| Job titles | Opp Tish Shun | Optician |
+| | Op Tom Mitt Trist | Optometrist |
+| | Oft Ahh Mall Low Gist | Ophthalmologist |
+| In the clinic | Bye Fo Cools | Bifocals |
+| | Pro Grass Sieve Lends | Progressive lens |
+| | Pupil Airy Diss Dance | Pupillary distance |
+| Eyes | A Stick Mat Is Him | Astigmatism |
+| | Cat Ah Racked | Cataract |
+| | Glow Comma | Glaucoma |
+| | My Owe Pee Ah | Myopia |
+| Job ad clichés | Calm Pet It Tiv Pay | Competitive pay |
+| | Fast Paste Hen Viral Mint | Fast paced environment |
+| | Wee Are Ally Kafam Lee | We're like a family |
+| Canada | Sass Catch Chew One | Saskatchewan |
+| | Knew Fun Land | Newfoundland |
+| | Win A Peg | Winnipeg |
+| | Hal If Ax | Halifax |
+| Finale | Kess Troll I Care Jobs | Kestrel Eye Care Jobs |
+
+The job ad clichés episode can end on our point: "Competitive pay. Now say the pay range out loud." The Canada episode should have the province's Job Bank pay for 1 role on the reveal card. Music: a quiet game show style bed, then the kestrel call at the logo.
+
+## 2. Snap (Steve's idea)
+
+The kestrel deals 2 piles: candidates on the left and jobs on the right. A pair flips on each beat, and on the first real match the kestrel's wing comes down: **SNAP**.
+
+1. Cover: "Can you spot the match? Shout SNAP."
+2. Wrong pairs, about 1.5 seconds each, so people can play:
+   - Optician, licensed in Ontario, with a job for an Optometrist.
+   - Optometric assistant in Manitoba, with a job in Nova Scotia.
+   - Wants weekends off, with "Saturdays required".
+   - "What does it pay?", with "Competitive pay".
+3. A near miss to tease people: the same role in the wrong province. The wing twitches but stays up.
+4. The match: Optical lab technician, Alberta, with the job "Example. Optical lab technician, Edmonton", Job Bank median pay, and 4 days a week. The wing comes down, SNAP, and the cards fly up.
+5. Line: "Right person. Right job. That's the match we're building." Then the logo, "Kestrel Eye Care Jobs, opening early 2027", and the kestrel call.
+
+Song options (Canadian, not used yet): **Greedy** (Tate McRae, fast and snappy), **Hideaway** (Kiesza, a clap beat you can snap on), **The Safety Dance** (Men Without Hats). Steve records the part he wants.
+
+## 3. More game ideas
+
+- **Higher or lower (pay):** a 2 card flip, for example "Optician, Ontario" against "Optician, BC". Higher or lower? Job Bank medians. It works as a series and gets easy comments.
+- **Spot the difference:** 2 job ads side by side with 5 differences (pay shown, existing vacancy, AI screening answered, a real schedule, no "rockstar"). It needs a long hold, so it suits a carousel too.
+- **Unscramble:** CANTIOPI to OPTICIAN, MOTTOPRIEST to OPTOMETRIST, each letter tile flipping into place on the beat.
+- **Memory flip:** 8 face down cards, pairing each role with what it does (optician with fitting glasses, optometric assistant with pre testing).
+- **Pull a block:** a tower of job ad clichés. The kestrel pulls "Rockstar wanted", "DOE" and "Wear many hats" until the tower falls and only "Pay: $X to $Y" is left standing.
+- **Group of 4:** 16 words to sort into 4 groups (things in a trial frame, Canadian capitals, job ad red flags, lens coatings), with a long hold.
+- **Find the kestrel:** a busy clinic scene (waiting room, frame wall, pre test room) with the kestrel hidden somewhere, and a 10 second hold. Good for the grid.
+- **2 truths and a lie, eye care careers:** for example, opticians need a licence in most provinces, optometrists study 4 years after a degree, and a third line that is false. Check every fact first.
+- **Would you rather, clinic edition:** 4 days a week, or $2 more an hour? Saturdays off, or a shorter commute? This is a poll with no right answer, so it gets comments.
+- **Missing letters:** O P _ _ C I _ N, with a letter appearing on each beat.
+
+## 4. Other Reel ideas
+
+**Before launch:**
+
+- **Explain your job badly:** "I help people choose glasses, then they pick the first pair they tried on." A series by role, and an easy way for followers to join in through the comments.
+- **Red flag or green flag:** real job ad phrases, with the kestrel holding up a red or green card.
+- **POV: your first day as an optometric assistant**, told in 5 small moments.
+- **What the kestrel checks:** what a person reads in a job post before it goes live, shown as a checklist.
+- **Corey Hart, Sunglasses at Night:** a sunglasses season, UV or "your optician knows" angle. It is Canadian, and the eye care link writes itself.
+- **Loverboy, Working for the Weekend:** a Friday Reel about weekend shifts, and which jobs show their hours.
+- **The Tragically Hip, Ahead by a Century:** the history of eye care roles, or "100 years of glasses".
+- **Province by province:** 1 Reel each, with what the role is called, whether it is regulated, and the Job Bank median. Leave Quebec out until French.
+
+**After launch (needs real jobs and clinic permission):**
+
+- **New this week:** a 15 second roll of real opted in jobs, with role, town and pay, ending on "See them all".
+- **Post a job in 60 seconds:** a screen recording of the real form.
+- **Apply in 3 taps:** a screen recording from the candidate side.
+- **Meet the clinic:** a clinic that agrees, in its own words.
+- **First hire:** the first clinic that hires through Kestrel, with their yes.
+- **Kestrel's own pay, by role:** only once a role and province has 10 posts from 3 clinics.
+- **Valentine's Day, "It's a match":** the Snap idea, reused with real matches.
+- **Spring clean your resume**, March break cover, back to school for optometry students.
