@@ -18,13 +18,15 @@ Steve sent the article pitch (`docs/marketing/partner-enquiry-email.md`) through
 
 ## Reply (draft, sent from Steve's eyecarejobs.ca address)
 
+Tightened 10th December 2026 at Steve's request so it does not repeat the pitch (pay on every job, the workforce aim, the early 2027 launch were all in the first message).
+
 > Hi David,
 >
 > Thanks for the quick and honest reply, I appreciate it.
 >
-> That's a fair question. I see it this way: eye care in Canada needs more people coming into the profession, and clinics will use more than one place to find them. Kestrel is built around that: every job shows its pay, candidates can search by role and province and apply and track their applications in one place, and clinics manage their applicants there too. Different tools for the same goal, and I don't think we need to be at odds.
+> It's a fair question. Clinics tend to use more than one place to find people, and Kestrel is built for the whole hire, not only the posting: job alerts for candidates, applications tracked in one place, and an applicant board for clinics. I don't think we need to be at odds.
 >
-> I understand the article isn't a fit. If it's ever useful, I'd be glad to share our launch news when we go live in early 2027, or to talk about advertising with you.
+> I understand the article isn't a fit. If it's ever useful, I'd be glad to share our launch news, or to talk about advertising with you.
 >
 > Best of luck with the free classifieds in January.
 >
