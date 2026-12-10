@@ -8,7 +8,7 @@ import { DIRECTORY, DIRECTORY_CATEGORIES, DIRECTORY_CHECKED } from "@/lib/direct
 import { findYourFitOn } from "@/lib/features";
 import { JOB_BANK_SOURCE } from "@/lib/pay-benchmark-data";
 import { LICENCE_STATEMENT, LICENCE_URL, plainDate } from "@/lib/pay-benchmark";
-import { payDatasetJsonLd, payGuide, payGuideProvinces } from "@/lib/pay-guide";
+import { payDatasetJsonLd, payGuide, payGuideDateLine, payGuideProvinces } from "@/lib/pay-guide";
 import { listedGroups } from "@/lib/resources";
 import { shareMetadata } from "@/lib/share";
 
@@ -45,7 +45,7 @@ export default async function Resources() {
           </p>
 
           <h2 id="pay">What eye care roles typically pay</h2>
-          <p>Choose a province to see the median and the middle half of pay for each role. The figures come from Job Bank, the Government of Canada&apos;s labour market service. For where each role is paid most and least, see <Link href="/resources/eye-care-pay-summary">eye care pay in Canada: the 2026 summary</Link>.</p>
+          <p>Choose a province to see the median and the middle half of pay for each role. The figures come from Job Bank, the Government of Canada&apos;s labour market service. For where each role is paid most and least, see <Link href="/resources/eye-care-pay-summary">eye care pay in Canada: the 2026 summary</Link>. {payGuideDateLine()}</p>
           <PayGuide provinces={provinces} rows={payGuide()} initial={provinces.includes("Ontario") ? "Ontario" : provinces[0]} />
           <p className="help">
             The median is the middle figure: half of workers earn more and half earn less. The middle half of pay runs from the first quartile to the third.
