@@ -91,3 +91,22 @@ Tagged link: `?utm_source=eyecarebusiness&utm_medium=referral&utm_campaign=indep
 ### Summary post on the Kestrel blog (Steve, 10th December 2026)
 
 If they publish the article: ask first whether a summary is allowed (some publications want to be the only place a piece appears), publish only after theirs is live, write 300 to 500 fresh words (never paste paragraphs from the article), and end with a link to the full piece. The link that helps Kestrel in search is the author note on their site ("Steve Smith is the founder of Kestrel Eye Care Jobs") or a useful link in the body.
+
+### Contact form version (Steve, 10th December 2026)
+
+Steve is sending this through the contact form on eyecarebusiness.ca, not by email. Changes from the email: no named greeting (the editor is not known), no mailing address or unsubscribe line (they are replying to Steve, not receiving a mailing), shorter so it fits a form box, and the link without tracking (forms often strip or flag long links). Fields: Name, Email (Steve's eyecarejobs.ca address), Company "Kestrel Eye Care Jobs", Subject "Article idea for Independent Sightlines". Save a copy of what was sent, since a form leaves no sent email.
+
+> Hello,
+>
+> I'm the founder of Kestrel Eye Care Jobs (eyecarejobs.ca), a Canada wide job board for eye care where every job shows its pay. Kestrel is built in Canada, for Canadian eye care. Our aim is to help people who want to work in eye care find the clinics that need them, and to help build a stronger eye care workforce across the country.
+>
+> I'd like to offer Independent Sightlines a short, practical piece for independent owners: what Ontario's 2026 job posting rules mean for a small clinic (most independents with fewer than 25 staff are exempt), and why posting pay anyway tends to bring better applicants. I'd be glad to write it, with no promotion in the body, or to share our Job Bank pay figures by province if you'd rather write it yourselves. With your permission, I'd also post a short summary on our blog linking to the full article on your site.
+>
+> Our pay table and Ontario rules guide are at eyecarejobs.ca/resources if they're useful.
+>
+> If it isn't a fit, no problem at all. Could you pass this to whoever edits Independent Sightlines?
+>
+> Thanks,
+> [Your name]
+> Founder, Kestrel Eye Care Jobs
+> [your eyecarejobs.ca email]
