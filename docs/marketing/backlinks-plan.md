@@ -100,6 +100,7 @@ Agreed with Steve after drafting the first pitch (`docs/marketing/partner-enquir
 | --- | --- | --- |
 | 1 | ~~VuePoint IDS: Eye Care Business Canada, Optik, NextGEN Canada~~ **Closed 10th December 2026: they run their own job classifieds and declined. Do not pitch any VuePoint title again (`docs/marketing/vuepoint-reply-2026-12.md`).** | None |
 | 2 | Optical Prism | An article. Draft: `docs/marketing/optical-prism-pitch-2026-12.md` |
+| 2b | Canadian New ODs (newods.ca), a community for new optometrists, not a magazine, so it can run alongside Optical Prism | A line on their job resources page, then an article for members. Draft: `docs/marketing/new-ods-pitch-2026-12.md` |
 | 3 | Optometry and opticianry schools (Waterloo, the college programs) | A link on career pages for graduates |
 | 4 | Provincial optometry and optician associations | A link on resources pages or a member newsletter mention |
 
