@@ -3,179 +3,270 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kestrel outreach tracker</title>
-<meta name="claude:search" content="An outreach tracker for a job board: a list of organisations to contact, each with a status, dates and notes. Each row can check Gmail for the latest email with that contact and draft a new email from an editable template. Works like a small CRM or contact pipeline.">
+<title>Kestrel outreach</title>
+<meta name="claude:search" content="A small CRM for outreach: a pipeline of organisations to contact, grouped by stage, with a contact list beside a detail panel. Each contact can check Gmail for its latest email and draft a new one from an editable template, with a live preview. Navy, chestnut and cream, like a contact pipeline or sales board.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a calm working tool for a founder, plain and kind, one thing at a time.
-   IDEA: a clinic appointment book: each contact is a booking line with a status and a next date.
-   PICTURE: the list itself, with due follow ups standing out in chestnut.
-   COLOUR and TYPE: Kestrel brand navy, chestnut and paper; DM Serif Display titles, Source Sans 3 text.
-   LAYOUT: title and counts, filter chips, the list; a row opens in place to edit, check Gmail and draft. */
+/* VOICE work tool for 1 founder, calm and branded, one thing at a time
+   IDEA a CRM pipeline: contacts move left to right through stages
+   PICTURE the navy pipeline band with stage counts over the skyline, then the list and the open contact
+   COLOUR Kestrel navy band, paper ground, chestnut for actions and anything due, buff and mist as support
+   TYPE DM Serif Display for names and numbers, Source Sans 3 for everything else
+   LAYOUT laptop: band across, then list left and contact panel right; phone: band, list, contact replaces list */
 :root{color-scheme:light dark;
---bg:light-dark(#FBF8F2,#121a2b);--card:light-dark(#ffffff,#1b2740);--ink:light-dark(#1B2B4B,#eef1f5);
---muted:light-dark(#5A6672,#a9b3bf);--line:light-dark(#E3D9C8,#2e3b55);--accent:light-dark(#A4502C,#e08a62);
---accent-ink:#fff;--soft:light-dark(#F7F1E6,#22304c);--good:light-dark(#2f6b46,#7fcf9c);--bad:light-dark(#9b2c2c,#f19a9a)}
+--bg:light-dark(#FBF8F2,#0f1828);--card:light-dark(#ffffff,#17233a);--ink:light-dark(#1B2B4B,#F7F1E6);
+--muted:light-dark(#5A6672,#aab4c0);--line:light-dark(#E3D9C8,#2a3a57);--soft:light-dark(#F7F1E6,#1f2d48);
+--accent:light-dark(#A4502C,#d9875f);--accent2:light-dark(#8C4024,#e79a74);--navy:light-dark(#1B2B4B,#121e35);
+--good:light-dark(#2f6b46,#86d0a2)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
-h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
-h1{font-size:clamp(32px,5vw,46px)}h2{font-size:24px;margin-bottom:12px}
-.sub{color:var(--muted);margin:6px 0 18px}
-.tabs,.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
 button,select,input,textarea{font:inherit;color:inherit}
-.btn{min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
-.btn[aria-pressed=true]{border-color:var(--ink);font-weight:700}
-.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.top{background:var(--navy);color:#F7F1E6}
+.sky{display:block;width:100%;height:clamp(64px,9vw,120px);object-fit:cover;object-position:center bottom;margin-top:20px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-block:18px}
+.bar img{height:34px;width:auto;margin-right:auto}
+.nav{all:unset;cursor:pointer;padding:8px 14px;border-radius:8px;color:#DCE3E6;font-weight:600;min-height:28px}
+.nav[aria-current=true]{background:rgba(247,241,230,.12);color:#fff}
+.nav:hover{background:rgba(247,241,230,.08)}
+.btn{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--accent)}
+.btn.go{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.go:hover{background:var(--accent2)}
+.btn.light{background:#F7F1E6;color:#1B2B4B;border-color:#F7F1E6}
 .btn:disabled{opacity:.55;cursor:default}
-.counts{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 18px}
-.counts b{font-size:28px;font-family:"DM Serif Display",Georgia,serif;font-weight:400;display:block;line-height:1}
-.counts span{color:var(--muted);font-size:14px}
-.note{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:0 0 16px;font-size:15px}
-.list{display:grid;gap:8px}
-.row{background:var(--card);border:1px solid var(--line);border-radius:8px}
-.row>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:4px 12px;align-items:center;width:100%;padding:12px 14px;cursor:pointer;min-height:56px}
-.row>button:focus-visible{outline:3px solid var(--accent);border-radius:8px}
-.num{color:var(--muted);font-variant-numeric:tabular-nums}
-.org{font-weight:700}.who{color:var(--muted);font-size:15px}
-.meta{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center}
-.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
-.pill.due{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.pill.yes{color:var(--good)}.pill.no,.pill.closed{color:var(--muted)}
-.open{border-top:1px solid var(--line);padding:14px;display:grid;gap:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px 14px}
-label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
-input,select,textarea{min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:16px;width:100%}
-textarea{min-height:200px;line-height:1.5;resize:vertical}
-.actions{display:flex;flex-wrap:wrap;gap:8px}
-.mail{display:grid;gap:8px}
-.thread{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg)}
-.thread .s{font-weight:600}.thread .d{color:var(--muted);font-size:14px}
-.status{font-size:15px;color:var(--muted)}.status.err{color:var(--bad)}
-.tpl{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:10px;margin-bottom:10px}
-.hidden{display:none}
-@media(max-width:600px){.row>button{grid-template-columns:1.8em minmax(0,1fr)}.meta{grid-column:2;justify-content:flex-start}}
-@media(prefers-reduced-motion:no-preference){.open{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(-4px)}}}
+:focus-visible{outline:3px solid #D8B48A;outline-offset:2px}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(34px,5vw,48px);margin-top:8px}
+.lede{color:#DCE3E6;margin:8px 0 22px;max-width:60ch}
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.stage{all:unset;box-sizing:border-box;cursor:pointer;background:rgba(247,241,230,.07);border:1px solid rgba(247,241,230,.16);border-radius:8px;padding:12px 14px;display:grid;gap:2px;min-height:96px}
+.stage:hover{background:rgba(247,241,230,.12)}
+.stage[aria-pressed=true]{background:#F7F1E6;color:#1B2B4B;border-color:#F7F1E6}
+.stage b{font:400 clamp(30px,4vw,42px)/1 "DM Serif Display",Georgia,serif}
+.stage span{font-weight:600}
+.stage small{font-size:13px;color:inherit;opacity:.8}
+.stage small.due{white-space:nowrap;opacity:1;color:#fff;background:#A4502C;border-radius:999px;padding:1px 8px;justify-self:start}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;margin-top:24px;padding-bottom:40px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.listp{padding:12px}
+.search{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px;margin-bottom:8px}
+.rows{display:grid;gap:2px}
+.row{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 12px;border-radius:8px;border:1px solid transparent}
+.row:hover{background:var(--soft)}
+.row[aria-current=true]{background:var(--soft);border-color:var(--accent)}
+.row .o{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .w{color:var(--muted);font-size:14px;grid-column:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .n{font-size:13px;color:var(--muted);white-space:nowrap;text-align:right;grid-row:1/3;grid-column:2;align-self:center}
+.row .n.due{color:var(--accent);font-weight:700}
+.empty{color:var(--muted);padding:12px}
+.det{padding:clamp(16px,2.4vw,28px);position:sticky;top:12px;display:grid;gap:20px}
+.head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
+.head h2{font-size:clamp(28px,3.4vw,36px)}
+.sub{color:var(--muted);margin-top:6px}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);margin-bottom:8px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:12px}
+label{display:grid;gap:4px;font-size:14px;color:var(--muted);font-weight:600}
+input,select,textarea{min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:16px;width:100%;font-weight:400;color:var(--ink)}
+textarea{line-height:1.5;resize:vertical}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.box{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:10px}
+.box h3{font-size:22px}
+.mail{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg);display:grid;gap:2px}
+.mail .s{font-weight:700}.mail .d{color:var(--muted);font-size:14px}
+a{color:var(--accent);text-underline-offset:3px}
+.msg{font-size:15px;color:var(--muted);margin:0}.msg.err{color:#b23b3b}
+details summary{cursor:pointer;font-weight:600;color:var(--muted);min-height:32px}
+.back{display:none}
+.tplgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px;margin-top:24px;padding-bottom:40px;align-items:start}
+.chipset{display:flex;flex-wrap:wrap;gap:6px}
+.chip{all:unset;cursor:pointer;font-size:14px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.chip:hover{border-color:var(--accent)}
+.preview{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:16px;white-space:pre-wrap;font-size:16px;line-height:1.55}
+.preview .ps{font-weight:700;margin-bottom:10px;display:block}
+.foot{color:var(--muted);font-size:14px;padding-bottom:28px}
+.hidden{display:none!important}
+@media(max-width:860px){.main,.tplgrid{grid-template-columns:minmax(0,1fr)}.det{position:static}
+ .main.picked .listp{display:none}.main:not(.picked) .det{display:none}.back{display:inline-flex}}
+@media(max-width:600px){.pipe{gap:6px}.stage{min-height:74px;padding:8px}.stage span{font-size:13px;line-height:1.2}.stage .dot{display:none}.bar img{flex-basis:100%;margin-right:0;margin-bottom:4px;max-width:150px}.nav{padding:8px 10px}}
+@media(prefers-reduced-motion:no-preference){.det{animation:in .18s ease-out}@keyframes in{from{opacity:.4;transform:translateY(4px)}}}
 </style>
 </head>
 <body>
-<main class="band">
-  <h1>Outreach tracker</h1>
-  <p class="sub">Kestrel Eye Care Jobs. Who to contact, in order, and where each one stands.</p>
-  <div class="tabs" role="tablist">
-    <button class="btn" id="tabList" aria-pressed="true">Contacts</button>
-    <button class="btn" id="tabTpl" aria-pressed="false">Email templates</button>
-    <button class="btn" id="addBtn">Add a contact</button>
+<header class="top">
+ <div class="wrap">
+  <div class="bar">
+   <img src="brand/wordmark-reversed.svg" alt="Kestrel Eye Care Jobs">
+   <button class="nav" id="navPipe" aria-current="true">Pipeline</button>
+   <button class="nav" id="navTpl" aria-current="false">Email templates</button>
+   <button class="btn light" id="addBtn">Add a contact</button>
   </div>
-  <p class="note" id="gate">Every new contact waits for the disclosure conversation. Drafts are only ever saved to Gmail as drafts: nothing is sent from this page. Check the draft is in your eyecarejobs.ca Gmail before sending.</p>
-  <p class="status" id="load">Loading your tracker…</p>
-  <section id="viewList">
-    <div class="counts" id="counts"></div>
-    <div class="chips" id="chips"></div>
-    <div class="list" id="list"></div>
+  <h1 id="title">Outreach</h1>
+  <p class="lede" id="lede">Schools, associations and publications, in the order to contact them. Drafts go to Gmail; nothing sends from here.</p>
+  <div class="pipe" id="pipe"></div>
+ </div>
+ <img class="sky" src="brand/skyline.png" alt="">
+</header>
+<div class="wrap">
+ <p class="msg" id="load" style="margin-top:20px">Loading your contacts…</p>
+ <main class="main" id="viewPipe">
+  <section class="panel listp">
+   <input class="search" id="q" type="search" placeholder="Search organisations and people" aria-label="Search">
+   <div class="rows" id="rows"></div>
   </section>
-  <section id="viewTpl" class="hidden">
-    <h2>Email templates</h2>
-    <p class="sub">Write {first_name}, {organisation} and {detail} where the contact's details should go, and {signature} for the sign off. Changes are saved when you press Save.</p>
-    <div id="tpls"></div>
-  </section>
-</main>
+  <section class="panel det" id="det"></section>
+ </main>
+ <main class="tplgrid hidden" id="viewTpl">
+  <section class="panel listp"><div class="rows" id="tplRows"></div></section>
+  <section class="panel det" id="tplDet"></section>
+ </main>
+ <p class="foot">Kestrel Eye Care Jobs outreach. Private to you. Check each draft is in your eyecarejobs.ca Gmail before sending.</p>
+</div>
 <script>
 {
-const STATUSES=["To research","Ready","Sent","Waiting","Yes","No","Closed"];
+const STAGES=[["To research","#8a95a1"],["Ready","#D8B48A"],["Waiting","#A4502C"],["Yes","#2f6b46"],["Closed","#c9c2b5"]];
 const $=id=>document.getElementById(id);
-function h(tag,props={},...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(props)){if(k==="class")e.className=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(v!==undefined&&v!==null)e.setAttribute(k,v)}for(const c of kids.flat()){if(c==null)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
-function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function addDays(s,n){const[y,m,d]=s.split("-").map(Number);const t=new Date(y,m-1,d+n);return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")}
-function nice(s){if(!s)return"";const[y,m,d]=s.split("-").map(Number);if(!y)return s;return new Date(y,m-1,d).toLocaleDateString("en-CA",{day:"numeric",month:"short"})}
-let db=null,mcp=null,contacts=[],templates=[],openId=null,filter="All",view="list";
-const mailCache={},drafts={};
+const add=(box,...k)=>box.append(...k.flat().filter(x=>x!=null&&x!==false));
+function h(tag,props={},...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(props)){if(k==="class")e.className=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(v!==undefined&&v!==null&&v!==false)e.setAttribute(k,v)}for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=()=>ymd(new Date());
+const addDays=(s,n)=>{const[y,m,d]=s.split("-").map(Number);return ymd(new Date(y,m-1,d+n))};
+const nice=s=>{if(!s)return"";const[y,m,d]=s.split("-").map(Number);if(!d)return s;return new Date(y,m-1,d).toLocaleDateString("en-CA",{day:"numeric",month:"short"})};
+const stageOf=c=>({Sent:"Waiting",No:"Closed"})[c.status]||(STAGES.some(s=>s[0]===c.status)?c.status:"To research");
+const colour=st=>(STAGES.find(s=>s[0]===st)||STAGES[0])[1];
+const isDue=c=>stageOf(c)==="Waiting"&&c.followUp&&c.followUp<=today();
+let db=null,mcp=null,contacts=[],templates=[],sel=null,tplSel=null,stage=null,view="pipe",composer=null,q="";
+const mailNow={};
 
-function fill(t,c){const sig=(templates.find(x=>x.id==="signature")||{}).body||"";return(t||"").replaceAll("{first_name}",c.firstName||c.contact||"there").replaceAll("{organisation}",c.org||"").replaceAll("{detail}",c.detail||"").replaceAll("{signature}",sig)}
-function isDue(c){return c.followUp&&c.followUp<=today()&&["Sent","Waiting"].includes(c.status)}
+function sig(){return(templates.find(t=>t.id==="signature")||{}).body||""}
+function fill(t,c){return(t||"").replaceAll("{first_name}",c.firstName||"there").replaceAll("{organisation}",c.org||"").replaceAll("{detail}",c.detail||"").replaceAll("{signature}",sig())}
+const byOrder=(a,b)=>(a.order??99)-(b.order??99);
 
-function renderCounts(){const box=$("counts");box.replaceChildren();const due=contacts.filter(isDue).length;
- const items=[["Ready",contacts.filter(c=>c.status==="Ready").length],["Waiting for a reply",contacts.filter(c=>["Sent","Waiting"].includes(c.status)).length],["Follow ups due",due],["Said yes",contacts.filter(c=>c.status==="Yes").length]];
- for(const[l,n]of items)box.append(h("div",{},h("b",{},n),h("span",{},l)))}
-function renderChips(){const box=$("chips");box.replaceChildren();for(const f of["All","Due",...STATUSES]){box.append(h("button",{class:"btn","aria-pressed":String(filter===f),onclick:()=>{filter=f;render()}},f))}}
-function shown(){let l=[...contacts].sort((a,b)=>(a.order??99)-(b.order??99));if(filter==="Due")return l.filter(isDue);if(filter!=="All")return l.filter(c=>c.status===filter);return l}
+function renderPipe(){const box=$("pipe");box.replaceChildren();
+ for(const[name,col]of STAGES){const n=contacts.filter(c=>stageOf(c)===name).length;const due=name==="Waiting"?contacts.filter(isDue).length:0;
+  box.append(h("button",{class:"stage","aria-pressed":String(stage===name),onclick:()=>{stage=stage===name?null:name;view="pipe";render()}},
+   h("span",{},h("i",{class:"dot",style:"background:"+col}),name),h("b",{},n),due?h("small",{class:"due"},due+" due"):h("small",{},stage===name?"Showing these":"")))}}
 
-function render(){renderCounts();renderChips();const box=$("list");box.replaceChildren();const l=shown();
- if(!l.length)box.append(h("p",{class:"status"},contacts.length?"Nothing here for this filter.":"No contacts yet. Press Add a contact to start."));
- for(const c of l){const due=isDue(c);
-  const meta=h("div",{class:"meta"},h("span",{class:"pill "+(c.status==="Yes"?"yes":c.status==="No"?"no":c.status==="Closed"?"closed":"")},c.status||"To research"),
-   c.followUp&&["Sent","Waiting"].includes(c.status)?h("span",{class:"pill"+(due?" due":"")},(due?"Follow up due ":"Follow up ")+nice(c.followUp)):null,
-   c.when?h("span",{class:"pill"},c.when):null);
-  const head=h("button",{"aria-expanded":String(openId===c.id),onclick:()=>{openId=openId===c.id?null:c.id;render()}},
-   h("span",{class:"num"},c.order??""),h("span",{},h("div",{class:"org"},c.org||"Untitled"),h("div",{class:"who"},[c.contact,c.ask].filter(Boolean).join(" · "))),meta);
-  const row=h("div",{class:"row"},head);if(openId===c.id)row.append(detail(c));box.append(row)}
- $("viewList").classList.toggle("hidden",view!=="list");$("viewTpl").classList.toggle("hidden",view!=="tpl");
- $("tabList").setAttribute("aria-pressed",String(view==="list"));$("tabTpl").setAttribute("aria-pressed",String(view==="tpl"))}
+function nextLine(c){const st=stageOf(c);if(st==="Waiting"&&c.followUp)return[(isDue(c)?"Follow up due ":"Follow up ")+nice(c.followUp),isDue(c)];
+ if(c.lastMail&&c.lastMail.date)return["Last email "+String(c.lastMail.date).slice(0,16),false];return[c.when||st,false]}
 
-function field(label,key,c,type="text"){const inp=type==="select"?h("select",{},...STATUSES.map(s=>h("option",{value:s},s))):type==="tplsel"?h("select",{},h("option",{value:""},"None"),...templates.filter(t=>t.id!=="signature").map(t=>h("option",{value:t.id},t.name))):type==="area"?h("textarea",{style:"min-height:90px"}):h("input",{type});
- inp.value=c[key]||"";inp.dataset.k=key;return h("label",{},label,inp)}
+function renderRows(){const box=$("rows");box.replaceChildren();
+ let l=[...contacts].sort(byOrder);if(stage)l=l.filter(c=>stageOf(c)===stage);
+ if(q)l=l.filter(c=>[c.org,c.contact,c.notes].join(" ").toLowerCase().includes(q));
+ if(!l.length){box.append(h("p",{class:"empty"},contacts.length?"No contacts match.":"No contacts yet. Press Add a contact."));return}
+ for(const c of l){const[nl,due]=nextLine(c);
+  box.append(h("button",{class:"row","aria-current":String(sel===c.id),onclick:()=>{sel=c.id;composer=null;render();if(innerWidth<=860)scrollTo({top:0})}},
+   h("span",{class:"o"},h("i",{class:"dot",style:"background:"+colour(stageOf(c))}),c.org||"Untitled"),
+   h("span",{class:"w"},[c.contact,c.ask].filter(Boolean).join(", ")||"No contact yet"),
+   h("span",{class:"n"+(due?" due":"")},nl)))}}
 
-function detail(c){const wrap=h("div",{class:"open"});
- const form=h("div",{class:"grid"},field("Organisation","org",c),field("Contact name","contact",c),field("First name for emails","firstName",c),field("Email address","email",c,"email"),
-  field("Kind","kind",c),field("What we ask for","ask",c),field("Detail for the email (page name or topic)","detail",c),field("Template","template",c,"tplsel"),
-  field("Status","status",c,"select"),field("When","when",c),field("Sent on","sent",c,"date"),field("Follow up on","followUp",c,"date"),field("Order","order",c,"number"));
- const notes=field("Notes and outcome","notes",c,"area");
- const msg=h("p",{class:"status"});
- const save=async()=>{const o={...c};for(const el of wrap.querySelectorAll("[data-k]")){o[el.dataset.k]=el.dataset.k==="order"?(el.value===""?null:Number(el.value)):el.value}await put(o,msg)};
- const sentToday=async()=>{const o={...c,status:"Waiting",sent:today(),followUp:addDays(today(),14)};await put(o,msg)};
- const del=h("button",{class:"btn",onclick:async(e)=>{if(e.currentTarget.dataset.sure){try{await db.doc("contacts/"+c.id).delete();openId=null}catch(err){msg.textContent="Could not delete: "+(err.message||err)}}else{e.currentTarget.dataset.sure="1";e.currentTarget.textContent="Press again to delete"}}},"Delete");
- wrap.append(form,notes,h("div",{class:"actions"},h("button",{class:"btn primary",onclick:save},"Save changes"),h("button",{class:"btn",onclick:sentToday},"Mark as sent today"),del),msg,mailBox(c),draftBox(c));
- return wrap}
+async function save(c,patch){Object.assign(c,patch);if(!db)return;try{await db.doc("contacts/"+c.id).set({...c})}catch(e){flash("Could not save: "+(e.message||e),true)}}
+function flash(t,err){const m=$("detMsg");if(m){m.textContent=t;m.className="msg"+(err?" err":"")}}
 
-async function put(o,msg){if(!db){msg.textContent="Saving needs the tracker to be signed in.";return}try{msg.textContent="Saving…";await db.doc("contacts/"+o.id).set(o);msg.textContent="Saved."}catch(err){msg.className="status err";msg.textContent="Could not save: "+(err.message||err)}}
+function input(c,key,label,type="text",opts){let el;
+ if(type==="select"){el=h("select",{id:"f-"+key},...opts.map(([v,t])=>h("option",{value:v},t)))}
+ else if(type==="area"){el=h("textarea",{id:"f-"+key,rows:"4"})}else el=h("input",{id:"f-"+key,type});
+ el.value=key==="status"?stageOf(c):(c[key]??"");
+ el.addEventListener("change",()=>{const v=key==="order"?(el.value===""?null:Number(el.value)):el.value;const p={[key]:v};
+  if(key==="status"&&v==="Waiting"&&!c.followUp)p.followUp=addDays(today(),14);save(c,p).then(()=>flash("Saved."));render()});
+ return h("label",{},label,el)}
 
-function gmailQuery(c){return c.email?`from:${c.email} OR to:${c.email}`:`"${(c.org||"").replace(/"/g,"")}"`}
-function mailBox(c){const box=h("div",{class:"mail"},h("h2",{},"Latest in Gmail"));const out=h("div",{class:"mail"});const st=h("p",{class:"status"});
- const show=()=>{out.replaceChildren();const r=mailCache[c.id];if(!r)return;if(!r.length){out.append(h("p",{class:"status"},"No emails found for "+gmailQuery(c)+"."));return}
-  for(const t of r){const m=(t.messages&&t.messages[t.messages.length-1])||{};const subj=t.subject||m.subject||"(no subject)";const url=t.viewUrl||m.viewUrl||"";
-   const card=h("div",{class:"thread"},h("div",{class:"s"},subj),h("div",{class:"d"},[m.sender||t.sender||"",m.date||t.date||""].filter(Boolean).join(" · ")),h("div",{},t.snippet||m.snippet||""));
-   if(/^https:\/\//.test(url))card.append(h("a",{href:url,target:"_blank",rel:"noopener"},"Open in Gmail"));out.append(card)}};
- const btn=h("button",{class:"btn",onclick:async()=>{if(!mcp){st.className="status err";st.textContent="Gmail isn't connected for this page. Open it in Claude while signed in, and allow Gmail when asked.";return}
-  btn.disabled=true;st.className="status";st.textContent="Checking Gmail…";
-  try{const res=await mcp.callTool("Gmail","search_threads",{query:gmailQuery(c),pageSize:3,view:"THREAD_VIEW_SUMMARY"});const p=res&&res.payload||{};mailCache[c.id]=Array.isArray(p.threads)?p.threads:[];st.textContent="Checked just now.";show()}
-  catch(err){st.className="status err";st.textContent="Couldn't check Gmail: "+(err.message||err.code||err)}finally{btn.disabled=false}}},"Check Gmail");
- box.append(h("p",{class:"status"},c.email?"Looks for emails to or from "+c.email+".":"Add an email address for an exact match. Until then it searches for the organisation's name."),h("div",{class:"actions"},btn),st,out);show();return box}
+function renderDet(){const box=$("det");box.replaceChildren();const c=contacts.find(x=>x.id===sel);
+ if(!c){box.append(h("h3",{},"Pick a contact"),h("p",{class:"msg"},"Choose someone from the list to see where things stand, check Gmail or draft an email."));return}
+ const tplOpts=[["","No template"],...templates.filter(t=>t.id!=="signature").sort(byOrder).map(t=>[t.id,t.name])];
+ add(box,
+  h("button",{class:"btn back",onclick:()=>{sel=null;render()}},"Back to the list"),
+  h("div",{class:"head"},h("div",{},c.kind?h("span",{class:"tag"},c.kind):null,h("h2",{},c.org||"Untitled"),
+    h("p",{class:"sub"},[c.contact||"No contact name yet",c.email].filter(Boolean).join(", "))),
+   h("div",{class:"acts"},h("button",{class:"btn go",onclick:()=>{composer=composer?null:{tpl:c.template||""};renderDet()}},composer?"Close draft":"Draft an email"))),
+  h("div",{class:"facts"},input(c,"status","Stage","select",STAGES.map(s=>[s[0],s[0]])),input(c,"followUp","Follow up on","date"),input(c,"sent","Last sent","date"),input(c,"template","Email template","select",tplOpts)),
+  h("div",{class:"acts"},h("button",{class:"btn",onclick:()=>{save(c,{status:"Waiting",sent:today(),followUp:addDays(today(),14)}).then(()=>flash("Marked as sent today. Follow up set for "+nice(addDays(today(),14))+"."));render()}},"Mark as sent today"),
+   h("button",{class:"btn",id:"gmailBtn",onclick:()=>checkGmail(c)},"Check Gmail")),
+  h("p",{class:"msg",id:"detMsg","aria-live":"polite"}),
+  composer?draftBox(c):null,
+  mailBox(c),
+  h("div",{class:"box"},h("h3",{},"Notes"),input(c,"notes","What happened, what's next","area")),
+  h("details",{class:"box"},h("summary",{},"Contact details"),h("div",{class:"facts"},
+   input(c,"org","Organisation"),input(c,"contact","Contact name"),input(c,"firstName","Greeting name (Hi ...)"),input(c,"email","Email address","email"),
+   input(c,"kind","Type"),input(c,"ask","What we ask for"),input(c,"detail","Detail for the email"),input(c,"when","When to contact"),input(c,"order","Order","number")),
+   h("div",{class:"acts",style:"margin-top:12px"},h("button",{class:"btn",onclick:async e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure="1";b.textContent="Press again to delete";return}
+    try{await db.doc("contacts/"+c.id).delete();sel=null}catch(err){flash("Could not delete: "+(err.message||err),true)}}},"Delete contact"))))}
 
-function draftBox(c){const box=h("div",{class:"mail"},h("h2",{},"Draft an email"));const t=templates.find(x=>x.id===c.template);
- if(!t){box.append(h("p",{class:"status"},"Choose a template above and save, then a draft can be filled in here."));return box}
- const d=drafts[c.id]||(drafts[c.id]={subject:fill(t.subject,c),body:fill(t.body,c)});
- const subj=h("input",{type:"text"});subj.value=d.subject;subj.addEventListener("input",()=>d.subject=subj.value);
- const body=h("textarea",{});body.value=d.body;body.addEventListener("input",()=>d.body=body.value);
- const st=h("p",{class:"status"});
- const reset=h("button",{class:"btn",onclick:()=>{delete drafts[c.id];render()}},"Refill from template");
- const go=h("button",{class:"btn primary",onclick:async()=>{if(!c.email){st.className="status err";st.textContent="Add an email address and save first.";return}
-  if(!mcp){st.className="status err";st.textContent="Gmail isn't connected for this page.";return}
-  go.disabled=true;st.className="status";st.textContent="Saving the draft in Gmail…";
-  try{const res=await mcp.callTool("Gmail","create_draft",{to:[c.email],subject:d.subject,body:d.body});const p=res&&res.payload||{};st.replaceChildren("Draft saved in Gmail. Read it there before you send. ");
-   if(/^https:\/\//.test(p.viewUrl||""))st.append(h("a",{href:p.viewUrl,target:"_blank",rel:"noopener"},"Open the draft"))}
-  catch(err){st.className="status err";st.textContent="Couldn't save the draft: "+(err.message||err.code||err)}finally{go.disabled=false}}},"Create draft in Gmail");
- box.append(h("p",{class:"status"},"Filled from “"+t.name+"”. Edit it here, or change the template for everyone."),h("label",{},"Subject",subj),h("label",{},"Email",body),h("div",{class:"actions"},go,reset),st);return box}
+function mailBox(c){const r=mailNow[c.id];const lm=c.lastMail;const box=h("div",{class:"box"},h("h3",{},"Latest email"));
+ if(r&&r.length){for(const t of r)box.append(mailCard(t))}
+ else if(r)box.append(h("p",{class:"msg"},"Nothing found in Gmail for "+(c.email||c.org)+"."))
+ else if(lm)box.append(mailCard(lm),h("p",{class:"msg"},"From your last check. Press Check Gmail for the newest."));
+ else box.append(h("p",{class:"msg"},c.email?"Press Check Gmail to see your latest emails with "+c.email+".":"Add their email address under Contact details for an exact match. Until then, Check Gmail searches for the organisation's name."));
+ return box}
+function mailCard(t){const card=h("div",{class:"mail"},h("span",{class:"s"},t.subject||"(no subject)"),h("span",{class:"d"},[t.from,t.date].filter(Boolean).join(", ")),t.snippet?h("span",{},t.snippet):null);
+ if(/^https:\/\//.test(t.url||""))card.append(h("a",{href:t.url,target:"_blank",rel:"noopener"},"Open in Gmail"));return card}
 
-function renderTpls(){const box=$("tpls");box.replaceChildren();const l=[...templates].sort((a,b)=>(a.order??99)-(b.order??99));
- if(!l.length)box.append(h("p",{class:"status"},"No templates saved yet."));
- for(const t of l){const name=h("input",{type:"text"});name.value=t.name||"";const subj=h("input",{type:"text"});subj.value=t.subject||"";const body=h("textarea",{});body.value=t.body||"";const st=h("p",{class:"status"});
-  const save=h("button",{class:"btn primary",onclick:async()=>{if(!db)return;try{await db.doc("templates/"+t.id).set({...t,name:name.value,subject:subj.value,body:body.value});st.textContent="Saved."}catch(err){st.className="status err";st.textContent="Could not save: "+(err.message||err)}}},"Save");
-  box.append(h("div",{class:"tpl"},h("label",{},"Name",name),t.id==="signature"?null:h("label",{},"Subject",subj),h("label",{},t.id==="signature"?"Sign off":"Email",body),h("div",{class:"actions"},save),st))}}
+async function checkGmail(c){if(!mcp){flash("Gmail isn't connected here. Open this page in Claude and allow Gmail when asked.",true);return}
+ const b=$("gmailBtn");b.disabled=true;flash("Checking Gmail…");
+ const query=c.email?`from:${c.email} OR to:${c.email}`:`"${(c.org||"").replace(/"/g,"")}"`;
+ try{const res=await mcp.callTool("Gmail","search_threads",{query,pageSize:3,view:"THREAD_VIEW_SUMMARY"});const th=(res&&res.payload&&res.payload.threads)||[];
+  mailNow[c.id]=th.map(t=>{const m=(t.messages||[]).at(-1)||{};return{subject:String(m.subject||t.subject||""),from:String(m.sender||""),date:String(m.date||""),snippet:String(m.snippet||t.snippet||""),url:String(t.viewUrl||m.viewUrl||"")}});
+  if(mailNow[c.id][0])await save(c,{lastMail:{...mailNow[c.id][0],snippet:""}});flash("Checked just now.");renderDet()}
+ catch(e){flash("Couldn't check Gmail: "+(e.message||e.code||e),true);b.disabled=false}}
 
-$("tabList").addEventListener("click",()=>{view="list";render()});
-$("tabTpl").addEventListener("click",()=>{view="tpl";renderTpls();render()});
-$("addBtn").addEventListener("click",async()=>{if(!db)return;const id="c"+Date.now();const max=Math.max(0,...contacts.map(c=>Number(c.order)||0));
- try{await db.doc("contacts/"+id).set({id,order:max+1,org:"New contact",status:"To research"});openId=id;filter="All";view="list"}catch(err){$("load").textContent="Could not add: "+(err.message||err)}});
+function draftBox(c){const box=h("div",{class:"box"},h("h3",{},"Draft an email"));
+ const pick=h("select",{id:"d-tpl"},h("option",{value:""},"Choose a template"),...templates.filter(t=>t.id!=="signature").sort(byOrder).map(t=>h("option",{value:t.id},t.name)));
+ pick.value=composer.tpl;
+ const fillIn=()=>{const t=templates.find(x=>x.id===pick.value);composer.subject=t?fill(t.subject,c):"";composer.body=t?fill(t.body,c):""};
+ if(composer.subject===undefined)fillIn();
+ const subj=h("input",{id:"d-subj",type:"text"});subj.value=composer.subject;subj.addEventListener("input",()=>composer.subject=subj.value);
+ const body=h("textarea",{id:"d-body",rows:"14"});body.value=composer.body;body.addEventListener("input",()=>composer.body=body.value);
+ pick.addEventListener("change",()=>{composer.tpl=pick.value;fillIn();subj.value=composer.subject;body.value=composer.body});
+ const go=h("button",{class:"btn go",onclick:async()=>{if(!c.email){flash("Add their email address under Contact details first.",true);return}
+  if(!mcp){flash("Gmail isn't connected here.",true);return}go.disabled=true;flash("Saving the draft in Gmail…");
+  try{const res=await mcp.callTool("Gmail","create_draft",{to:[c.email],subject:composer.subject,body:composer.body});const u=(res&&res.payload&&res.payload.viewUrl)||"";
+   const m=$("detMsg");m.className="msg";m.replaceChildren("Draft saved in Gmail. Read it there, then send. ");if(/^https:\/\//.test(u))m.append(h("a",{href:u,target:"_blank",rel:"noopener"},"Open the draft"))}
+  catch(e){flash("Couldn't save the draft: "+(e.message||e.code||e),true)}finally{go.disabled=false}}},"Save as Gmail draft");
+ box.append(h("label",{},"Template",pick),h("label",{},"Subject",subj),h("label",{},"Email",body),h("div",{class:"acts"},go),
+  h("p",{class:"msg"},"Edits here are for this email only. To change it for everyone, use Email templates."));return box}
+
+function renderTpl(){const rows=$("tplRows");rows.replaceChildren();const l=[...templates].sort(byOrder);
+ if(!tplSel&&l[0])tplSel=l[0].id;
+ for(const t of l)rows.append(h("button",{class:"row","aria-current":String(tplSel===t.id),onclick:()=>{tplSel=t.id;renderTpl()}},h("span",{class:"o"},t.name||t.id),h("span",{class:"w"},t.id==="signature"?"Added where {signature} appears":(t.subject||"No subject"))));
+ const box=$("tplDet");box.replaceChildren();const t=templates.find(x=>x.id===tplSel);if(!t){box.append(h("p",{class:"msg"},"No templates yet."));return}
+ const sample=contacts.find(c=>c.template===t.id)||{firstName:"Robert",org:"Opticians Association of Canada",detail:"opticians across Canada"};
+ const name=h("input",{id:"t-name",type:"text"});name.value=t.name||"";
+ const subj=h("input",{id:"t-subj",type:"text"});subj.value=t.subject||"";
+ const body=h("textarea",{id:"t-body",rows:"14"});body.value=t.body||"";
+ const pv=h("div",{class:"preview"});const st=h("p",{class:"msg","aria-live":"polite"});
+ const draw=()=>{pv.replaceChildren(t.id==="signature"?"":h("span",{class:"ps"},fill(subj.value,sample)),fill(body.value,sample))};
+ for(const el of[subj,body])el.addEventListener("input",draw);draw();
+ const ins=k=>h("button",{class:"chip",onclick:()=>{const s=body.selectionStart??body.value.length;body.setRangeText(k,s,body.selectionEnd??s,"end");body.focus();draw()}},k);
+ add(box,h("div",{},h("h2",{},t.name||"Template"),h("p",{class:"sub"},t.id==="signature"?"Your sign off, used wherever a template says {signature}.":"Used by "+contacts.filter(c=>c.template===t.id).length+" contact(s).")),
+  t.id==="signature"?null:h("label",{},"Name in the list",name),t.id==="signature"?null:h("label",{},"Subject",subj),
+  h("label",{},"Email",body),h("div",{class:"chipset"},h("span",{class:"msg"},"Insert:"),["{first_name}","{organisation}","{detail}","{signature}"].map(ins)),
+  h("div",{class:"acts"},h("button",{class:"btn go",onclick:async()=>{try{await db.doc("templates/"+t.id).set({...t,name:name.value,subject:subj.value,body:body.value});st.textContent="Saved. New drafts use this version."}catch(e){st.className="msg err";st.textContent="Could not save: "+(e.message||e)}}},"Save template")),st,
+  h("div",{class:"box"},h("h3",{},"Preview"),h("p",{class:"msg"},"Filled in for "+(sample.org||"a sample contact")+"."),pv))}
+
+function render(){renderPipe();
+ $("viewPipe").classList.toggle("hidden",view!=="pipe");$("viewTpl").classList.toggle("hidden",view!=="tpl");
+ $("navPipe").setAttribute("aria-current",String(view==="pipe"));$("navTpl").setAttribute("aria-current",String(view==="tpl"));
+ if(view==="pipe"){$("viewPipe").classList.toggle("picked",!!sel);renderRows();renderDet()}else renderTpl()}
+
+$("navPipe").onclick=()=>{view="pipe";render()};
+$("navTpl").onclick=()=>{view="tpl";render()};
+$("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();renderRows()});
+$("addBtn").onclick=async()=>{if(!db)return;const id="c"+Date.now();const max=Math.max(0,...contacts.map(c=>Number(c.order)||0));
+ try{await db.doc("contacts/"+id).set({id,order:max+1,org:"New contact",status:"To research"});sel=id;stage=null;view="pipe";composer=null}catch(e){$("load").textContent="Could not add: "+(e.message||e)}};
 render();
 
 (async()=>{const timer=setTimeout(()=>{$("load").textContent="Still loading. If this stays, open the page in Claude while signed in."},10000);
  try{db=await claude.use("db")}catch(e){db=null}
- if(!db){clearTimeout(timer);$("load").textContent="Sign in to Claude to see and save your tracker.";return}
- db.collection("contacts").onSnapshot(s=>{clearTimeout(timer);$("load").textContent="";contacts=s.docs.map(d=>({...d.data(),id:d.data().id||d.id}));render()},err=>{clearTimeout(timer);$("load").textContent="Couldn't load contacts: "+(err.message||err)});
- db.collection("templates").onSnapshot(s=>{templates=s.docs.map(d=>({...d.data(),id:d.data().id||d.id}));if(view==="tpl")renderTpls();render()},()=>{});
+ if(!db){clearTimeout(timer);$("load").textContent="Sign in to Claude to see and save your contacts.";return}
+ db.collection("contacts").onSnapshot(s=>{clearTimeout(timer);$("load").classList.add("hidden");contacts=s.docs.map(d=>({...d.data(),id:d.data().id||d.id}));
+  if(view==="pipe"){renderPipe();renderRows();if(!document.activeElement||!$("det").contains(document.activeElement))renderDet()}},
+  e=>{clearTimeout(timer);$("load").textContent="Couldn't load contacts: "+(e.message||e)});
+ db.collection("templates").onSnapshot(s=>{templates=s.docs.map(d=>({...d.data(),id:d.data().id||d.id}));if(view==="tpl"){if(!$("tplDet").contains(document.activeElement))renderTpl()}else if(!$("det").contains(document.activeElement))renderDet()},()=>{});
  try{mcp=await claude.use("mcp")}catch(e){mcp=null}
 })();
 }
