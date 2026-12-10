@@ -94,17 +94,17 @@ If they publish the article: ask first whether a summary is allowed (some public
 
 ### Contact form version (Steve, 10th December 2026)
 
-Steve is sending this through the contact form on eyecarebusiness.ca, not by email. Changes from the email: no named greeting (the editor is not known), no mailing address or unsubscribe line (they are replying to Steve, not receiving a mailing), shorter so it fits a form box, and the link without tracking (forms often strip or flag long links). Fields: Name, Email (Steve's eyecarejobs.ca address), Company "Kestrel Eye Care Jobs", Subject "Article idea for Independent Sightlines". Save a copy of what was sent, since a form leaves no sent email.
+Steve is sending this through the contact form on eyecarebusiness.ca, not by email. Changes from the email: no named greeting (the editor is not known), no mailing address or unsubscribe line (they are replying to Steve, not receiving a mailing), shorter so it fits a form box, and the link without tracking (forms often strip or flag long links). Fields: Name, Email (Steve's eyecarejobs.ca address), Company "Kestrel Eye Care Jobs", Subject "Article idea for Eye Care Business Canada". Save a copy of what was sent, since a form leaves no sent email.
 
 > Hello,
 >
 > I'm the founder of Kestrel Eye Care Jobs (eyecarejobs.ca), a Canada wide job board for eye care where every job shows its pay. Kestrel is built in Canada, for Canadian eye care. Our aim is to help people who want to work in eye care find the clinics that need them, and to help build a stronger eye care workforce across the country. We're officially launching in early 2027.
 >
-> I'd like to offer Independent Sightlines a practical piece for independent owners across Canada on competing for staff: typical pay for eye care roles in each province from Job Bank, where the pay posting rules stand now that a growing number of provinces ask for pay in job ads (and why showing pay is good practice everywhere), and what candidates look for before they apply. Other angles I could write instead: how pay for eye care roles moved from 2025 to 2026, or how independents can bring new people into the profession. I'd be glad to write it, with no promotion in the body, or to share the figures if you'd rather write it yourselves. With your permission, I'd also post a short summary on our blog linking to the full article on your site.
+> I'd like to offer Eye Care Business Canada a practical piece for independent owners across Canada on competing for staff: typical pay for eye care roles in each province from Job Bank, where the pay posting rules stand now that a growing number of provinces ask for pay in job ads (and why showing pay is good practice everywhere), and what candidates look for before they apply. Other angles I could write instead: how pay for eye care roles moved from 2025 to 2026, or how independents can bring new people into the profession. I'd be glad to write it, with no promotion in the body, or to share the figures if you'd rather write it yourselves. I wondered whether it might suit Independent Sightlines, or NextGEN Canada for the angle on new people, but you'll know best where it fits. With your permission, I'd also post a short summary on our blog linking to the full article on your site.
 >
 > Our pay table by province is at eyecarejobs.ca/resources if it's useful.
 >
-> If it isn't a fit, no problem at all. Could you pass this to whoever edits Independent Sightlines?
+> If it isn't a fit, no problem at all. Could you pass this to your editor?
 >
 > Thanks,
 > [Your name]
@@ -114,3 +114,5 @@ Steve is sending this through the contact form on eyecarebusiness.ca, not by ema
 **Changed the same day (Steve):** the publication looks at Canada as a whole, so the pitch now leads with a national piece (competing for staff as an independent, pay by province, pay posting rules, what candidates look for) and offers 2 other angles, with the Ontario rules as one part instead of the whole piece. Before writing, check each province's pay posting rules again on the government sites; only British Columbia and Ontario are confirmed in this repository.
 
 **Changed 10th December 2026 (Steve):** the message now says Kestrel officially launches in early 2027, and the provinces are no longer named in the pitch; the province by province check is in `docs/marketing/pay-posting-rules-by-province-2026-12.md`.
+
+**Changed 10th December 2026 (Steve):** the pitch now goes to the editor of Eye Care Business Canada, naming Independent Sightlines and NextGEN Canada as possible homes, with the subject "Article idea for Eye Care Business Canada". Before sending, Steve checks whether Independent Sightlines is a sponsored section; if it is, drop its name from the message.

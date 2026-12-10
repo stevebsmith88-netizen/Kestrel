@@ -91,3 +91,16 @@ Buying links or "backlink packages", link exchanges at scale, comment spam, fake
 1. **Now (no gate):** take a baseline of Backlinks in Bing and Google. Submit to a few quality directories. Keep the pages above accurate.
 2. **After Gate A:** association and school requests, the hiring summary pitch, and read the community rules.
 3. **Near launch:** the Reddit moderator messages, then the posts.
+
+## Article and link targets, in order (Steve, 10th December 2026)
+
+Agreed with Steve after drafting the first pitch (`docs/marketing/partner-enquiry-email.md`). All of it waits for Gate A, the disclosure conversation. Send 1 pitch at a time and give each about 2 weeks before moving on, since offering the same idea to competing magazines at once is poor form.
+
+| Order | Where | Ask |
+| --- | --- | --- |
+| 1 | VuePoint IDS: Eye Care Business Canada, Optik, NextGEN Canada | An article, the editor choosing the title (Independent Sightlines or NextGEN Canada named as possible homes) |
+| 2 | Optical Prism | An article |
+| 3 | Optometry and opticianry schools (Waterloo, the college programs) | A link on career pages for graduates |
+| 4 | Provincial optometry and optician associations | A link on resources pages or a member newsletter mention |
+
+Checks before each pitch: is the section sponsored by a supplier or buying group (if so, pitch the editor and leave the section out), and does the publication run its own job ads (Optik does). The province by province pay rules check behind the pitch is `docs/marketing/pay-posting-rules-by-province-2026-12.md`.
