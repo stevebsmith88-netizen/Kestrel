@@ -110,3 +110,19 @@ Agreed with Steve after drafting the first pitch (`docs/marketing/partner-enquir
 Checks before each pitch: is the publication on the do not pitch list in `docs/marketing/vuepoint-reply-2026-12.md`, is the section sponsored by a supplier or buying group (if so, pitch the editor and leave the section out), and does the publication run its own job ads (Optik does). The province by province pay rules check behind the pitch is `docs/marketing/pay-posting-rules-by-province-2026-12.md`.
 
 The dated action plan and tracker for all of this is `docs/marketing/outreach-action-plan-2026-12.md` (10th December 2026).
+
+## Competitor backlink research in Bing Webmaster Tools (Steve, 10th December 2026)
+
+Bing's Backlinks tool can show links to other sites. Looking at who links to a competitor is fine: it reads Bing's index, not the competitor's listings, so it is not the automated collection the non negotiables rule out.
+
+Sites to compare (niche eye care first):
+- jobs4ecps.ca (Jobs4ECPs)
+- ojobs.ca (OJobs)
+- opto.ca (the CAO, for its job board pages)
+- optiknow.ca and eyecarebusiness.ca (VuePoint classifieds; for research only, they are on the do not pitch list)
+- opticalprism.ca (its classifieds)
+- eluta.ca (general Canadian board on /compare, for contrast)
+
+What to look for in each export: school career and student pages, association resources pages, "where to find a job" lists, directories, forum threads and news mentions. Each linking page that also suits Kestrel goes in the tracker in `outreach-action-plan-2026-12.md`. Skip anything that looks paid, spammy or like a link exchange.
+
+Anchor text: note how other sites describe each board (brand name, "eye care jobs", "optometry jobs"). Kestrel asks for its full name, "Kestrel Eye Care Jobs", as the link text, never just "Eye Care Jobs" (brand rule, 26th November 2026).
