@@ -11,6 +11,34 @@ Written for Steve on 10th December 2026, assuming the only outreach done so far 
 
 **Gate A, the disclosure conversation.** Every draft says it waits for this. Steve has now contacted 2 publishers, so: if the conversation has happened, tell Claude so CLAUDE.md can record it and the rest of this plan is unlocked; if it has not, hold everything below until it has, because these are people in the same industry as Eye Recommend.
 
+## Order of outreach (Steve asked, 10th December 2026)
+
+Easiest yeses and proven targets first: places that already link to Jobs4ECPs (Bing, 10th December 2026) come early. Templates: `outreach-email-templates.md`.
+
+| # | Who | Template | When |
+| --- | --- | --- | --- |
+| 0 | Disclosure conversation | | Before anything below |
+| 1 | Optical Prism, Suzanne Lacorte | Follow up (7) if no reply | Week of 5th January 2027 |
+| 2 | Robert Dalton, OAC | Conversation (2) | Week of 5th January |
+| 3 | Canadian New ODs | `new-ods-pitch-2026-12.md` | Week of 5th January |
+| 4 | University of Manitoba Career Services (links to Jobs4ECPs) | Listing (1) | Week of 5th January |
+| 5 | Seneca Polytechnic (links to Jobs4ECPs) | Listing (1) | Week of 12th January |
+| 6 | OptiBoard: account, read rules, start helping, no links | | Week of 12th January, then weekly |
+| 7 | University of Waterloo Optometry (career services, student society) | Listing (1) | Week of 19th January |
+| 8 | Georgian College opticianry | Listing (1) | Week of 19th January |
+| 9 | NAIT and Nova Scotia Community College opticianry | Listing (1) | Week of 26th January |
+| 10 | Canadian student clubs at US optometry schools | Listing (1) | Week of 26th January |
+| 11 | Provincial optometry and optician associations, 1 a week | Listing (1) or Conversation (2) | February |
+| 12 | Canadian Association of Optometry Students (has classifieds) | Article (3), competitor version | February |
+| 13 | Newcomer and bridging programs | Newcomer (4) | February |
+| 14 | Provincial career profiles (OCCinfo, WorkBC) | Listing (1) | February |
+| 15 | Everyone who said yes | Launch note (9) | Launch day |
+| 16 | Canadian business and HR press | Media (6) | Launch week |
+| 17 | Suppliers' practice resources | Supplier (5) | After launch |
+| 18 | Spring events and podcasts | | Decide by end of February |
+
+Also in January: publish the pay posting rules by province page, once each rule is confirmed, so later emails have something to point to.
+
 ## The rules for every contact
 
 - 1 organisation at a time per kind (never 2 competing magazines at once), and no more than 2 or 3 new contacts a week, so each gets a proper reply.
