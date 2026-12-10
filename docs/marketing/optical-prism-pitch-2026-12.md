@@ -5,6 +5,7 @@ Target 2 in `docs/marketing/backlinks-plan.md`, after VuePoint declined (`docs/m
 ## What we know (web search, 10th December 2026; Steve to confirm on opticalprism.ca)
 
 - Published 10 times a year by Quince Communications. Publisher and Editor in Chief: Suzanne Lacorte. Associate Publisher: Nick Samson.
+- **Send the pitch to Suzanne Lacorte (editorial), not Kathleen Irish.** Kathleen handles advertising sales (kirish@opticalprism.ca, from the site, 10th December 2026); an article pitch sent to sales reads as an advertising enquiry. Use Suzanne's address from the masthead or the site's editorial contact. Kathleen is the contact only if Steve ever decides to advertise, after launch.
 - Each issue credits outside contributors (opticians and optometrists), so contributed articles look normal for them.
 - It has a copy editor and translator, so some content is in French. Kestrel is in English only for now and takes no Quebec jobs; if asked, say French is planned.
 - **They run their own classifieds** (Steve, 10th December 2026). The pitch says so up front, describes Kestrel as an applicant tracking system for eye care, and offers the article as help for anyone writing a job ad, their own classifieds customers included. Expect the same answer VuePoint gave; if it comes, reply in the same friendly way and add them to a do not pitch list.
