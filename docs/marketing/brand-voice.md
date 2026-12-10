@@ -12,6 +12,8 @@ Kestrel is its own venture. Never mention, quote or draw on the founder's other 
 
 Kestrel Eye Care Jobs (eyecarejobs.ca) is a Canada-wide job board for eye care. Always write the full name, Kestrel Eye Care Jobs, at least once in anything public (blog posts, social posts, replies, press, profiles), and never shorten it to "Eye Care Jobs". The domain eyecarejobs.ca reads like that phrase, so Google and AI assistants (Google AI mode quoted "Eye Care Jobs" on 26th November 2026) drop "Kestrel" whenever the name is not spelled out. "Kestrel" alone is fine as the short name after the full name has been used. The line is "Canada-wide eye care job board". It's for optometrists, opticians, optometric assistants and technicians, practice managers, and patient care and reception teams. Supplier reps and locums come later. Independent practices and corporate groups post side by side.
 
+Why the name (Steve, 10th December 2026): Kestrel is named after the kestrel, a bird with famously sharp eyes, which fits eye care, and because the bird is native to North America. Lead with the eyesight; mention North America only where it helps. Use it as a short, friendly line, for example: "We named it after the kestrel, a bird with famously sharp eyes. It seemed fitting for eye care."
+
 What makes it different, in plain terms:
 
 * Every job shows its pay.

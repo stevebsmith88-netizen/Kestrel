@@ -12,11 +12,11 @@ Steve, 10th December 2026: short, to the point, and easy to read for everyone, i
 - Emails end with the CASL footer below; contact forms do not need it.
 - All wait for Gate A, the disclosure conversation.
 
-**Why the name Kestrel (draft line, Steve to confirm his own reason before use):**
+**Why the name Kestrel:**
 
 > We named it after the kestrel, a bird with famously sharp eyes. It seemed fitting for eye care.
 
-Facts behind it: the kestrel is known for very sharp eyesight, hovers in place while it looks, and the American kestrel lives across Canada. If Steve chose the name for another reason, use his reason instead; never invent a story.
+Confirmed by Steve on 10th December 2026: he chose the name for the kestrel's eyesight, and because it is native to North America. The eyesight is the stronger point, so the line leads with it. Where a North American angle helps (a newcomer program, a launch story), add: "It's native to North America, like us." 
 
 **Footer for emails:**
 
