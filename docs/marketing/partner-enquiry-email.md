@@ -100,9 +100,9 @@ Steve is sending this through the contact form on eyecarebusiness.ca, not by ema
 >
 > I'm the founder of Kestrel Eye Care Jobs (eyecarejobs.ca), a Canada wide job board for eye care where every job shows its pay. Kestrel is built in Canada, for Canadian eye care. Our aim is to help people who want to work in eye care find the clinics that need them, and to help build a stronger eye care workforce across the country.
 >
-> I'd like to offer Independent Sightlines a short, practical piece for independent owners: what Ontario's 2026 job posting rules mean for a small clinic (most independents with fewer than 25 staff are exempt), and why posting pay anyway tends to bring better applicants. I'd be glad to write it, with no promotion in the body, or to share our Job Bank pay figures by province if you'd rather write it yourselves. With your permission, I'd also post a short summary on our blog linking to the full article on your site.
+> I'd like to offer Independent Sightlines a practical piece for independent owners across Canada on competing for staff: typical pay for eye care roles in each province from Job Bank, where pay posting rules stand (British Columbia and Ontario now ask for pay ranges in job ads, and showing pay is good practice everywhere), and what candidates look for before they apply. Other angles I could write instead: how pay for eye care roles moved from 2025 to 2026, or how independents can bring new people into the profession. I'd be glad to write it, with no promotion in the body, or to share the figures if you'd rather write it yourselves. With your permission, I'd also post a short summary on our blog linking to the full article on your site.
 >
-> Our pay table and Ontario rules guide are at eyecarejobs.ca/resources if they're useful.
+> Our pay table by province is at eyecarejobs.ca/resources if it's useful.
 >
 > If it isn't a fit, no problem at all. Could you pass this to whoever edits Independent Sightlines?
 >
@@ -110,3 +110,5 @@ Steve is sending this through the contact form on eyecarebusiness.ca, not by ema
 > [Your name]
 > Founder, Kestrel Eye Care Jobs
 > [your eyecarejobs.ca email]
+
+**Changed the same day (Steve):** the publication looks at Canada as a whole, so the pitch now leads with a national piece (competing for staff as an independent, pay by province, pay posting rules, what candidates look for) and offers 2 other angles, with the Ontario rules as one part instead of the whole piece. Before writing, check each province's pay posting rules again on the government sites; only British Columbia and Ontario are confirmed in this repository.
