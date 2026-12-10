@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Stare at the dot</title><style>
+@font-face{font-family:'DM Serif Display';src:url(file:///home/user/Kestrel/node_modules/@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:400;src:url(file:///home/user/Kestrel/node_modules/@fontsource/poppins/files/poppins-latin-400-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:600;src:url(file:///home/user/Kestrel/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+body{margin:0}p{margin:0}
+#f{width:1080px;height:1920px;position:relative;overflow:hidden;background:#F7F1E6}
+.abs{position:absolute}
+.top{left:120px;right:120px;text-align:center}
+#cd{left:0;right:0;top:1080px;text-align:center;font-family:'DM Serif Display';font-size:170px;line-height:1;color:#A4502C}
+#bird{filter:drop-shadow(0 0 3px rgba(27,43,75,.45)) drop-shadow(0 10px 24px rgba(27,43,75,.18))}
+#refl{left:210px;top:570px;width:660px;height:660px;border-radius:50%;overflow:hidden;opacity:0}
+#refl p{position:absolute;font-family:Poppins;font-weight:600;color:#DCE3E6;white-space:nowrap;filter:blur(2.4px)}
+#msg{left:220px;right:220px;top:940px;text-align:center;font-family:'DM Serif Display';font-size:60px;line-height:1.12;color:#F7F1E6;opacity:0}
+#pay{position:absolute;inset:0;background:#F7F1E6;opacity:0}
+#end{position:absolute;inset:0;background:#F7F1E6;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 80px}
+#cov{position:absolute;inset:0;background:#F7F1E6;display:none}
+</style></head><body><div id="f">
+<p class="abs top" id="h1" style="top:330px;font-family:'DM Serif Display';font-size:92px;color:#1B2B4B">Stare at the dot.</p>
+<p class="abs top" id="h2" style="top:460px;font-family:Poppins;font-size:44px;color:#5A6672">Don&apos;t blink.</p>
+<p class="abs top" id="h3" style="top:460px;font-family:Poppins;font-size:44px;color:#5A6672;opacity:0">Keep staring.</p>
+<p class="abs top" id="h4" style="top:460px;font-family:Poppins;font-size:44px;color:#5A6672;opacity:0">Almost...</p>
+<p class="abs" id="cd">8</p>
+<svg class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920">
+  <circle cx="540" cy="900" r="120" fill="none" stroke="#E3D9C8" stroke-width="10" id="track"/>
+  <circle cx="540" cy="900" r="120" fill="none" stroke="#A4502C" stroke-width="10" stroke-linecap="round" id="ring"
+    stroke-dasharray="753.9822368615503" transform="rotate(-90 540 900)"/>
+  <g id="cam"><g id="tilt"><g id="rise"><g id="bird" transform="translate(380 1997.142857142857) scale(5.714285714285714)"><g id="perch">
+  <path d="M-22 -64 L-44 34 Q-28 46 -10 40 L 8 -56 Z" fill="#A4502C"/>
+  <path d="M-42 22 Q-27 32 -12 28 L-10 40 Q-28 46 -44 34 Z" fill="#1B2B4B"/>
+  <ellipse cx="0" cy="-104" rx="46" ry="74" fill="#FBF8F2" transform="rotate(-12 0 -104)"/>
+  <ellipse cx="8" cy="-120" rx="5" ry="7" fill="#1B2B4B" opacity=".8"/><ellipse cx="20" cy="-96" rx="5" ry="7" fill="#1B2B4B" opacity=".8"/><ellipse cx="2" cy="-80" rx="5" ry="7" fill="#1B2B4B" opacity=".8"/><ellipse cx="16" cy="-64" rx="5" ry="7" fill="#1B2B4B" opacity=".8"/>
+  <path d="M-34 -160 C -60 -110, -56 -50, -26 -4 C -10 -50, -6 -112, -14 -164 Z" fill="#A4502C"/>
+  <path d="M-30 -150 C -52 -108, -48 -56, -24 -16 C -12 -56, -10 -110, -16 -152 Z" fill="#7F93AE"/>
+  <path d="M-6 -36 v36 M12 -38 v38" stroke="#D8B48A" stroke-width="7" stroke-linecap="round"/>
+  
+  <circle cx="16" cy="-186" r="36" fill="#FBF8F2"/>
+  <path d="M-18 -188 C -14 -230, 42 -234, 52 -192 C 30 -208, 0 -208, -18 -188 Z" fill="#7F93AE"/>
+  <ellipse cx="14" cy="-216" rx="13" ry="7" fill="#A4502C"/>
+  <path d="M22 -178 l-4 26 h9 l4 -25 Z" fill="#1B2B4B"/>
+  <path d="M-2 -184 l-4 24 h8 l4 -23 Z" fill="#1B2B4B"/>
+  <path d="M46 -194 C 68 -194, 72 -178, 64 -168 C 60 -176, 54 -178, 48 -178 Z" fill="#1B2B4B"/>
+  <circle cx="28" cy="-192" r="9.1" fill="#D8B48A"/><circle cx="28" cy="-192" r="7" fill="#1B2B4B"/><circle cx="30.45" cy="-194.45" r="2.1" fill="#F7F1E6"/>
+</g></g></g></g></g>
+  <circle cx="540" cy="900" r="40" fill="#1B2B4B" id="dot"/>
+</svg>
+<div class="abs" id="refl">
+  <p style="left:80px;top:150px;font-size:44px;transform:rotate(-8deg)">Competitive pay.</p>
+  <p style="left:200px;top:240px;font-size:34px;transform:rotate(-4deg)">Fast paced.</p>
+  <p style="left:60px;top:330px;font-size:52px;transform:rotate(2deg)">DOE.</p>
+  <p style="left:250px;top:400px;font-size:38px;transform:rotate(6deg)">Rockstar wanted.</p>
+  <p style="left:110px;top:480px;font-size:30px;transform:rotate(9deg)">Wear many hats.</p>
+</div>
+<p class="abs" id="msg">That glazed over feeling after your 50th job ad?<span id="see" style="display:block;color:#D8B48A;margin-top:26px;opacity:0">We see it too.</span></p>
+<div id="pay"><p class="abs" style="left:120px;right:180px;top:700px;font-family:'DM Serif Display';font-size:82px;line-height:1.1;color:#1B2B4B">Every job on Kestrel Eye Care Jobs <span style="color:#A4502C">shows its pay.</span></p>
+<p class="abs" id="pay2" style="left:120px;right:180px;top:1060px;font-family:Poppins;font-size:36px;line-height:1.4;color:#5A6672;opacity:0">So you can see what matters, before your eyes glaze over.</p></div>
+<div id="end">
+<img src="file:///home/user/Kestrel/public/brand/kestrel-lockup-full.svg" alt="" style="width:820px;display:block">
+<p id="e1" style="font-family:'DM Serif Display';font-size:60px;color:#1B2B4B;margin-top:80px">Opening early 2027.</p>
+<p id="e2" style="font-family:Poppins;font-weight:600;font-size:40px;line-height:1.45;color:#A4502C;margin-top:40px">Pre launch is open: link in bio</p>
+</div>
+<div id="cov">
+<p class="abs top" style="top:520px;font-family:'DM Serif Display';font-size:108px;line-height:1.05;color:#1B2B4B">Stare at<br>the dot.</p>
+<svg class="abs" style="left:0;top:0" width="1080" height="1920">
+  <circle cx="540" cy="1060" r="120" fill="none" stroke="#A4502C" stroke-width="10"/>
+  <circle cx="540" cy="1060" r="40" fill="#1B2B4B"/></svg>
+<p class="abs top" style="top:1260px;font-family:Poppins;font-size:40px;color:#5A6672">Don&apos;t blink.</p>
+</div>
+</div>
+<script>
+const T = {"start":0.4,"zero":8.4,"rise":8.7,"arrive":9.6,"tilt":9.6,"zoom":10.2,"zoomed":11.6,"line":11.6,"pay":13.5,"end":15.5}, DX = 540, DY = 900, ZOOM = 10, CIRC = 753.9822368615503;
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const span = (t, a, b) => clamp((t - a) / (b - a));
+const out = (x) => 1 - Math.pow(1 - x, 3);
+const inout = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const back = (x) => { const c = 1.4; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const el = (id) => document.getElementById(id);
+window.render = (t) => {
+  // The countdown: 8 at 0.4 s, down to 0 at 8.4 s, the ring draining with it.
+  const left = Math.max(0, Math.ceil(T.zero - t - 1e-6) - (t < T.start ? 0 : 0));
+  el("cd").textContent = t < T.start ? "8" : String(Math.min(8, left));
+  const tick = t >= T.start && t < T.zero ? (t - T.start) % 1 : 1;
+  el("cd").style.transform = "scale(" + (1 + 0.08 * Math.exp(-tick / 0.12)) + ")";
+  el("ring").setAttribute("stroke-dashoffset", String(CIRC * span(t, T.start, T.zero)));
+  const quiet = 1 - span(t, T.rise, T.rise + 0.3);
+  for (const id of ["cd", "ring", "track", "h1"]) el(id).style.opacity = quiet;
+  el("h2").style.opacity = (t < T.start + 3 ? 1 : 0) * quiet;
+  el("h3").style.opacity = (t >= T.start + 3 && t < T.start + 6 ? 1 : 0) * quiet;
+  el("h4").style.opacity = (t >= T.start + 6 ? 1 : 0) * quiet;
+  // The kestrel rises from the bottom; its pupil meets the dot, then the dot is hidden (they are the same).
+  const r = back(span(t, T.rise, T.arrive));
+  el("rise").setAttribute("transform", "translate(0 " + (1300 * (1 - r)) + ")");
+  el("dot").style.opacity = t < T.arrive ? 1 : 0;
+  // Head tilt about the eye, then the zoom into the eye.
+  const tl = out(span(t, T.tilt, T.tilt + 0.5)), wob = Math.sin(Math.PI * span(t, T.tilt + 0.5, T.zoom)) * 3;
+  el("tilt").setAttribute("transform", "rotate(" + (-14 * tl + wob) + " " + DX + " " + DY + ")");
+  const z = Math.pow(ZOOM, inout(span(t, T.zoom, T.zoomed)));
+  el("cam").setAttribute("transform", "translate(" + DX + " " + DY + ") scale(" + z + ") translate(" + (-DX) + " " + (-DY) + ")");
+  // In the eye: the blurred job ad words, then the line over them.
+  const rf = span(t, T.zoomed - 0.5, T.zoomed + 0.3);
+  el("refl").style.opacity = 0.6 * rf * (1 - 0.6 * span(t, T.line + 0.3, T.line + 0.8));
+  el("refl").style.transform = "rotate(" + (-14 * tl) + "deg) scale(" + (0.85 + 0.15 * rf) + ")";
+  const m = out(span(t, T.line + 0.2, T.line + 0.7)); el("msg").style.opacity = m; el("msg").style.transform = "translateY(" + 16 * (1 - m) + "px)";
+  el("see").style.opacity = out(span(t, T.line + 1.0, T.line + 1.4));
+  const p = span(t, T.pay - 0.3, T.pay); el("pay").style.opacity = p;
+  el("pay2").style.opacity = out(span(t, T.pay + 0.7, T.pay + 1.1));
+  el("end").style.opacity = span(t, T.end, T.end + 0.4);
+  const show = (id, a) => { const v = out(span(t, a, a + 0.45)); el(id).style.opacity = v; el(id).style.transform = "translateY(" + 18 * (1 - v) + "px)"; };
+  show("e1", T.end + 0.5); show("e2", T.end + 1.1);
+};
+window.cover = () => { window.render(0); el("cov").style.display = "block"; };
+</script></body></html>
