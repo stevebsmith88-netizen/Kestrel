@@ -1,5 +1,7 @@
 # Optical Prism pitch (draft, 10th December 2026)
 
+**Status: sent to Suzanne Lacorte by Steve (reported 10th December 2026). Waiting for a reply; 1 follow up in the week of 5th January 2027 if none.**
+
 Target 2 in `docs/marketing/backlinks-plan.md`, after VuePoint declined (`docs/marketing/vuepoint-reply-2026-12.md`). **Waits for Gate A, the disclosure conversation.** 1 pitch at a time: do not send this while another article pitch is waiting for an answer.
 
 ## What we know (web search, 10th December 2026; Steve to confirm on opticalprism.ca)
