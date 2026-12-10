@@ -24,7 +24,7 @@ Tightened 10th December 2026 at Steve's request so it does not repeat the pitch 
 >
 > Thanks for the quick and honest reply, I appreciate it.
 >
-> It's a fair question. Clinics tend to use more than one place to find people, and Kestrel is built for the whole hire, not only the posting: job alerts for candidates, applications tracked in one place, and an applicant board for clinics. I don't think we need to be at odds.
+> It's a fair question. Clinics tend to use more than one place to find people, and Kestrel covers the whole hire after the post goes up: job alerts for candidates, applications tracked in one place, and an applicant board for clinics. I don't think we need to be at odds.
 >
 > I understand the article isn't a fit. If it's ever useful, I'd be glad to share our launch news, or to talk about advertising with you.
 >
