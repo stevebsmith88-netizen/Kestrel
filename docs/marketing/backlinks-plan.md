@@ -128,3 +128,10 @@ What to look for in each export: school career and student pages, association re
 Anchor text: note how other sites describe each board (brand name, "eye care jobs", "optometry jobs"). Kestrel asks for its full name, "Kestrel Eye Care Jobs", as the link text, never just "Eye Care Jobs" (brand rule, 26th November 2026).
 
 Bing allows 2 sites at a time. Steve chose jobs4ecps.ca and jobs-optometry on 10th December 2026 (Claude could not identify jobs-optometry in a search; Steve to confirm it is Canadian). Once their links are exported, swap in opto.ca, then ojobs.ca.
+
+### First results (Bing, 10th December 2026, Steve's screenshots)
+
+- **eyecarejobs.ca:** no referring domains yet. This is the baseline to measure against each month.
+- **jobs4ecps.ca: only 5 referring domains.** optiboard.com (31 links), newods.ca (2), umanitoba.ca (2), startup.jobs (1), senecapolytechnic.ca (1). Anchor text is mostly the bare address (www.jobs4ecps.ca), then "Jobs4ECPs" and "Jobs for Eye Care Professionals". 4 of the 5 are already on Kestrel's list (OptiBoard, Canadian New ODs, University of Manitoba, Seneca), which confirms the plan. A handful of good links would put Kestrel level with them.
+- **jobs-optometry.com: 4 referring domains,** almost all from opto.com (about 1,000 links, which looks like a link on every page; opto.com is OSI Group's site) and jobs-optician.com (90), with French anchors ("Jobs optométrie", "Voir nos offres"). It appears to be a Quebec board tied to OSI's own network, so its links cannot be copied and it is not a model for Kestrel. Swap it out for opto.ca next.
+- Next step: open the detailed report for jobs4ecps.ca only, to see the exact pages (which OptiBoard threads, which University of Manitoba, Seneca and New ODs pages), and send them to Claude.

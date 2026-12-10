@@ -37,6 +37,8 @@ Most people are away. Prepare instead:
 - Canadian New ODs: the thank you and job resources note (`new-ods-pitch-2026-12.md`).
 
 ### Weeks of 12th to 26th January 2027: schools, 1 or 2 a week
+
+Bing (10th December 2026) shows Seneca Polytechnic and the University of Manitoba already link to Jobs4ECPs, so they have a list Kestrel can join. Do those 2 first.
 Ask for a listing on career or student resources pages (the University of Manitoba note works as the template).
 - University of Manitoba Career Services (optician and optometrist pages)
 - University of Waterloo, School of Optometry and Vision Science (career and student pages)
