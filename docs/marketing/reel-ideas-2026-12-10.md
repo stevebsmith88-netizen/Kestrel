@@ -126,3 +126,14 @@ A single dot in the middle of the screen, "Stare at the dot", and a countdown so
 ## Rule for Say it out loud (Steve, 10th December 2026)
 
 No word of the answer may appear on the card ("Pay" was on the first Competitive pay card). No. 1 is now "Calm Pet It Tip Ay". The table above has been checked against this rule. When recruitment phrases are added (for example cover letter, job interview, reference check), check each card against it too.
+
+## Top answers board (Steve, 10th December 2026: "family feuds too")
+
+Our own version of a survey board game. It does not use that show's name, logo, music, catchphrases or board look. The kestrel hosts. 5 hidden tiles sit on a board, a guess flips a tile or earns a cross, and the last tile is the surprise.
+
+**Rule: the answers must be real.** We never say "we asked 100 people" unless we did. 2 honest sources:
+
+- **Job Bank figures.** For example, "Name a province where opticians earn the most": the tiles are the provinces ranked by Job Bank median, with the figure on each tile and Quebec left out. Every tile is a true fact.
+- **Our own followers.** Ask a Story question sticker first ("Name a job ad phrase that tells you nothing"), or use the comments on the Photograph Reel. Then the Reel says "We asked our followers" and shows their top answers, counted by hand, with no names.
+
+Episode ideas: the job ad phrase that tells you nothing; something a patient says during pre testing; the best perk at a clinic; the province where an optometric assistant earns the most (Job Bank).
