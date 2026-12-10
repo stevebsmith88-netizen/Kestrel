@@ -25,7 +25,11 @@ A short, one to one email to a single organisation, asking what kind of working 
 
 > Hello [first name],
 >
-> I'm the founder of Kestrel Eye Care Jobs (eyecarejobs.ca), a Canada wide job board for eye care where every job shows its pay. I'm writing to ask, not to sell. Our readers overlap: [their audience] and the opticians, optometrists and clinic teams who use Kestrel. I'd like to know whether any of these would interest you:
+> I'm the founder of Kestrel Eye Care Jobs (eyecarejobs.ca), a Canada wide job board for eye care where every job shows its pay.
+>
+> Kestrel is built in Canada, for Canadian eye care. Our aim is to help people who want to work in eye care find the clinics that need them, and to help build a stronger eye care workforce across the country. That means reaching clinics, candidates and the respected voices in the profession, which is why I'm getting in touch.
+>
+> I'm writing to ask, not to sell. Our readers overlap: [their audience] and the opticians, optometrists and clinic teams who use Kestrel. I'd like to know whether any of these would interest you:
 >
 > - linking to something of ours your readers might find useful, such as our typical pay by province for eye care roles, or our plain guide to Ontario's job posting rules ([tagged link]);
 > - an article each, written for the other's readers, on a topic you choose;
@@ -67,7 +71,9 @@ Steve's chosen first recipient: https://www.eyecarebusiness.ca/independent-sight
 >
 > I'm the founder of Kestrel Eye Care Jobs (eyecarejobs.ca), a Canada wide job board for eye care where every job shows its pay. Building it has meant reading closely what Ontario's 2026 job posting rules ask of clinics, and pulling together typical pay for eye care roles by province from Job Bank.
 >
-> I'd like to offer Independent Sightlines a short, practical piece for independent owners: what the Ontario rules mean for a small clinic (most independents with fewer than 25 staff are exempt), and why posting pay anyway tends to bring better applicants. I'd be glad to write it for your readers, with no promotion in the body, or to share the figures with you if you'd rather write about it yourselves. If a link to the pay table or the rules guide would help your readers, you're welcome to use them: [tagged link].
+> Kestrel is built in Canada, for Canadian eye care. Our aim is to help people who want to work in eye care find the clinics that need them, and to help build a stronger eye care workforce across the country. That means reaching clinics, candidates and the respected voices in the profession, which is why I'm getting in touch.
+>
+> I'd like to offer Independent Sightlines a short, practical piece for independent owners: what the Ontario rules mean for a small clinic (most independents with fewer than 25 staff are exempt), and why posting pay anyway tends to bring better applicants. I'd be glad to write it for your readers, with no promotion in the body, or to share the figures with you if you'd rather write about it yourselves. If a link to the pay table or the rules guide would help your readers, you're welcome to use them: [tagged link]. With your permission, I'd also post a short summary on the Kestrel blog that links readers to the full article on your site.
 >
 > If it isn't a fit, no problem at all, and I'd value any thoughts on what your readers are asking about hiring.
 >
@@ -81,3 +87,7 @@ Steve's chosen first recipient: https://www.eyecarebusiness.ca/independent-sight
 > If you'd rather not hear from us again, reply "no thanks" and we won't write again.
 
 Tagged link: `?utm_source=eyecarebusiness&utm_medium=referral&utm_campaign=independent-sightlines`
+
+### Summary post on the Kestrel blog (Steve, 10th December 2026)
+
+If they publish the article: ask first whether a summary is allowed (some publications want to be the only place a piece appears), publish only after theirs is live, write 300 to 500 fresh words (never paste paragraphs from the article), and end with a link to the full piece. The link that helps Kestrel in search is the author note on their site ("Steve Smith is the founder of Kestrel Eye Care Jobs") or a useful link in the body.
