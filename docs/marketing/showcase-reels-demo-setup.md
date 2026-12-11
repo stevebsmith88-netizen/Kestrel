@@ -18,7 +18,6 @@ Candidates come next, once the clinic's job is live: 4 or 5 made up people with 
 
 The demo has `FORCE_PAID_CHECKOUT=yes`, so sending the job for review goes to Stripe's checkout page to save a card. That page cannot be reached from Claude's cloud session, so the job sits as a draft ("No card saved yet"). 1 of these is needed from Steve:
 
-1. Unset `FORCE_PAID_CHECKOUT` in the demo Vercel project (`docs/settings.md` says "`yes` while testing checkout, then unset"), or
-2. Sign in to the demo as the clinic above and save Stripe's test card (4242 4242 4242 4242, any future date, any CVC) to send it.
+Unset `FORCE_PAID_CHECKOUT` in the demo Vercel project (`docs/settings.md` says "`yes` while testing checkout, then unset"), then redeploy the demo. Claude then sends the job for review again.
 
 Then approve the job in the demo's Admin, Review queue.
