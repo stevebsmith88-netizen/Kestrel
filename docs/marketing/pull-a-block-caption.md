@@ -1,10 +1,10 @@
 # Pull a block Reel: caption, music
 
-Built 11th December 2026 (`design/social-and-merch/instagram-guides/build-block-reel.mjs`, `block-reel.mp4`, `block-reel-cover.jpg`). A generic stacking tower in the brand palette (plain blocks, no wood grain, no named game), labelled "An example job ad". No date set yet.
+Built 11th December 2026 (`design/social-and-merch/instagram-guides/build-block-reel.mjs`, `block-reel.mp4`, `block-reel-cover.jpg`). A wooden tumbling tower, 12 criss-crossed layers of 3 blocks with a couple already pulled (Steve, 11th December 2026: more like the real game; the branded game's name is never used, in the video or the caption), labelled "An example job ad". No date set yet.
 
 The kestrel on top tugs out 4 red flag blocks, top down, and each reveals what the ad should have said:
 - "Competitive pay" to "$28 to $32 an hour" (an example range, not a benchmark)
-- "Rockstar wanted" to "Optician"
+- "Wear many hats" to "Optician" (Steve, 11th December 2026: not "Rockstar wanted", already used in Say it out loud No. 3 and Stare at the dot)
 - "Always hiring!" to "Existing vacancy: yes"
 - "Fast paced environment" to "Full time, Monday to Friday"
 
@@ -28,4 +28,4 @@ On Kestrel Eye Care Jobs, every job shows its pay, the role and the type of work
 
 ## Alt text
 
-A stacking tower of blocks labelled "An example job ad". 4 long blocks carry red flags: "Competitive pay", "Rockstar wanted", "Always hiring!" and "Fast paced environment". A kestrel on top tugs each one out, revealing the block behind: "$28 to $32 an hour", "Optician", "Existing vacancy: yes" and "Full time, Monday to Friday". The tower stays standing: "What's left is solid." Then: "A good job ad says what the job is. Every job on Kestrel Eye Care Jobs shows its pay, the role and the type of work, and says whether the job is open today." It ends with the logo and "Opening early 2027."
+A wooden stacking tower of criss-crossed blocks labelled "An example job ad". 4 long blocks carry red flags: "Competitive pay", "Wear many hats", "Always hiring!" and "Fast paced environment". A kestrel on top tugs each one out, revealing the block behind: "$28 to $32 an hour", "Optician", "Existing vacancy: yes" and "Full time, Monday to Friday". The tower stays standing: "What's left is solid." Then: "A good job ad says what the job is. Every job on Kestrel Eye Care Jobs shows its pay, the role and the type of work, and says whether the job is open today." It ends with the logo and "Opening early 2027."
