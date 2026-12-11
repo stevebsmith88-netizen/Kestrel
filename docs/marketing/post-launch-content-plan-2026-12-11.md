@@ -85,7 +85,7 @@ That is about 9 LinkedIn posts a month instead of 4, and 4 or 5 Reddit posts ins
 
 ### February drafts
 
-Links carry the tags from `docs/utm-guide.md` (`utm_source=linkedin` or `reddit`, `utm_medium=organic`, `utm_campaign=` the short name in brackets). Check each claim is still true the day it goes out.
+Links carry the tags from `docs/utm-guide.md` (`utm_source=linkedin` or `reddit`, `utm_medium=social`, `utm_campaign=` the short name in brackets). Check each claim is still true the day it goes out.
 
 **LinkedIn, Tuesday 2nd February (one-place)**
 

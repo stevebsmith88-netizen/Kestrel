@@ -239,7 +239,7 @@ An interview runs both ways.
 
 Before you accept an optician job, ask about the patients you will see, the lab (in house or sent out), the hours and weekends, how pay is set, the training, and who you will work beside every day.
 
-The answers tell you more about a clinic than the job title does.
+The answers tell you more about a clinic than the job title does. And when a clinic on Kestrel invites you to interview, the time, the place and a calendar link come in 1 email.
 
 Our full list of questions: link in bio.
 
@@ -305,6 +305,8 @@ Kestrel Eye Care Jobs is open.
 
 Every job on Kestrel shows its pay range. No "competitive salary", no guessing, no awkward question at the end of the interview. Clinics can post free while we launch.
 
+And everything after you apply happens in one place, so you can see where your application stands.
+
 See the jobs, or post one: link in bio.
 
 #EyeCareJobs #PayTransparency #Optometry #Opticians #CanadaJobs
@@ -368,6 +370,8 @@ Caption:
 Good candidates choose clinics as much as clinics choose them.
 
 Describe the real week, not "fast paced, friendly team". Put the pay range and the hours in the ad. Keep the application short, and reply to everyone, including the people you will not interview. A candidate who hears back in 2 days feels very different from one who hears nothing.
+
+On Kestrel, only people whose role fits the job can apply, so the list you read is the right list.
 
 Full guide: link in bio.
 
@@ -439,6 +443,8 @@ Caption:
 The first call is often short. It still decides who gets an interview.
 
 Have the job ad open, a quiet spot to talk, and 2 or 3 things you want them to know about you. Expect questions about your availability, your pay range and why this clinic. Then send a short thank you the same day.
+
+On Kestrel, when a clinic invites you, the call or meeting details arrive in 1 email with a calendar link.
 
 Full guide: link in bio.
 
@@ -541,6 +547,8 @@ Caption:
 A 10 minute call can save months of trouble.
 
 Call a manager the candidate actually reported to, ask about real situations (a busy day, an unhappy patient), and listen for what is not said as much as what is.
+
+On Kestrel, notes on each applicant stay where your whole team can see them.
 
 Full guide for clinics: link in bio.
 

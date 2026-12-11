@@ -59,6 +59,8 @@ https://eyecarejobs.ca/blog/how-to-become-an-optometrist-canada?utm_source=linke
 
 In a worked example, a clinic doing about 230 exams a month that loses just 1 in 10 glasses sales while it is short an optician gives up about $4,700 a month. If the optometrist covers the dispensary for 1 hour a day, that is roughly $8,700 in exams not booked.
 
+When you post on Kestrel Eye Care Jobs, everything after the ad happens in the same place: every applicant in 1 list, interviews booked from the same page, and the candidate can see where they stand.
+
 The sums, so you can work out your own:
 
 https://eyecarejobs.ca/blog/empty-optician-chair-cost?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-empty-chair

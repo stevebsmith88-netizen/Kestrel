@@ -25,7 +25,7 @@ END:VTIMEZONE
 BEGIN:VEVENT
 UID:kestrel-social-20261211-reel-the-12-days-of-christmas-10-reasons-v2@ey
  ecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20261211T163000
 DTEND;TZID=America/Toronto:20261211T166000
 SUMMARY:Instagram + Facebook: Reel: The 12 days of Christmas (10 reasons)
@@ -67,7 +67,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261212-reel-working-man-a-day-in-eye-care-v2@eyecarej
  obs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20261212T120000
 DTEND;TZID=America/Toronto:20261212T123000
 SUMMARY:Instagram + Facebook: Reel: Working man (a day in eye care)
@@ -115,7 +115,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261212-r8-becoming-an-optician-in-canada-what-is-the-
  same-everywher-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20261212T100000
 DTEND;TZID=America/Toronto:20261212T103000
 SUMMARY:Reddit: R8. Becoming an optician in Canada: what is the same every
@@ -150,7 +150,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261213-reel-job-hunt-bingo-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20261213T120000
 DTEND;TZID=America/Toronto:20261213T123000
 SUMMARY:Instagram + Facebook: Reel: Job hunt bingo
@@ -186,7 +186,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261214-post-18-who-does-what-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20261214T123000
 DTEND;TZID=America/Toronto:20261214T126000
 SUMMARY:Instagram + Facebook: Post 18: Who does what
@@ -219,7 +219,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261214-story-poll-would-you-apply-if-the-pay-wasn-t-s
  hown-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20261214T093000
 DTEND;TZID=America/Toronto:20261214T096000
 SUMMARY:Instagram + Facebook: Story poll: Would you apply if the pay wasn'
@@ -242,7 +242,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261214-reel-just-finished-optometry-school-new-ods-v2
  @eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20261214T190000
 DTEND;TZID=America/Toronto:20261214T193000
 SUMMARY:Instagram + Facebook: Reel: Just finished optometry school? (new O
@@ -285,7 +285,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261215-reel-big-yellow-taxi-keeping-good-people-v2@ey
  ecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20261215T190000
 DTEND;TZID=America/Toronto:20261215T193000
 SUMMARY:Instagram + Facebook: Reel: Big yellow taxi (keeping good people)
@@ -331,7 +331,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261216-reel-it-s-the-most-wonderful-time-sign-up-v2@e
  yecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20261216T190000
 DTEND;TZID=America/Toronto:20261216T193000
 SUMMARY:Instagram + Facebook: Reel: It's the most wonderful time (sign up)
@@ -371,7 +371,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261217-post-19-assistant-certification-v2@eyecarejobs
  .ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20261217T190000
 DTEND;TZID=America/Toronto:20261217T193000
 SUMMARY:Instagram + Facebook: Post 19: Assistant certification
@@ -399,7 +399,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261217-reel-follow-the-feather-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20261217T123000
 DTEND;TZID=America/Toronto:20261217T126000
 SUMMARY:Instagram + Facebook: Reel: Follow the feather
@@ -433,7 +433,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261218-reel-my-heart-will-go-on-near-or-far-v2@eyecar
  ejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20261218T163000
 DTEND;TZID=America/Toronto:20261218T166000
 SUMMARY:Instagram + Facebook: Reel: My heart will go on (near or far)
@@ -475,7 +475,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261218-l10-assistant-courses-and-certification-v2@eye
  carejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20261218T080000
 DTEND;TZID=America/Toronto:20261218T083000
 SUMMARY:LinkedIn: L10. Assistant courses and certification
@@ -503,7 +503,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261219-story-poll-clinic-owners-where-do-your-best-hi
  res-come-from-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20261219T093000
 DTEND;TZID=America/Toronto:20261219T096000
 SUMMARY:Instagram + Facebook: Story poll: Clinic owners\, where do your be
@@ -526,7 +526,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261219-reel-last-christmas-for-candidates-v2@eyecarej
  obs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20261219T120000
 DTEND;TZID=America/Toronto:20261219T123000
 SUMMARY:Instagram + Facebook: Reel: Last Christmas (for candidates)
@@ -566,7 +566,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261219-r9-optometric-assistants-how-did-you-learn-the
  -job-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20261219T100000
 DTEND;TZID=America/Toronto:20261219T103000
 SUMMARY:Reddit: R9. Optometric assistants: how did you learn the job?
@@ -597,7 +597,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261220-post-20-photo-opening-soon-pre-launch-is-open-
  v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20261220T160000
 DTEND;TZID=America/Toronto:20261220T163000
 SUMMARY:Instagram + Facebook: Post 20: Photo: Opening soon\, pre launch is
@@ -627,7 +627,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261220-story-poll-round-or-square-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20261220T093000
 DTEND;TZID=America/Toronto:20261220T096000
 SUMMARY:Instagram + Facebook: Story poll: Round or square?
@@ -646,7 +646,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261220-reel-job-hunt-claw-machine-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20261220T120000
 DTEND;TZID=America/Toronto:20261220T123000
 SUMMARY:Instagram + Facebook: Reel: Job hunt claw machine
@@ -681,7 +681,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261221-reel-started-from-the-bottom-career-ladder-v2@
  eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20261221T190000
 DTEND;TZID=America/Toronto:20261221T193000
 SUMMARY:Instagram + Facebook: Reel: Started from the bottom (career ladder
@@ -719,7 +719,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261222-reel-your-job-our-job-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20261222T190000
 DTEND;TZID=America/Toronto:20261222T193000
 SUMMARY:Instagram + Facebook: Reel: Your job / Our job
@@ -758,7 +758,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261223-reel-all-i-want-for-christmas-is-a-job-in-eye-
  care-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20261223T190000
 DTEND;TZID=America/Toronto:20261223T193000
 SUMMARY:Instagram + Facebook: Reel: All I want for Christmas is a job in e
@@ -797,7 +797,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261224-reel-snowed-under-holiday-thank-you-v2@eyecare
  jobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20261224T110000
 DTEND;TZID=America/Toronto:20261224T113000
 SUMMARY:Instagram + Facebook: Reel: Snowed under? (holiday thank you)
@@ -845,7 +845,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261226-reel-spin-the-wheel-optician-nova-scotia-v2@ey
  ecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20261226T120000
 DTEND;TZID=America/Toronto:20261226T123000
 SUMMARY:Instagram + Facebook: Reel: Spin the wheel (optician\, Nova Scotia
@@ -881,7 +881,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261227-reel-scratch-to-reveal-the-pay-v2@eyecarejobs.
  ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20261227T120000
 DTEND;TZID=America/Toronto:20261227T123000
 SUMMARY:Instagram + Facebook: Reel: Scratch to reveal the pay
@@ -917,7 +917,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261228-l12-independent-or-corporate-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20261228T080000
 DTEND;TZID=America/Toronto:20261228T083000
 SUMMARY:LinkedIn: L12. Independent or corporate
@@ -944,7 +944,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261229-post-21-questions-to-ask-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20261229T123000
 DTEND;TZID=America/Toronto:20261229T126000
 SUMMARY:Instagram + Facebook: Post 21: Questions to ask
@@ -958,11 +958,13 @@ DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
  uns both ways.\n\nBefore you accept an optician job\, ask about the patie
  nts you will see\, the lab (in house or sent out)\, the hours and weekend
  s\, how pay is set\, the training\, and who you will work beside every da
- y.\n\nThe answers tell you more about a clinic than the job title does.\n
- \nOur full list of questions: link in bio.\n\n#Opticians #Optician #EyeCa
- reCareers #EyeCareJobs #Optics\n\nALT TEXT (Advanced settings\, Accessibi
- lity):\nKestrel guide: Questions to ask before you say yes. The patients\
- , the lab\, the hours\, the pay\, the training and the team.
+ y.\n\nThe answers tell you more about a clinic than the job title does. A
+ nd when a clinic on Kestrel invites you to interview\, the time\, the pla
+ ce and a calendar link come in 1 email.\n\nOur full list of questions: li
+ nk in bio.\n\n#Opticians #Optician #EyeCareCareers #EyeCareJobs #Optics\n
+ \nALT TEXT (Advanced settings\, Accessibility):\nKestrel guide: Questions
+  to ask before you say yes. The patients\, the lab\, the hours\, the pay\
+ , the training and the team.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Post now: Instagram + Facebook\, Post 21: Questions to ask
@@ -971,7 +973,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261229-reel-pre-testing-explained-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20261229T190000
 DTEND;TZID=America/Toronto:20261229T193000
 SUMMARY:Instagram + Facebook: Reel: Pre testing\, explained
@@ -1013,7 +1015,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261229-story-poll-the-puff-or-the-drops-v2@eyecarejob
  s.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20261229T093000
 DTEND;TZID=America/Toronto:20261229T096000
 SUMMARY:Instagram + Facebook: Story poll: The puff or the drops?
@@ -1034,7 +1036,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261230-reel-say-it-out-loud-no-1-competitive-pay-v2@e
  yecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20261230T190000
 DTEND;TZID=America/Toronto:20261230T193000
 SUMMARY:Instagram + Facebook: Reel: Say it out loud No. 1 (Competitive pay
@@ -1075,7 +1077,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261231-reel-new-year-new-job-in-eye-care-v2@eyecarejo
  bs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20261231T140000
 DTEND;TZID=America/Toronto:20261231T143000
 SUMMARY:Instagram + Facebook: Reel: New year\, new job in eye care
@@ -1113,7 +1115,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270101-reel-new-year-spread-your-wings-i-m-like-a-bir
  d-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270101T110000
 DTEND;TZID=America/Toronto:20270101T113000
 SUMMARY:Instagram + Facebook: Reel: New year\, spread your wings (I'm like
@@ -1158,7 +1160,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270103-reel-higher-or-lower-no-1-opticians-v2@eyecare
  jobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270103T120000
 DTEND;TZID=America/Toronto:20270103T123000
 SUMMARY:Instagram + Facebook: Reel: Higher or lower No. 1 (opticians)
@@ -1196,7 +1198,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270104-monthly-numbers-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270104T090000
 DTEND;TZID=America/Toronto:20270104T093000
 SUMMARY:Check: Monthly numbers
@@ -1219,7 +1221,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270104-post-22-things-heard-your-turn-v2@eyecarejobs.
  ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270104T190000
 DTEND;TZID=America/Toronto:20270104T193000
 SUMMARY:Instagram + Facebook: Post 22: Things heard: Your turn
@@ -1244,7 +1246,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270104-l13-moving-to-canada-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270104T080000
 DTEND;TZID=America/Toronto:20270104T083000
 SUMMARY:LinkedIn: L13. Moving to Canada
@@ -1272,7 +1274,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270105-story-poll-glasses-or-contacts-v2@eyecarejobs.
  ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270105T093000
 DTEND;TZID=America/Toronto:20270105T096000
 SUMMARY:Instagram + Facebook: Story poll: Glasses or contacts?
@@ -1293,7 +1295,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270105-reel-job-ad-whack-a-mole-for-clinics-v2@eyecar
  ejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270105T190000
 DTEND;TZID=America/Toronto:20270105T193000
 SUMMARY:Instagram + Facebook: Reel: Job ad whack-a-mole (for clinics)
@@ -1328,7 +1330,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270107-reel-stare-at-the-dot-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270107T123000
 DTEND;TZID=America/Toronto:20270107T126000
 SUMMARY:Instagram + Facebook: Reel: Stare at the dot
@@ -1368,7 +1370,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270108-l14-from-the-clinic-to-the-road-supplier-roles
  -v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270108T080000
 DTEND;TZID=America/Toronto:20270108T083000
 SUMMARY:LinkedIn: L14. From the clinic to the road (supplier roles)
@@ -1396,7 +1398,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270109-reel-how-many-kestrels-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270109T120000
 DTEND;TZID=America/Toronto:20270109T123000
 SUMMARY:Instagram + Facebook: Reel: How many kestrels?
@@ -1434,7 +1436,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270109-r10-what-would-make-2027-a-better-year-for-wor
  king-or-hiring-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270109T100000
 DTEND;TZID=America/Toronto:20270109T103000
 SUMMARY:Reddit: R10. What would make 2027 a better year for working or hir
@@ -1463,7 +1465,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270111-post-23-supplier-role-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270111T190000
 DTEND;TZID=America/Toronto:20270111T193000
 SUMMARY:Instagram + Facebook: Post 23: Supplier role
@@ -1490,7 +1492,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270113-reel-say-it-out-loud-no-2-job-interview-v2@eye
  carejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270113T190000
 DTEND;TZID=America/Toronto:20270113T193000
 SUMMARY:Instagram + Facebook: Reel: Say it out loud No. 2 (Job interview)
@@ -1530,7 +1532,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270115-l15-who-works-in-eye-care-the-census-v2@eyecar
  ejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270115T080000
 DTEND;TZID=America/Toronto:20270115T083000
 SUMMARY:LinkedIn: L15. Who works in eye care (the census)
@@ -1558,7 +1560,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270116-r11-most-optometrists-in-canada-under-35-are-w
  omen-and-most--v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270116T100000
 DTEND;TZID=America/Toronto:20270116T103000
 SUMMARY:Reddit: R11. Most optometrists in Canada under 35 are women\, and 
@@ -1593,7 +1595,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270118-post-24-who-works-in-eye-care-v2@eyecarejobs.c
  a
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270118T190000
 DTEND;TZID=America/Toronto:20270118T193000
 SUMMARY:Instagram + Facebook: Post 24: Who works in eye care
@@ -1620,7 +1622,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270120-reel-spot-the-difference-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270120T190000
 DTEND;TZID=America/Toronto:20270120T193000
 SUMMARY:Instagram + Facebook: Reel: Spot the difference
@@ -1659,7 +1661,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270121-find-us-post-extra-cream-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270121T123000
 DTEND;TZID=America/Toronto:20270121T126000
 SUMMARY:Instagram + Facebook: Find us post (extra\, Cream)
@@ -1693,7 +1695,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270122-l16-how-to-become-an-optometrist-v2@eyecarejob
  s.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270122T080000
 DTEND;TZID=America/Toronto:20270122T083000
 SUMMARY:LinkedIn: L16. How to become an optometrist
@@ -1722,7 +1724,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270123-r12-becoming-an-optometrist-in-canada-the-degr
  ee-the-board-e-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270123T100000
 DTEND;TZID=America/Toronto:20270123T103000
 SUMMARY:Reddit: R12. Becoming an optometrist in Canada: the degree\, the b
@@ -1760,7 +1762,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270125-reel-takes-flight-we-re-open-launch-date-to-co
  nfirm-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270125T190000
 DTEND;TZID=America/Toronto:20270125T193000
 SUMMARY:Instagram + Facebook: Reel: Takes flight (we're open) (launch date
@@ -1800,9 +1802,73 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:kestrel-social-20270125-l-launch-kestrel-eye-care-jobs-is-open-launch-
+ date-to-confir-v2@eyecarejobs.ca
+DTSTAMP:20261211T034130Z
+DTSTART;TZID=America/Toronto:20270125T080000
+DTEND;TZID=America/Toronto:20270125T083000
+SUMMARY:LinkedIn: L-launch. Kestrel Eye Care Jobs is open (launch date to 
+ confirm)
+LOCATION:LinkedIn: Kestrel Eye Care Jobs company page (post as the page\, 
+ not your profile)
+DESCRIPTION:Where: LinkedIn: Kestrel Eye Care Jobs company page (post as t
+ he page\, not your profile)\nType: Company page post\, text with the link
+  (LinkedIn shows a link preview)\n- Launch day: moves with the launch dat
+ e. Post only once sign up and posting are both live.\n- Check every claim
+  is still true today.\n- Reply to comments within 2 business days\, as th
+ e Kestrel team.\n\nPOST (copy and paste):\nKestrel Eye Care Jobs is open.
+ \n\nIt is a job board built only for Canadian eye care: optometrists\, op
+ ticians\, optometric assistants and technicians\, practice managers and f
+ ront desk teams. Independent clinics and corporate groups post side by si
+ de.\n\n2 things set it apart. Every job shows its pay. And everything hap
+ pens in 1 place: candidates find the job\, apply and see where their appl
+ ication stands\; clinics read every applicant\, shortlist\, invite to int
+ erview with a calendar link\, share notes with their team and answer ever
+ yone. Find\, apply\, track\, hire. All in one place.\n\nPosting is free d
+ uring the launch. If you are hiring\, set up your clinic at eyecarejobs.c
+ a:\n\nhttps://eyecarejobs.ca/?utm_source=linkedin&utm_medium=social&utm_c
+ ampaign=2027-02-launch\n\n#Optometry #Hiring
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: LinkedIn\, L-launch. Kestrel Eye Care Jobs is open (
+ launch date to confirm)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kestrel-social-20270125-r-launch-kestrel-eye-care-jobs-is-open-launch-
+ date-to-confir-v2@eyecarejobs.ca
+DTSTAMP:20261211T034130Z
+DTSTART;TZID=America/Toronto:20270125T100000
+DTEND;TZID=America/Toronto:20270125T103000
+SUMMARY:Reddit: R-launch. Kestrel Eye Care Jobs is open (launch date to co
+ nfirm)
+LOCATION:Reddit: r/EyeCareJobsCanada (post as the Kestrel account)
+DESCRIPTION:Where: Reddit: r/EyeCareJobsCanada (post as the Kestrel accoun
+ t)\nType: Text post\, flair Discussion\n- Launch day: moves with the laun
+ ch date. Post only once sign up and posting are both live.\n- Also edit t
+ he pinned welcome post to say posting is open.\n- Reddit has its own sche
+ duler\, so you can set this up in advance for 10 am.\n- Reply to every co
+ mment within a day. Never ask for upvotes. No link: it is a discussion.\n
+ \nPOST (copy and paste):\nTITLE:\nKestrel Eye Care Jobs is open\n\nBODY:\
+ nDisclosure: I'm building Kestrel\, a job board for Canadian eye care.\n\
+ nKestrel Eye Care Jobs is open today. Clinics can post\, and candidates c
+ an apply. Every job shows its pay and says whether the job is open right 
+ now.\n\nThis community stays a place to talk about working in eye care in
+  Canada. Job briefs will go up on Mondays once there are enough new jobs 
+ to make a list worth reading.\n\nWhat would you want to see here in the f
+ irst month?
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: Reddit\, R-launch. Kestrel Eye Care Jobs is open (la
+ unch date to confirm)
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:kestrel-social-20270126-post-25-photo-every-job-shows-its-pay-launch-d
  ate-to-confirm-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270126T190000
 DTEND;TZID=America/Toronto:20270126T193000
 SUMMARY:Instagram + Facebook: Post 25: Photo: Every job shows its pay (lau
@@ -1818,11 +1884,13 @@ DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
  \n\nCAPTION (copy and paste):\nKestrel Eye Care Jobs is open.\n\nEvery jo
  b on Kestrel shows its pay range. No "competitive salary"\, no guessing\,
   no awkward question at the end of the interview. Clinics can post free w
- hile we launch.\n\nSee the jobs\, or post one: link in bio.\n\n#EyeCareJo
- bs #OptometryJobs #Optometry #Opticians #CanadaJobs\n\nALT TEXT (Advanced
-  settings\, Accessibility):\nText reads: Every job shows its pay. No gues
- sing and no "competitive salary". The range is on every post. eyecarejobs
- .ca. Photo of an optician fitting tortoiseshell glasses on a young woman.
+ hile we launch.\n\nAnd everything after you apply happens in one place\, 
+ so you can see where your application stands.\n\nSee the jobs\, or post o
+ ne: link in bio.\n\n#EyeCareJobs #OptometryJobs #Optometry #Opticians #Ca
+ nadaJobs\n\nALT TEXT (Advanced settings\, Accessibility):\nText reads: Ev
+ ery job shows its pay. No guessing and no "competitive salary". The range
+  is on every post. eyecarejobs.ca. Photo of an optician fitting tortoises
+ hell glasses on a young woman.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Post now: Instagram + Facebook\, Post 25: Photo: Every job sho
@@ -1833,7 +1901,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270128-reel-your-job-ad-and-the-law-for-clinics-after
  -launch-date-t-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270128T123000
 DTEND;TZID=America/Toronto:20270128T126000
 SUMMARY:Instagram + Facebook: Reel: Your job ad and the law (for clinics) 
@@ -1875,7 +1943,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270129-l17-what-an-empty-optician-chair-costs-v2@eyec
  arejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270129T080000
 DTEND;TZID=America/Toronto:20270129T083000
 SUMMARY:LinkedIn: L17. What an empty optician chair costs
@@ -1891,10 +1959,12 @@ DESCRIPTION:Where: LinkedIn: Kestrel Eye Care Jobs company page (post as t
   example\, a clinic doing about 230 exams a month that loses just 1 in 10
   glasses sales while it is short an optician gives up about $4\,700 a mon
  th. If the optometrist covers the dispensary for 1 hour a day\, that is r
- oughly $8\,700 in exams not booked.\n\nThe sums\, so you can work out you
- r own:\n\nhttps://eyecarejobs.ca/blog/empty-optician-chair-cost?utm_sourc
- e=linkedin&utm_medium=social&utm_campaign=2027-01-empty-chair\n\n#EyeCare
-  #Hiring
+ oughly $8\,700 in exams not booked.\n\nWhen you post on Kestrel Eye Care 
+ Jobs\, everything after the ad happens in the same place: every applicant
+  in 1 list\, interviews booked from the same page\, and the candidate can
+  see where they stand.\n\nThe sums\, so you can work out your own:\n\nhtt
+ ps://eyecarejobs.ca/blog/empty-optician-chair-cost?utm_source=linkedin&ut
+ m_medium=social&utm_campaign=2027-01-empty-chair\n\n#EyeCare #Hiring
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Post now: LinkedIn\, L17. What an empty optician chair costs
@@ -1904,7 +1974,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270130-r13-clinic-owners-and-managers-what-does-a-mon
  th-without-an--v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270130T100000
 DTEND;TZID=America/Toronto:20270130T103000
 SUMMARY:Reddit: R13. Clinic owners and managers: what does a month without
@@ -1939,7 +2009,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270131-reel-job-ad-cornhole-for-clinics-after-launch-
  date-to-confir-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270131T120000
 DTEND;TZID=America/Toronto:20270131T123000
 SUMMARY:Instagram + Facebook: Reel: Job ad cornhole (for clinics) (after l
@@ -1976,9 +2046,37 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:kestrel-social-20270202-l18-everything-in-one-place-v2@eyecarejobs.ca
+DTSTAMP:20261211T034130Z
+DTSTART;TZID=America/Toronto:20270202T080000
+DTEND;TZID=America/Toronto:20270202T083000
+SUMMARY:LinkedIn: L18. Everything in one place
+LOCATION:LinkedIn: Kestrel Eye Care Jobs company page (post as the page\, 
+ not your profile)
+DESCRIPTION:Where: LinkedIn: Kestrel Eye Care Jobs company page (post as t
+ he page\, not your profile)\nType: Company page post\, text with the link
+  (LinkedIn shows a link preview)\n- Check every claim is still true today
+ .\n- Reply to comments within 2 business days\, as the Kestrel team.\n\nP
+ OST (copy and paste):\nMost hiring in eye care is spread across an inbox\
+ , a spreadsheet and a few phone calls. The candidate applies and then hea
+ rs nothing until someone rings\, or never.\n\nOn Kestrel Eye Care Jobs it
+  all happens in 1 place. The candidate applies\, and the application land
+ s in 1 list for that job\, sorted into To review\, Interview\, Offer and 
+ Closed. When the clinic shortlists\, invites to interview or sends a kind
+  no\, the candidate sees it on their side straight away.\n\nFind\, apply\
+ , track\, hire. All in one place\, with nothing extra to set up.\n\nhttps
+ ://eyecarejobs.ca/?utm_source=linkedin&utm_medium=social&utm_campaign=202
+ 7-02-one-place\n\n#Optometry #Hiring
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: LinkedIn\, L18. Everything in one place
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:kestrel-social-20270203-reel-where-will-you-land-episode-1-peg-drop-af
  ter-launch-dat-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270203T190000
 DTEND;TZID=America/Toronto:20270203T193000
 SUMMARY:Instagram + Facebook: Reel: Where will you land? Episode 1 (peg dr
@@ -2014,9 +2112,64 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:kestrel-social-20270205-l19-booking-an-interview-v2@eyecarejobs.ca
+DTSTAMP:20261211T034130Z
+DTSTART;TZID=America/Toronto:20270205T080000
+DTEND;TZID=America/Toronto:20270205T083000
+SUMMARY:LinkedIn: L19. Booking an interview
+LOCATION:LinkedIn: Kestrel Eye Care Jobs company page (post as the page\, 
+ not your profile)
+DESCRIPTION:Where: LinkedIn: Kestrel Eye Care Jobs company page (post as t
+ he page\, not your profile)\nType: Company page post\, text with the link
+  (LinkedIn shows a link preview)\n- Friday is normally the blog post: if 
+ there is one this week\, move it to Tuesday 9th.\n- Check every claim is 
+ still true today.\n- Reply to comments within 2 business days\, as the Ke
+ strel team.\n\nPOST (copy and paste):\nBooking an interview should take 1
+  message\, not 6.\n\nOn Kestrel Eye Care Jobs\, a clinic moves an applica
+ nt to Interview and fills in how it will happen: in person\, online or by
+  phone. Add the date\, time and address\, or paste a Zoom\, Teams or Goog
+ le Meet link.\n\nThe candidate gets 1 email with everything in it\, a cal
+ endar file\, and Add to Google or Outlook links\, in your province's time
+  zone. You both get a reminder in the 24 hours before.\n\nhttps://eyecare
+ jobs.ca/?utm_source=linkedin&utm_medium=social&utm_campaign=2027-02-inter
+ view-invite\n\n#Optometry #Hiring
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: LinkedIn\, L19. Booking an interview
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kestrel-social-20270206-r14-what-is-the-longest-you-have-waited-to-hea
+ r-back-after-a-v2@eyecarejobs.ca
+DTSTAMP:20261211T034130Z
+DTSTART;TZID=America/Toronto:20270206T100000
+DTEND;TZID=America/Toronto:20270206T103000
+SUMMARY:Reddit: R14. What is the longest you have waited to hear back afte
+ r applying for a job in eye care\, and did you ever hear back at all?
+LOCATION:Reddit: r/EyeCareJobsCanada (post as the Kestrel account)
+DESCRIPTION:Where: Reddit: r/EyeCareJobsCanada (post as the Kestrel accoun
+ t)\nType: Text post\, flair Discussion\n- Reddit has its own scheduler\, 
+ so you can set this up in advance for 10 am Saturday.\n- Reply to every c
+ omment within a day. Never ask for upvotes. No link: it is a discussion.\
+ n\nPOST (copy and paste):\nTITLE:\nWhat is the longest you have waited to
+  hear back after applying for a job in eye care\, and did you ever hear b
+ ack at all?\n\nBODY:\nDisclosure: I'm building Kestrel\, a job board for 
+ Canadian eye care.\n\nAsking because "applied\, then silence" came up aga
+ in and again when we asked people about job hunting. Clinics\, if you are
+  reading: what makes it hard to reply to everyone?
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: Reddit\, R14. What is the longest you have waited to
+  hear back after applying for a job in eye care\, and did you ever hear b
+ ack at all?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:kestrel-social-20270208-post-26-becoming-an-optometrist-v2@eyecarejobs
  .ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270208T190000
 DTEND;TZID=America/Toronto:20270208T193000
 SUMMARY:Instagram + Facebook: Post 26: Becoming an optometrist
@@ -2042,8 +2195,35 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:kestrel-social-20270209-l20-the-kind-no-v2@eyecarejobs.ca
+DTSTAMP:20261211T034130Z
+DTSTART;TZID=America/Toronto:20270209T080000
+DTEND;TZID=America/Toronto:20270209T083000
+SUMMARY:LinkedIn: L20. The kind no
+LOCATION:LinkedIn: Kestrel Eye Care Jobs company page (post as the page\, 
+ not your profile)
+DESCRIPTION:Where: LinkedIn: Kestrel Eye Care Jobs company page (post as t
+ he page\, not your profile)\nType: Company page post\, text with the link
+  (LinkedIn shows a link preview)\n- Check every claim is still true today
+ .\n- Reply to comments within 2 business days\, as the Kestrel team.\n\nP
+ OST (copy and paste):\nThe quietest part of hiring is the people you did 
+ not choose.\n\nCandidates talk about clinics that never wrote back. In a 
+ field this size\, they remember.\n\nOn Kestrel Eye Care Jobs\, a clinic c
+ an tick the applicants it is not moving forward with and send each a kind
+  no in 1 step. The candidate sees it in their tracker as well as by email
+ \, so the job is closed for them and they can move on.\n\nIt costs you 10
+  seconds. It is how a clinic gets a good name with the people who apply n
+ ext time.\n\nhttps://eyecarejobs.ca/?utm_source=linkedin&utm_medium=socia
+ l&utm_campaign=2027-02-kind-no\n\n#Optometry #Hiring
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: LinkedIn\, L20. The kind no
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:kestrel-social-20270210-reel-pull-a-block-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270210T190000
 DTEND;TZID=America/Toronto:20270210T193000
 SUMMARY:Instagram + Facebook: Reel: Pull a block
@@ -2083,9 +2263,88 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:kestrel-social-20270212-l21-hiring-as-a-team-v2@eyecarejobs.ca
+DTSTAMP:20261211T034130Z
+DTSTART;TZID=America/Toronto:20270212T080000
+DTEND;TZID=America/Toronto:20270212T083000
+SUMMARY:LinkedIn: L21. Hiring as a team
+LOCATION:LinkedIn: Kestrel Eye Care Jobs company page (post as the page\, 
+ not your profile)
+DESCRIPTION:Where: LinkedIn: Kestrel Eye Care Jobs company page (post as t
+ he page\, not your profile)\nType: Company page post\, text with the link
+  (LinkedIn shows a link preview)\n- Check every claim is still true today
+ .\n- Reply to comments within 2 business days\, as the Kestrel team.\n\nP
+ OST (copy and paste):\nHiring is rarely 1 person's job. The owner\, the l
+ ead optician and the practice manager all want a say.\n\nOn Kestrel Eye C
+ are Jobs\, a clinic can add up to 5 people. Some can view and edit\; othe
+ rs can view and leave notes\, saved under their name on the applicant. Ev
+ eryone sees the same list\, and nobody forwards a resume.\n\nGroups can r
+ un up to 25 locations under 1 owner\, each with its own jobs and team.\n\
+ nhttps://eyecarejobs.ca/?utm_source=linkedin&utm_medium=social&utm_campai
+ gn=2027-02-team\n\n#PracticeManagement #Hiring
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: LinkedIn\, L21. Hiring as a team
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kestrel-social-20270213-r15-clinic-owners-and-managers-how-do-you-keep
+ -track-of-appl-v2@eyecarejobs.ca
+DTSTAMP:20261211T034130Z
+DTSTART;TZID=America/Toronto:20270213T100000
+DTEND;TZID=America/Toronto:20270213T103000
+SUMMARY:Reddit: R15. Clinic owners and managers: how do you keep track of 
+ applicants today?
+LOCATION:Reddit: r/EyeCareJobsCanada (post as the Kestrel account)
+DESCRIPTION:Where: Reddit: r/EyeCareJobsCanada (post as the Kestrel accoun
+ t)\nType: Text post\, flair Discussion\n- Reddit has its own scheduler\, 
+ so you can set this up in advance for 10 am Saturday.\n- Reply to every c
+ omment within a day. Never ask for upvotes. No link: it is a discussion.\
+ n\nPOST (copy and paste):\nTITLE:\nClinic owners and managers: how do you
+  keep track of applicants today?\n\nBODY:\nDisclosure: I'm building Kestr
+ el\, a job board for Canadian eye care.\n\nInbox\, a spreadsheet\, a whit
+ eboard\, the corporate system\, something else? And what is the part that
+  goes wrong most often?
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: Reddit\, R15. Clinic owners and managers: how do you
+  keep track of applicants today?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kestrel-social-20270216-l22-registration-numbers-in-1-tap-v2@eyecarejo
+ bs.ca
+DTSTAMP:20261211T034130Z
+DTSTART;TZID=America/Toronto:20270216T080000
+DTEND;TZID=America/Toronto:20270216T083000
+SUMMARY:LinkedIn: L22. Registration numbers in 1 tap
+LOCATION:LinkedIn: Kestrel Eye Care Jobs company page (post as the page\, 
+ not your profile)
+DESCRIPTION:Where: LinkedIn: Kestrel Eye Care Jobs company page (post as t
+ he page\, not your profile)\nType: Company page post\, text with the link
+  (LinkedIn shows a link preview)\n- Check every claim is still true today
+ .\n- Reply to comments within 2 business days\, as the Kestrel team.\n\nP
+ OST (copy and paste):\nHiring an optometrist or an optician? You will wan
+ t to check their registration with the College.\n\nOn Kestrel Eye Care Jo
+ bs\, optometrists and opticians give their College registration number wh
+ en they apply. On the application\, 1 button opens the right College's pu
+ blic register and another copies the number\, so the check takes seconds.
+ \n\nKestrel does not check the number itself. The College's register is t
+ he place to confirm it\, and now it is 1 tap away.\n\nhttps://eyecarejobs
+ .ca/?utm_source=linkedin&utm_medium=social&utm_campaign=2027-02-registrat
+ ion\n\n#Optometry #Opticians
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: LinkedIn\, L22. Registration numbers in 1 tap
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:kestrel-social-20270217-reel-higher-or-lower-no-2-optometric-assistant
  s-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270217T190000
 DTEND;TZID=America/Toronto:20270217T193000
 SUMMARY:Instagram + Facebook: Reel: Higher or lower No. 2 (optometric assi
@@ -2126,8 +2385,60 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:kestrel-social-20270219-l23-what-happens-after-you-press-apply-v2@eyec
+ arejobs.ca
+DTSTAMP:20261211T034130Z
+DTSTART;TZID=America/Toronto:20270219T080000
+DTEND;TZID=America/Toronto:20270219T083000
+SUMMARY:LinkedIn: L23. What happens after you press Apply
+LOCATION:LinkedIn: Kestrel Eye Care Jobs company page (post as the page\, 
+ not your profile)
+DESCRIPTION:Where: LinkedIn: Kestrel Eye Care Jobs company page (post as t
+ he page\, not your profile)\nType: Company page post\, text with the link
+  (LinkedIn shows a link preview)\n- Check every claim is still true today
+ .\n- Reply to comments within 2 business days\, as the Kestrel team.\n\nP
+ OST (copy and paste):\nWhat happens after you press Apply?\n\nOn Kestrel 
+ Eye Care Jobs\, you see it. Your applications page shows each step: viewe
+ d\, shortlisted\, invited to interview\, offer. When a clinic invites you
+ \, the time\, the place and a calendar link arrive in 1 email.\n\nSave a 
+ job and we remind you before it closes. Follow a clinic and you hear abou
+ t its new jobs. Never more than 1 email a day.\n\nhttps://eyecarejobs.ca/
+ ?utm_source=linkedin&utm_medium=social&utm_campaign=2027-02-candidate-sid
+ e\n\n#EyeCare #Optometry
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: LinkedIn\, L23. What happens after you press Apply
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kestrel-social-20270220-r16-interviews-in-eye-care-in-person-first-vid
+ eo-first-or-a--v2@eyecarejobs.ca
+DTSTAMP:20261211T034130Z
+DTSTART;TZID=America/Toronto:20270220T100000
+DTEND;TZID=America/Toronto:20270220T103000
+SUMMARY:Reddit: R16. Interviews in eye care: in person first\, video first
+ \, or a phone call first?
+LOCATION:Reddit: r/EyeCareJobsCanada (post as the Kestrel account)
+DESCRIPTION:Where: Reddit: r/EyeCareJobsCanada (post as the Kestrel accoun
+ t)\nType: Text post\, flair Discussion\n- Reddit has its own scheduler\, 
+ so you can set this up in advance for 10 am Saturday.\n- Reply to every c
+ omment within a day. Never ask for upvotes. No link: it is a discussion.\
+ n\nPOST (copy and paste):\nTITLE:\nInterviews in eye care: in person firs
+ t\, video first\, or a phone call first?\n\nBODY:\nDisclosure: I'm buildi
+ ng Kestrel\, a job board for Canadian eye care.\n\nCandidates\, which do 
+ you prefer? Clinics\, which tells you more? Bonus: has anyone done a work
+ ing interview\, and was it paid?
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: Reddit\, R16. Interviews in eye care: in person firs
+ t\, video first\, or a phone call first?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:kestrel-social-20270222-post-27-things-heard-no-3-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270222T190000
 DTEND;TZID=America/Toronto:20270222T193000
 SUMMARY:Instagram + Facebook: Post 27: Things heard No. 3
@@ -2150,9 +2461,37 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:kestrel-social-20270223-l24-people-read-people-v2@eyecarejobs.ca
+DTSTAMP:20261211T034130Z
+DTSTART;TZID=America/Toronto:20270223T080000
+DTEND;TZID=America/Toronto:20270223T083000
+SUMMARY:LinkedIn: L24. People read people
+LOCATION:LinkedIn: Kestrel Eye Care Jobs company page (post as the page\, 
+ not your profile)
+DESCRIPTION:Where: LinkedIn: Kestrel Eye Care Jobs company page (post as t
+ he page\, not your profile)\nType: Company page post\, text with the link
+  (LinkedIn shows a link preview)\n- Check every claim is still true today
+ .\n- Reply to comments within 2 business days\, as the Kestrel team.\n\nP
+ OST (copy and paste):\nA fair question to ask any job board: is software 
+ deciding who gets seen?\n\nOn Kestrel Eye Care Jobs\, no. We do not use A
+ I to rank or screen applicants. A clinic sees every application for its j
+ ob and decides.\n\nWhat we do instead is simple rules: only people whose 
+ role fits the job can apply\, and only optometrists can apply for optomet
+ rist jobs. So the list is the right list\, and a person reads it.\n\nEver
+ y job also says whether the clinic itself uses AI to screen. Ontario asks
+  for it\, and we ask it of every post in every province.\n\nhttps://eyeca
+ rejobs.ca/?utm_source=linkedin&utm_medium=social&utm_campaign=2027-02-peo
+ ple-read-people\n\n#Optometry #Hiring
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: LinkedIn\, L24. People read people
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:kestrel-social-20270224-reel-say-it-out-loud-no-3-rockstar-wanted-v2@e
  yecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270224T190000
 DTEND;TZID=America/Toronto:20270224T193000
 SUMMARY:Instagram + Facebook: Reel: Say it out loud No. 3 (Rockstar wanted
@@ -2192,8 +2531,58 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:kestrel-social-20270226-l25-1-month-of-kestrel-v2@eyecarejobs.ca
+DTSTAMP:20261211T034130Z
+DTSTART;TZID=America/Toronto:20270226T080000
+DTEND;TZID=America/Toronto:20270226T083000
+SUMMARY:LinkedIn: L25. 1 month of Kestrel
+LOCATION:LinkedIn: Kestrel Eye Care Jobs company page (post as the page\, 
+ not your profile)
+DESCRIPTION:Where: LinkedIn: Kestrel Eye Care Jobs company page (post as t
+ he page\, not your profile)\nType: Company page post\, text with the link
+  (LinkedIn shows a link preview)\n- Fill in the [Steve: ...] parts with r
+ eal numbers on the day. Leave out any number too small to be worth saying
+ \, and name nobody without a written yes.\n- Check every claim is still t
+ rue today.\n- Reply to comments within 2 business days\, as the Kestrel t
+ eam.\n\nPOST (copy and paste):\n1 month of Kestrel Eye Care Jobs.\n\n[Ste
+ ve: number] clinics have posted\, from [Steve: provinces]. [Steve: a real
+  moment\, for example the first hire\, or a note a clinic sent\, with the
+ ir written yes to share it.]\n\nWhat we are working on next: [Steve: 1 th
+ ing].\n\nThank you to every clinic and candidate who gave it a try in the
+  first month.\n\nhttps://eyecarejobs.ca/?utm_source=linkedin&utm_medium=s
+ ocial&utm_campaign=2027-02-first-month
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: LinkedIn\, L25. 1 month of Kestrel
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kestrel-social-20270227-r17-what-should-a-no-from-a-clinic-say-v2@eyec
+ arejobs.ca
+DTSTAMP:20261211T034130Z
+DTSTART;TZID=America/Toronto:20270227T100000
+DTEND;TZID=America/Toronto:20270227T103000
+SUMMARY:Reddit: R17. What should a "no" from a clinic say?
+LOCATION:Reddit: r/EyeCareJobsCanada (post as the Kestrel account)
+DESCRIPTION:Where: Reddit: r/EyeCareJobsCanada (post as the Kestrel accoun
+ t)\nType: Text post\, flair Discussion\n- Reddit has its own scheduler\, 
+ so you can set this up in advance for 10 am Saturday.\n- Reply to every c
+ omment within a day. Never ask for upvotes. No link: it is a discussion.\
+ n\nPOST (copy and paste):\nTITLE:\nWhat should a "no" from a clinic say?\
+ n\nBODY:\nDisclosure: I'm building Kestrel\, a job board for Canadian eye
+  care.\n\nShort and kind\, or with a reason? Would you want to hear "we w
+ ent with someone with more contact lens experience"\, or does that make i
+ t worse?
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Post now: Reddit\, R17. What should a "no" from a clinic say?
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:kestrel-social-20270303-reel-memory-flip-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270303T190000
 DTEND;TZID=America/Toronto:20270303T193000
 SUMMARY:Instagram + Facebook: Reel: Memory flip
@@ -2234,7 +2623,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270308-post-28-empty-chair-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270308T190000
 DTEND;TZID=America/Toronto:20270308T193000
 SUMMARY:Instagram + Facebook: Post 28: Empty chair
@@ -2262,7 +2651,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270310-reel-higher-or-lower-no-3-front-desk-v2@eyecar
  ejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270310T190000
 DTEND;TZID=America/Toronto:20270310T193000
 SUMMARY:Instagram + Facebook: Reel: Higher or lower No. 3 (front desk)
@@ -2303,7 +2692,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270317-reel-say-it-out-loud-no-4-existing-vacancy-v2@
  eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270317T190000
 DTEND;TZID=America/Toronto:20270317T193000
 SUMMARY:Instagram + Facebook: Reel: Say it out loud No. 4 (Existing vacanc
@@ -2345,7 +2734,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270322-post-29-attract-the-right-people-v2@eyecarejob
  s.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270322T190000
 DTEND;TZID=America/Toronto:20270322T193000
 SUMMARY:Instagram + Facebook: Post 29: Attract the right people
@@ -2360,11 +2749,12 @@ DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
  real week\, not "fast paced\, friendly team". Put the pay range and the h
  ours in the ad. Keep the application short\, and reply to everyone\, incl
  uding the people you will not interview. A candidate who hears back in 2 
- days feels very different from one who hears nothing.\n\nFull guide: link
-  in bio.\n\n#EyeCareJobs #OptometryJobs #OptometryPractice #Optometry #Pr
- acticeManagement\n\nALT TEXT (Advanced settings\, Accessibility):\nKestre
- l guide: How to attract the right people to your clinic. Show the pay. De
- scribe the real week. Reply to everyone.
+ days feels very different from one who hears nothing.\n\nOn Kestrel\, onl
+ y people whose role fits the job can apply\, so the list you read is the 
+ right list.\n\nFull guide: link in bio.\n\n#EyeCareJobs #OptometryJobs #O
+ ptometryPractice #Optometry #PracticeManagement\n\nALT TEXT (Advanced set
+ tings\, Accessibility):\nKestrel guide: How to attract the right people t
+ o your clinic. Show the pay. Describe the real week. Reply to everyone.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Post now: Instagram + Facebook\, Post 29: Attract the right pe
@@ -2375,7 +2765,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270324-reel-higher-or-lower-no-4-practice-managers-v2
  @eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270324T190000
 DTEND;TZID=America/Toronto:20270324T193000
 SUMMARY:Instagram + Facebook: Reel: Higher or lower No. 4 (practice manage
@@ -2418,7 +2808,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270331-reel-say-it-out-loud-no-5-cover-letter-v2@eyec
  arejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270331T190000
 DTEND;TZID=America/Toronto:20270331T193000
 SUMMARY:Instagram + Facebook: Reel: Say it out loud No. 5 (Cover letter)
@@ -2457,7 +2847,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270405-post-30-resume-tips-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270405T190000
 DTEND;TZID=America/Toronto:20270405T193000
 SUMMARY:Instagram + Facebook: Post 30: Resume tips
@@ -2489,7 +2879,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270407-reel-say-it-out-loud-no-6-fast-paced-environme
  nt-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270407T190000
 DTEND;TZID=America/Toronto:20270407T193000
 SUMMARY:Instagram + Facebook: Reel: Say it out loud No. 6 (Fast paced envi
@@ -2531,7 +2921,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270419-post-31-eye-care-jobs-on-the-road-v2@eyecarejo
  bs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270419T190000
 DTEND;TZID=America/Toronto:20270419T193000
 SUMMARY:Instagram + Facebook: Post 31: Eye care jobs on the road
@@ -2560,7 +2950,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270503-post-32-hire-for-attitude-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270503T190000
 DTEND;TZID=America/Toronto:20270503T193000
 SUMMARY:Instagram + Facebook: Post 32: Hire for attitude
@@ -2588,7 +2978,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270517-post-33-phone-screenings-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270517T190000
 DTEND;TZID=America/Toronto:20270517T193000
 SUMMARY:Instagram + Facebook: Post 33: Phone screenings
@@ -2602,11 +2992,13 @@ DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
   is often short. It still decides who gets an interview.\n\nHave the job 
  ad open\, a quiet spot to talk\, and 2 or 3 things you want them to know 
  about you. Expect questions about your availability\, your pay range and 
- why this clinic. Then send a short thank you the same day.\n\nFull guide:
-  link in bio.\n\n#EyeCareJobs #Opticians #OptometricAssistant #CanadaJobs
-  #EyeCareCanada\n\nALT TEXT (Advanced settings\, Accessibility):\nKestrel
-  guide: The first call decides a lot. How to get ready for a phone screen
- \, what clinics tend to ask\, and how to follow up.
+ why this clinic. Then send a short thank you the same day.\n\nOn Kestrel\
+ , when a clinic invites you\, the call or meeting details arrive in 1 ema
+ il with a calendar link.\n\nFull guide: link in bio.\n\n#EyeCareJobs #Opt
+ icians #OptometricAssistant #CanadaJobs #EyeCareCanada\n\nALT TEXT (Advan
+ ced settings\, Accessibility):\nKestrel guide: The first call decides a l
+ ot. How to get ready for a phone screen\, what clinics tend to ask\, and 
+ how to follow up.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Post now: Instagram + Facebook\, Post 33: Phone screenings
@@ -2616,7 +3008,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270531-post-34-stand-out-in-an-interview-v2@eyecarejo
  bs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270531T190000
 DTEND;TZID=America/Toronto:20270531T193000
 SUMMARY:Instagram + Facebook: Post 34: Stand out in an interview
@@ -2644,7 +3036,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270614-post-35-ask-for-a-raise-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270614T190000
 DTEND;TZID=America/Toronto:20270614T193000
 SUMMARY:Instagram + Facebook: Post 35: Ask for a raise
@@ -2672,7 +3064,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270628-post-36-optical-lab-technician-v2@eyecarejobs.
  ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270628T190000
 DTEND;TZID=America/Toronto:20270628T193000
 SUMMARY:Instagram + Facebook: Post 36: Optical lab technician
@@ -2700,7 +3092,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270712-post-37-why-people-leave-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270712T190000
 DTEND;TZID=America/Toronto:20270712T193000
 SUMMARY:Instagram + Facebook: Post 37: Why people leave
@@ -2727,7 +3119,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270726-post-38-first-30-days-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270726T190000
 DTEND;TZID=America/Toronto:20270726T193000
 SUMMARY:Instagram + Facebook: Post 38: First 30 days
@@ -2754,7 +3146,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270809-post-39-reference-checks-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270809T190000
 DTEND;TZID=America/Toronto:20270809T193000
 SUMMARY:Instagram + Facebook: Post 39: Reference checks
@@ -2767,11 +3159,12 @@ DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
   Nothing else to post there.\n\nCAPTION (copy and paste):\nA 10 minute ca
  ll can save months of trouble.\n\nCall a manager the candidate actually r
  eported to\, ask about real situations (a busy day\, an unhappy patient)\
- , and listen for what is not said as much as what is.\n\nFull guide for c
- linics: link in bio.\n\n#EyeCareJobs #OptometryJobs #OptometryPractice #O
- ptometry #PracticeManagement\n\nALT TEXT (Advanced settings\, Accessibili
- ty):\nKestrel guide for clinics: Reference checks worth making. Who to ca
- ll\, what to ask\, and what to do with the answers.
+ , and listen for what is not said as much as what is.\n\nOn Kestrel\, not
+ es on each applicant stay where your whole team can see them.\n\nFull gui
+ de for clinics: link in bio.\n\n#EyeCareJobs #OptometryJobs #OptometryPra
+ ctice #Optometry #PracticeManagement\n\nALT TEXT (Advanced settings\, Acc
+ essibility):\nKestrel guide for clinics: Reference checks worth making. W
+ ho to call\, what to ask\, and what to do with the answers.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Post now: Instagram + Facebook\, Post 39: Reference checks
@@ -2780,7 +3173,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270823-post-40-seasonal-staff-v2@eyecarejobs.ca
-DTSTAMP:20261211T023338Z
+DTSTAMP:20261211T034130Z
 DTSTART;TZID=America/Toronto:20270823T190000
 DTEND;TZID=America/Toronto:20270823T193000
 SUMMARY:Instagram + Facebook: Post 40: Seasonal staff

@@ -33,10 +33,13 @@ export function applyCoreTimes(events, { isStory, named, scheduled }) {
         ...(e.notes ?? []).filter((n) => !n.startsWith("Already scheduled in Meta Business Suite"))];
     } else if (e.platform === "LinkedIn") {
       // Each LinkedIn post shares the blog post from the Tuesday before, so it moves to the Friday of its week, or the Monday after.
+      // keepDate (11th December 2026): the after launch Tuesday posts and the launch post stay on their own day.
+      if (e.keepDate) { e.time = LINKEDIN_TIME; continue; }
       let d = addDays(e.date, (5 - dow(e.date) + 7) % 7);
       if (HOLIDAYS.includes(d)) d = addDays(d, 3);
       e.date = d; e.time = LINKEDIN_TIME;
     } else if (e.platform === "Reddit") {
+      if (e.keepDate) { e.time = REDDIT_TIME; continue; }
       e.date = addDays(e.date, (6 - dow(e.date) + 7) % 7); e.time = REDDIT_TIME;
       e.notes = (e.notes ?? []).map((n) => n.replace("for 8 am", "for 10 am Saturday"));
     }
