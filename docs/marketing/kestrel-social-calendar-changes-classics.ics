@@ -25,7 +25,7 @@ END:VTIMEZONE
 BEGIN:VEVENT
 UID:kestrel-social-20261212-reel-working-man-a-day-in-eye-care-v2@eyecarej
  obs.ca
-DTSTAMP:20261211T034130Z
+DTSTAMP:20261211T035809Z
 DTSTART;TZID=America/Toronto:20261212T120000
 DTEND;TZID=America/Toronto:20261212T123000
 SUMMARY:Instagram + Facebook: Reel: Working man (a day in eye care)
@@ -72,7 +72,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261214-post-18-who-does-what-v2@eyecarejobs.ca
-DTSTAMP:20261211T034130Z
+DTSTAMP:20261211T035809Z
 DTSTART;TZID=America/Toronto:20261214T123000
 DTEND;TZID=America/Toronto:20261214T126000
 SUMMARY:Instagram + Facebook: Post 18: Who does what
@@ -105,7 +105,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261215-reel-big-yellow-taxi-keeping-good-people-v2@ey
  ecarejobs.ca
-DTSTAMP:20261211T034130Z
+DTSTAMP:20261211T035809Z
 DTSTART;TZID=America/Toronto:20261215T190000
 DTEND;TZID=America/Toronto:20261215T193000
 SUMMARY:Instagram + Facebook: Reel: Big yellow taxi (keeping good people)
@@ -151,7 +151,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261217-post-19-assistant-certification-v2@eyecarejobs
  .ca
-DTSTAMP:20261211T034130Z
+DTSTAMP:20261211T035809Z
 DTSTART;TZID=America/Toronto:20261217T190000
 DTEND;TZID=America/Toronto:20261217T193000
 SUMMARY:Instagram + Facebook: Post 19: Assistant certification
@@ -180,7 +180,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261218-reel-my-heart-will-go-on-near-or-far-v2@eyecar
  ejobs.ca
-DTSTAMP:20261211T034130Z
+DTSTAMP:20261211T035809Z
 DTSTART;TZID=America/Toronto:20261218T163000
 DTEND;TZID=America/Toronto:20261218T166000
 SUMMARY:Instagram + Facebook: Reel: My heart will go on (near or far)
@@ -222,7 +222,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261220-post-20-photo-opening-soon-pre-launch-is-open-
  v2@eyecarejobs.ca
-DTSTAMP:20261211T034130Z
+DTSTAMP:20261211T035809Z
 DTSTART;TZID=America/Toronto:20261220T160000
 DTEND;TZID=America/Toronto:20261220T163000
 SUMMARY:Instagram + Facebook: Post 20: Photo: Opening soon\, pre launch is
@@ -253,7 +253,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261221-reel-started-from-the-bottom-career-ladder-v2@
  eyecarejobs.ca
-DTSTAMP:20261211T034130Z
+DTSTAMP:20261211T035809Z
 DTSTART;TZID=America/Toronto:20261221T190000
 DTEND;TZID=America/Toronto:20261221T193000
 SUMMARY:Instagram + Facebook: Reel: Started from the bottom (career ladder
@@ -292,7 +292,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261224-reel-snowed-under-holiday-thank-you-v2@eyecare
  jobs.ca
-DTSTAMP:20261211T034130Z
+DTSTAMP:20261211T035809Z
 DTSTART;TZID=America/Toronto:20261224T110000
 DTEND;TZID=America/Toronto:20261224T113000
 SUMMARY:Instagram + Facebook: Reel: Snowed under? (holiday thank you)
@@ -339,7 +339,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261229-post-21-questions-to-ask-v2@eyecarejobs.ca
-DTSTAMP:20261211T034130Z
+DTSTAMP:20261211T035809Z
 DTSTART;TZID=America/Toronto:20261229T123000
 DTEND;TZID=America/Toronto:20261229T126000
 SUMMARY:Instagram + Facebook: Post 21: Questions to ask
@@ -369,7 +369,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270101-reel-new-year-spread-your-wings-i-m-like-a-bir
  d-v2@eyecarejobs.ca
-DTSTAMP:20261211T034130Z
+DTSTAMP:20261211T035809Z
 DTSTART;TZID=America/Toronto:20270101T110000
 DTEND;TZID=America/Toronto:20270101T113000
 SUMMARY:Instagram + Facebook: Reel: New year\, spread your wings (I'm like
@@ -414,7 +414,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270125-reel-takes-flight-we-re-open-launch-date-to-co
  nfirm-v2@eyecarejobs.ca
-DTSTAMP:20261211T034130Z
+DTSTAMP:20261211T035809Z
 DTSTART;TZID=America/Toronto:20270125T190000
 DTEND;TZID=America/Toronto:20270125T193000
 SUMMARY:Instagram + Facebook: Reel: Takes flight (we're open) (launch date
@@ -456,7 +456,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270128-reel-your-job-ad-and-the-law-for-clinics-after
  -launch-date-t-v2@eyecarejobs.ca
-DTSTAMP:20261211T034130Z
+DTSTAMP:20261211T035809Z
 DTSTART;TZID=America/Toronto:20270128T123000
 DTEND;TZID=America/Toronto:20270128T126000
 SUMMARY:Instagram + Facebook: Reel: Your job ad and the law (for clinics) 

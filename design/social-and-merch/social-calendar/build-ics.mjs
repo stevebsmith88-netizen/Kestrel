@@ -323,5 +323,7 @@ const kept = events.filter((e) => e.date >= TODAY).sort((a, b) => (a.date + a.pl
 writeFileSync(OUT, calendar(kept));
 writeFileSync(OUT.replace(".ics", "-added-holidays.ics"), calendar(kept.filter((e) => e.batch === "holidays")));
 writeFileSync(OUT.replace(".ics", "-changes-classics.ics"), calendar(kept.filter((e) => e.batch === "classics")));
+// The posting kit (Steve, 11th December 2026): the same list, for build-kit.mjs to copy into numbered folders.
+if (process.env.KIT_JSON) writeFileSync(process.env.KIT_JSON, JSON.stringify(kept.map((e) => ({ ...e, where: whereOf(e) })), null, 1));
 console.log(`Wrote ${kept.length} posts to ${OUT}`);
 for (const e of kept) console.log(e.date, e.platform.padEnd(9), e.title, e.notes?.some((n) => n.startsWith("CHECK")) ? "  [CHECK]" : "");

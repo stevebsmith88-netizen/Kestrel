@@ -45,7 +45,7 @@ const reel = (date, title, f, text, notes) => ({ date, fixed: true, platform: "I
 export const GAMES_2 = [
   // Before launch, in the slots the parked Reels leave.
   reel("2026-12-30", "Say it out loud No. 1 (Competitive pay)", "say-it-1-reel", sayIt(1), [GAME_MUSIC, CALL, "Already in your Instagram drafts."]),
-  reel("2027-01-03", "Higher or lower No. 1 (opticians)", "higher-lower-reel", higherLower(1), [GAME_MUSIC, CALL, "Already in your Instagram drafts."]),
+  reel("2027-01-03", "Higher or lower No. 1 (opticians)", "higher-lower-1-reel", higherLower(1), [GAME_MUSIC, CALL, "Already in your Instagram drafts."]),
   reel("2027-01-09", "How many kestrels?", "kestrels-reel", single("how-many-kestrels-caption.md"),
     ["Music: Life Goes On (Oliver Tree), start on the main hook, about 80%, original audio 100%.", CALL,
      "In your Instagram drafts as \"1210-6\": rename it.", "Next day (Sunday 10th January): post the answer comment and pin it (docs/marketing/how-many-kestrels-caption.md)."]),
