@@ -88,7 +88,7 @@ British Columbia, all employers: show the pay range in every public job posting.
 
 On Kestrel Eye Care Jobs, every post covers all of this, whatever the size of your clinic. Save this for your next hire.
 
-Pre launch is open. Set up your clinic: link in bio.
+Now open. Set up your clinic: link in bio.
 
 A plain summary, not legal advice.
 

@@ -6,6 +6,20 @@ Built from `design/social-and-merch/instagram-guides/build-higher-lower-reel.mjs
 
 Ontario $29.00, Saskatchewan $30.00 (higher), New Brunswick $27.63 (lower), Newfoundland and Labrador $30.03 (higher).
 
+Caption:
+
+Higher or lower: optician edition 👀
+
+3 rounds, 5 seconds each. Call it before the card flips, then tell us your score in the comments.
+
+The numbers are Job Bank's typical (median) hourly pay for opticians by province. Real offers vary with experience and the clinic.
+
+On Kestrel Eye Care Jobs, every job shows its own pay. Opening early 2027, pre launch is open, link in bio.
+
+#eyecare #optometry #opticians #eyecarejobs #canadajobs
+
+Alt text: A higher or lower game with pay cards. Ontario, $29.00 an hour, then Saskatchewan, $30.00 (higher), New Brunswick, $27.63 (lower) and Newfoundland and Labrador, $30.03 (higher), the top of the list. Each card is Job Bank's median for opticians. It ends: "Top of the list: Newfoundland and Labrador. Pay changes by province. Every job on Kestrel Eye Care Jobs shows its own."
+
 ## No. 2, optometric assistants (built 11th December 2026)
 
 Ontario $24.00, Manitoba $22.00 (lower), Nova Scotia $24.50 (higher), British Columbia $28.00 (higher). The cards say "Job Bank median, closest group", because Job Bank has no group for optometric assistants alone. The nearest is "other assisting occupations in support of health services" (33109), which includes them.

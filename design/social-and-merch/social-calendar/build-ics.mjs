@@ -16,6 +16,7 @@ import { CLASSICS, CLASSIC_MOVES, GRID, POSTED, REEL_TIMES, ON_GRID } from "./ba
 import { GAMES, GAME_MOVES, AFTER_LAUNCH, AFTER_TEXT } from "./batch-2026-12-06-games.mjs";
 import { applyCoreTimes } from "./batch-2026-12-09-core-times.mjs";
 import { DOT } from "./batch-2026-12-10-dot.mjs";
+import { GAMES_2, PARKED } from "./batch-2026-12-11-games-2.mjs";
 
 const ROOT = resolve(".");
 const OUT = join(ROOT, "docs/marketing/kestrel-social-calendar.ics");
@@ -198,7 +199,7 @@ events.push(...BATCH.map((e) => ({ ...e, batch: "2026-11-22" })));
 events.push(...WEEKEND.map((e) => ({ ...e, batch: "2026-11-21-weekend" })));
 events.push(...FOCUS.map((e) => ({ ...e, batch: "2026-11-22-focus" })));
 // LinkedIn, Facebook and Reddit (22nd November 2026), and the monthly numbers check.
-events.push(...DRY, ...HOLIDAYS.map((e) => ({ ...e, batch: "holidays" })), ...CLASSICS.map((e) => ({ ...e, batch: "classics" })), ...GAMES, ...DOT);
+events.push(...DRY, ...HOLIDAYS.map((e) => ({ ...e, batch: "holidays" })), ...CLASSICS.map((e) => ({ ...e, batch: "classics" })), ...GAMES, ...DOT, ...GAMES_2);
 events.push(...otherChannels(readDoc("docs/marketing/reddit-and-linkedin-calendar.md"), readDoc("docs/marketing/reddit-seed-posts.md")), ...CHECKS);
 // The launch posts stay where they are, but are marked until Steve confirms the date.
 for (const e of events) if (e.date === "2027-01-25") e.title += " (launch date to confirm)";
@@ -228,7 +229,7 @@ for (const e of ig) for (const [t, d] of Object.entries({ ...MOVES, ...HOLIDAY_M
 // The December and January plan of 6th December 2026 (batch-2026-12-06-games.mjs) comes last, so it wins.
 for (const e of ig) for (const [t, d] of Object.entries(GAME_MOVES)) if (e.title.startsWith(t)) { e.date = d; if (AFTER_LAUNCH.some((k) => e.title.startsWith(k)) && !e.title.endsWith(AFTER_TEXT)) { e.title += AFTER_TEXT; e.notes = ["After launch: post it in the first week clinics can post. Check every claim is true today.", ...(e.notes ?? [])]; } }
 // Already posted (POSTED): taken out after the spacing, so nothing else shifts.
-for (const list of [events, ig]) for (let i = list.length - 1; i >= 0; i--) if (POSTED.some((t) => list[i].title.startsWith(t))) list.splice(i, 1);
+for (const list of [events, ig]) for (let i = list.length - 1; i >= 0; i--) if ([...POSTED, ...PARKED].some((t) => list[i].title.startsWith(t))) list.splice(i, 1);
 // No Reels on LinkedIn or Reddit (Steve, 30th November 2026): those channels point to the blog posts, so share notes come out.
 for (const e of ig) e.notes = (e.notes ?? []).filter((n) => !/^Share (to|on) LinkedIn/.test(n));
 // Grid posts in the morning (GRID), so a day can carry 1 grid post and 1 Reel.

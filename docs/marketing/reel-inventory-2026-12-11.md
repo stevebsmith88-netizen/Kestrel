@@ -64,3 +64,18 @@ If Instagram has 34 scheduled and section A lists 31, the extra 3 are probably f
 ## E. Planned before today, so probably posted
 
 New quest unlocked (quest), Cut the noise for candidates (noise-reel-candidates), Which comes first? (chicken-egg), Auto apply (autoapply), Find the right fit (focus-reel-messages), 3 questions to ask (questions), Ironic, Job ad makeover (makeover), Eye care hiring rewritten (rules), Heart of gold, 4 ways into eye care (ways-in), Myth or fact, 200 followers (200-chart), Beginning to look a lot like launch (buble), Look at this job ad (photograph), Job ad slots (slots), plus Complicated, the dry eye Reel and Find us (posted early).
+
+## F. Changes agreed with Steve, 11th December 2026
+
+Steve's Instagram drafts (34) hold all 14 new Reels and 20 of the calendar Reels. 11 calendar Reels were only in the folder. Steve agreed:
+
+- **Kept as planned:** New OD (14th December), Follow the feather (17th December), Pre testing (29th December), Takes flight (launch day).
+- **Kept, with a fix:** Your job ad and the law (28th January). The end screen now says "Now open. Set up your clinic: link in bio" (it said "Pre launch is open"), and law-reel.mp4 is rendered again.
+- **Taken out of December and January, to be reworked for after launch** (`PARKED` in `design/social-and-merch/social-calendar/batch-2026-12-11-games-2.mjs`): the 4 Guess the pay Reels (Higher or lower now covers pay by province in the newer style; a reworked series would use new roles and provinces), Licence fees (too dense, to be rebuilt larger and simpler), and Job ad phrases, translated (its phrases are now in several newer Reels: fresh phrases, or retire it). The files stay in the folder.
+- **New game Reels given dates** (`GAMES_2` in the same file, captions read from the caption docs):
+  - Before launch: Say it out loud No. 1 (Wed 30th December), Higher or lower No. 1 (Sun 3rd January), How many kestrels? (Sat 9th January, answer comment pinned the next day), Say it out loud No. 2 (Wed 13th January), Spot the difference (Wed 20th January).
+  - After launch, 1 a week on Wednesdays: Pull a block (10th February), Higher or lower No. 2 (17th February), Say it out loud No. 3 (24th February), Memory flip (3rd March), Higher or lower No. 3 (10th March), Say it out loud No. 4 (17th March), Higher or lower No. 4 (24th March), Say it out loud No. 5 (31st March), Say it out loud No. 6 (7th April).
+  - The after launch captions say "Now open: link in bio". Their videos still end with "Opening early 2027", so each is rendered again with a Now open end screen before it goes out, closer to February, and the draft in Instagram replaced then.
+- **Rename in Instagram:** the draft called "How many kestrels" (0:22) is Spot the difference, and "1210-6" (0:17) is How many kestrels.
+
+Still open: LinkedIn and Reddit have nothing planned after 30th January, and after 7th April Instagram has only the fortnightly grid posts.

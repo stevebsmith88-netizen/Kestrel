@@ -25,7 +25,7 @@ END:VTIMEZONE
 BEGIN:VEVENT
 UID:kestrel-social-20261211-reel-the-12-days-of-christmas-10-reasons-v2@ey
  ecarejobs.ca
-DTSTAMP:20261210T032740Z
+DTSTAMP:20261211T023338Z
 DTSTART;TZID=America/Toronto:20261211T163000
 DTEND;TZID=America/Toronto:20261211T166000
 SUMMARY:Instagram + Facebook: Reel: The 12 days of Christmas (10 reasons)
@@ -67,7 +67,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261216-reel-it-s-the-most-wonderful-time-sign-up-v2@e
  yecarejobs.ca
-DTSTAMP:20261210T032740Z
+DTSTAMP:20261211T023338Z
 DTSTART;TZID=America/Toronto:20261216T190000
 DTEND;TZID=America/Toronto:20261216T193000
 SUMMARY:Instagram + Facebook: Reel: It's the most wonderful time (sign up)
@@ -107,7 +107,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261219-reel-last-christmas-for-candidates-v2@eyecarej
  obs.ca
-DTSTAMP:20261210T032740Z
+DTSTAMP:20261211T023338Z
 DTSTART;TZID=America/Toronto:20261219T120000
 DTEND;TZID=America/Toronto:20261219T123000
 SUMMARY:Instagram + Facebook: Reel: Last Christmas (for candidates)
@@ -146,7 +146,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261222-reel-your-job-our-job-v2@eyecarejobs.ca
-DTSTAMP:20261210T032740Z
+DTSTAMP:20261211T023338Z
 DTSTART;TZID=America/Toronto:20261222T190000
 DTEND;TZID=America/Toronto:20261222T193000
 SUMMARY:Instagram + Facebook: Reel: Your job / Our job
@@ -185,7 +185,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261223-reel-all-i-want-for-christmas-is-a-job-in-eye-
  care-v2@eyecarejobs.ca
-DTSTAMP:20261210T032740Z
+DTSTAMP:20261211T023338Z
 DTSTART;TZID=America/Toronto:20261223T190000
 DTEND;TZID=America/Toronto:20261223T193000
 SUMMARY:Instagram + Facebook: Reel: All I want for Christmas is a job in e
@@ -222,95 +222,9 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:kestrel-social-20261228-reel-licence-fees-hours-of-work-by-province-v2
- @eyecarejobs.ca
-DTSTAMP:20261210T032740Z
-DTSTART;TZID=America/Toronto:20261228T190000
-DTEND;TZID=America/Toronto:20261228T193000
-SUMMARY:Instagram + Facebook: Reel: Licence fees: hours of work\, by provi
- nce
-LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
- da
-DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
-  tag: Canada\nType: Reel. Show in profile grid: OFF\nFile: design/social-
- and-merch/instagram-guides/licence-reel.mp4 · cover design/social-and-me
- rch/instagram-guides/licence-reel-cover.jpg (Edit cover\, Add from camera
-  roll)\n- Music: add Cornfield Chase (Hans Zimmer) in Instagram and drag 
- the start to 0:38 (Ontario starts filling as the orchestra swells). The R
- eel is timed to it\; play it through once before sharing.\n- Check the fe
- es in the optician pay guide are still current before posting.\n- If Onta
- rio opticians push back in the comments\, thank them and point to the gui
- de\; don't take sides on the fee.\n- Facebook: before sharing\, turn on S
- hare to Facebook so it also goes to the kestreleye26 Page. Nothing else t
- o post there.\n\nCAPTION (copy and paste):\nHow many hours does an optici
- an work just to pay for their licence?\n\nUsing each province's typical o
- ptician pay\, the yearly licence fee works out to about 18 to 19 hours of
-  work in Nova Scotia\, and about 43 hours in Ontario\, where the fee is $
- 1\,237.35 for 2027. That's more than twice Nova Scotia's fee\, for $1 an 
- hour less in typical pay.\n\nLicence fees fund the regulator's work prote
- cting patients. This is about seeing the full picture when you compare pa
- y between provinces.\n\nPay is only half the picture. Every province's pa
- y and licence fee is in our optician pay guide: link in bio.\n\nFees from
-  each regulator's website\, November 2026. 5 provinces checked so far\, m
- ore coming.\n\n#Opticians #OpticianLife #EyeCareJobs #Ontario #CanadaJobs
- \n\nALT TEXT (Advanced settings\, Accessibility):\nA short animation on c
- ream. Text reads: How many hours does an optician work just to pay for th
- eir licence? Rows of small squares fill in\, 1 square for each hour of wo
- rk at the province's typical optician pay: Nova Scotia about 18 to 19 hou
- rs\, Alberta about 24 to 30\, Manitoba about 29 to 31\, British Columbia 
- about 35\, and Ontario about 43\, shown in chestnut. Text reads: Ontario'
- s fee is more than twice Nova Scotia's. Pay is only half the picture. End
- s with the Kestrel Eye Care Jobs logo and Link in bio.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Post now: Instagram + Facebook\, Reel: Licence fees: hours of 
- work\, by province
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:kestrel-social-20261230-reel-guess-the-pay-front-desk-british-columbia
- -v2@eyecarejobs.ca
-DTSTAMP:20261210T032740Z
-DTSTART;TZID=America/Toronto:20261230T220000
-DTEND;TZID=America/Toronto:20261230T223000
-SUMMARY:Instagram + Facebook: Reel: Guess the pay\, front desk\, British C
- olumbia
-LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
- da
-DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
-  tag: Canada\nType: Reel. Show in profile grid: OFF\nFile: design/social-
- and-merch/instagram-guides/guess-the-pay-2.mp4 · cover design/social-and
- -merch/instagram-guides/guess-the-pay-2-cover.jpg (Edit cover\, Add from 
- camera roll)\n- Facebook: before sharing\, turn on Share to Facebook so i
- t also goes to the kestreleye26 Page. Nothing else to post there.\n\nCAPT
- ION (copy and paste):\nGuess the pay: front desk and patient care\, Briti
- sh Columbia.\n\nA\, B or C? Comment your guess before you watch to the en
- d.\n\nThe typical (median) pay for receptionists in British Columbia\, th
- e closest Job Bank group to front desk and patient care\, is $24.62 an ho
- ur\, and half earn between $21.00 and $28.00.\n\nOn Kestrel Eye Care Jobs
- \, you'll never have to guess: every job shows its pay. Pre launch is ope
- n. Create your account: link in bio.\n\nSource: Job Bank wages\, Employme
- nt and Social Development Canada (Labour Force Survey 2024 to 2025). Cont
- ains information licensed under the Open Government Licence – Canada.\n
- \n#EyeCareJobs #PatientCare #BCJobs #OptometryJobs #Optometry\n\nALT TEXT
-  (Advanced settings\, Accessibility):\nA short quiz animation. Text reads
- : Guess the pay. Front desk and patient care\, British Columbia. A\, $25 
- an hour. B\, $19 an hour. C\, $31 an hour. After a 5 second countdown\, A
-  is revealed: typical (median) pay $24.62 an hour. Half of receptionists 
- in British Columbia earn between $21.00 and $28.00 an hour. Then: On Kest
- rel\, you'll never have to guess. Every job shows its pay.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Post now: Instagram + Facebook\, Reel: Guess the pay\, front d
- esk\, British Columbia
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:kestrel-social-20261231-reel-new-year-new-job-in-eye-care-v2@eyecarejo
  bs.ca
-DTSTAMP:20261210T032740Z
+DTSTAMP:20261211T023338Z
 DTSTART;TZID=America/Toronto:20261231T140000
 DTEND;TZID=America/Toronto:20261231T143000
 SUMMARY:Instagram + Facebook: Reel: New year\, new job in eye care
@@ -342,85 +256,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Post now: Instagram + Facebook\, Reel: New year\, new job in e
  ye care
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:kestrel-social-20270108-reel-guess-the-pay-practice-manager-ontario-v2
- @eyecarejobs.ca
-DTSTAMP:20261210T032740Z
-DTSTART;TZID=America/Toronto:20270108T163000
-DTEND;TZID=America/Toronto:20270108T166000
-SUMMARY:Instagram + Facebook: Reel: Guess the pay\, practice manager\, Ont
- ario
-LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
- da
-DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
-  tag: Canada\nType: Reel. Show in profile grid: OFF\nFile: design/social-
- and-merch/instagram-guides/guess-the-pay-4.mp4 · cover design/social-and
- -merch/instagram-guides/guess-the-pay-4-cover.jpg (Edit cover\, Add from 
- camera roll)\n- CHECK: this uses Job Bank's closest group for practice ma
- nagers\, still waiting for Steve's 5 minute check on Job Bank (docs/pay-b
- enchmark.md). If you'd rather not use it yet\, ask Claude to swap it for 
- Optician\, British Columbia.\n- Facebook: before sharing\, turn on Share 
- to Facebook so it also goes to the kestreleye26 Page. Nothing else to pos
- t there.\n\nCAPTION (copy and paste):\nGuess the pay: practice manager\, 
- Ontario.\n\nA\, B or C? Comment your guess before you watch to the end.\n
- \nThe typical (median) pay for office and administrative supervisors in O
- ntario\, the closest Job Bank group to a practice manager\, is $35.75 an 
- hour\, and half earn between $29.00 and $46.00.\n\nOn Kestrel Eye Care Jo
- bs\, you'll never have to guess: every job shows its pay. Pre launch is o
- pen. Create your account: link in bio.\n\nSource: Job Bank wages\, Employ
- ment and Social Development Canada (Labour Force Survey 2024 to 2025). Co
- ntains information licensed under the Open Government Licence – Canada.
- \n\n#PracticeManagement #EyeCareJobs #OntarioJobs #OptometryJobs #Optomet
- ry\n\nALT TEXT (Advanced settings\, Accessibility):\nA short quiz animati
- on. Text reads: Guess the pay. Practice manager\, Ontario. A\, $36 an hou
- r. B\, $27 an hour. C\, $45 an hour. After a 5 second countdown\, A is re
- vealed: typical (median) pay $35.75 an hour. Half of office and administr
- ative supervisors in Ontario earn between $29.00 and $46.00 an hour. Then
- : On Kestrel\, you'll never have to guess. Every job shows its pay.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Post now: Instagram + Facebook\, Reel: Guess the pay\, practic
- e manager\, Ontario
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:kestrel-social-20270110-reel-guess-the-pay-optician-nova-scotia-v2@eye
- carejobs.ca
-DTSTAMP:20261210T032740Z
-DTSTART;TZID=America/Toronto:20270110T180000
-DTEND;TZID=America/Toronto:20270110T183000
-SUMMARY:Instagram + Facebook: Reel: Guess the pay\, optician\, Nova Scotia
-LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
- da
-DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
-  tag: Canada\nType: Reel. Show in profile grid: OFF\nFile: design/social-
- and-merch/instagram-guides/guess-the-pay-3.mp4 · cover design/social-and
- -merch/instagram-guides/guess-the-pay-3-cover.jpg (Edit cover\, Add from 
- camera roll)\n- Facebook: before sharing\, turn on Share to Facebook so i
- t also goes to the kestreleye26 Page. Nothing else to post there.\n\nCAPT
- ION (copy and paste):\nGuess the pay: optician\, Nova Scotia.\n\nA\, B or
-  C? Comment your guess before you watch to the end.\n\nThe typical (media
- n) pay for an optician in Nova Scotia is $30.00 an hour\, and half earn b
- etween $25.00 and $40.00\, one of the widest spreads in Canada.\n\nOn Kes
- trel Eye Care Jobs\, you'll never have to guess: every job shows its pay.
-  Pre launch is open. Create your account: link in bio.\n\nSource: Job Ban
- k wages\, Employment and Social Development Canada (Labour Force Survey 2
- 024 to 2025). Contains information licensed under the Open Government Lic
- ence – Canada.\n\n#Opticians #OpticianPay #EyeCareJobs #NovaScotiaJobs 
- #OptometryJobs\n\nALT TEXT (Advanced settings\, Accessibility):\nA short 
- quiz animation. Text reads: Guess the pay. Optician\, Nova Scotia. A\, $2
- 2 an hour. B\, $26 an hour. C\, $30 an hour. After a 5 second countdown\,
-  C is revealed: typical (median) pay $30.00 an hour. Half of opticians in
-  Nova Scotia earn between $25.00 and $40.00 an hour. Then: On Kestrel\, y
- ou'll never have to guess. Every job shows its pay.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Post now: Instagram + Facebook\, Reel: Guess the pay\, opticia
- n\, Nova Scotia
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT

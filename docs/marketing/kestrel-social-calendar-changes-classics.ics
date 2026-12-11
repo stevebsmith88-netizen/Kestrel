@@ -23,37 +23,9 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:kestrel-social-20261210-post-17-becoming-an-optician-v2@eyecarejobs.ca
-DTSTAMP:20261210T032740Z
-DTSTART;TZID=America/Toronto:20261210T190000
-DTEND;TZID=America/Toronto:20261210T193000
-SUMMARY:Instagram + Facebook: Post 17: Becoming an optician
-LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
- da
-DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
-  tag: Canada\nType: Feed post (single image)\nFile: 17 2026-12-10 Becomin
- g an optician.png (folder Kestrel-Instagram-1-to-40)\n- Already scheduled
-  in Meta Business Suite for 10:30 am: change it to 7 pm (core time).\n- F
- acebook: before sharing\, turn on Share to Facebook so it also goes to th
- e kestreleye26 Page. Nothing else to post there.\n\nCAPTION (copy and pas
- te):\nBecoming an optician in Canada? The national exams are shared acros
- s the provinces. The licence is not.\n\nOur guide sets out the 2 routes i
- n\, the national exams\, and what each province adds\, from Ontario's int
- ern class to Alberta's provisional permit.\n\nFull guide: link in bio.\n\
- n#Opticians #Optician #OpticianStudent #EyeCareCareers #CanadaJobs\n\nALT
-  TEXT (Advanced settings\, Accessibility):\nKestrel guide: The exam is na
- tional. The licence is provincial. How to become an optician in Canada\, 
- province by province.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Post now: Instagram + Facebook\, Post 17: Becoming an optician
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:kestrel-social-20261212-reel-working-man-a-day-in-eye-care-v2@eyecarej
  obs.ca
-DTSTAMP:20261210T032740Z
+DTSTAMP:20261211T023338Z
 DTSTART;TZID=America/Toronto:20261212T120000
 DTEND;TZID=America/Toronto:20261212T123000
 SUMMARY:Instagram + Facebook: Reel: Working man (a day in eye care)
@@ -100,7 +72,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261214-post-18-who-does-what-v2@eyecarejobs.ca
-DTSTAMP:20261210T032740Z
+DTSTAMP:20261211T023338Z
 DTSTART;TZID=America/Toronto:20261214T123000
 DTEND;TZID=America/Toronto:20261214T126000
 SUMMARY:Instagram + Facebook: Post 18: Who does what
@@ -133,7 +105,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261215-reel-big-yellow-taxi-keeping-good-people-v2@ey
  ecarejobs.ca
-DTSTAMP:20261210T032740Z
+DTSTAMP:20261211T023338Z
 DTSTART;TZID=America/Toronto:20261215T190000
 DTEND;TZID=America/Toronto:20261215T193000
 SUMMARY:Instagram + Facebook: Reel: Big yellow taxi (keeping good people)
@@ -179,7 +151,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261217-post-19-assistant-certification-v2@eyecarejobs
  .ca
-DTSTAMP:20261210T032740Z
+DTSTAMP:20261211T023338Z
 DTSTART;TZID=America/Toronto:20261217T190000
 DTEND;TZID=America/Toronto:20261217T193000
 SUMMARY:Instagram + Facebook: Post 19: Assistant certification
@@ -208,7 +180,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261218-reel-my-heart-will-go-on-near-or-far-v2@eyecar
  ejobs.ca
-DTSTAMP:20261210T032740Z
+DTSTAMP:20261211T023338Z
 DTSTART;TZID=America/Toronto:20261218T163000
 DTEND;TZID=America/Toronto:20261218T166000
 SUMMARY:Instagram + Facebook: Reel: My heart will go on (near or far)
@@ -250,7 +222,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261220-post-20-photo-opening-soon-pre-launch-is-open-
  v2@eyecarejobs.ca
-DTSTAMP:20261210T032740Z
+DTSTAMP:20261211T023338Z
 DTSTART;TZID=America/Toronto:20261220T160000
 DTEND;TZID=America/Toronto:20261220T163000
 SUMMARY:Instagram + Facebook: Post 20: Photo: Opening soon\, pre launch is
@@ -281,7 +253,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261221-reel-started-from-the-bottom-career-ladder-v2@
  eyecarejobs.ca
-DTSTAMP:20261210T032740Z
+DTSTAMP:20261211T023338Z
 DTSTART;TZID=America/Toronto:20261221T190000
 DTEND;TZID=America/Toronto:20261221T193000
 SUMMARY:Instagram + Facebook: Reel: Started from the bottom (career ladder
@@ -320,7 +292,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261224-reel-snowed-under-holiday-thank-you-v2@eyecare
  jobs.ca
-DTSTAMP:20261210T032740Z
+DTSTAMP:20261211T023338Z
 DTSTART;TZID=America/Toronto:20261224T110000
 DTEND;TZID=America/Toronto:20261224T113000
 SUMMARY:Instagram + Facebook: Reel: Snowed under? (holiday thank you)
@@ -367,7 +339,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20261229-post-21-questions-to-ask-v2@eyecarejobs.ca
-DTSTAMP:20261210T032740Z
+DTSTAMP:20261211T023338Z
 DTSTART;TZID=America/Toronto:20261229T123000
 DTEND;TZID=America/Toronto:20261229T126000
 SUMMARY:Instagram + Facebook: Post 21: Questions to ask
@@ -395,7 +367,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270101-reel-new-year-spread-your-wings-i-m-like-a-bir
  d-v2@eyecarejobs.ca
-DTSTAMP:20261210T032740Z
+DTSTAMP:20261211T023338Z
 DTSTART;TZID=America/Toronto:20270101T110000
 DTEND;TZID=America/Toronto:20270101T113000
 SUMMARY:Instagram + Facebook: Reel: New year\, spread your wings (I'm like
@@ -438,49 +410,9 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:kestrel-social-20270112-reel-job-ad-phrases-translated-v2@eyecarejobs.
- ca
-DTSTAMP:20261210T032740Z
-DTSTART;TZID=America/Toronto:20270112T190000
-DTEND;TZID=America/Toronto:20270112T193000
-SUMMARY:Instagram + Facebook: Reel: Job ad phrases\, translated
-LOCATION:Instagram @kestreleye26\, shared to Facebook\, location tag: Cana
- da
-DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
-  tag: Canada\nType: Reel. Show in profile grid: OFF\nFile: design/social-
- and-merch/instagram-guides/phrases-reel.mp4 · cover design/social-and-me
- rch/instagram-guides/phrases-reel-cover.jpg (Edit cover\, Add from camera
-  roll)\n- Facebook: before sharing\, turn on Share to Facebook so it also
-  goes to the kestreleye26 Page. Nothing else to post there.\n\nCAPTION (c
- opy and paste):\nJob ads have their own language. Here's the translation.
- \n\n"Competitive salary": we'd rather not say yet. Ask for the pay range.
- \n"Fast paced environment": it's busy. Ask how many patients a day.\n"We'
- re like a family": lovely\, but hours matter too. Ask about evenings and 
- Saturdays.\n"Wear many hats": you might do a bit of everything. Ask what 
- a typical day looks like.\n"Must be flexible": the schedule may change. A
- sk how far ahead it's set.\n\nOn Kestrel Eye Care Jobs\, you won't need t
- o ask the first one: every job shows its pay. Which phrase have you seen 
- most?\n\nPre launch is open. Create your account: link in bio.\n\n#EyeCar
- eJobs #Opticians #OptometricAssistant #CanadaJobs #EyeCareCanada\n\nALT T
- EXT (Advanced settings\, Accessibility):\nA short animation. Text reads: 
- Job ads have their own language. Here's the translation. 5 phrases are ci
- rcled by a chestnut feather\, each with a translation and a question to a
- sk: Competitive salary\, we'd rather not say yet. Fast paced environment\
- , it's busy. We're like a family\, lovely but hours matter too. Wear many
-  hats\, you might do a bit of everything. Must be flexible\, the schedule
-  may change. Ends with: On Kestrel\, you won't need to ask the first one.
-  Every job shows its pay.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Post now: Instagram + Facebook\, Reel: Job ad phrases\, transl
- ated
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:kestrel-social-20270125-reel-takes-flight-we-re-open-launch-date-to-co
  nfirm-v2@eyecarejobs.ca
-DTSTAMP:20261210T032740Z
+DTSTAMP:20261211T023338Z
 DTSTART;TZID=America/Toronto:20270125T190000
 DTEND;TZID=America/Toronto:20270125T193000
 SUMMARY:Instagram + Facebook: Reel: Takes flight (we're open) (launch date
@@ -522,7 +454,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kestrel-social-20270128-reel-your-job-ad-and-the-law-for-clinics-after
  -launch-date-t-v2@eyecarejobs.ca
-DTSTAMP:20261210T032740Z
+DTSTAMP:20261211T023338Z
 DTSTART;TZID=America/Toronto:20270128T123000
 DTEND;TZID=America/Toronto:20270128T126000
 SUMMARY:Instagram + Facebook: Reel: Your job ad and the law (for clinics) 
@@ -543,17 +475,17 @@ DESCRIPTION:Where: Instagram @kestreleye26\, shared to Facebook\, location
  and don't ask for "Canadian experience".\n\nBritish Columbia\, all employ
  ers: show the pay range in every public job posting.\n\nOn Kestrel Eye Ca
  re Jobs\, every post covers all of this\, whatever the size of your clini
- c. Save this for your next hire.\n\nPre launch is open. Set up your clini
- c: link in bio.\n\nA plain summary\, not legal advice.\n\n#OptometryJobs 
- #OptometryPractice #Optometry #OntarioJobs #EyeCareCanada\n\nALT TEXT (Ad
- vanced settings\, Accessibility):\nA short checklist animation for clinic
- s. Text reads: What your job ad needs. Ontario\, employers with 25 or mor
- e employees\, since 1st January 2026: the pay range\, no more than $50\,0
- 00 wide\; whether it's an existing vacancy\; whether AI is used to screen
-  applicants\; no Canadian experience requirement. British Columbia\, all 
- employers: the pay range in every public job posting. Then: On Kestrel\, 
- every post covers all of this\, whatever the size of your clinic. A plain
-  summary\, not legal advice.
+ c. Save this for your next hire.\n\nNow open. Set up your clinic: link in
+  bio.\n\nA plain summary\, not legal advice.\n\n#OptometryJobs #Optometry
+ Practice #Optometry #OntarioJobs #EyeCareCanada\n\nALT TEXT (Advanced set
+ tings\, Accessibility):\nA short checklist animation for clinics. Text re
+ ads: What your job ad needs. Ontario\, employers with 25 or more employee
+ s\, since 1st January 2026: the pay range\, no more than $50\,000 wide\; 
+ whether it's an existing vacancy\; whether AI is used to screen applicant
+ s\; no Canadian experience requirement. British Columbia\, all employers:
+  the pay range in every public job posting. Then: On Kestrel\, every post
+  covers all of this\, whatever the size of your clinic. A plain summary\,
+  not legal advice.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Post now: Instagram + Facebook\, Reel: Your job ad and the law
