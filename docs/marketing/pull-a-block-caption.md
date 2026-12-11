@@ -12,7 +12,7 @@ The tower stands: "What's left is solid." Then: "A good job ad says what the job
 
 ## Music
 
-Timber (Pitbull featuring Kesha), Steve's choice on 11th December 2026 over I'm Still Standing, Halo, 9 to 5 and Working for the Weekend: a wooden tower and the "Timber!" call. Not Canadian, which is fine (Steve: it does not have to be Canadian every time). Plan: once Steve sends a screen recording of the clip from Instagram's music picker, retime the 4 pulls to the beat and have the pulled red flag blocks drop and tumble down the screen on "Timber", while the tower stays standing. Song about 60%, original audio 100%.
+Timber (Pitbull featuring Kesha), Steve's choice on 11th December 2026 over I'm Still Standing, Halo, 9 to 5 and Working for the Weekend: a wooden tower and the "Timber!" call. Not Canadian, which is fine (Steve: it does not have to be Canadian every time). Steve tried it on the current cut on 11th December 2026 and it worked fine as is, so no retiming or tumble was built. Song about 60%, original audio 100%.
 
 ## Caption
 
