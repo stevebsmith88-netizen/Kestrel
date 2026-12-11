@@ -1,12 +1,19 @@
-# After launch: applicant tracking as the story, more LinkedIn and Reddit, and showcase Reels
+# After launch: everything in one place, more LinkedIn and Reddit, and showcase Reels
 
 Steve, 11th December 2026: "lean in a little bit around the fact that we're effectively an ATS, that's our differentiator", post more often on LinkedIn and Reddit ("not excessively, just more frequent than currently"), and make Reels after launch that show the base layer working. Nothing here is in the calendar yet: once Steve says yes, the dated items go into a calendar batch the same way as `batch-2026-12-11-games-2.mjs`.
 
-## 1. The angle: hiring, all in one place
+## 1. The angle: everything in one place, for both sides
 
-Kestrel is a job board with the hiring tools built in. A clinic posts a job, and the same place holds every applicant, the shortlist, the interview invitation, the team's notes and the answer to every candidate. There is no separate software and nothing extra to pay for.
+Steve, 11th December 2026, on what he meant by ATS: "track, apply, everything all in one place". So the story is not the software term, it is that the whole hiring process happens in 1 place, for the candidate and the clinic at the same time:
 
-**Words to use.** "Applicant tracking, built in", "from post to hire in one place", "your applicants, in one place, not in your inbox". "ATS" once in a while on LinkedIn, where clinic owners and managers know the term, always spelled out the first time ("applicant tracking system, ATS"). Never on Instagram for candidates, where it means the robot that rejects resumes.
+- **Candidate:** find the job, apply, see where the application stands, get the interview details and the answer, all in Kestrel.
+- **Clinic:** post the job, read every applicant, shortlist, invite to interview, share notes with the team, hire, and tell everyone else, all in Kestrel.
+
+Both sides look at the same application from their own end, so when the clinic moves it, the candidate sees it. That is the part most people have not had from a job board: the job ad is not where it stops.
+
+**The line:** "Find, apply, track, hire. All in one place." Use it as written, or shorten to "Everything in one place" where space is tight.
+
+**Words to use.** "In one place", "from the job ad to the offer", "you can see where your application stands", "your applicants, not your inbox". Avoid "ATS" and "applicant tracking system" in posts: candidates hear it as the robot that rejects resumes, and the plain words say more. "Applicant tracking" is fine once in a while on LinkedIn for clinic owners, in a sentence that says what it means.
 
 **Words to avoid.** "The only job board with...", or anything about what another site does not do. We have not checked every competitor's employer tools, and some have dashboards. Say what Kestrel does.
 
@@ -35,7 +42,7 @@ These are already written and dated. Each gets 1 line added, so the applicant si
 | Post | Date | Line to add |
 | --- | --- | --- |
 | Post 21, Questions to ask (Instagram) | 29th December | "When a clinic on Kestrel invites you to interview, the time, the place and a calendar link come in 1 email." |
-| L17, What an empty optician chair costs (LinkedIn) | 29th January | "When you post on Kestrel Eye Care Jobs, the applicant tracking comes with it: every applicant in 1 list, interviews booked from the same page." |
+| L17, What an empty optician chair costs (LinkedIn) | 29th January | "When you post on Kestrel Eye Care Jobs, everything after the ad happens in the same place: every applicant in 1 list, interviews booked from the same page, and the candidate can see where they stand." |
 | Post 25, Every job shows its pay (Instagram) | day after launch | "And every applicant hears back." Only if Steve is happy to promise it: a clinic can still leave an application unanswered. A softer version: "And clinics can tell every applicant where they stand in 1 tap." |
 | Post 29, Attract the right people | 22nd March | "Only people whose role fits the job can apply, so the list you read is the right list." |
 | Post 33, Phone screenings | 17th May | "Shortlist from the applicants board, then invite by phone, video or in person from the same page." |
@@ -60,7 +67,7 @@ That is about 9 LinkedIn posts a month instead of 4, and 4 or 5 Reddit posts ins
 >
 > It is a job board built only for Canadian eye care: optometrists, opticians, optometric assistants and technicians, practice managers and front desk teams. Independent clinics and corporate groups post side by side.
 >
-> 2 things set it apart. Every job shows its pay. And every post comes with applicant tracking built in: your applicants in 1 list, a shortlist, interview invitations with a calendar link, notes your team can share, and a kind no in 1 tap. No separate software.
+> 2 things set it apart. Every job shows its pay. And everything happens in 1 place: candidates find the job, apply and see where their application stands; clinics read every applicant, shortlist, invite to interview with a calendar link, share notes with their team and answer everyone. Find, apply, track, hire. All in one place.
 >
 > Posting is free during the launch. If you are hiring, set up your clinic at eyecarejobs.ca.
 >
@@ -80,13 +87,13 @@ That is about 9 LinkedIn posts a month instead of 4, and 4 or 5 Reddit posts ins
 
 Links carry the tags from `docs/utm-guide.md` (`utm_source=linkedin` or `reddit`, `utm_medium=organic`, `utm_campaign=` the short name in brackets). Check each claim is still true the day it goes out.
 
-**LinkedIn, Tuesday 2nd February (ats-intro)**
+**LinkedIn, Tuesday 2nd February (one-place)**
 
-> Most clinics hire from an inbox. Resumes arrive as attachments, someone forwards the good ones, a spreadsheet tracks who was called, and the people who were not chosen often never hear back.
+> Most hiring in eye care is spread across an inbox, a spreadsheet and a few phone calls. The candidate applies and then hears nothing until someone rings, or never.
 >
-> Every job posted on Kestrel Eye Care Jobs comes with applicant tracking built in. Applicants land in 1 list for that job, sorted into To review, Interview, Offer and Closed. Tick a few and shortlist them together. Send a kind no to the rest in 1 step, so nobody is left wondering.
+> On Kestrel Eye Care Jobs it all happens in 1 place. The candidate applies, and the application lands in 1 list for that job, sorted into To review, Interview, Offer and Closed. When the clinic shortlists, invites to interview or sends a kind no, the candidate sees it on their side straight away.
 >
-> No separate applicant tracking system to buy, and nothing to set up.
+> Find, apply, track, hire. All in one place, with nothing extra to set up.
 >
 > eyecarejobs.ca
 >
