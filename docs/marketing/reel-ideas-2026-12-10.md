@@ -139,3 +139,5 @@ Our own version of a survey board game. It does not use that show's name, logo, 
 Episode ideas: the job ad phrase that tells you nothing; something a patient says during pre testing; the best perk at a clinic; the province where an optometric assistant earns the most (Job Bank).
 
 **How many kestrels, flying (Steve, 11th December 2026):** the kestrels fly across the screen, flapping (the shared flying kestrel from `kestrel-bird-side.mjs`, wings animated with `flyWings()`), not walking. They come in a line, one after another, each with a small role tag (Optician, Optometric assistant, Optometrist, Practice manager, Patient care, Supplier rep), and every time it looks finished another one flaps in, on "on and on and on".
+
+**How many kestrels, song chosen (Steve, 11th December 2026):** Life Goes On (Oliver Tree), whose hook "life goes on and on and on" is the sound of the walking duck video. Oliver Tree is American, so this is Steve's choice of an exception to the Canadian artist rule (in place of Journey). Steve records the hook from Instagram's music picker and sends it with rough line times; Claude times each new kestrel to the "on"s.
