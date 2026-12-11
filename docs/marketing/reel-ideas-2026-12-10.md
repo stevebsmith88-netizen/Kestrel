@@ -137,3 +137,5 @@ Our own version of a survey board game. It does not use that show's name, logo, 
 - **Our own followers.** Ask a Story question sticker first ("Name a job ad phrase that tells you nothing"), or use the comments on the Photograph Reel. Then the Reel says "We asked our followers" and shows their top answers, counted by hand, with no names.
 
 Episode ideas: the job ad phrase that tells you nothing; something a patient says during pre testing; the best perk at a clinic; the province where an optometric assistant earns the most (Job Bank).
+
+**How many kestrels, flying (Steve, 11th December 2026):** the kestrels fly across the screen, flapping (the shared flying kestrel from `kestrel-bird-side.mjs`, wings animated with `flyWings()`), not walking. They come in a line, one after another, each with a small role tag (Optician, Optometric assistant, Optometrist, Practice manager, Patient care, Supplier rep), and every time it looks finished another one flaps in, on "on and on and on".
