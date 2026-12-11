@@ -109,7 +109,7 @@ A single dot in the middle of the screen, "Stare at the dot", and a countdown so
 - Say it out loud: option A, 1 card per Reel as a weekly series.
 - Snap: yes, song to be chosen later.
 - Games, yes: higher or lower, spot the difference (loved), pull a block, unscramble (with no words used in Say it out loud), memory flip, would you rather, 2 truths and a lie (ok).
-- New, Steve: **How many kestrels can you see?** Steve's own take on the walking duck video that goes on and on: kestrels keep arriving one after another, far longer than anyone expects.
+- New, Steve: **How many kestrels can you see?** Steve's own take on the walking duck video that goes on and on: kestrels keep arriving one after another, far longer than anyone expects. Song (Steve, 11th December 2026): the "it goes on and on and on" line from Don't Stop Believin' (Journey), the sound the duck video is known for. Journey is American; the song is the joke here, so it is the agreed exception to the Canadian artist rule. Check it is in Instagram's music library before building.
 - Stare at the dot: A and B both liked, and D is great, so it can become a short series.
 - Other Reels: all good suggestions, kept for later.
 - Build order proposed by Claude: (1) Stare at the dot A, (2) Say it out loud No. 1, (3) Higher or lower No. 1, (4) Spot the difference (Reel and carousel), (5) Snap once the song is chosen, then the rest. December is full, so these go into January and after launch.
