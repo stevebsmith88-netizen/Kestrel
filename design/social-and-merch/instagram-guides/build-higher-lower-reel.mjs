@@ -2,7 +2,7 @@
 // province's card is face down, and viewers guess higher or lower before it flips. 3 rounds, chained, so each answer becomes the next
 // card to beat. Pay is Job Bank's median (lib/pay-benchmark-data.ts, the 2026 file, survey 2024 to 2025), Quebec left out.
 // Optometrists are left out of the series: Job Bank's yearly optometrist figures do not hold together by province.
-// No. 2, optometric assistants (closest group) and No. 3, patient care (receptionists), 11th December 2026.
+// No. 4, practice managers (closest group), No. 2, optometric assistants (closest group) and No. 3, patient care (receptionists), 11th December 2026.
 // No. 1, opticians: Ontario $29.00, then Saskatchewan $30.00 (higher), New Brunswick $27.63 (lower), Newfoundland and Labrador
 // $30.03 (higher, the top of the list).
 // Sound: this build makes the Reel's own track (a tick each second of each countdown, the ding on each flip, the kestrel call at the
@@ -30,6 +30,12 @@ const EPISODES = {
   3: { label: "No. 3 · Patient care", role: "Receptionist", sub: "Front desk pay, by province", src: "Job Bank median, receptionists",
     cards: [["Manitoba", 20.0], ["Saskatchewan", 21.9], ["New Brunswick", 21.63], ["British Columbia", 24.62]],
     line1: "Top of the list:<br>British Columbia.", line2: "Pay changes by province. Every job on Kestrel Eye Care Jobs shows its own." },
+  // Practice managers: the nearest Job Bank group is 12010, supervisors, general office and administrative support workers (Steve,
+  // 11th December 2026: use it, labelled closest group). Newfoundland and Labrador ($40.00, the highest) is left out: its name is too
+  // long for the card beside this role, so the closing line names the biggest jump instead of the top of the list.
+  4: { label: "No. 4 · Practice managers", role: "Practice manager", sub: "Manager pay, by province", src: "Job Bank median, closest group",
+    cards: [["Manitoba", 30.0], ["Ontario", 35.75], ["New Brunswick", 32.05], ["Alberta", 33.6]],
+    line1: "Biggest jump:<br>Manitoba to Ontario.", line2: "Pay changes by province. Every job on Kestrel Eye Care Jobs shows its own." },
 };
 const N = process.env.EP ?? "1", EP = EPISODES[N];
 if (!EP) throw new Error(`No episode ${N}`);

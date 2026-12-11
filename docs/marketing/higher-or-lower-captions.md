@@ -2,8 +2,6 @@
 
 Built from `design/social-and-merch/instagram-guides/build-higher-lower-reel.mjs` (`EP=n`). Pay is Job Bank's median hourly wage by province (lib/pay-benchmark-data.ts, the 2026 file, survey 2024 to 2025), Quebec left out. Optometrists are left out of the series. No dates set yet (Steve: build a batch first). Music: the same game show instrumental as Say it out loud, about 20%, original audio 100%.
 
-No. 4, practice managers, waits for Steve's decision on the Job Bank group (supervisors, general office and administrative support workers, 12010, is the nearest).
-
 ## No. 1, opticians
 
 Ontario $29.00, Saskatchewan $30.00 (higher), New Brunswick $27.63 (lower), Newfoundland and Labrador $30.03 (higher).
@@ -43,3 +41,21 @@ On Kestrel Eye Care Jobs, every job shows its own pay. Opening early 2027, pre l
 #eyecare #optometry #opticalstore #eyecarejobs #canadajobs
 
 Alt text: A higher or lower game with pay cards. Manitoba, $20.00 an hour, then Saskatchewan, $21.90 (higher), New Brunswick, $21.63 (lower) and British Columbia, $24.62 (higher), the top of the list. Each card is Job Bank's median for receptionists. It ends: "Pay changes by province. Every job on Kestrel Eye Care Jobs shows its own."
+
+## No. 4, practice managers (built 11th December 2026)
+
+Manitoba $30.00, Ontario $35.75 (higher), New Brunswick $32.05 (lower), Alberta $33.60 (higher). Steve agreed on 11th December 2026 to use Job Bank's nearest group, supervisors, general office and administrative support workers (12010), with the cards saying "Job Bank median, closest group". Newfoundland and Labrador ($40.00, the highest) is left out because its name does not fit the card beside "Practice manager", so the closing line is "Biggest jump: Manitoba to Ontario."
+
+Caption:
+
+Higher or lower: practice manager edition 👀
+
+The person who keeps the schedule, the team and the numbers on track. 3 rounds, 5 seconds each. What was your score?
+
+The numbers are Job Bank's typical (median) hourly pay by province. Job Bank does not track practice managers on their own, so these are for the closest group, office supervisors. Real offers vary with experience, the size of the clinic and the role.
+
+On Kestrel Eye Care Jobs, every job shows its own pay. Opening early 2027, pre launch is open, link in bio.
+
+#eyecare #optometry #practicemanagement #eyecarejobs #canadajobs
+
+Alt text: A higher or lower game with pay cards. Manitoba, $30.00 an hour, then Ontario, $35.75 (higher), New Brunswick, $32.05 (lower) and Alberta, $33.60 (higher). Each card is Job Bank's median for the closest group to practice managers. It ends: "Biggest jump: Manitoba to Ontario. Pay changes by province. Every job on Kestrel Eye Care Jobs shows its own."
