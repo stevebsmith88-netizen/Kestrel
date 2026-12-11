@@ -2,6 +2,7 @@
 // province's card is face down, and viewers guess higher or lower before it flips. 3 rounds, chained, so each answer becomes the next
 // card to beat. Pay is Job Bank's median (lib/pay-benchmark-data.ts, the 2026 file, survey 2024 to 2025), Quebec left out.
 // Optometrists are left out of the series: Job Bank's yearly optometrist figures do not hold together by province.
+// No. 2, optometric assistants (closest group) and No. 3, patient care (receptionists), 11th December 2026.
 // No. 1, opticians: Ontario $29.00, then Saskatchewan $30.00 (higher), New Brunswick $27.63 (lower), Newfoundland and Labrador
 // $30.03 (higher, the top of the list).
 // Sound: this build makes the Reel's own track (a tick each second of each countdown, the ding on each flip, the kestrel call at the
@@ -20,6 +21,15 @@ const EPISODES = {
   1: { label: "No. 1 · Opticians", role: "Optician", sub: "Optician pay, by province",
     cards: [["Ontario", 29.0], ["Saskatchewan", 30.0], ["New Brunswick", 27.63], ["Newfoundland and Labrador", 30.03]],
     line1: "Top of the list:<br>Newfoundland and Labrador.", line2: "Pay changes by province. Every job on Kestrel Eye Care Jobs shows its own." },
+  // Job Bank has no group for optometric assistants alone: the nearest is 33109, other assisting occupations in support of health
+  // services, so the card says so ("closest group") and the caption explains it.
+  2: { label: "No. 2 · Optometric assistants", role: "Optometric assistant", sub: "Assistant pay, by province", src: "Job Bank median, closest group",
+    cards: [["Ontario", 24.0], ["Manitoba", 22.0], ["Nova Scotia", 24.5], ["British Columbia", 28.0]],
+    line1: "Top of the list:<br>British Columbia.", line2: "Pay changes by province. Every job on Kestrel Eye Care Jobs shows its own." },
+  // Patient care and reception: the nearest Job Bank group is 14101, receptionists.
+  3: { label: "No. 3 · Patient care", role: "Receptionist", sub: "Front desk pay, by province", src: "Job Bank median, receptionists",
+    cards: [["Manitoba", 20.0], ["Saskatchewan", 21.9], ["New Brunswick", 21.63], ["British Columbia", 24.62]],
+    line1: "Top of the list:<br>British Columbia.", line2: "Pay changes by province. Every job on Kestrel Eye Care Jobs shows its own." },
 };
 const N = process.env.EP ?? "1", EP = EPISODES[N];
 if (!EP) throw new Error(`No episode ${N}`);
@@ -40,7 +50,7 @@ const T = { intro: 0.2, lines: R[ROUNDS - 1] + 1.2, end: R[ROUNDS - 1] + 4.2 };
 const CARD = { x: 150, w: 720, h: 280, ay: 560, by: 920 }, SLIDE = CARD.by - CARD.ay;
 export const LOGO_AT = T.end;
 
-const card = (id) => `<div class="abs card" id="${id}"><p class="pl" id="${id}p"></p><p class="py" id="${id}v"></p><p class="src" id="${id}s">Job Bank median</p>
+const card = (id) => `<div class="abs card" id="${id}"><p class="pl" id="${id}p"></p><p class="py" id="${id}v"></p><p class="src" id="${id}s">${EP.src ?? "Job Bank median"}</p>
   <svg class="abs" id="${id}r" style="right:36px;top:${CARD.h / 2 - 56}px" width="112" height="112">
     <circle cx="56" cy="56" r="46" fill="none" stroke="rgba(247,241,230,.25)" stroke-width="8"/>
     <circle cx="56" cy="56" r="46" fill="none" stroke="${C.buff}" stroke-width="8" stroke-linecap="round" id="${id}ring" stroke-dasharray="${2 * Math.PI * 46}" transform="rotate(-90 56 56)"/>
