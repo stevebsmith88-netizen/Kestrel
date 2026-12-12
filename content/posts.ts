@@ -286,7 +286,7 @@ Becoming an optometrist in Canada takes a Doctor of Optometry degree, a national
 
 Canada has 2 schools of optometry. The [University of Waterloo](https://uwaterloo.ca/optometry-vision-science/future-optometry-students) offers the only English language program, a 4 year Doctor of Optometry (OD) degree accredited by the Accreditation Council on Optometric Education. Applications go through the Ontario Universities' Application Centre, followed by the CASPER test and an interview. The École d'Optométrie at the Université de Montréal teaches in French.
 
-Places are limited. According to the Canadian Association of Optometrists' [2025 report on optometry in Canada](https://opto.ca), the most recent graduating classes were 94 at Waterloo and 43 at Montréal. Entry is competitive, so check each school's current prerequisites and deadlines well ahead.
+Places are limited. According to the Canadian Association of Optometrists' [2025 report on optometry in Canada](https://opto.ca), the most recent graduating classes were 94 at Waterloo and 43 at Montréal. Entry is competitive, so check each school's current prerequisites and deadlines well ahead. The shortage of places is now a live topic: our post on [why nearly half of Canada's new optometrists trained in the US](/blog/canadian-optometry-schools-students-training-abroad) sets out what the association says and the new programs it supports.
 
 ## The national exam
 
@@ -427,6 +427,48 @@ A note on the figures: the census numbers are from Statistics Canada's 2021 Cens
 [See eye care jobs across Canada](/jobs)`,
   },
 
+  {
+    slug: "canadian-optometry-schools-students-training-abroad",
+    title: "Why nearly half of Canada's new optometrists trained in the US",
+    description: "Canada has 2 optometry schools and not enough seats. What the Canadian Association of Optometrists says, what new programs are proposed, and what it could mean.",
+    date: "2026-12-26",
+    topic: "careers",
+    body: `Canada has 2 schools of optometry, and the Canadian Association of Optometrists says qualified applicants are turned away every year for lack of seats. In a letter in the December 2026 issue of the Canadian Journal of Optometry, the association's president, Dr. Allison Scott, says nearly half of the optometrists who started practising in Canada this year were trained in the United States. The letter has put a question in front of the whole profession: where should Canada train its optometrists? Here is what it says, what is being proposed, and what it could mean for students and for clinics. The figures are the association's own, and we have not checked them against other sources.
+
+## What the association says
+
+The letter compares optometry with other health programs. Canada has 2 schools of optometry, against 10 for dentistry, 16 physiotherapy programs and 6 audiology programs. Some qualified Canadian applicants are turned away, and many go to the United States to train.
+
+The cost is the other half of the argument. The letter gives these figures.
+
+| | Tuition a year |
+| --- | --- |
+| Optometry school in the United States | US$50,000 to US$70,000, roughly C$70,000 to C$97,000 |
+| Optometry school in Canada | C$8,000 to C$28,000 |
+
+It adds that graduates often come back owing more than C$400,000, which the association says can keep them in the United States or shape where they choose to work. It also says American tuition and visa rules are decided outside Canada, and that nearly half of the new optometrists depend on them.
+
+> Qualified Canadian students deserve the chance to train here without taking on massive debt or leaving the country to do it.
+> source: Dr. Allison Scott, president, Canadian Association of Optometrists
+
+## What is being proposed
+
+Mount Royal University in Alberta and the University of New Brunswick, working with the University of Waterloo, are proposing the first optometry programs in Western and Atlantic Canada. The association says they could also train students from neighbouring provinces and territories, which could help rural and remote communities. These are proposals. The letter says they will need funding and agreement across governments, and education is mostly a provincial matter.
+
+The association says it is supporting both proposals and pressing for federal infrastructure money through the new Build Communities Strong Fund, while encouraging provinces and territories to use it. It also cites polling by Abacus Data, which it says found that 86% of people surveyed support government investment to expand optometry education.
+
+The association has a campaign at [opto.ca/NewSchools](https://www.opto.ca/NewSchools) for optometrists and students who want to contact their elected officials. It is the association's campaign, and we are passing it on as news, not running it.
+
+## What it could mean
+
+If you are thinking about the career, nothing about the route has changed today. Proposed programs take years to approve, fund and open, so the choices in front of a student right now are the same ones as last year. What the letter does show is how the profession sees its own pipeline, and how much of it runs through the United States.
+
+For clinics, the letter ties the shortage to demand. It points to an aging population, rising rates of diabetes, glaucoma and macular degeneration, and a sharp rise in childhood myopia, and it says patients wait longer when there are not enough optometrists. The association's 2025 reports describe a shortage outside the big cities in every province, and you can read them on its [reports page](https://opto.ca/olf/reports). New schools in the West and the Atlantic provinces are aimed at exactly those places, but they would not change who you can hire this year. Our post on [what optometrists are paid](/blog/optometrist-pay-canada) shows how clinics are competing for the people who are already there.
+
+The letter is: Scott A. "Students Shouldn't Have to Leave Canada to Become Optometrists." Can J Optom. 2026;88(4):7 to 8. doi 10.65636/cjo.v88i4.7321.
+
+[See optometrist jobs across Canada](/jobs)`,
+  },
   {
     slug: "women-in-optometry-canada-and-the-world",
     title: "Women in optometry: how Canada compares with the world",
